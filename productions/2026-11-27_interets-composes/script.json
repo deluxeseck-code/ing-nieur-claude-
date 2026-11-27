@@ -1,0 +1,26 @@
+{
+  "production_id": "2026-11-27_interets-composes",
+  "topic_slug": "interets-composes-malo-theo",
+  "title": "Il a investi 3 fois moins… et il a fini plus riche",
+  "angle": "Story comparative à deux personnages, révélation contre-intuitive, explication du mécanisme (boule de neige), leçon, question en commentaire.",
+  "voice": {"provider": "elevenlabs", "model_id": "eleven_v4", "voice_id": "3Tp5mYhT9wrfnry9pzvV", "voice_name": "Hugo – Punchy French Creator", "takes": 1},
+  "assumptions_on_screen": "Simulation : 200 €/mois, 7 %/an, hors frais et impôts. Pas un conseil financier.",
+  "structure": [
+    {"beat": "hook", "text": "Malo a mis de l'argent de côté pendant seulement dix ans. Son pote Théo, pendant trente ans. Et pourtant, à la fin… c'est Malo le plus riche."},
+    {"beat": "contexte", "text": "Retour en arrière. Malo a vingt-cinq ans. Chaque mois, il place 200 euros. Pas plus."},
+    {"beat": "contraste", "text": "Théo, lui, préfère profiter. Les sorties, les vacances, le dernier téléphone. « J'ai le temps », qu'il se dit."},
+    {"beat": "developpement", "text": "À trente-cinq ans, Malo arrête tout. Il ne verse plus un seul euro. Au total, il a mis 24 000 euros."},
+    {"beat": "retournement", "text": "Et c'est pile à ce moment-là que Théo se réveille. Lui aussi place 200 euros par mois… mais il ne s'arrête jamais. Pendant trente ans. Au total, 72 000 euros. Trois fois plus que Malo."},
+    {"beat": "tension", "text": "Alors, à soixante-cinq ans, qui a le plus ? On imagine un rendement de 7 % par an. En gros, ce que la Bourse a fait en moyenne sur le long terme, inflation déduite."},
+    {"beat": "revelation", "text": "Théo finit avec environ 234 000 euros. Pas mal. Mais Malo… environ 260 000 euros. Avec trois fois moins d'argent versé."},
+    {"beat": "explication", "text": "Le secret, ce sont les intérêts composés. L'argent de Malo rapporte des intérêts. Puis ces intérêts rapportent eux-mêmes des intérêts. Comme une boule de neige qui grossit en roulant. Et la boule de Malo a roulé quarante ans. Celle de Théo, seulement trente."},
+    {"beat": "lecon", "text": "Ce qui compte, ce n'est pas combien tu mets. C'est depuis combien de temps."},
+    {"beat": "cta", "text": "Et toi, t'es plutôt Malo ou Théo ? Dis-le en commentaire."}
+  ],
+  "tts_text": "[curious] Malo a mis de l'argent de côté pendant seulement dix ans. Son pote Théo, pendant trente ans. [mischievously] Et pourtant, à la fin… c'est Malo le plus riche.\n\n[warmly] Retour en arrière. Malo a vingt-cinq ans. Chaque mois, il place 200 euros. Pas plus.\n\nThéo, lui, préfère profiter. Les sorties, les vacances, le dernier téléphone. « J'ai le temps », qu'il se dit.\n\nÀ trente-cinq ans, Malo arrête tout. Il ne verse plus un seul euro. Au total, il a mis 24 000 euros.\n\n[excited] Et c'est pile à ce moment-là que Théo se réveille. Lui aussi place 200 euros par mois… mais il ne s'arrête jamais. Pendant trente ans. Au total, 72 000 euros. Trois fois plus que Malo.\n\n[curious] Alors, à soixante-cinq ans, qui a le plus ? On imagine un rendement de 7 % par an. En gros, ce que la Bourse a fait en moyenne sur le long terme, inflation déduite.\n\nThéo finit avec environ 234 000 euros. Pas mal. [dramatically] Mais Malo… [excited] environ 260 000 euros. Avec trois fois moins d'argent versé.\n\n[warmly] Le secret, ce sont les intérêts composés. L'argent de Malo rapporte des intérêts. Puis ces intérêts rapportent eux-mêmes des intérêts. Comme une boule de neige qui grossit en roulant. Et la boule de Malo a roulé quarante ans. Celle de Théo, seulement trente.\n\nCe qui compte, ce n'est pas combien tu mets. C'est depuis combien de temps.\n\n[mischievously] Et toi, t'es plutôt Malo ou Théo ? Dis-le en commentaire.",
+  "sources": [
+    "Calcul local (pipeline): capitalisation mensuelle (1.07^(1/12)-1), versements de 200 €/mois.",
+    "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/prime-numbers/markets-will-be-markets-an-analysis-of-long-term-returns-from-the-s-and-p-500",
+    "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histret.html"
+  ]
+}

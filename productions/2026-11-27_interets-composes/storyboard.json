@@ -1,0 +1,2312 @@
+{
+ "production_id": "2026-11-27_interets-composes",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "lead": 0.08,
+ "tail": 0.8,
+ "camera_default": {
+  "zoom": [
+   1.0,
+   1.03
+  ]
+ },
+ "captions": {
+  "enabled": true,
+  "size": 62,
+  "y": 1415,
+  "max_words": 3,
+  "max_chars": 20,
+  "keywords_idx": [
+   38,
+   77,
+   92,
+   106,
+   126,
+   149,
+   156
+  ]
+ },
+ "footnote": {
+  "text": "Simulation : 200 €/mois, 7 %/an, hors frais et impôts. Pas un conseil financier.",
+  "from": 40.3,
+  "y": 1268,
+  "size": 26
+ },
+ "music": {
+  "file": "assets/music/curious_bed.mp3",
+  "gain_db": -27,
+  "duck": true
+ },
+ "scenes": [
+  {
+   "id": "s01_hook_duo",
+   "from_word": 0,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   },
+   "elements": [
+    {
+     "type": "character",
+     "pose": "talk",
+     "x": 300,
+     "y": 1230,
+     "h": 430,
+     "at": null,
+     "loop": "idle",
+     "poses": [
+      {
+       "pose": "present",
+       "at": {
+        "word": 2
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "piggy_bank",
+     "x": 500,
+     "y": 1230,
+     "h": 150,
+     "at": {
+      "word": 2
+     },
+     "anchor": "bottom",
+     "loop": "float"
+    },
+    {
+     "type": "text",
+     "text": "10 ans",
+     "x": 300,
+     "y": 600,
+     "style": "accent",
+     "at": {
+      "word": 9
+     }
+    },
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "chill",
+     "x": 790,
+     "y": 1230,
+     "h": 430,
+     "at": {
+      "word": 11
+     },
+     "loop": "idle",
+     "enter": "slide_left"
+    },
+    {
+     "type": "text",
+     "text": "30 ans",
+     "x": 790,
+     "y": 600,
+     "style": "accent",
+     "at": {
+      "word": 15
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 2
+     },
+     "gain": -4
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 9
+     },
+     "gain": -8
+    },
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 11
+     },
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 15
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s02_hook_twist",
+   "from_word": 17,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.06
+    ],
+    "punch": [
+     {
+      "at": {
+       "word": 25
+      },
+      "amount": 0.07
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "?",
+     "x": 540,
+     "y": 820,
+     "style": "big",
+     "at": null,
+     "size": 300,
+     "until": {
+      "word": 22
+     },
+     "loop": "wiggle",
+     "exit": "pop"
+    },
+    {
+     "type": "character",
+     "pose": "happy",
+     "x": 390,
+     "y": 1230,
+     "h": 460,
+     "at": {
+      "word": 22
+     },
+     "loop": "idle",
+     "emph": [
+      {
+       "type": "jump",
+       "at": {
+        "word": 25
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "money_stack_big",
+     "x": 720,
+     "y": 1230,
+     "h": 560,
+     "at": {
+      "word": 24
+     },
+     "anchor": "bottom",
+     "enter": "drop",
+     "loop": "none"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "at": {
+      "word": 18
+     },
+     "gain": -10
+    },
+    {
+     "name": "impact",
+     "at": {
+      "word": 23
+     },
+     "gain": -6
+    },
+    {
+     "name": "cash",
+     "at": {
+      "word": 25
+     },
+     "gain": -5
+    },
+    {
+     "name": "sparkle",
+     "at": {
+      "word": 26
+     },
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s03_rewind",
+   "from_word": 27,
+   "transition": "zoom",
+   "elements": [
+    {
+     "type": "image",
+     "asset": "rewind_clock",
+     "x": 540,
+     "y": 900,
+     "h": 420,
+     "at": null,
+     "anchor": "center",
+     "loop": "spin_ccw",
+     "spin_speed": 240
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 27
+     },
+     "gain": -4
+    },
+    {
+     "name": "clock",
+     "at": {
+      "word": 28
+     },
+     "gain": -10
+    }
+   ]
+  },
+  {
+   "id": "s04_malo_25",
+   "from_word": 30,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.04
+    ]
+   },
+   "elements": [
+    {
+     "type": "character",
+     "pose": "talk",
+     "x": 330,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "text",
+     "text": "25 ans",
+     "x": 330,
+     "y": 565,
+     "style": "accent",
+     "at": {
+      "word": 32
+     },
+     "until": {
+      "word": 37
+     },
+     "exit": "pop"
+    },
+    {
+     "type": "image",
+     "asset": "piggy_bank",
+     "x": 790,
+     "y": 1230,
+     "h": 230,
+     "at": {
+      "word": 35
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "image",
+     "asset": "banknote",
+     "x": 430,
+     "y": 860,
+     "h": 110,
+     "at": {
+      "word": 37
+     },
+     "anchor": "center",
+     "enter": "pop",
+     "moves": [
+      {
+       "at": {
+        "word": 37,
+        "offset": 0.15
+       },
+       "to": [
+        790,
+        1040
+       ],
+       "dur": 0.45,
+       "scale": 0.7
+      }
+     ],
+     "until": {
+      "word": 39,
+      "offset": 0.2
+     },
+     "exit": "shrink"
+    },
+    {
+     "type": "text",
+     "text": "200 € / mois",
+     "x": 560,
+     "y": 520,
+     "style": "money",
+     "at": {
+      "word": 38
+     },
+     "size": 100
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": {
+      "word": 32
+     },
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 35
+     },
+     "gain": -5
+    },
+    {
+     "name": "swish",
+     "at": {
+      "word": 37
+     },
+     "gain": -6
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 39
+     },
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "s05_pas_plus",
+   "from_word": 40,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "thumbs_up",
+     "x": 540,
+     "y": 1230,
+     "h": 480,
+     "at": null,
+     "loop": "idle",
+     "emph": [
+      {
+       "type": "squash",
+       "at": {
+        "word": 41
+       }
+      }
+     ],
+     "enter": "zoom"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "click",
+     "at": {
+      "word": 40
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s06_theo_profite",
+   "from_word": 42,
+   "transition": "slide",
+   "elements": [
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "party",
+     "x": 540,
+     "y": 1230,
+     "h": 470,
+     "at": null,
+     "loop": "bob",
+     "enter": "slide_left"
+    },
+    {
+     "type": "image",
+     "asset": "party_popper",
+     "x": 230,
+     "y": 700,
+     "h": 240,
+     "at": {
+      "word": 47
+     },
+     "anchor": "center",
+     "loop": "wiggle"
+    },
+    {
+     "type": "image",
+     "asset": "vacation",
+     "x": 845,
+     "y": 720,
+     "h": 260,
+     "at": {
+      "word": 49
+     },
+     "anchor": "center",
+     "loop": "float"
+    },
+    {
+     "type": "image",
+     "asset": "smartphone",
+     "x": 225,
+     "y": 1230,
+     "h": 270,
+     "at": {
+      "word": 51
+     },
+     "anchor": "bottom",
+     "loop": "float"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 42
+     },
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 47
+     },
+     "gain": -4
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 49
+     },
+     "gain": -4
+    },
+    {
+     "name": "sparkle",
+     "at": {
+      "word": 52
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s07_jai_le_temps",
+   "from_word": 53,
+   "elements": [
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "chill",
+     "x": 640,
+     "y": 1230,
+     "h": 470,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "shape",
+     "shape": "card",
+     "x": 360,
+     "y": 640,
+     "w": 470,
+     "h": 150,
+     "fill": "white",
+     "line": 7,
+     "radius": 40,
+     "at": {
+      "word": 53
+     }
+    },
+    {
+     "type": "text",
+     "text": "« J'ai le temps »",
+     "x": 360,
+     "y": 640,
+     "style": "label",
+     "at": {
+      "word": 53
+     },
+     "size": 52
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 53
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s08_malo_35_stop",
+   "from_word": 59,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "punch": [
+     {
+      "at": {
+       "word": 63
+      },
+      "amount": 0.05
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "character",
+     "pose": "neutral",
+     "x": 330,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle",
+     "poses": [
+      {
+       "pose": "present",
+       "at": {
+        "word": 63
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "35 ans",
+     "x": 330,
+     "y": 565,
+     "style": "accent",
+     "at": {
+      "word": 60
+     }
+    },
+    {
+     "type": "image",
+     "asset": "stop_sign",
+     "x": 790,
+     "y": 1230,
+     "h": 380,
+     "at": {
+      "word": 63
+     },
+     "anchor": "bottom",
+     "enter": "drop"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": {
+      "word": 60
+     },
+     "gain": -9
+    },
+    {
+     "name": "impact",
+     "at": {
+      "word": 63
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s09_plus_un_euro",
+   "from_word": 65,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "shrug",
+     "x": 290,
+     "y": 1230,
+     "h": 420,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 760,
+     "y": 820,
+     "h": 230,
+     "at": {
+      "word": 68
+     },
+     "anchor": "center",
+     "loop": "float"
+    },
+    {
+     "type": "shape",
+     "shape": "cross",
+     "x": 760,
+     "y": 820,
+     "size": 300,
+     "line": 12,
+     "at": {
+      "word": 70
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin",
+     "at": {
+      "word": 68
+     },
+     "gain": -6
+    },
+    {
+     "name": "swish",
+     "at": {
+      "word": 70
+     },
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "s10_total_24k",
+   "from_word": 72,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "point_side",
+     "x": 260,
+     "y": 1230,
+     "h": 420,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "piggy_bank",
+     "x": 720,
+     "y": 1230,
+     "h": 320,
+     "at": {
+      "word": 72
+     },
+     "anchor": "bottom",
+     "emph": [
+      {
+       "type": "pulse",
+       "at": {
+        "word": 77
+       }
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 24000,
+     "x": 540,
+     "y": 540,
+     "style": "money",
+     "suffix": " €",
+     "dur": 0.6,
+     "at": {
+      "word": 77
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 72
+     },
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 77
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s11_theo_reveil",
+   "from_word": 79,
+   "transition": "slide",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "elements": [
+    {
+     "type": "image",
+     "asset": "alarm_clock",
+     "x": 790,
+     "y": 760,
+     "h": 280,
+     "at": {
+      "word": 81
+     },
+     "anchor": "center",
+     "loop": "shake"
+    },
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "chill",
+     "x": 360,
+     "y": 1230,
+     "h": 460,
+     "at": null,
+     "loop": "idle",
+     "poses": [
+      {
+       "pose": "surprised",
+       "at": {
+        "word": 88
+       }
+      }
+     ],
+     "emph": [
+      {
+       "type": "jump",
+       "at": {
+        "word": 88
+       }
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 79
+     },
+     "gain": -8
+    },
+    {
+     "name": "clock",
+     "at": {
+      "word": 81
+     },
+     "gain": -6
+    },
+    {
+     "name": "boing",
+     "at": {
+      "word": 88
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s12_theo_200",
+   "from_word": 89,
+   "elements": [
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "determined",
+     "x": 320,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "piggy_bank",
+     "x": 790,
+     "y": 1230,
+     "h": 240,
+     "at": {
+      "word": 89
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "text",
+     "text": "200 € / mois",
+     "x": 560,
+     "y": 470,
+     "style": "money",
+     "at": {
+      "word": 92
+     },
+     "size": 96
+    },
+    {
+     "type": "image",
+     "asset": "banknote",
+     "x": 790,
+     "y": 620,
+     "h": 110,
+     "at": {
+      "word": 92
+     },
+     "anchor": "center",
+     "enter": "pop",
+     "moves": [
+      {
+       "at": {
+        "word": 92,
+        "offset": 0.1
+       },
+       "to": [
+        790,
+        1060
+       ],
+       "dur": 0.4,
+       "scale": 0.6
+      }
+     ],
+     "until": {
+      "word": 92,
+      "offset": 0.55
+     },
+     "exit": "shrink"
+    },
+    {
+     "type": "image",
+     "asset": "banknote",
+     "x": 790,
+     "y": 620,
+     "h": 110,
+     "at": {
+      "word": 95
+     },
+     "anchor": "center",
+     "enter": "pop",
+     "moves": [
+      {
+       "at": {
+        "word": 95,
+        "offset": 0.1
+       },
+       "to": [
+        790,
+        1060
+       ],
+       "dur": 0.4,
+       "scale": 0.6
+      }
+     ],
+     "until": {
+      "word": 95,
+      "offset": 0.55
+     },
+     "exit": "shrink"
+    },
+    {
+     "type": "image",
+     "asset": "banknote",
+     "x": 790,
+     "y": 620,
+     "h": 110,
+     "at": {
+      "word": 99
+     },
+     "anchor": "center",
+     "enter": "pop",
+     "moves": [
+      {
+       "at": {
+        "word": 99,
+        "offset": 0.1
+       },
+       "to": [
+        790,
+        1060
+       ],
+       "dur": 0.4,
+       "scale": 0.6
+      }
+     ],
+     "until": {
+      "word": 99,
+      "offset": 0.55
+     },
+     "exit": "shrink"
+    },
+    {
+     "type": "image",
+     "asset": "banknote",
+     "x": 790,
+     "y": 620,
+     "h": 110,
+     "at": {
+      "word": 100,
+      "offset": 0.2
+     },
+     "anchor": "center",
+     "enter": "pop",
+     "moves": [
+      {
+       "at": {
+        "word": 100,
+        "offset": 0.3
+       },
+       "to": [
+        790,
+        1060
+       ],
+       "dur": 0.4,
+       "scale": 0.6
+      }
+     ],
+     "until": {
+      "word": 100,
+      "offset": 0.75
+     },
+     "exit": "shrink"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin",
+     "at": {
+      "word": 92,
+      "offset": 0.45
+     },
+     "gain": -6
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 95,
+      "offset": 0.45
+     },
+     "gain": -6
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 99,
+      "offset": 0.45
+     },
+     "gain": -6
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 100,
+      "offset": 0.65
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s13_30_ans",
+   "from_word": 101,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   },
+   "elements": [
+    {
+     "type": "image",
+     "asset": "calendar",
+     "x": 540,
+     "y": 920,
+     "h": 360,
+     "at": null,
+     "anchor": "center",
+     "emph": [
+      {
+       "type": "shake",
+       "at": {
+        "word": 102
+       }
+      }
+     ]
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 30,
+     "x": 540,
+     "y": 560,
+     "style": "accent",
+     "suffix": " ans",
+     "dur": 0.8,
+     "at": {
+      "word": 101
+     },
+     "size": 130
+    }
+   ],
+   "sfx": [
+    {
+     "name": "clock",
+     "at": {
+      "word": 101
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s14_total_72k",
+   "from_word": 104,
+   "elements": [
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "thumbs_up",
+     "x": 300,
+     "y": 1230,
+     "h": 440,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "money_bag",
+     "x": 760,
+     "y": 1230,
+     "h": 330,
+     "at": {
+      "word": 106
+     },
+     "anchor": "bottom",
+     "enter": "drop"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 72000,
+     "x": 540,
+     "y": 520,
+     "style": "money",
+     "suffix": " €",
+     "dur": 0.7,
+     "at": {
+      "word": 106
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 104
+     },
+     "gain": -8
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 106
+     },
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "id": "s15_trois_fois_plus",
+   "from_word": 108,
+   "elements": [
+    {
+     "type": "shape",
+     "shape": "bar",
+     "x": 340,
+     "y": 1150,
+     "anchor_y": 1.0,
+     "w": 170,
+     "h": 170,
+     "fill": "teal",
+     "grow": 0.4
+    },
+    {
+     "type": "text",
+     "text": "Malo",
+     "x": 340,
+     "y": 1210,
+     "style": "label",
+     "at": null,
+     "size": 50
+    },
+    {
+     "type": "text",
+     "text": "24 000 €",
+     "x": 340,
+     "y": 930,
+     "style": "label",
+     "at": null,
+     "size": 52
+    },
+    {
+     "type": "shape",
+     "shape": "bar",
+     "x": 740,
+     "y": 1150,
+     "anchor_y": 1.0,
+     "w": 170,
+     "h": 510,
+     "fill": "#F2B705",
+     "grow": 0.6,
+     "at": {
+      "word": 108
+     }
+    },
+    {
+     "type": "text",
+     "text": "Théo",
+     "x": 740,
+     "y": 1210,
+     "style": "label",
+     "at": null,
+     "size": 50
+    },
+    {
+     "type": "text",
+     "text": "72 000 €",
+     "x": 740,
+     "y": 590,
+     "style": "label",
+     "at": {
+      "word": 109
+     },
+     "size": 52
+    },
+    {
+     "type": "text",
+     "text": "× 3",
+     "x": 540,
+     "y": 400,
+     "style": "accent",
+     "at": {
+      "word": 110
+     },
+     "size": 140
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swish",
+     "at": {
+      "word": 108
+     },
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 110
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s16_65_ans",
+   "from_word": 113,
+   "transition": "zoom",
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "elements": [
+    {
+     "type": "text",
+     "text": "65 ans",
+     "x": 540,
+     "y": 600,
+     "style": "big",
+     "at": {
+      "word": 115
+     }
+    },
+    {
+     "type": "image",
+     "asset": "hourglass",
+     "x": 540,
+     "y": 1230,
+     "h": 360,
+     "at": {
+      "word": 113
+     },
+     "anchor": "bottom",
+     "emph": [
+      {
+       "type": "spin",
+       "at": {
+        "word": 116
+       },
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "?",
+     "x": 840,
+     "y": 900,
+     "style": "big",
+     "at": {
+      "word": 119
+     },
+     "size": 220,
+     "loop": "wiggle"
+    },
+    {
+     "type": "text",
+     "text": "?",
+     "x": 240,
+     "y": 900,
+     "style": "big",
+     "at": {
+      "word": 120
+     },
+     "size": 220,
+     "loop": "wiggle"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 113
+     },
+     "gain": -8
+    },
+    {
+     "name": "riser",
+     "at": {
+      "word": 117
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "s17_7_pourcent",
+   "from_word": 121,
+   "elements": [
+    {
+     "type": "image",
+     "asset": "stock_chart",
+     "x": 540,
+     "y": 980,
+     "h": 380,
+     "at": null,
+     "anchor": "center",
+     "enter": "grow_up"
+    },
+    {
+     "type": "text",
+     "text": "7 % / an",
+     "x": 540,
+     "y": 590,
+     "style": "accent",
+     "at": {
+      "word": 126
+     },
+     "size": 140
+    }
+   ],
+   "sfx": [
+    {
+     "name": "swish",
+     "at": {
+      "word": 121
+     },
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 126
+     },
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "id": "s18_bourse_moyenne",
+   "from_word": 129,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "explain",
+     "x": 300,
+     "y": 1230,
+     "h": 430,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "stock_chart",
+     "x": 790,
+     "y": 820,
+     "h": 250,
+     "at": {
+      "word": 134
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "text",
+     "text": "moyenne long terme",
+     "x": 790,
+     "y": 640,
+     "style": "small",
+     "at": {
+      "word": 138
+     },
+     "size": 40
+    },
+    {
+     "type": "text",
+     "text": "− inflation",
+     "x": 790,
+     "y": 1030,
+     "style": "loss",
+     "at": {
+      "word": 143
+     },
+     "size": 72
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 134
+     },
+     "gain": -8
+    },
+    {
+     "name": "click",
+     "at": {
+      "word": 138
+     },
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 143
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s19_theo_234k",
+   "from_word": 145,
+   "transition": "slide",
+   "elements": [
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "old",
+     "x": 320,
+     "y": 1230,
+     "h": 480,
+     "at": null,
+     "loop": "idle",
+     "emph": [
+      {
+       "type": "pulse",
+       "at": {
+        "word": 152
+       }
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "money_stack_medium",
+     "x": 770,
+     "y": 1230,
+     "h": 300,
+     "at": {
+      "word": 149
+     },
+     "anchor": "bottom",
+     "enter": "drop"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 234000,
+     "x": 540,
+     "y": 500,
+     "style": "money",
+     "suffix": " €",
+     "dur": 0.9,
+     "at": {
+      "word": 149
+     }
+    },
+    {
+     "type": "text",
+     "text": "Pas mal.",
+     "x": 540,
+     "y": 640,
+     "style": "label",
+     "at": {
+      "word": 151
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 145
+     },
+     "gain": -8
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 149
+     },
+     "gain": -5
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 150
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s20_malo_260k",
+   "from_word": 153,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "punch": [
+     {
+      "at": {
+       "word": 156
+      },
+      "amount": 0.08
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "character",
+     "pose": "old_happy",
+     "x": 540,
+     "y": 1230,
+     "h": 490,
+     "at": null,
+     "loop": "idle",
+     "enter": "zoom",
+     "moves": [
+      {
+       "at": {
+        "word": 155
+       },
+       "to": [
+        320,
+        1230
+       ],
+       "dur": 0.35
+      }
+     ]
+    },
+    {
+     "type": "image",
+     "asset": "money_stack_big",
+     "x": 770,
+     "y": 1230,
+     "h": 620,
+     "at": {
+      "word": 156
+     },
+     "anchor": "bottom",
+     "enter": "drop"
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 260000,
+     "x": 540,
+     "y": 440,
+     "style": "money",
+     "suffix": " €",
+     "dur": 1.0,
+     "at": {
+      "word": 156
+     },
+     "size": 124
+    }
+   ],
+   "sfx": [
+    {
+     "name": "riser",
+     "at": {
+      "word": 153
+     },
+     "gain": -9
+    },
+    {
+     "name": "impact",
+     "at": {
+      "word": 156
+     },
+     "gain": -4
+    },
+    {
+     "name": "cash",
+     "at": {
+      "word": 156,
+      "offset": 0.15
+     },
+     "gain": -4
+    },
+    {
+     "name": "sparkle",
+     "at": {
+      "word": 157
+     },
+     "gain": -8
+    }
+   ]
+  },
+  {
+   "id": "s21_trois_fois_moins",
+   "from_word": 158,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "thumbs_up",
+     "x": 540,
+     "y": 1230,
+     "h": 470,
+     "at": null,
+     "loop": "idle",
+     "emph": [
+      {
+       "type": "jump",
+       "at": {
+        "word": 161
+       }
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "3× moins versé",
+     "x": 540,
+     "y": 520,
+     "style": "accent",
+     "at": {
+      "word": 159
+     },
+     "size": 100
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "at": {
+      "word": 159
+     },
+     "gain": -7
+    },
+    {
+     "name": "boing",
+     "at": {
+      "word": 161
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "s22_secret",
+   "from_word": 164,
+   "transition": "zoom",
+   "captions": false,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "point_up",
+     "x": 320,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "golden_key",
+     "x": 790,
+     "y": 820,
+     "h": 260,
+     "at": {
+      "word": 165
+     },
+     "anchor": "center",
+     "loop": "float"
+    },
+    {
+     "type": "kinetic",
+     "words": [
+      164,
+      170
+     ],
+     "x": 540,
+     "y": 330,
+     "style": "title",
+     "size": 76,
+     "max_w": 900,
+     "enter": "none",
+     "highlight": [
+      "intérêts",
+      "composés."
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "sparkle",
+     "at": {
+      "word": 165
+     },
+     "gain": -7
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 170
+     },
+     "gain": -6
+    }
+   ]
+  },
+  {
+   "id": "s23_rapporte",
+   "from_word": 171,
+   "elements": [
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 340,
+     "y": 900,
+     "h": 240,
+     "at": null,
+     "anchor": "center"
+    },
+    {
+     "type": "shape",
+     "shape": "arrow",
+     "x": 560,
+     "y": 900,
+     "length": 150,
+     "width": 90,
+     "angle": 90,
+     "fill": "teal",
+     "at": {
+      "word": 174
+     }
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 760,
+     "y": 900,
+     "h": 150,
+     "at": {
+      "word": 176
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "text",
+     "text": "+ intérêts",
+     "x": 760,
+     "y": 760,
+     "style": "accent",
+     "at": {
+      "word": 176
+     },
+     "size": 60
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin",
+     "at": {
+      "word": 171
+     },
+     "gain": -8
+    },
+    {
+     "name": "swish",
+     "at": {
+      "word": 174
+     },
+     "gain": -7
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 176
+     },
+     "gain": -5
+    }
+   ]
+  },
+  {
+   "id": "s24_interets_des_interets",
+   "from_word": 177,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ]
+   },
+   "elements": [
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 540,
+     "y": 1080,
+     "h": 180,
+     "at": null,
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 370,
+     "y": 840,
+     "h": 150,
+     "at": {
+      "word": 180
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 710,
+     "y": 840,
+     "h": 150,
+     "at": {
+      "word": 180,
+      "offset": 0.08
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 240,
+     "y": 610,
+     "h": 120,
+     "at": {
+      "word": 183
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 430,
+     "y": 610,
+     "h": 120,
+     "at": {
+      "word": 183,
+      "offset": 0.06
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 650,
+     "y": 610,
+     "h": 120,
+     "at": {
+      "word": 183,
+      "offset": 0.12
+     },
+     "anchor": "center"
+    },
+    {
+     "type": "image",
+     "asset": "coin",
+     "x": 840,
+     "y": 610,
+     "h": 120,
+     "at": {
+      "word": 183,
+      "offset": 0.18
+     },
+     "anchor": "center"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "coin",
+     "at": {
+      "word": 177
+     },
+     "gain": -8
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 180
+     },
+     "gain": -6
+    },
+    {
+     "name": "coin",
+     "at": {
+      "word": 183
+     },
+     "gain": -5
+    },
+    {
+     "name": "sparkle",
+     "at": {
+      "word": 183,
+      "offset": 0.2
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "s25_boule_de_neige",
+   "from_word": 184,
+   "transition": "slide",
+   "elements": [
+    {
+     "type": "shape",
+     "shape": "line",
+     "x": 540,
+     "y": 1234,
+     "length": 960,
+     "line": 6,
+     "color": "grey",
+     "enter": "fade"
+    },
+    {
+     "type": "image",
+     "asset": "snowball",
+     "x": 170,
+     "y": 1230,
+     "h": 110,
+     "at": {
+      "word": 186
+     },
+     "anchor": "bottom",
+     "loop": "spin",
+     "spin_speed": 200,
+     "moves": [
+      {
+       "at": {
+        "word": 189
+       },
+       "to": [
+        800,
+        1230
+       ],
+       "dur": 1.5,
+       "scale": 3.2,
+       "ease": "linear"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 186
+     },
+     "gain": -8
+    },
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 189
+     },
+     "gain": -6
+    },
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 191
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "s26_40_vs_30",
+   "from_word": 193,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "neutral",
+     "x": 165,
+     "y": 1230,
+     "h": 360,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "snowball",
+     "x": 400,
+     "y": 1230,
+     "h": 360,
+     "at": {
+      "word": 195
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "text",
+     "text": "40 ans",
+     "x": 400,
+     "y": 780,
+     "style": "accent",
+     "at": {
+      "word": 200
+     },
+     "size": 88
+    },
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "neutral",
+     "x": 690,
+     "y": 1230,
+     "h": 360,
+     "at": {
+      "word": 202
+     },
+     "loop": "idle",
+     "enter": "slide_left"
+    },
+    {
+     "type": "image",
+     "asset": "snowball",
+     "x": 905,
+     "y": 1230,
+     "h": 190,
+     "at": {
+      "word": 204
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "text",
+     "text": "30 ans",
+     "x": 905,
+     "y": 960,
+     "style": "accent",
+     "at": {
+      "word": 206
+     },
+     "size": 72
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 195
+     },
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "at": {
+      "word": 200
+     },
+     "gain": -8
+    },
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 202
+     },
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 204
+     },
+     "gain": -7
+    }
+   ]
+  },
+  {
+   "id": "s27_pas_combien",
+   "from_word": 207,
+   "elements": [
+    {
+     "type": "character",
+     "pose": "thinking",
+     "x": 320,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "money_bag",
+     "x": 780,
+     "y": 1230,
+     "h": 290,
+     "at": {
+      "word": 211
+     },
+     "anchor": "bottom"
+    },
+    {
+     "type": "shape",
+     "shape": "cross",
+     "x": 780,
+     "y": 1080,
+     "size": 300,
+     "line": 12,
+     "at": {
+      "word": 214
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 211
+     },
+     "gain": -6
+    },
+    {
+     "name": "swish",
+     "at": {
+      "word": 214
+     },
+     "gain": -4
+    }
+   ]
+  },
+  {
+   "id": "s28_le_temps",
+   "from_word": 216,
+   "camera": {
+    "zoom": [
+     1.0,
+     1.05
+    ],
+    "punch": [
+     {
+      "at": {
+       "word": 220
+      },
+      "amount": 0.06
+     }
+    ]
+   },
+   "elements": [
+    {
+     "type": "character",
+     "pose": "point_up",
+     "x": 320,
+     "y": 1230,
+     "h": 450,
+     "at": null,
+     "loop": "idle"
+    },
+    {
+     "type": "image",
+     "asset": "hourglass",
+     "x": 780,
+     "y": 1230,
+     "h": 400,
+     "at": {
+      "word": 216
+     },
+     "anchor": "bottom",
+     "emph": [
+      {
+       "type": "spin",
+       "at": {
+        "word": 218
+       },
+       "dur": 0.6
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "LE TEMPS",
+     "x": 540,
+     "y": 500,
+     "style": "accent",
+     "at": {
+      "word": 220
+     },
+     "size": 130
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "at": {
+      "word": 216
+     },
+     "gain": -7
+    },
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 218
+     },
+     "gain": -9
+    },
+    {
+     "name": "impact",
+     "at": {
+      "word": 220
+     },
+     "gain": -9
+    }
+   ]
+  },
+  {
+   "id": "s29_cta",
+   "from_word": 221,
+   "transition": "slide",
+   "elements": [
+    {
+     "type": "character",
+     "pose": "talk",
+     "x": 290,
+     "y": 1230,
+     "h": 430,
+     "at": null,
+     "loop": "idle",
+     "emph": [
+      {
+       "type": "jump",
+       "at": {
+        "word": 225
+       }
+      }
+     ]
+    },
+    {
+     "type": "secondary",
+     "char": "theo",
+     "pose": "thumbs_up",
+     "x": 790,
+     "y": 1230,
+     "h": 430,
+     "at": {
+      "word": 226
+     },
+     "loop": "idle",
+     "enter": "slide_left"
+    },
+    {
+     "type": "text",
+     "text": "?",
+     "x": 540,
+     "y": 820,
+     "style": "big",
+     "at": {
+      "word": 227
+     },
+     "size": 200,
+     "loop": "wiggle"
+    },
+    {
+     "type": "image",
+     "asset": "comment_bubble",
+     "x": 540,
+     "y": 520,
+     "h": 210,
+     "at": {
+      "word": 228
+     },
+     "anchor": "center",
+     "loop": "float"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh",
+     "at": {
+      "word": 221
+     },
+     "gain": -8
+    },
+    {
+     "name": "boing",
+     "at": {
+      "word": 225
+     },
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 226
+     },
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "at": {
+      "word": 228
+     },
+     "gain": -4
+    }
+   ]
+  }
+ ]
+}

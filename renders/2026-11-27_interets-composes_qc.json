@@ -1,0 +1,112 @@
+{
+ "file": "renders/2026-11-27_interets-composes.mp4",
+ "checks": [
+  {
+   "check": "resolution",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "video_codec",
+   "pass": true,
+   "detail": "h264"
+  },
+  {
+   "check": "pixel_format",
+   "pass": true,
+   "detail": "yuv420p"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "detail": "30.000"
+  },
+  {
+   "check": "audio_present",
+   "pass": true,
+   "detail": "aac"
+  },
+  {
+   "check": "audio_codec",
+   "pass": true,
+   "detail": "aac 48000Hz 2ch"
+  },
+  {
+   "check": "duration_covers_voice",
+   "pass": true,
+   "detail": "video 73.24s / voice 72.44s"
+  },
+  {
+   "check": "duration_tail",
+   "pass": true,
+   "detail": "tail 0.80s"
+  },
+  {
+   "check": "no_black_frames",
+   "pass": true,
+   "detail": "0 black segments []"
+  },
+  {
+   "check": "no_long_static_shots",
+   "pass": true,
+   "detail": "0 frozen stretches >3.5s []"
+  },
+  {
+   "check": "loudness_integrated",
+   "pass": true,
+   "detail": "-14.1 LUFS (target -14)"
+  },
+  {
+   "check": "true_peak",
+   "pass": true,
+   "detail": "-1.4 dBFS (no clipping)"
+  },
+  {
+   "check": "voice_sync",
+   "pass": true,
+   "detail": "voice offset 0.0 ms in final mix"
+  },
+  {
+   "check": "voice_presence",
+   "pass": true,
+   "detail": "mean RMS during words 0.130"
+  },
+  {
+   "check": "captions_sync",
+   "pass": true,
+   "detail": "92 chunks, 0 overlaps, 0 very short"
+  },
+  {
+   "check": "safe_area_layout",
+   "pass": true,
+   "detail": "all elements inside TikTok safe area"
+  },
+  {
+   "check": "rhythm",
+   "pass": false,
+   "detail": "29 scenes, mean 2.53s, max 4.78s"
+  },
+  {
+   "check": "assets_present",
+   "pass": true,
+   "detail": "all assets in library"
+  }
+ ],
+ "warnings": [
+  "rhythm: 29 scenes, mean 2.53s, max 4.78s"
+ ],
+ "errors": [],
+ "loudness": {
+  "integrated_lufs": -14.1,
+  "true_peak_dbfs": -1.4
+ },
+ "av_sync_lag_ms": 0.0,
+ "scenes": {
+  "count": 29,
+  "mean_s": 2.53,
+  "max_s": 4.78
+ },
+ "contact_sheet": "renders/2026-11-27_interets-composes_contact.png",
+ "duration_s": 73.24,
+ "status": "PASS"
+}

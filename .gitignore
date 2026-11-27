@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+productions/*/build/
+productions/*/video_silent.mp4
+cache/

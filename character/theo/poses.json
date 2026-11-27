@@ -1,0 +1,56 @@
+{
+ "character": "Th\u00e9o",
+ "ref_face_w": 310,
+ "ref_height": 700,
+ "poses": {
+  "chill": {
+   "face_w": 285,
+   "anchor_x": 0.472,
+   "w": 416,
+   "h": 778,
+   "scale": 1.0
+  },
+  "determined": {
+   "face_w": 301,
+   "anchor_x": 0.509,
+   "w": 717,
+   "h": 1019,
+   "scale": 1.0
+  },
+  "neutral": {
+   "face_w": 276,
+   "anchor_x": 0.469,
+   "w": 405,
+   "h": 691,
+   "scale": 1.0
+  },
+  "old": {
+   "face_w": 298,
+   "anchor_x": 0.34,
+   "w": 588,
+   "h": 946,
+   "scale": 1.0
+  },
+  "party": {
+   "face_w": 266,
+   "anchor_x": 0.542,
+   "w": 456,
+   "h": 801,
+   "scale": 1.0
+  },
+  "surprised": {
+   "face_w": 259,
+   "anchor_x": 0.488,
+   "w": 567,
+   "h": 829,
+   "scale": 1.0
+  },
+  "thumbs_up": {
+   "face_w": 301,
+   "anchor_x": 0.47,
+   "w": 434,
+   "h": 752,
+   "scale": 1.0
+  }
+ }
+}

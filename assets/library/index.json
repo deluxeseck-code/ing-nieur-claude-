@@ -1,0 +1,154 @@
+{
+ "piggy_bank": {
+  "prompt": "pink ceramic piggy bank",
+  "size": [
+   686,
+   642
+  ],
+  "added": "2026-11-27"
+ },
+ "money_stack_big": {
+  "prompt": "very tall stack of generic banknote bundles",
+  "size": [
+   302,
+   719
+  ],
+  "added": "2026-11-27"
+ },
+ "money_stack_medium": {
+  "prompt": "medium stack of banknote bundles",
+  "size": [
+   652,
+   667
+  ],
+  "added": "2026-11-27"
+ },
+ "banknote": {
+  "prompt": "single fluttering generic banknote",
+  "size": [
+   861,
+   515
+  ],
+  "added": "2026-11-27"
+ },
+ "coin": {
+  "prompt": "gold euro coin",
+  "size": [
+   615,
+   612
+  ],
+  "added": "2026-11-27"
+ },
+ "calendar": {
+  "prompt": "blank wall calendar",
+  "size": [
+   746,
+   671
+  ],
+  "added": "2026-11-27"
+ },
+ "rewind_clock": {
+  "prompt": "clock with rewind arrow",
+  "size": [
+   665,
+   687
+  ],
+  "added": "2026-11-27"
+ },
+ "party_popper": {
+  "prompt": "party popper confetti",
+  "size": [
+   682,
+   706
+  ],
+  "added": "2026-11-27"
+ },
+ "vacation": {
+  "prompt": "suitcase beach umbrella sun hat",
+  "size": [
+   756,
+   674
+  ],
+  "added": "2026-11-27"
+ },
+ "smartphone": {
+  "prompt": "new shiny smartphone",
+  "size": [
+   568,
+   698
+  ],
+  "added": "2026-11-27"
+ },
+ "stop_sign": {
+  "prompt": "red stop sign with hand",
+  "size": [
+   487,
+   666
+  ],
+  "added": "2026-11-27"
+ },
+ "alarm_clock": {
+  "prompt": "ringing red alarm clock",
+  "size": [
+   657,
+   682
+  ],
+  "added": "2026-11-27"
+ },
+ "stock_chart": {
+  "prompt": "rising stock chart card",
+  "size": [
+   781,
+   526
+  ],
+  "added": "2026-11-27"
+ },
+ "golden_key": {
+  "prompt": "golden key",
+  "size": [
+   745,
+   683
+  ],
+  "added": "2026-11-27"
+ },
+ "snowball": {
+  "prompt": "round snowball",
+  "size": [
+   680,
+   680
+  ],
+  "added": "2026-11-27"
+ },
+ "hourglass": {
+  "prompt": "wooden hourglass",
+  "size": [
+   511,
+   699
+  ],
+  "added": "2026-11-27"
+ },
+ "comment_bubble": {
+  "prompt": "comment speech bubble",
+  "size": [
+   620,
+   520
+  ],
+  "added": "2026-11-27"
+ },
+ "money_bag": {
+  "prompt": "burlap euro money sack",
+  "size": [
+   659,
+   683
+  ],
+  "added": "2026-11-27"
+ },
+ "money_stack_small": {
+  "prompt": "small pile of banknotes",
+  "size": [
+   644,
+   468
+  ],
+  "added": "2026-11-27"
+ }
+}

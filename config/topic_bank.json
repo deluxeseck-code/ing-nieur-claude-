@@ -1,0 +1,80 @@
+{
+  "_doc": "Seed bank of candidate topics. Scores are 1-10 per criterion (see TOPIC_SELECTION.md). 'status': candidate | used | rejected. The /produire-video skill adds fresh candidates found by web research before every production, scores them, and records the pick in productions/history.json.",
+  "weights": {
+    "curiosite": 1.2,
+    "originalite": 0.8,
+    "hook": 1.3,
+    "storytelling": 1.2,
+    "richesse_visuelle": 1.1,
+    "retention": 1.2,
+    "partage": 1.0,
+    "fiabilite": 1.5
+  },
+  "candidates": [
+    {
+      "slug": "interets-composes-malo-theo",
+      "title": "Celui qui a investi 3x moins a fini plus riche",
+      "category": "argent / mécanisme surprenant",
+      "angle": "Deux amis : Malo investit 10 ans puis arrête, Théo investit 30 ans. Malo finit plus riche grâce aux intérêts composés.",
+      "facts": [
+        "Simulation déterministe : 200 €/mois, rendement annuel hypothétique de 7 % (≈ rendement réel de long terme des actions américaines, 6,5–7 %), capitalisation mensuelle, hors frais et impôts.",
+        "Malo : 25→35 ans, 24 000 € versés → ≈ 34 200 € à 35 ans → ≈ 260 400 € à 65 ans.",
+        "Théo : 35→65 ans, 72 000 € versés → ≈ 233 900 € à 65 ans."
+      ],
+      "sources": [
+        "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/prime-numbers/markets-will-be-markets-an-analysis-of-long-term-returns-from-the-s-and-p-500",
+        "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histret.html",
+        "https://www.fool.com/research/average-stock-market-return/"
+      ],
+      "scores": {"curiosite": 9, "originalite": 6, "hook": 9, "storytelling": 9, "richesse_visuelle": 9, "retention": 8, "partage": 9, "fiabilite": 10},
+      "status": "candidate"
+    },
+    {
+      "slug": "pari-buffett-hedge-funds",
+      "title": "Le pari à 1 million de Warren Buffett contre Wall Street",
+      "category": "histoire vraie / finance",
+      "angle": "En 2007-2008 Buffett parie qu'un simple fonds indiciel battra des fonds de hedge funds sur 10 ans. Il gagne : ~7,1 %/an contre ~2,2 %/an (frais).",
+      "facts": [
+        "Fonds choisi : Vanguard 500 Index Admiral Shares.",
+        "Chiffres 7,1 % vs 2,2 % : période exacte à vérifier dans la lettre aux actionnaires 2017 de Berkshire (sources secondaires divergentes).",
+        "Le gain est allé à Girls Inc. of Omaha (à vérifier)."
+      ],
+      "sources": [
+        "https://longnow.org/ideas/warren-buffett-wins-million-dollar-long-bet/",
+        "https://www.kiplinger.com/article/investing/t030-c008-s001-warren-buffett-why-index-funds-trump-hedge-funds.html"
+      ],
+      "scores": {"curiosite": 8, "originalite": 7, "hook": 9, "storytelling": 9, "richesse_visuelle": 7, "retention": 8, "partage": 7, "fiabilite": 7},
+      "status": "candidate"
+    },
+    {
+      "slug": "pizza-bitcoin-laszlo",
+      "title": "Les deux pizzas les plus chères de l'histoire",
+      "category": "histoire vraie / tech",
+      "angle": "22 mai 2010 : Laszlo Hanyecz paie 10 000 bitcoins pour deux pizzas. Valeur actuelle à recalculer le jour de la production.",
+      "facts": ["Date et montant bien documentés ; la valeur actuelle dépend du cours du jour (à vérifier en direct)."],
+      "sources": ["https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"],
+      "scores": {"curiosite": 9, "originalite": 5, "hook": 10, "storytelling": 8, "richesse_visuelle": 8, "retention": 8, "partage": 8, "fiabilite": 7},
+      "status": "candidate"
+    },
+    {
+      "slug": "effet-ikea",
+      "title": "Pourquoi tu aimes plus ce que tu as monté toi-même",
+      "category": "psychologie / mécanisme",
+      "angle": "L'effet IKEA (Norton, Mochon, Ariely, 2012) : on surévalue ce qu'on a construit soi-même.",
+      "facts": ["Étude : Norton, Mochon & Ariely, Journal of Consumer Psychology, 2012 (à vérifier : détails des expériences origami)."],
+      "sources": ["https://doi.org/10.1016/j.jcps.2011.08.002"],
+      "scores": {"curiosite": 8, "originalite": 7, "hook": 7, "storytelling": 6, "richesse_visuelle": 8, "retention": 7, "partage": 8, "fiabilite": 8},
+      "status": "candidate"
+    },
+    {
+      "slug": "inflation-baguette",
+      "title": "Ce que ton billet de 10 € achetait en 2000",
+      "category": "argent / quotidien",
+      "angle": "Pouvoir d'achat et inflation expliqués avec un panier de courses. Chiffres INSEE à récupérer le jour de la production.",
+      "facts": ["Indice des prix INSEE requis (convertisseur franc-euro / pouvoir d'achat)."],
+      "sources": ["https://www.insee.fr/fr/information/2417794"],
+      "scores": {"curiosite": 7, "originalite": 5, "hook": 7, "storytelling": 6, "richesse_visuelle": 8, "retention": 7, "partage": 7, "fiabilite": 8},
+      "status": "candidate"
+    }
+  ]
+}
