@@ -61,21 +61,39 @@ shots = [
 
 punches = {"s05": W(28), "s12": W(70), "s15": W(86), "s21": W(124), "s28": W(154), "s30": W(170)}
 
+words = json.loads((HERE / "words.json").read_text())["words"]
+MAX_SHOT = 1.7          # longer shots get a mid-shot "jump cut" punch-in on the same image
+CLOSE = {"zoom": [1.42, 1.5], "focus": [0.5, 0.42]}
+
 scenes = []
-for sid, w, img, kb, fx in shots:
-    sc = {"id": sid, "from_word": w, "background": {"image": f"scenes/{img}.png", "kenburns": kb},
-          "elements": [], "sfx": fx, "camera": {"zoom": [1.0, 1.0]}}
-    if sid in punches:
-        sc["camera"]["punch"] = [{"at": punches[sid], "amount": 0.07, "dur": 0.3}]
-    scenes.append(sc)
+for k, (sid, w, img, kb, fx) in enumerate(shots):
+    nxt = shots[k + 1][1] if k + 1 < len(shots) else len(words)
+    t0, t1 = words[w]["s"], (words[nxt]["s"] if nxt < len(words) else words[-1]["e"] + 0.5)
+    pieces = [(sid, w, kb)]
+    if sid != "s01" and t1 - t0 > MAX_SHOT and nxt - w >= 4:
+        mid_t = (t0 + t1) / 2
+        mid = min(range(w + 2, nxt - 1), key=lambda i: abs(words[i]["s"] - mid_t))
+        pieces = [(sid, w, kb), (sid + "b", mid, CLOSE)]
+    for pid, pw, pkb in pieces:
+        bgimg = {"image": f"scenes/{img}.png", "kenburns": pkb}
+        if pid == "s01":
+            bgimg = {"video": "scenes/v01_intro.mp4", "rate": 1.5, "kenburns": {"zoom": [1.0, 1.05]}}
+        sc = {"id": pid, "from_word": pw, "background": bgimg, "elements": [],
+              "sfx": fx if pid == sid else [], "camera": {"zoom": [1.0, 1.0]}}
+        if pid == sid and sid in punches:
+            sc["camera"]["punch"] = [{"at": punches[sid], "amount": 0.07, "dur": 0.3}]
+        scenes.append(sc)
+
+for _unused in []:
+    pass
 
 storyboard = {
     "production_id": HERE.name,
     "format": "full_scene",
     "fps": 30, "width": 1080, "height": 1920,
-    "lead": 0.04, "tail": 0.6,
+    "lead": 0.03, "tail": 0.5,
     "title": {"lines": [{"text": "1 MILLIARD…", "color": "#FFD60A"}, {"text": "0 $ D'IMPÔT ?", "color": "#FF3B30"}],
-              "until": 6.4, "y": 250, "size": 104, "stroke": 10},
+              "until": 5.2, "y": 250, "size": 104, "stroke": 10},
     "captions": {"enabled": True, "mode": "word", "y": 1190, "size": 92, "stroke": 9, "color": "#FFE14D",
                  "key_color": "#7CFF6B", "keywords_idx": [28, 35, 70, 86, 87, 152, 153, 154, 170]},
     "music": {"file": "assets/music/curious_bed.mp3", "gain_db": -26, "duck": True},

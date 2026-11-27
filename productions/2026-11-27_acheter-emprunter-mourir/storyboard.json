@@ -4,8 +4,8 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "lead": 0.04,
- "tail": 0.6,
+ "lead": 0.03,
+ "tail": 0.5,
  "title": {
   "lines": [
    {
@@ -17,7 +17,7 @@
     "color": "#FF3B30"
    }
   ],
-  "until": 6.4,
+  "until": 5.2,
   "y": 250,
   "size": 104,
   "stroke": 10
@@ -52,11 +52,12 @@
    "id": "s01",
    "from_word": 0,
    "background": {
-    "image": "scenes/s01_throne_yacht.png",
+    "video": "scenes/v01_intro.mp4",
+    "rate": 1.5,
     "kenburns": {
      "zoom": [
       1.0,
-      1.1
+      1.05
      ]
     }
    },
@@ -177,6 +178,31 @@
      "gain": -8
     }
    ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s04b",
+   "from_word": 23,
+   "background": {
+    "image": "scenes/s04_startup_tower.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
    "camera": {
     "zoom": [
      1.0,
@@ -352,6 +378,31 @@
      "gain": -6
     }
    ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s09b",
+   "from_word": 53,
+   "background": {
+    "image": "scenes/s09_tax_bill.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
    "camera": {
     "zoom": [
      1.0,
@@ -622,6 +673,31 @@
    }
   },
   {
+   "id": "s16b",
+   "from_word": 92,
+   "background": {
+    "image": "scenes/test_villa.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
    "id": "s17",
    "from_word": 95,
    "background": {
@@ -719,6 +795,31 @@
    }
   },
   {
+   "id": "s19b",
+   "from_word": 104,
+   "background": {
+    "image": "scenes/s19_stocks_rise.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
    "id": "s20",
    "from_word": 108,
    "background": {
@@ -740,6 +841,31 @@
      "gain": -4
     }
    ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s20b",
+   "from_word": 113,
+   "background": {
+    "image": "scenes/s20_borrow_again.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
    "camera": {
     "zoom": [
      1.0,
@@ -815,6 +941,31 @@
    }
   },
   {
+   "id": "s22b",
+   "from_word": 129,
+   "background": {
+    "image": "scenes/s22_kids_inherit.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
    "id": "s23",
    "from_word": 132,
    "background": {
@@ -843,6 +994,31 @@
      "gain": -8
     }
    ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s23b",
+   "from_word": 137,
+   "background": {
+    "image": "scenes/s23_eraser.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
    "camera": {
     "zoom": [
      1.0,
@@ -1048,6 +1224,31 @@
    }
   },
   {
+   "id": "s29b",
+   "from_word": 160,
+   "background": {
+    "image": "scenes/s29_newspaper.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
    "id": "s30",
    "from_word": 167,
    "background": {
@@ -1129,6 +1330,31 @@
    }
   },
   {
+   "id": "s31b",
+   "from_word": 174,
+   "background": {
+    "image": "scenes/s31_money_vs_coin.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
    "id": "s32",
    "from_word": 179,
    "background": {
@@ -1189,6 +1415,31 @@
      "gain": -5
     }
    ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "id": "s33b",
+   "from_word": 190,
+   "background": {
+    "image": "scenes/s33_you_taxed.png",
+    "kenburns": {
+     "zoom": [
+      1.42,
+      1.5
+     ],
+     "focus": [
+      0.5,
+      0.42
+     ]
+    }
+   },
+   "elements": [],
+   "sfx": [],
    "camera": {
     "zoom": [
      1.0,

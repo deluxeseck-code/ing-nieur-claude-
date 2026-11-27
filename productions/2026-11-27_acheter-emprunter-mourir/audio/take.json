@@ -1,1 +1,22 @@
-{"takes": 1, "provider": "elevenlabs", "model_id": "eleven_v4", "voice_id": "3Tp5mYhT9wrfnry9pzvV", "flow_id": "OlmxsQOY2LPjMS17HStl", "node_id": "tPoyRfU0XlqA0H0SCrto", "generation_id": "KKyuoK8SdFRuP9DevkfF", "duration_secs": 63.84, "credits": 1222}
+{
+ "takes": 1,
+ "provider": "elevenlabs",
+ "model_id": "eleven_v4",
+ "voice_id": "3Tp5mYhT9wrfnry9pzvV",
+ "flow_id": "OlmxsQOY2LPjMS17HStl",
+ "node_id": "tPoyRfU0XlqA0H0SCrto",
+ "generation_id": "KKyuoK8SdFRuP9DevkfF",
+ "duration_secs": 63.84,
+ "credits": 1222,
+ "post_processing": {
+  "original_s": 63.84,
+  "tight_s": 51.12,
+  "removed_silence_s": 6.59,
+  "speed": 1.12,
+  "gap": 0.06,
+  "sentence_gap": 0.14,
+  "cuts": 49,
+  "wpm_before": 182,
+  "wpm_after": 228
+ }
+}

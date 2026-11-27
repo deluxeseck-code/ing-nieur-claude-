@@ -534,10 +534,20 @@ class Renderer:
         bg = sc.get("background")
         if not bg:
             return None
-        key = bg["image"]
         if not hasattr(self, "_bg_cache"):
             self._bg_cache = {}
         Q = 1.25                               # keep extra pixels so zooms stay sharp
+        if "video" in bg:                      # animated shot: pick the frame for this time
+            fdir = video_frames_dir(self.prod, bg["video"])
+            n = len(list(fdir.glob("*.jpg")))
+            k = min(n, max(1, int((t - sc["t0"]) * bg.get("rate", 1.0) * FPS) + 1 + int(bg.get("start", 0) * FPS)))
+            key = f"{bg['video']}#{k}"
+            if key not in self._bg_cache:
+                for kk in [x for x in self._bg_cache if x.startswith(bg["video"] + "#")]:
+                    del self._bg_cache[kk]
+                self._bg_cache[key] = Image.open(fdir / f"{k:05d}.jpg").convert("RGB")
+        else:
+            key = bg["image"]
         if key not in self._bg_cache:
             im = Image.open(self.prod / key).convert("RGB")
             r = max(W / im.width, H / im.height) * Q
@@ -683,6 +693,26 @@ class Renderer:
         return canvas
 
 
+def video_frames_dir(prod: Path, video: str) -> Path:
+    return prod / "build" / ("frames_" + Path(video).stem)
+
+
+def prepare_videos(prod: Path, sb: dict) -> None:
+    """Extract animated-shot videos to 30 fps JPEG frames covering 1.25x the canvas (once)."""
+    for sc in sb["scenes"]:
+        v = sc.get("background", {}).get("video")
+        if not v:
+            continue
+        d = video_frames_dir(prod, v)
+        if d.exists() and any(d.iterdir()):
+            continue
+        d.mkdir(parents=True, exist_ok=True)
+        cw, ch = int(W * 1.25), int(H * 1.25)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(prod / v), "-vf",
+                        f"fps={FPS},scale={cw}:{ch}:force_original_aspect_ratio=increase:flags=lanczos,crop={cw}:{ch}",
+                        "-q:v", "2", str(d / "%05d.jpg")], check=True)
+
+
 # -------------------------------------------------------------- workers ----
 _R: Renderer | None = None
 
@@ -712,6 +742,7 @@ def render(prod: Path, workers: int = 4, t_start: float = 0, t_end: float | None
     audio_dur = float(subprocess.check_output(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
          str(prod / "audio" / "voice.mp3")]).decode().strip())
+    prepare_videos(prod, sb)
     r = Renderer(prod, json.loads(json.dumps(sb)), Words(words), audio_dur)
     total = int(math.ceil((t_end or r.duration) * FPS))
     first = int(t_start * FPS)
@@ -737,6 +768,7 @@ def render(prod: Path, workers: int = 4, t_start: float = 0, t_end: float | None
 def still(prod: Path, t: float, out: Path):
     sb = json.loads((prod / "storyboard.json").read_text())
     words = json.loads((prod / "words.json").read_text())["words"]
+    prepare_videos(prod, sb)
     r = Renderer(prod, sb, Words(words), words[-1]["e"])
     r.frame(t).save(out)
 

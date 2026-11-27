@@ -34,12 +34,12 @@
   {
    "check": "duration_covers_voice",
    "pass": true,
-   "detail": "video 64.47s / voice 63.87s"
+   "detail": "video 51.67s / voice 51.17s"
   },
   {
    "check": "duration_tail",
    "pass": true,
-   "detail": "tail 0.60s"
+   "detail": "tail 0.50s"
   },
   {
    "check": "no_black_frames",
@@ -59,7 +59,7 @@
   {
    "check": "true_peak",
    "pass": true,
-   "detail": "-1.2 dBFS (no clipping)"
+   "detail": "-1.4 dBFS (no clipping)"
   },
   {
    "check": "voice_sync",
@@ -69,12 +69,12 @@
   {
    "check": "voice_presence",
    "pass": true,
-   "detail": "mean RMS during words 0.131"
+   "detail": "mean RMS during words 0.129"
   },
   {
    "check": "captions_sync",
    "pass": true,
-   "detail": "79 chunks, 0 overlaps, 0 very short"
+   "detail": "79 chunks, 0 overlaps, 1 very short"
   },
   {
    "check": "safe_area_layout",
@@ -84,7 +84,7 @@
   {
    "check": "rhythm",
    "pass": true,
-   "detail": "33 scenes, mean 1.95s, max 4.03s"
+   "detail": "43 scenes, mean 1.20s, max 2.20s"
   },
   {
    "check": "assets_present",
@@ -96,15 +96,15 @@
  "errors": [],
  "loudness": {
   "integrated_lufs": -14.3,
-  "true_peak_dbfs": -1.2
+  "true_peak_dbfs": -1.4
  },
  "av_sync_lag_ms": 0.0,
  "scenes": {
-  "count": 33,
-  "mean_s": 1.95,
-  "max_s": 4.03
+  "count": 43,
+  "mean_s": 1.2,
+  "max_s": 2.2
  },
  "contact_sheet": "renders/2026-11-27_acheter-emprunter-mourir_contact.png",
- "duration_s": 64.47,
+ "duration_s": 51.67,
  "status": "PASS"
 }
