@@ -12,6 +12,31 @@
   },
   "candidates": [
     {
+      "slug": "acheter-emprunter-mourir",
+      "title": "Acheter, emprunter, mourir : comment les milliardaires évitent l'impôt",
+      "category": "argent / mécanisme surprenant",
+      "angle": "Dolph (milliardaire fictif) ne vend jamais ses actions, emprunte dessus, et ses héritiers profitent du step-up in basis (US).",
+      "facts": [
+        "ProPublica 2021 : 25 plus riches Américains, impôts = 3,4 % de la hausse de leur fortune 2014-2018",
+        "Prêt adossé à des actions : pas un revenu imposable",
+        "IRC §1014 : base fiscale réinitialisée au décès"
+      ],
+      "sources": [
+        "https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax"
+      ],
+      "scores": {
+        "curiosite": 9,
+        "originalite": 7,
+        "hook": 9,
+        "storytelling": 8,
+        "richesse_visuelle": 9,
+        "retention": 8,
+        "partage": 9,
+        "fiabilite": 8
+      },
+      "status": "candidate"
+    },
+    {
       "slug": "interets-composes-malo-theo",
       "title": "Celui qui a investi 3x moins a fini plus riche",
       "category": "argent / mécanisme surprenant",
@@ -26,8 +51,17 @@
         "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histret.html",
         "https://www.fool.com/research/average-stock-market-return/"
       ],
-      "scores": {"curiosite": 9, "originalite": 6, "hook": 9, "storytelling": 9, "richesse_visuelle": 9, "retention": 8, "partage": 9, "fiabilite": 10},
-      "status": "candidate"
+      "scores": {
+        "curiosite": 9,
+        "originalite": 6,
+        "hook": 9,
+        "storytelling": 9,
+        "richesse_visuelle": 9,
+        "retention": 8,
+        "partage": 9,
+        "fiabilite": 10
+      },
+      "status": "used"
     },
     {
       "slug": "pari-buffett-hedge-funds",
@@ -43,7 +77,16 @@
         "https://longnow.org/ideas/warren-buffett-wins-million-dollar-long-bet/",
         "https://www.kiplinger.com/article/investing/t030-c008-s001-warren-buffett-why-index-funds-trump-hedge-funds.html"
       ],
-      "scores": {"curiosite": 8, "originalite": 7, "hook": 9, "storytelling": 9, "richesse_visuelle": 7, "retention": 8, "partage": 7, "fiabilite": 7},
+      "scores": {
+        "curiosite": 8,
+        "originalite": 7,
+        "hook": 9,
+        "storytelling": 9,
+        "richesse_visuelle": 7,
+        "retention": 8,
+        "partage": 7,
+        "fiabilite": 7
+      },
       "status": "candidate"
     },
     {
@@ -51,9 +94,22 @@
       "title": "Les deux pizzas les plus chères de l'histoire",
       "category": "histoire vraie / tech",
       "angle": "22 mai 2010 : Laszlo Hanyecz paie 10 000 bitcoins pour deux pizzas. Valeur actuelle à recalculer le jour de la production.",
-      "facts": ["Date et montant bien documentés ; la valeur actuelle dépend du cours du jour (à vérifier en direct)."],
-      "sources": ["https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"],
-      "scores": {"curiosite": 9, "originalite": 5, "hook": 10, "storytelling": 8, "richesse_visuelle": 8, "retention": 8, "partage": 8, "fiabilite": 7},
+      "facts": [
+        "Date et montant bien documentés ; la valeur actuelle dépend du cours du jour (à vérifier en direct)."
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bitcoin_Pizza_Day"
+      ],
+      "scores": {
+        "curiosite": 9,
+        "originalite": 5,
+        "hook": 10,
+        "storytelling": 8,
+        "richesse_visuelle": 8,
+        "retention": 8,
+        "partage": 8,
+        "fiabilite": 7
+      },
       "status": "candidate"
     },
     {
@@ -61,9 +117,22 @@
       "title": "Pourquoi tu aimes plus ce que tu as monté toi-même",
       "category": "psychologie / mécanisme",
       "angle": "L'effet IKEA (Norton, Mochon, Ariely, 2012) : on surévalue ce qu'on a construit soi-même.",
-      "facts": ["Étude : Norton, Mochon & Ariely, Journal of Consumer Psychology, 2012 (à vérifier : détails des expériences origami)."],
-      "sources": ["https://doi.org/10.1016/j.jcps.2011.08.002"],
-      "scores": {"curiosite": 8, "originalite": 7, "hook": 7, "storytelling": 6, "richesse_visuelle": 8, "retention": 7, "partage": 8, "fiabilite": 8},
+      "facts": [
+        "Étude : Norton, Mochon & Ariely, Journal of Consumer Psychology, 2012 (à vérifier : détails des expériences origami)."
+      ],
+      "sources": [
+        "https://doi.org/10.1016/j.jcps.2011.08.002"
+      ],
+      "scores": {
+        "curiosite": 8,
+        "originalite": 7,
+        "hook": 7,
+        "storytelling": 6,
+        "richesse_visuelle": 8,
+        "retention": 7,
+        "partage": 8,
+        "fiabilite": 8
+      },
       "status": "candidate"
     },
     {
@@ -71,9 +140,22 @@
       "title": "Ce que ton billet de 10 € achetait en 2000",
       "category": "argent / quotidien",
       "angle": "Pouvoir d'achat et inflation expliqués avec un panier de courses. Chiffres INSEE à récupérer le jour de la production.",
-      "facts": ["Indice des prix INSEE requis (convertisseur franc-euro / pouvoir d'achat)."],
-      "sources": ["https://www.insee.fr/fr/information/2417794"],
-      "scores": {"curiosite": 7, "originalite": 5, "hook": 7, "storytelling": 6, "richesse_visuelle": 8, "retention": 7, "partage": 7, "fiabilite": 8},
+      "facts": [
+        "Indice des prix INSEE requis (convertisseur franc-euro / pouvoir d'achat)."
+      ],
+      "sources": [
+        "https://www.insee.fr/fr/information/2417794"
+      ],
+      "scores": {
+        "curiosite": 7,
+        "originalite": 5,
+        "hook": 7,
+        "storytelling": 6,
+        "richesse_visuelle": 8,
+        "retention": 7,
+        "partage": 7,
+        "fiabilite": 8
+      },
       "status": "candidate"
     }
   ]

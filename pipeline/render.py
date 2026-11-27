@@ -529,6 +529,77 @@ class Renderer:
             for k, el in enumerate(sc.get("elements", [])):
                 el.setdefault("_phase", k * 1.7)
 
+    # ---- full-scene backgrounds (format "full_scene": one illustration per shot) ----
+    def background(self, sc: dict, t: float) -> Image.Image | None:
+        bg = sc.get("background")
+        if not bg:
+            return None
+        key = bg["image"]
+        if not hasattr(self, "_bg_cache"):
+            self._bg_cache = {}
+        Q = 1.25                               # keep extra pixels so zooms stay sharp
+        if key not in self._bg_cache:
+            im = Image.open(self.prod / key).convert("RGB")
+            r = max(W / im.width, H / im.height) * Q
+            self._bg_cache[key] = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+        im = self._bg_cache[key]
+        kb = bg.get("kenburns", {"zoom": [1.0, 1.06]})
+        p = clamp((t - sc["t0"]) / max(0.01, sc["t1"] - sc["t0"]))
+        e = ease_in_out(p) if kb.get("ease", "inout") == "inout" else p
+        z0, z1 = kb.get("zoom", [1.0, 1.06])
+        z = max(1.0, z0 + (z1 - z0) * e)
+        (px0, py0), (px1, py1) = kb.get("pan", [[0, 0], [0, 0]])
+        fx, fy = kb.get("focus", [0.5, 0.5])        # focal point (fraction of image)
+        cw, ch = min(W * Q / z, im.width), min(H * Q / z, im.height)
+        cx = fx * im.width + (px0 + (px1 - px0) * e) * Q
+        cy = fy * im.height + (py0 + (py1 - py0) * e) * Q
+        cx = min(max(cx, cw / 2), im.width - cw / 2)
+        cy = min(max(cy, ch / 2), im.height - ch / 2)
+        # punch-in on cut (very short) for energy, like the reference's hard cuts
+        return im.resize((W, H), Image.BICUBIC, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+
+    def draw_title(self, canvas: Image.Image, t: float):
+        ti = self.sb.get("title")
+        if not ti or t >= ti.get("until", 4.0):
+            return
+        y = ti.get("y", 200)
+        for k, line in enumerate(ti["lines"]):
+            p = clamp((t - k * 0.08) / 0.25)
+            if p <= 0:
+                continue
+            spr = text_sprite(line["text"], ti.get("font", "BlackItalic"), int(ti.get("size", 96)), color(line.get("color", "#FFD60A")),
+                              1000, int(ti.get("stroke", 9)), (0, 0, 0))
+            sc_ = ease_out_back(p, 2.0)
+            if sc_ != 1:
+                spr = spr.resize((max(1, int(spr.width * sc_)), max(1, int(spr.height * sc_))), Image.BILINEAR)
+            canvas.paste(spr, (int(W / 2 - spr.width / 2), int(y - spr.height / 2)), spr)
+            y += int(ti.get("size", 96) * 1.12)
+
+    def draw_word_caption(self, canvas: Image.Image, t: float):
+        cfg = self.caption_cfg
+        items = self.words.items
+        cur = None
+        for i, w in enumerate(items):
+            nxt = items[i + 1]["s"] if i + 1 < len(items) else w["e"] + 0.4
+            if w["s"] - 0.02 <= t < max(nxt, w["e"]):
+                cur = (i, w)
+                break
+        if cur is None:
+            return
+        i, w = cur
+        txt = w["w"].upper() if cfg.get("upper", True) else w["w"]
+        txt = txt.strip("«»\u00a0 ")
+        p = clamp((t - w["s"]) / 0.09)
+        col = color(cfg.get("color", "#FFE14D"))
+        if i in cfg.get("keywords_idx", set()):
+            col = color(cfg.get("key_color", "#7CFF6B"))
+        spr = text_sprite(txt, cfg.get("font", "BlackItalic"), int(cfg.get("size", 88)), col, 1000,
+                          int(cfg.get("stroke", 8)), (0, 0, 0))
+        s_ = 0.82 + 0.18 * ease_out_back(p, 2.4)
+        spr = spr.resize((max(1, int(spr.width * s_)), max(1, int(spr.height * s_))), Image.BILINEAR)
+        y = cfg.get("y", 1180)
+        canvas.paste(spr, (int(W / 2 - spr.width / 2), int(y - spr.height / 2)), spr)
+
     def scene_at(self, t):
         for sc in self.scenes:
             if sc["t0"] <= t < sc["t1"]:
@@ -537,7 +608,7 @@ class Renderer:
 
     def frame(self, t: float) -> Image.Image:
         sc = self.scene_at(t)
-        canvas = Image.new("RGB", (W, H), BG)
+        canvas = self.background(sc, t) or Image.new("RGB", (W, H), BG)
         # scene transition offset
         trans = sc.get("transition", "cut")
         st_t = t - sc["t0"]
@@ -599,8 +670,12 @@ class Renderer:
             box = (cx - cw * (cx / W), cy - chh * (cy / H), cx + cw * (1 - cx / W), cy + chh * (1 - cy / H))
             canvas = canvas.resize((W, H), Image.BICUBIC, box=box)
 
-        if self.chunks:
+        if self.caption_cfg.get("mode") == "word":
+            if not any(h0 <= t < h1 for h0, h1 in self.hidden):
+                self.draw_word_caption(canvas, t)
+        elif self.chunks:
             draw_caption(canvas, self.chunks, t, self.words, self.caption_cfg, self.hidden)
+        self.draw_title(canvas, t)
         if self.sb.get("footnote") and t >= self.sb["footnote"].get("from", 0) and t < self.sb["footnote"].get("to", 1e9):
             fn = self.sb["footnote"]
             spr = text_sprite(fn["text"], "Medium", fn.get("size", 28), PALETTE["grey"], fn.get("max_w", 1010))

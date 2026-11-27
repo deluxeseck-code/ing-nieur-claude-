@@ -1,0 +1,16 @@
+{
+  "production_id": "2026-11-27_acheter-emprunter-mourir",
+  "format": "full_scene_3d",
+  "reference": "references/reference2.mp4",
+  "character": "dauphin (Dolph) - user mascot, 3D",
+  "title_overlay": "1 MILLIARD… 0 € D'IMPÔT ?",
+  "voice": {"provider": "elevenlabs", "model_id": "eleven_v4", "voice_id": "3Tp5mYhT9wrfnry9pzvV", "voice_name": "Hugo – Punchy French Creator", "takes": 1},
+  "tts_text": "[curious] Comment les milliardaires vivent comme des rois… sans jamais toucher à leur salaire ? Et non, ce n'est pas illégal.\n\nDolph vient de créer une entreprise qui vaut un milliard de dollars. Mais son salaire ? Un dollar par an.\n\nLe problème : pour s'acheter une villa, il devrait vendre ses actions. Et payer des millions d'impôts sur la plus-value.\n\n[mischievously] Alors Dolph ne vend rien. Il va voir sa banque, et il emprunte cent millions… en mettant ses actions en garantie.\n\nUn prêt, ce n'est pas un revenu. Donc zéro impôt.\n\n[excited] Avec cet argent, il s'offre la villa, le jet, le yacht.\n\nEt pendant ce temps, ses actions continuent de monter. Chaque année, il emprunte un peu plus pour payer les intérêts.\n\n[dramatically] Et le jour où Dolph meurt ? Aux États-Unis, ses enfants héritent des actions… et la plus-value de toute sa vie est effacée. Ils vendent, remboursent la banque… sans payer d'impôt sur ces gains.\n\nAcheter. Emprunter. Mourir.\n\n[curious] Selon l'enquête de ProPublica, les vingt-cinq Américains les plus riches ont payé l'équivalent de seulement 3,4 % de la hausse de leur fortune en impôts, entre 2014 et 2018.\n\n[mischievously] Pendant ce temps, toi, tu es taxé dès ton premier salaire.",
+  "sources": [
+    "https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax",
+    "https://www.propublica.org/article/the-secret-irs-files-short-form-a-quick-guide-to-what-we-uncovered",
+    "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapO-partII-sec1014.htm",
+    "https://en.wikipedia.org/wiki/Stepped-up_basis"
+  ],
+  "notes": "Dolph est un personnage fictif ; ses montants (1 Md$, prêt de 100 M$) sont illustratifs. Le mécanisme (plus-values latentes non imposées, prêt non imposable, step-up in basis US) et le chiffre 3,4 % (ProPublica 2021, méthodologie contestée par certains fiscalistes) sont sourcés."
+}

@@ -1,0 +1,110 @@
+{
+ "file": "renders/2026-11-27_acheter-emprunter-mourir.mp4",
+ "checks": [
+  {
+   "check": "resolution",
+   "pass": true,
+   "detail": "1080x1920"
+  },
+  {
+   "check": "video_codec",
+   "pass": true,
+   "detail": "h264"
+  },
+  {
+   "check": "pixel_format",
+   "pass": true,
+   "detail": "yuv420p"
+  },
+  {
+   "check": "fps",
+   "pass": true,
+   "detail": "30.000"
+  },
+  {
+   "check": "audio_present",
+   "pass": true,
+   "detail": "aac"
+  },
+  {
+   "check": "audio_codec",
+   "pass": true,
+   "detail": "aac 48000Hz 2ch"
+  },
+  {
+   "check": "duration_covers_voice",
+   "pass": true,
+   "detail": "video 64.47s / voice 63.87s"
+  },
+  {
+   "check": "duration_tail",
+   "pass": true,
+   "detail": "tail 0.60s"
+  },
+  {
+   "check": "no_black_frames",
+   "pass": true,
+   "detail": "0 black segments []"
+  },
+  {
+   "check": "no_long_static_shots",
+   "pass": true,
+   "detail": "0 frozen stretches >3.5s []"
+  },
+  {
+   "check": "loudness_integrated",
+   "pass": true,
+   "detail": "-14.3 LUFS (target -14)"
+  },
+  {
+   "check": "true_peak",
+   "pass": true,
+   "detail": "-1.2 dBFS (no clipping)"
+  },
+  {
+   "check": "voice_sync",
+   "pass": true,
+   "detail": "voice offset 0.0 ms in final mix"
+  },
+  {
+   "check": "voice_presence",
+   "pass": true,
+   "detail": "mean RMS during words 0.131"
+  },
+  {
+   "check": "captions_sync",
+   "pass": true,
+   "detail": "79 chunks, 0 overlaps, 0 very short"
+  },
+  {
+   "check": "safe_area_layout",
+   "pass": true,
+   "detail": "all elements inside TikTok safe area"
+  },
+  {
+   "check": "rhythm",
+   "pass": true,
+   "detail": "33 scenes, mean 1.95s, max 4.03s"
+  },
+  {
+   "check": "assets_present",
+   "pass": true,
+   "detail": "all assets in library"
+  }
+ ],
+ "warnings": [],
+ "errors": [],
+ "loudness": {
+  "integrated_lufs": -14.3,
+  "true_peak_dbfs": -1.2
+ },
+ "av_sync_lag_ms": 0.0,
+ "scenes": {
+  "count": 33,
+  "mean_s": 1.95,
+  "max_s": 4.03
+ },
+ "contact_sheet": "renders/2026-11-27_acheter-emprunter-mourir_contact.png",
+ "duration_s": 64.47,
+ "status": "PASS"
+}
