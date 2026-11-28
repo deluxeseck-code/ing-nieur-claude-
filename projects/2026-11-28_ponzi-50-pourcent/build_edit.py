@@ -24,6 +24,7 @@ POSES = {
     15: "../../assets/character_refs/poses/joey_05_panique_cut.png",
     17: "../../assets/character_refs/poses/oggy_06_effondre_cut.png",
     26: "../../assets/character_refs/poses/oggy_08_mefiant_cut.png",
+    23: "../../assets/character_refs/poses/marky_06_explique_cut.png",
 }
 
 

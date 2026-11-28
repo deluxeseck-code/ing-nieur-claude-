@@ -393,11 +393,10 @@
    ],
    "continuity": "Partie réelle de l'histoire. Charles Ponzi n'est PAS dessiné comme un personnage : c'est une silhouette noire anonyme (IMG19). Marky joue le journaliste Clarence Barron (rôle illustratif, cohérent avec son caractère lucide).",
    "keep": [
-    "Silhouette IMG19 identique dans toutes ses apparitions (une seule image réutilisée)",
-    "Marky : même calculatrice dans IMG22 et IMG23"
+    "Silhouette IMG19 identique dans toutes ses apparitions (une seule image réutilisée)"
    ],
    "change": [
-    "Marky : calcule (IMG22) → révèle le résultat, surpris (IMG23)"
+    "Marky calcule (IMG22) ; la révélation utilise la pose validée marky_06_explique (doigt levé)"
    ],
    "images": [
     {
@@ -471,27 +470,6 @@
      "edit_use": "Scène 25 ; nom « Clarence Barron » ajouté au montage."
     },
     {
-     "id": "IMG23",
-     "scenes": [
-      26,
-      27
-     ],
-     "title_fr": "Marky montre le résultat, surpris",
-     "title_en": "Marky pointing up at the result, eyes wide open",
-     "characters": [
-      "MARKY"
-     ],
-     "composition": "Marky alone, full body, three-quarter view facing RIGHT, centred, about 50% of the canvas height.",
-     "pose": "Standing upright, left hand holding the same beige calculator down by his side, right arm raised high pointing up and to the right with his index finger.",
-     "expression": "Surprised for once: eyelids FULLY open, eyebrows high, small 'o' mouth.",
-     "action": "Revealing a shocking number located on his upper right.",
-     "objects": "The same chunky beige vintage calculator (blank display). Same small brown fedora with blank press card.",
-     "placement": "Feet at about 75% of the canvas height. Right half of the canvas left empty (a bar chart will be added in editing).",
-     "details": "",
-     "extra_negative": "no chart, no numbers, no text, no second character.",
-     "edit_use": "Scènes 26–27, à gauche ; barres 160 000 000 / 27 000 ajoutées au montage à droite."
-    },
-    {
      "id": "IMG24",
      "scenes": [
       28
@@ -548,5 +526,5 @@
    ]
   }
  ],
- "_note": "IMG15, IMG17 et IMG26 sont couvertes par la banque de poses (joey_05_panique, oggy_06_effondre, oggy_08_mefiant) : pas à générer."
+ "_note": "IMG15, IMG17, IMG23 et IMG26 sont couvertes par la banque de poses (joey_05_panique, oggy_06_effondre, marky_06_explique, oggy_08_mefiant) : pas à générer."
 }

@@ -44,3 +44,4 @@ Calculatrice, loupe, carnet, journal. Précisés dans le prompt de la scène.
 
 ## Référence validée
 - `assets/character_refs/marky_turnaround.png` (validée le 2026-11-28) : **vérité visuelle.** Long cou fin, tête large avec un long museau arrondi vers l'avant (visible de profil), paupières lourdes, ventre gris segmenté, carapace gris ardoise, membres verts. Bloc v1.3 aligné.
+- `assets/character_refs/marky_expressions.png` (validée le 2026-11-28) : 6 expressions en pied (neutre, pas impressionné, sourire malin, surpris, soupir, explique).

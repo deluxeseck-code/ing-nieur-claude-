@@ -1,6 +1,6 @@
 # 05 — Prompts d'images ChatGPT : Ponzi : 50 % en 45 jours
 
-**23 images** en **5 groupes**. Les images vont dans `generated_images/2026-11-28_ponzi-50-pourcent/` avec **exactement** le nom indiqué (`IMG01.png`, …).
+**22 images** en **5 groupes**. Les images vont dans `generated_images/2026-11-28_ponzi-50-pourcent/` avec **exactement** le nom indiqué (`IMG01.png`, …).
 
 ## Mode d'emploi (à lire une fois)
 
@@ -24,7 +24,7 @@ We are producing a series of illustrations for a vertical educational cartoon. I
 | G01 — INTRODUCTION — L'offre impossible | IMG01, IMG02, IMG03, IMG04, IMG05, IMG06, IMG07 | Séparément : 1 conversation pour le groupe, 1 message = 1 image (IMG01 → IMG07, dans l'ordre). | 1, 2, 3, 5, 6, 7, 10 |
 | G02 — LE MÉCANISME — Qui paie qui | IMG08, IMG09, IMG10, IMG11, IMG12, IMG13, IMG14 | Séparément : 1 conversation, 1 message = 1 image. IMG08 et IMG13 (pictogramme et billet seul) peuvent être faits à la suite des autres dans la même conversation, toujours un message par image. | 7, 8, 9, 10, 11, 12, 13, 14, 15, 17 |
 | G03 — LA PYRAMIDE ET L'EFFONDREMENT | IMG16, IMG18 | Séparément : 1 conversation, 1 message = 1 image (IMG15 → IMG18). | 16, 18, 20, 30 |
-| G04 — HISTOIRE VRAIE — Boston, 1920 | IMG19, IMG20, IMG21, IMG22, IMG23, IMG24 | Séparément : 1 conversation, 1 message = 1 image (IMG19 → IMG24). | 22, 23, 24, 25, 26, 27, 28, 29 |
+| G04 — HISTOIRE VRAIE — Boston, 1920 | IMG19, IMG20, IMG21, IMG22, IMG24 | Séparément : 1 conversation, 1 message = 1 image (IMG19 → IMG24). | 22, 23, 24, 25, 28, 29 |
 | G05 — CONCLUSION — La question à se poser | IMG25 | Séparément : 1 conversation, 1 message = 1 image (IMG25, IMG26). Les deux regardent le spectateur (vue de face). | 31 |
 
 ---
@@ -472,10 +472,9 @@ DO NOT ADD — no text, no letters, no numbers, no captions, no speech bubbles w
 
 **À conserver d'une image à l'autre :**
 - Silhouette IMG19 identique dans toutes ses apparitions (une seule image réutilisée)
-- Marky : même calculatrice dans IMG22 et IMG23
 
 **Ce qui change entre les images :**
-- Marky : calcule (IMG22) → révèle le résultat, surpris (IMG23)
+- Marky calcule (IMG22) ; la révélation utilise la pose validée marky_06_explique (doigt levé)
 
 ### IMG19 — Silhouette d'un homme des années 1920 (Ponzi)
 
@@ -558,30 +557,6 @@ SCENE —
 LAYOUT — Keep every element fully inside the canvas with at least 8% white margin on all sides. Elements must not overlap unless the scene requires contact (holding, touching). Leave the upper 25% of the canvas empty (numbers and text will be added in editing).
 
 DO NOT ADD — no text, no letters, no numbers, no captions, no speech bubbles with words, no logos, no watermark, no signature, no background scenery, no ground plane, no coloured background, no borders, no extra characters, no humans, no human clothing on the characters unless explicitly requested below, no realistic fur, no 3D/CGI look, no photo, no blur, no drop shadow other than the grey oval under the feet, no duplicated limbs, no characters cropped by the image edge. Also: no readable text or numbers anywhere, no desk, no second character.
-```
-
-### IMG23 — Marky montre le résultat, surpris
-
-*Scène(s) 26, 27 — usage au montage : Scènes 26–27, à gauche ; barres 160 000 000 / 27 000 ajoutées au montage à droite.*
-
-```
-IMAGE IMG23 — Marky pointing up at the result, eyes wide open
-
-STYLE — Clean 2D explainer doodle illustration, like a hand-drawn whiteboard explainer. Pure white background (#FFFFFF) filling the whole canvas: no scenery, no floor line, no horizon, no frame, no vignette, no paper texture. Thick black hand-drawn outlines (marker style, slightly irregular, about 8-10 px at 1024 px width). Flat solid colours with light hand-drawn diagonal hatching strokes for shading; no gradients, no 3D render, no glossy highlights. Characters are drawn in this doodle style; props and objects are drawn as polished semi-realistic clipart with soft painted shading and the same black outline, isolated on white. A soft light-grey oval cast shadow under each character's feet and under objects standing on the ground. Lots of empty white space around the subject. Vertical 2:3 canvas (1024x1536) that will be placed in a 9:16 video.
-
-MARKY (cartoon cockroach, the calm one, the tallest and thinnest of the three cockroaches, about two thirds of Oggy's height) — Same cockroach family design as Joey but tall and skinny, slightly hunched, standing upright on two long thin legs, two long thin arms ending in small rounded cartoon hands. Head: green (#5DAA3C), sitting on a long thin green neck; the head is wide with a long rounded snout pointing forward (clearly visible in three-quarter and profile views), with two long thin black antennae. Eyes: two white eyes with heavy half-closed green eyelids (droopy, relaxed, unimpressed look), black pupils and thin curved eyebrows. Mouth: small calm half-smile. Body: a long narrow grey belly (#9AA0A8) crossed by 5-6 thin horizontal segment lines; on his back a dark slate-grey cockroach shell (#4E545C) made of two wing halves split by a vertical centre line, visible at the sides of the body from the front. Arms, legs and oval feet are green like the head. No clothes unless the scene specifies a prop. Black outline all around.
-
-SCENE —
-- Composition: Marky alone, full body, three-quarter view facing RIGHT, centred, about 50% of the canvas height.
-- Pose: Standing upright, left hand holding the same beige calculator down by his side, right arm raised high pointing up and to the right with his index finger.
-- Expression: Surprised for once: eyelids FULLY open, eyebrows high, small 'o' mouth.
-- Action: Revealing a shocking number located on his upper right.
-- Objects: The same chunky beige vintage calculator (blank display). Same small brown fedora with blank press card.
-- Placement: Feet at about 75% of the canvas height. Right half of the canvas left empty (a bar chart will be added in editing).
-
-LAYOUT — Keep every element fully inside the canvas with at least 8% white margin on all sides. Elements must not overlap unless the scene requires contact (holding, touching). Leave the upper 25% of the canvas empty (numbers and text will be added in editing).
-
-DO NOT ADD — no text, no letters, no numbers, no captions, no speech bubbles with words, no logos, no watermark, no signature, no background scenery, no ground plane, no coloured background, no borders, no extra characters, no humans, no human clothing on the characters unless explicitly requested below, no realistic fur, no 3D/CGI look, no photo, no blur, no drop shadow other than the grey oval under the feet, no duplicated limbs, no characters cropped by the image edge. Also: no chart, no numbers, no text, no second character.
 ```
 
 ### IMG24 — Menottes

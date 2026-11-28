@@ -2059,7 +2059,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG23_cut.png",
+     "src": "../../assets/character_refs/poses/marky_06_explique_cut.png",
      "x": 230,
      "y": 1150,
      "h": 480,
@@ -2111,7 +2111,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG23_cut.png",
+     "src": "../../assets/character_refs/poses/marky_06_explique_cut.png",
      "x": 230,
      "y": 1150,
      "h": 480,
