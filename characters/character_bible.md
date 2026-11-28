@@ -78,3 +78,6 @@ Ces rôles sont des **points de départ**. Un épisode peut les inverser si l'hi
 Fiches détaillées : [oggy.md](oggy.md) · [joey.md](joey.md) · [dee.md](dee.md) · [marky.md](marky.md)
 
 > Note : Oggy et les Cafards sont des personnages protégés appartenant à Xilam. Une utilisation sur TikTok peut entraîner des réclamations de droits ou une démonétisation. Le cadre « fan-art éducatif » ne garantit rien.
+
+## Banque de poses prêtes à animer
+`assets/character_refs/poses/` : chaque planche validée est découpée en poses détourées par `tools/split_sheet.py` (détection par personnage, pas de grille). Elles sont utilisables directement dans `edit.json` pour les réactions simples, sans nouvelle génération. À la date du 2026-11-28 : Oggy (4 vues + 8 expressions), Joey (4 vues + 6 expressions), Dee Dee (4 vues).

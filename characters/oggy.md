@@ -66,4 +66,4 @@ Face (explication, punchline) · trois-quarts (par défaut) · profil (marche) �
 - `assets/character_refs/oggy_turnaround.png` (validée le 2026-11-28) : **c'est la vérité visuelle.** Joins-la à chaque conversation ChatGPT où Oggy apparaît.
 - Le bloc texte (v1.1) a été aligné sur cette planche : oreilles pointues écartées, yeux ronds presque collés en haut du visage, sourire large jusqu'aux joues.
 - `assets/character_refs/oggy_expressions.png` (validée le 2026-11-28) : 8 expressions **en pied** (neutre, émerveillé, heureux, inquiet, furieux, effondré, pensif, méfiant).
-- Ces 8 poses sont aussi découpées, détourées et prêtes au montage dans `assets/character_refs/poses/cut/oggy_0X_<expression>_cut.png`. Elles servent de **poses de réserve** réutilisables dans toutes les vidéos (réactions rapides sans nouvelle génération).
+- Ces 8 poses (et les 4 vues) sont découpées et détourées dans `assets/character_refs/poses/` (`oggy_0X_<expression>_cut.png`, `oggy_vue_0X_<vue>_cut.png`) par `tools/split_sheet.py`. Elles servent de **poses de réserve** réutilisables dans toutes les vidéos (réactions rapides sans nouvelle génération).

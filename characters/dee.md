@@ -41,3 +41,7 @@ Nourriture, sacs, pièces. Précisés dans le prompt de la scène.
 - Toujours **le plus large** des cafards.
 - La paire **tête orange / corps bleu** n'est jamais modifiée.
 - Pas de vêtements.
+
+## Référence validée
+- `assets/character_refs/dee_turnaround.png` (validée le 2026-11-28) : **vérité visuelle.** Tête orange, gros ventre bleu segmenté, carapace bleu marine, membres orange, langue sortie.
+- ⚠️ ChatGPT lui a donné des sourcils froncés proches de ceux de Joey. Dans les scènes, préciser « goofy greedy look, simple thin eyebrows » pour garder Dee Dee **glouton** plutôt que **comploteur** (le comploteur, c'est Joey).
