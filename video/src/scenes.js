@@ -87,7 +87,7 @@ export const SCENES = [
     const fg = floorGlow(C.gold, 6, 6, 0.6); g.add(fg);
     return t => {
       notes.position.y = lerp(-1.8, 0, easeOut(prog(t, 0, 1.2)));
-      notes.rotation.y = t * 0.15;
+      notes.rotation.y = t * 0.6;
       pop(q, t - 1.2); q.rotation.y = Math.sin(t * 1.4) * 0.35; pop(qg, t - 1.2);
       pop(lb, t - 2.3);
       dollyCam(t / 5, [0, 1.0, 13], [0, 2.2, 8.5], [0, 2.4, 0], [0, 2.9, 0]);
@@ -96,7 +96,7 @@ export const SCENES = [
   // 2 — Two people
   { anchor: 'imagine deux', build(g) {
     g.add(grid(60, 2, C.blue, 0.9));
-    const a = at(pawn(C.gold), -1.8, 0, 0), b = at(pawn(C.white), 1.8, 0, 0); g.add(a, b);
+    const a = at(pawn(C.gold), -1.8, 0, 0), b = at(pawn(C.white), 1.8, 0, 0); g.add(a, b); a.userData.wave = b.userData.wave = true;
     const la = at(label('Personne A', C.gold, 0.42), -1.8, 2.75, 0), lb = at(label('Personne B', C.white, 0.42), 1.8, 2.75, 0); g.add(la, lb);
     return t => {
       pop(a, t - 0.05); pop(b, t - 0.25); pop(la, t - 0.45); pop(lb, t - 0.6);
@@ -133,6 +133,7 @@ export const SCENES = [
     const ra = road(60, 2.4); ra.rotation.y = Math.PI / 2 + 0.2; at(ra, -3, 0, -22); g.add(ra);
     const rb = road(60, 2.4); rb.rotation.y = Math.PI / 2 - 0.2; at(rb, 3, 0, -22); g.add(rb);
     const a = at(pawn(C.gold), -0.9, 0, 4), b = at(pawn(C.white), 0.9, 0, 4); g.add(a, b);
+    a.userData.walking = b.userData.walking = true; a.rotation.y = Math.PI + 0.2; b.rotation.y = Math.PI - 0.2;
     const cal = at(P.calendar(C.white, 2.4), 0, 6.5, -4); g.add(cal);
     return (t, d) => {
       pop(cal, t - 0.05);
@@ -208,7 +209,7 @@ export const SCENES = [
     g.add(checker(40, 4));
     const v = at(villa(C.gold), 0, 0, -6); g.add(v);
     const c = at(car(C.gold), -3.4, 0, -1.5); c.rotation.y = 0.5; g.add(c);
-    const a = at(pawn(C.gold), 1, 0, 1.5); g.add(a);
+    const a = at(pawn(C.gold), 1, 0, 1.5); g.add(a); a.userData.wave = true;
     const spot = at(floorGlow(C.gold, 4, 4, 1.4), 1, 0.02, 1.5); g.add(spot);
     const beam = new THREE.Mesh(new THREE.ConeGeometry(1.6, 8, 24, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.38, 0.12), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     at(beam, 1, 4, 1.5); g.add(beam);
@@ -223,7 +224,7 @@ export const SCENES = [
   { anchor: 'la seconde elle aussi', build(g, cue) {
     const cm = cue('mais elle'), cc = cue('choix');
     const r = road(140, 6); g.add(r);
-    const b = pawn(C.white); g.add(b);
+    const b = pawn(C.white); g.add(b); b.userData.walking = true; b.rotation.y = 0.5;
     const tg = P.tag('Salaire mensuel', '5 000 $', C.white, 1.05); g.add(tg);
     const dirs = [[-2.2, 4.0, -1.5, 'Épargner', C.blue], [2.0, 4.6, -0.5, 'Investir', C.green], [-0.6, 1.6, 2.6, 'Vivre', C.gold]];
     const streams = dirs.map(([x, y, z, txt, c]) => {
@@ -464,7 +465,7 @@ export const SCENES = [
         it.wrap.scale.setScalar(Math.max(0.0001, spring(t - it.tt) * (1 - m)));
         at(it.l, p[0], 3.9 * (1 - m) + 0.3, p[2]); pop(it.l, t - it.tt - 0.15); if (m > 0.5) it.l.visible = false;
       });
-      pop(cube, t - cm - 0.8); cube.rotation.y = t * 0.5; pop(cg, t - cm - 0.8); pop(lp, t - cm - 1.0);
+      pop(cube, t - cm - 0.8); cube.rotation.y = t * 1.1; pop(cg, t - cm - 0.8); pop(lp, t - cm - 1.0);
       const k = ease(prog(t, cdt, cdt + 1)); chunk.visible = t > cdt;
       at(chunk, lerp(0.8, 3.2, k), lerp(2.2, 3.6, k), lerp(0.8, 1.6, k)); chunk.rotation.set(t, t * 1.3, 0);
       at(ld, lerp(0.8, 3.2, k), lerp(2.2, 3.6, k) + 0.8, lerp(0.8, 1.6, k)); pop(ld, t - cdt - 0.2);
@@ -571,7 +572,7 @@ export const SCENES = [
     const fg = floorGlow(C.white, 10, 10, 0.8); g.add(fg);
     const lb = at(label('Revenus → patrimoine', C.gold, 1.4), 0, 13.6, 0); g.add(lb);
     return (t, d) => {
-      cn.rotation.y = t * 1.5; pop(cn, t - 0.1);
+      cn.rotation.y = t * 3; pop(cn, t - 0.1);
       const k = prog(t, T, T + 2);
       cn.visible = t < T + 0.2;
       flash.scale.setScalar(1 + 12 * Math.sin(Math.PI * prog(t, T - 0.1, T + 0.7))); flash.visible = t > T - 0.1 && t < T + 0.7;

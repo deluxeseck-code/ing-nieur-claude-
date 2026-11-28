@@ -302,16 +302,43 @@ export function text3d(str, color, size = 1, depth = 0.25, opts) {
 }
 
 // ---------- low-poly builders ----------
+// Luminous low-poly humanoid figure (replaces pawns). Animated via userData.tick(t).
 export function pawn(color) {
-  const pts = [[0, 0], [0.7, 0], [0.7, 0.16], [0.5, 0.3], [0.36, 0.62], [0.3, 1.08], [0.48, 1.18], [0.5, 1.26], [0.24, 1.34], [0, 1.34]].map(p => new THREE.Vector2(p[0], p[1]));
   const g = new THREE.Group();
-  const lathe = new THREE.LatheGeometry(pts, 10);
-  g.add(neon(lathe, color, { angle: 20, bodyHex: 0x161b28 }));
-  const head = neon(new THREE.IcosahedronGeometry(0.38, 0), color, { angle: 20, width: 2.2, bodyHex: 0x161b28 });
-  head.position.y = 1.72; g.add(head);
-  const hg = glow(color, 1.4, 0.35); hg.position.y = 1.72; g.add(hg);
-  const base = floorGlow(color, 2.6, 2.6, 0.45); g.add(base);
-  g.scale.setScalar(1.25);
+  const lum = new THREE.MeshBasicMaterial({ color: glowColor(color, 1.25), transparent: true });
+  const edge = color;
+  const part = (geo, x, y, z) => {
+    const m = new THREE.Group();
+    m.add(new THREE.Mesh(geo, lum));
+    const lg = new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geo, 30));
+    m.add(new LineSegments2(lg, lineMat(edge, 1.6, 2.4)));
+    m.position.set(x, y, z); return m;
+  };
+  const body = new THREE.Group(); g.add(body);
+  const hips = new THREE.Group(); hips.position.y = 1.0; body.add(hips);
+  const torso = part(new THREE.CapsuleGeometry(0.27, 0.55, 3, 8), 0, 0.5, 0); hips.add(torso);
+  const head = part(new THREE.IcosahedronGeometry(0.25, 1), 0, 1.2, 0); hips.add(head);
+  const limb = (len, r) => { const geo = new THREE.CapsuleGeometry(r, len, 2, 6); geo.translate(0, -len / 2 - r, 0); return geo; };
+  const mk = (x, y, len, r) => { const pv = new THREE.Group(); pv.position.set(x, y, 0); pv.add(part(limb(len, r), 0, 0, 0)); return pv; };
+  const armL = mk(-0.34, 0.95, 0.55, 0.09), armR = mk(0.34, 0.95, 0.55, 0.09); hips.add(armL, armR);
+  const legL = mk(-0.15, 0.02, 0.7, 0.11), legR = mk(0.15, 0.02, 0.7, 0.11); hips.add(legL, legR);
+  const hg = glow(color, 2.2, 0.35); hg.position.y = 1.4; body.add(hg);
+  g.add(floorGlow(color, 2.6, 2.6, 0.55));
+  const seed = color.rgb[2] * 5;
+  g.userData.walking = false;
+  g.userData.tick = t => {
+    const w = g.userData.walking;
+    const ph = t * (w ? 7 : 2.2) + seed;
+    const sw = w ? 0.7 : 0.12;
+    armL.rotation.x = Math.sin(ph) * sw; armR.rotation.x = -Math.sin(ph) * sw;
+    armL.rotation.z = -0.12; armR.rotation.z = 0.12;
+    legL.rotation.x = w ? -Math.sin(ph) * 0.6 : 0; legR.rotation.x = w ? Math.sin(ph) * 0.6 : 0;
+    hips.position.y = 1.0 + (w ? Math.abs(Math.cos(ph)) * 0.07 : Math.sin(ph) * 0.02);
+    torso.rotation.y = w ? Math.sin(ph) * 0.15 : Math.sin(ph * 0.5) * 0.08;
+    head.rotation.y = Math.sin(ph * 0.4) * 0.35;
+    if (!w && g.userData.wave) { armR.rotation.z = 2.3 + Math.sin(t * 8) * 0.35; }
+  };
+  g.scale.setScalar(1.05);
   return g;
 }
 
@@ -475,13 +502,17 @@ export function flag() {
 
 // ---------- camera helpers ----------
 const _t = new THREE.Vector3();
-export const CAM = { dist: 1.2 };
+export const CAM = { dist: 1.2, sceneT: 0, T: 0 };
 export function setCam(pos, target) {
-  const k = CAM.dist;
-  camera.position.set(...pos.map((v, i) => target[i] + (v - target[i]) * k)); _t.set(...target); camera.lookAt(_t);
+  const st = CAM.sceneT, T = CAM.T;
+  const punch = 1 + 0.22 * Math.pow(1 - clamp(st / 0.45), 3);       // quick push-in at each cut
+  const k = CAM.dist * punch;
+  const sway = [Math.sin(T * 1.3) * 0.12 + Math.sin(T * 3.1) * 0.03, Math.sin(T * 1.7) * 0.08, 0];
+  camera.position.set(...pos.map((v, i) => target[i] + (v - target[i]) * k + sway[i])); _t.set(...target); camera.lookAt(_t);
+  camera.rotateZ(Math.sin(T * 0.9) * 0.025);
 }
 export function orbitCam(t, center, radius, height, a0, a1, tilt = 0) {
-  const a = lerp(a0, a1, ease(t));
+  const mid = (a0 + a1) / 2, a = lerp(mid + (a0 - mid) * 1.9, mid + (a1 - mid) * 1.9, ease(t)) + 0.12 * t;
   setCam([center[0] + Math.cos(a) * radius, center[1] + height + tilt * t, center[2] + Math.sin(a) * radius], center);
 }
 export function dollyCam(t, p0, p1, l0, l1, e = ease) {
@@ -492,6 +523,10 @@ export function dollyCam(t, p0, p1, l0, l1, e = ease) {
 export function pop(obj, t, base = 1) {
   const s = Math.max(0.0001, spring(t)) * base;
   if (obj.isSprite) { const h = obj.userData.h * s; obj.scale.set(h * obj.material.map.image.width / obj.material.map.image.height, h, 1); }
-  else { if (obj.userData.base === undefined) obj.userData.base = obj.scale.x; obj.scale.setScalar(s * obj.userData.base); }
+  else {
+    if (obj.userData.base === undefined) { obj.userData.base = obj.scale.x; obj.userData.baseRotY = obj.rotation.y; }
+    obj.scale.setScalar(s * obj.userData.base);
+    obj.rotation.y = obj.userData.baseRotY + (1 - clamp(spring(t))) * -2.2 * (t < 1.2 ? 1 : 0);
+  }
   obj.visible = t > 0;
 }

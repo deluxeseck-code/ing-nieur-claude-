@@ -1,4 +1,4 @@
-import { THREE, scene, render, loadAssets, setOpacity } from './engine.js';
+import { THREE, scene, render, loadAssets, setOpacity, CAM } from './engine.js';
 import { SCENES } from './scenes.js';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'\-]/g, ' ').replace(/[^a-z0-9 ]/g, '').trim();
@@ -70,7 +70,9 @@ async function boot() {
       update = sc0.sc.build(root, cue); active = idx;
     }
     const s = timeline[idx];
+    CAM.sceneT = t - s.start; CAM.T = t;
     update(t - s.start, s.end - s.start);
+    root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
     const f = Math.min(1, t / 0.4, (total - t) / 0.8);
     document.getElementById('fade').style.opacity = String(1 - Math.max(0, f));
