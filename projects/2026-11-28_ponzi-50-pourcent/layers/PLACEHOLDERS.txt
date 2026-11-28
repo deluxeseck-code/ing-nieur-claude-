@@ -1,4 +1,3 @@
-layers/IMG01_cut.png
 layers/IMG02_cut.png
 layers/IMG03_cut.png
 layers/IMG04_cut.png
