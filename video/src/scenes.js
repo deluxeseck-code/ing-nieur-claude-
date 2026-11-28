@@ -85,12 +85,12 @@ export const SCENES = [
     const qg = glow(C.white, 3, 0.4); at(qg, 0, 3.4, 0); g.add(qg);
     const lb = at(label('Gagner plus = plus riche ?', C.gold, 0.55), 0, 5.4, 0); g.add(lb);
     const fg = floorGlow(C.gold, 6, 6, 0.6); g.add(fg);
-    return t => {
-      notes.position.y = lerp(-1.8, 0, easeOut(prog(t, 0, 1.2)));
+    return (t, d) => {
+      notes.position.y = lerp(-1.8, 0, easeOut(prog(t, 0, 0.6)));
       notes.rotation.y = t * 0.6;
-      pop(q, t - 1.2); q.rotation.y = Math.sin(t * 1.4) * 0.35; pop(qg, t - 1.2);
-      pop(lb, t - 2.3);
-      dollyCam(t / 5, [0, 1.0, 13], [0, 2.2, 8.5], [0, 2.4, 0], [0, 2.9, 0]);
+      pop(q, t - 0.3); q.rotation.y = Math.sin(t * 3) * 0.5; pop(qg, t - 0.3);
+      pop(lb, t - 0.7);
+      dollyCam(t / d, [0, 1.0, 13], [0, 2.2, 8.5], [0, 2.4, 0], [0, 2.9, 0]);
     };
   } },
   // 2 — Two people
@@ -98,9 +98,9 @@ export const SCENES = [
     g.add(grid(60, 2, C.blue, 0.9));
     const a = at(pawn(C.gold), -1.8, 0, 0), b = at(pawn(C.white), 1.8, 0, 0); g.add(a, b); a.userData.wave = b.userData.wave = true;
     const la = at(label('Personne A', C.gold, 0.42), -1.8, 2.75, 0), lb = at(label('Personne B', C.white, 0.42), 1.8, 2.75, 0); g.add(la, lb);
-    return t => {
-      pop(a, t - 0.05); pop(b, t - 0.25); pop(la, t - 0.45); pop(lb, t - 0.6);
-      dollyCam(t / 1.6, [0, 2.0, 6.5], [0, 2.6, 9], [0, 1.3, 0], [0, 1.4, 0]);
+    return (t, d) => {
+      pop(a, t - 0.0); pop(b, t - 0.12); pop(la, t - 0.25); pop(lb, t - 0.35);
+      dollyCam(t / d, [0, 2.0, 6.5], [0, 2.6, 9], [0, 1.3, 0], [0, 1.4, 0]);
     };
   } },
   // 3 — Same start
@@ -137,7 +137,7 @@ export const SCENES = [
     const cal = at(P.calendar(C.white, 2.4), 0, 6.5, -4); g.add(cal);
     return (t, d) => {
       pop(cal, t - 0.05);
-      cal.userData.update({ year: String(2016 + Math.floor(clamp((t - 0.4) / 2.6) * 10)) });
+      cal.userData.update({ year: String(2016 + Math.floor(clamp((t - 0.2) / (d - 0.5)) * 10)) });
       a.position.set(lerp(-0.9, -4.5, ease(prog(t, 1, d))), 0, lerp(4, -14, ease(prog(t, 1, d))));
       b.position.set(lerp(0.9, 4.5, ease(prog(t, 1, d))), 0, lerp(4, -14, ease(prog(t, 1, d))));
       dollyCam(t / d, [0, 2.4, 11], [0, 10, 13], [0, 4, -2], [0, 1, -10]);
@@ -181,7 +181,7 @@ export const SCENES = [
     const tg = at(P.tag('Loyer', '1 800 $', C.red, 0.95), 3.6, 2.4, 2.4); g.add(tg);
     return (t, d) => {
       parts.forEach((p, i) => pop(p, t - i * 0.05));
-      pop(lb, t - 0.6); pop(tg, t - 1.0);
+      pop(lb, t - 0.3); pop(tg, t - 0.5);
       dollyCam(t / d, [4, 3.2, 14], [2.4, 2.6, 10.5], [0, 2, 0], [0.6, 2.2, 1]);
     };
   } },
@@ -199,7 +199,7 @@ export const SCENES = [
     });
     const lb = at(label('Mode de vie', C.gold, 0.55), 0, 2.6, 0); g.add(lb);
     return (t, d) => {
-      tags.forEach(([w, tg], i) => { pop(w, t - 0.15 - i * 0.28); pop(tg, t - 0.3 - i * 0.28); w.rotation.y = t * 0.8; });
+      tags.forEach(([w, tg], i) => { pop(w, t - 0.1 - i * 0.18); pop(tg, t - 0.2 - i * 0.18); w.rotation.y = t * 0.8; });
       pop(lb, t - 0.2);
       orbitCam(t / d, [0, 1.2, 0], 9, 3.2, 0.3, Math.PI + 0.3);
     };
@@ -215,8 +215,8 @@ export const SCENES = [
     at(beam, 1, 4, 1.5); g.add(beam);
     const lb = at(label('Réussite ?', C.gold, 0.6), 1, 3.0, 1.5); g.add(lb);
     return (t, d) => {
-      pop(lb, t - 0.9);
-      lb.material.opacity = t > 1.6 ? 0.75 + 0.25 * Math.sign(Math.sin(t * 22)) * (Math.sin(t * 3) > 0.6 ? 1 : 0) : 1;
+      pop(lb, t - 0.4);
+      lb.material.opacity = t > 1.0 ? 0.75 + 0.25 * Math.sign(Math.sin(t * 22)) * (Math.sin(t * 3) > 0.6 ? 1 : 0) : 1;
       dollyCam(t / d, [2, 2.4, 7.5], [3, 3.6, 13], [0.6, 2, 0], [0, 2, -1.5]);
     };
   } },
@@ -297,7 +297,7 @@ export const SCENES = [
     return (t, d) => {
       f1(t, 0.2, d, 1.4, arc([-2.5, 4.6, -1], [2.6, 1.6, 0.6], 1.2), 0.3);
       f2(t, 0.35, d, 1.3, arc([-2.2, 1.9, 2.2], [2.6, 1.6, 0.6], 1.0), 0.3);
-      pop(lb, t - 0.5); pop(tg, t - 1.1);
+      pop(lb, t - 0.3); pop(tg, t - 0.7);
       orbitCam(t / d, [0, 2, 0.4], 10.5, 2.0, Math.PI / 2 + 0.7, Math.PI / 2 + 0.25);
     };
   } },
@@ -322,9 +322,9 @@ export const SCENES = [
     const lb = at(label('Salaire ≠ richesse', C.red, 0.6), 0, 4.8, 0.5); g.add(lb);
     return (t, d) => {
       pop(ta, t); pop(tb, t);
-      const k = prog(t, 0.9, 1.6);
+      const k = prog(t, 0.7, 1.3);
       ta.material.color.setScalar(lerp(1.1, 0.3, k)); tb.material.color.setScalar(lerp(1.1, 0.3, k));
-      pop(lb, t - 1.2);
+      pop(lb, t - 0.9);
       dollyCam(t / d, [0, 2.6, 10], [0, 2.9, 8], [0, 2.6, 0], [0, 3, 0]);
     };
   } },
@@ -340,9 +340,9 @@ export const SCENES = [
     const lb = at(label('Ce que tu en fais', C.white, 0.55), 0, 5.6, 1.5); g.add(lb);
     return (t, d) => {
       const slam = (s, tt) => { const k = prog(t, tt, tt + 0.18); s.visible = t > tt; const sc = lerp(2.4, 1, easeOut(k)); s.scale.set(s.userData.h * sc * s.material.map.image.width / s.material.map.image.height, s.userData.h * sc, 1); s.material.opacity = k; };
-      slam(s1, 1.0); slam(s2, 1.3);
-      tg.material.opacity = clamp((t - 1.6) / 0.5);
-      pop(ck, t - 1.8); ck.userData.update({ p: clamp((t - 2.0) / 0.4) });
+      slam(s1, 0.5); slam(s2, 0.7);
+      tg.material.opacity = clamp((t - 0.9) / 0.4);
+      pop(ck, t - 1.0); ck.userData.update({ p: clamp((t - 1.2) / 0.4) });
       pop(lb, t - 0.2);
       orbitCam(t / d, [0, 2.2, 0], 13, 2.5, Math.PI / 2 - 0.25, Math.PI / 2 + 0.25);
     };
@@ -398,7 +398,7 @@ export const SCENES = [
       const s = lerp(0.8, 1.45, easeOut(prog(t, 0, d))) * (1 + 0.025 * Math.sin(t * 9));
       v.scale.setScalar(s);
       tags.forEach((tg, i) => { const a = i / 4 * Math.PI * 2 + t * 0.6; at(tg, Math.cos(a) * 4.6 * s, (2.2 + (i % 2) * 1.5) * s, Math.sin(a) * 3.8 * s); pop(tg, t - 0.2 - i * 0.2); });
-      pop(lb, t - 1.1);
+      pop(lb, t - 0.5);
       orbitCam(t / d, [0, 3, 0], 15, 3, Math.PI / 2 - 0.35, Math.PI / 2 + 0.35, 3);
     };
   } },
