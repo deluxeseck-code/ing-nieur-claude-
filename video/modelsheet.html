@@ -13,8 +13,8 @@
 </style>
 <script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
 </head><body><div id="wrap">
-<h1>MR SECK <span>·</span> FICHE PERSONNAGE v1</h1>
-<div class="sw"><span><i style="background:#3f8ed8"></i>Peau</span><span><i style="background:#dcebf7"></i>Ventre</span><span><i style="background:#262a33"></i>Costume</span><span><i style="background:#f5f5f2"></i>Chemise</span><span><i style="background:#d23b3b"></i>Cravate</span></div>
+<h1>MR SECK <span>·</span> FICHE PERSONNAGE v2</h1>
+<div class="sw"><span><i style="background:#2b86e6"></i>Peau</span><span><i style="background:#f6f8fb"></i>Visage</span><span><i style="background:#1e2026"></i>Costume</span><span><i style="background:#f5f5f2"></i>Chemise</span><span><i style="background:#e0262b"></i>Cravate</span></div>
 </div>
 <script type="module">
 import * as THREE from 'three';
@@ -38,7 +38,7 @@ views.forEach(([name, rot, g], i) => {
   floor.rotation.x = -Math.PI / 2; sc.add(floor);
   const m = dolphin(); m.rotation.y = rot; m.userData.state.gesture = g; m.userData.state.talk = () => (g === 'explain' ? 0.6 : 0.15);
   m.userData.tick(0.6); sc.add(m);
-  const cam = new THREE.PerspectiveCamera(30, cw / 820, 0.1, 50); cam.position.set(0, 1.0, 6.0); cam.lookAt(0, 0.95, 0);
+  const cam = new THREE.PerspectiveCamera(30, cw / 820, 0.1, 50); cam.position.set(0, 1.08, 6.6); cam.lookAt(0, 1.04, 0);
   r.setViewport(i * cw, H - 880, cw, 820); r.setScissor(i * cw, H - 880, cw, 820);
   fx.render(sc, cam);
   const l = document.createElement('div'); l.className = 'lab'; l.style.left = (i * cw) + 'px'; l.textContent = name;
