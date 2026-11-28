@@ -10,6 +10,7 @@
 | D-006 | 28/11/2026 | **Voix officielle : Kev** (ElevenLabs `jGpnMdbhtKgQbVrYezOx`). | MR SECK | Voix de secours à désigner. Voix de la vidéo 1 régénérée avec Kev : 2 722 crédits. |
 | D-007 (proposée) | 28/11/2026 | Méthode de production du dauphin : **modèle 3D procédural** dans le moteur maison (three.js, rendu toon + contours). | Claude, **à valider par MR SECK** | 0 crédit par vidéo, personnage strictement identique d'un plan à l'autre. Fiche personnage v1 : `audit/MR-SECK-fiche-personnage-v1.png`. |
 | D-008 | 28/11/2026 | **Direction artistique néon adoptée** pour les vidéos MR SECK (fond noir, contours lumineux, sol réfléchissant, halo), avec le dauphin validé en fiche v2. **Modification majeure du Prompt 00, §11** (qui imposait fonds clairs, mat, sans brillance ni dorures). | MR SECK | Prompt 00 à passer en v2.3 (§11 réécrit). Risques signalés et acceptés : différenciation plus faible (style répandu), lisibilité du costume noir sur fond noir. Mesures prises : halo bleu derrière le dauphin, éclairage de contour, légère luminosité propre au personnage. D-007 validée (dauphin 3D procédural, fiche v2). |
+| D-009 | 28/11/2026 | **Marque portée par le personnage** : épinglette « MR SECK » (médaillon bleu cerclé d'or, monogramme MS) au revers gauche, façon pin's présidentiel. Pas de badge fixé à l'écran, pas de broderie. | MR SECK | Élément permanent du modèle 3D (fiche personnage). À reporter au Prompt 00, §11 (v2.3). |
 
 ## Décisions en attente (bloquantes pour la production)
 
