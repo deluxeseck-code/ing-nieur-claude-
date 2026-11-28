@@ -148,3 +148,64 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------- mode « par lots »
+def build_batches(plan_path, size=3):
+    """Écrit 05b_image_prompts_batch.md : un prompt par lot de `size` images d'un même groupe.
+    Les images déjà présentes dans generated_images/<slug>/ sont ignorées."""
+    P = json.load(open(plan_path, encoding="utf-8"))
+    pdir = os.path.dirname(os.path.abspath(plan_path))
+    gdir = os.path.join(ROOT, "generated_images", P["slug"])
+    done = {os.path.splitext(f)[0] for f in os.listdir(gdir)} if os.path.isdir(gdir) else set()
+    out = [f"# 05b — Prompts PAR LOTS : {P['title']}", "",
+           f"Lots de {size} images maximum, toujours dans le **même groupe narratif**. Images déjà reçues ignorées : "
+           + (", ".join(sorted(done)) or "aucune") + ".", "",
+           "## Mode d'emploi", "",
+           "1. Une conversation ChatGPT par groupe. Joins les planches de référence indiquées.",
+           "2. Colle **un lot entier** dans un seul message. ChatGPT doit produire **une image séparée par numéro**, dans l'ordre.",
+           "3. S'il fusionne des scènes dans une seule image ou s'arrête avant la fin, réponds : *« Continue : génère maintenant uniquement l'image IMGxx, seule. »*",
+           "4. Si un personnage dérive au fil du lot, renvoie la planche de référence et redemande l'image concernée seule.",
+           "5. Enregistre chaque image sous son nom exact (`IMG02.png`…).", ""]
+    n = 0
+    for g in P["groups"]:
+        todo = [im for im in g["images"] if im["id"] not in done]
+        for k in range(0, len(todo), size):
+            lot = todo[k:k + size]
+            n += 1
+            chars = []
+            for im in lot:
+                for c in im.get("characters", []):
+                    if c not in chars:
+                        chars.append(c)
+            ids = ", ".join(im["id"] for im in lot)
+            out += ["---", "", f"## LOT {n:02d} — {g['id']} {g['name']} — {ids}", "",
+                    "**Planches à joindre :** " + (", ".join(f"`{c.lower()}_turnaround.png`" for c in chars) or "aucune (objets seuls)"), "",
+                    "```",
+                    f"Generate {len(lot)} SEPARATE images, one image per numbered item below, in this order. "
+                    "Each image is a different scene: never combine two items in one image. "
+                    "All images share exactly the same STYLE and the same CHARACTER designs (identical to the attached reference sheets).",
+                    "", B["style"], ""]
+            for c in chars:
+                out += [CH[c], ""]
+            if len(chars) >= 2:
+                out += [B["scale_rule"], ""]
+            out += [B["layout_note"], "", B["negative"], ""]
+            for i, im in enumerate(lot, 1):
+                lines = [f"IMAGE {i} of {len(lot)} — {im['id']} — {im['title_en']}"]
+                for key, lab in [("composition", "Composition"), ("pose", "Pose"), ("expression", "Expression"),
+                                 ("action", "Action"), ("objects", "Objects"), ("placement", "Placement"), ("details", "Details")]:
+                    if im.get(key):
+                        lines.append(f"- {lab}: {im[key]}")
+                if im.get("layout_override"):
+                    lines.append(f"- Layout: {im['layout_override']}")
+                if im.get("extra_negative"):
+                    lines.append(f"- Also do not add: {im['extra_negative']}")
+                out += lines + [""]
+            out += ["```", ""]
+    open(os.path.join(pdir, "05b_image_prompts_batch.md"), "w", encoding="utf-8").write("\n".join(out))
+    print(f"OK : {n} lots -> {pdir}/05b_image_prompts_batch.md")
+
+
+if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[2] == "--batch":
+    build_batches(sys.argv[1], int(sys.argv[3]) if len(sys.argv) > 3 else 3)
