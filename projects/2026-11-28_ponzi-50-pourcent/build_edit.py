@@ -25,6 +25,8 @@ POSES = {
     17: "../../assets/character_refs/poses/oggy_06_effondre_cut.png",
     26: "../../assets/character_refs/poses/oggy_08_mefiant_cut.png",
     23: "../../assets/character_refs/poses/marky_06_explique_cut.png",
+    25: "../../assets/character_refs/poses/joey_04_faux_gentil_cut.png",  # IMG25 reçue tronquée
+    22: "../../assets/character_refs/poses/marky_02_pas_impressionne_cut.png",  # PROVISOIRE : IMG22 reçue coupée à la taille
 }
 
 
@@ -58,11 +60,11 @@ Z = lambda f=(540, 900), z=1.06: {"zoom_from": 1.0, "zoom_to": z, "focus": list(
 # --- G01 L'OFFRE
 scene("Joey promet à Oggy", [
     img(1, 330, 420, enter="slide_right", bob=True),
-    img(2, 760, 600, at="à Oggy", enter="pop", bob=True),
+    img(2, 760, 600, at="à Oggy", enter="pop", bob=True, flip=True),
     txt("?!", x=760, y=470, size=90, color="loss", at="impossible", enter="pop"),
 ], camera=Z((540, 900)), sfx=[("à Oggy", "pop")])
 scene("cinquante pour cent de bénéfice", [
-    img(1, 330, 420, enter="none"), img(2, 760, 600, enter="none"),
+    img(1, 330, 420, enter="none"), img(2, 760, 600, enter="none", flip=True),
     txt("+50\u00a0%", y=360, size=150, color="gain", enter="pop"),
     txt("en 45\u00a0jours", y=500, size=70, at="en quarante-cinq", enter="pop"),
 ], camera=Z((540, 700), 1.05), sfx=[("cinquante", "ding")])

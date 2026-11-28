@@ -81,6 +81,11 @@ def chunk(words):
             cur = []
     if cur:
         cues.append(cur)
+    # ne jamais finir un sous-titre sur un petit mot (de, la, des, un, à…) : il passe au suivant
+    SMALL = {"de", "des", "du", "la", "le", "les", "un", "une", "à", "au", "aux", "et", "en", "d'", "l'", "qu'", "que", "qui", "pour", "sur", "dans", "par", "ce", "son", "sa", "ses", "il", "on", "te"}
+    for i in range(len(cues) - 1):
+        while len(cues[i]) > 1 and cues[i][-1]["w"].strip().lower().strip(",") in SMALL and not re.search(r"[.,!?…:;]$", cues[i][-1]["w"].strip()):
+            cues[i + 1].insert(0, cues[i].pop())
     out = []
     for c in cues:
         s, e = c[0]["s"], c[-1]["e"]

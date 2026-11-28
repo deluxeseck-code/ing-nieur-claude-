@@ -142,6 +142,7 @@
      "anchor": "bottom",
      "enter": "pop",
      "bob": true,
+     "flip": true,
      "in": 0.922
     },
     {
@@ -190,6 +191,7 @@
      "h": 600,
      "anchor": "bottom",
      "enter": "none",
+     "flip": true,
      "in": 0.0
     },
     {
@@ -2018,7 +2020,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG22_cut.png",
+     "src": "../../assets/character_refs/poses/marky_02_pas_impressionne_cut.png",
      "x": 420,
      "y": 1150,
      "h": 640,
@@ -2301,7 +2303,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG25_cut.png",
+     "src": "../../assets/character_refs/poses/joey_04_faux_gentil_cut.png",
      "x": 540,
      "y": 1150,
      "h": 640,

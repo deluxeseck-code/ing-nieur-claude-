@@ -43,13 +43,14 @@ Sauf que Joey n'a
 jamais rien investi.
 
 11
-00:00:22,604 --> 00:00:25,793
+00:00:22,604 --> 00:00:25,564
 Les 50 € d'Oggy sortent
-directement de la poche des
+directement de la poche
 
 12
-00:00:25,793 --> 00:00:27,765
-nouveaux. C'est tout le secret :
+00:00:25,564 --> 00:00:27,765
+des nouveaux. C'est
+tout le secret :
 
 13
 00:00:28,015 --> 00:00:30,582
@@ -57,13 +58,13 @@ les premiers sont payés
 avec l'argent des suivants.
 
 14
-00:00:30,932 --> 00:00:33,891
+00:00:30,932 --> 00:00:33,702
 Et chaque client satisfait
-devient le meilleur vendeur de
+devient le meilleur vendeur
 
 15
-00:00:33,891 --> 00:00:35,595
-l'arnaque. Le problème,
+00:00:33,702 --> 00:00:35,595
+de l'arnaque. Le problème,
 
 16
 00:00:35,715 --> 00:00:37,458
