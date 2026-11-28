@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Demo integration</title>
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); }
+  html,body{margin:0;background:#000;overflow:hidden}
+  #stage{position:relative;width:720px;height:1280px}
+  #cap{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);font:800 64px Montserrat;white-space:nowrap}
+  #tag{position:absolute;left:24px;top:24px;font:800 22px Montserrat;letter-spacing:3px;padding:8px 16px;border-radius:30px}
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="stage"><div id="cap"></div><div id="tag"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { dolphin, toon } from '/src/dolphin.js';
+await document.fonts.load('800 64px Montserrat');
+const V = new URLSearchParams(location.search).get('v') || 'a';
+const NEON = V === 'b';
+const W = 720, H = 1280;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); document.getElementById('stage').prepend(r.domElement);
+const sc = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(42, W / H, 0.1, 200);
+cam.position.set(0.7, 2.3, 10.5); cam.lookAt(0.7, 1.7, 0);
+
+function pill(text, fg, bg, border, h) {
+  const c = document.createElement('canvas'); const x = c.getContext('2d'); x.font = '800 64px Montserrat';
+  const w = x.measureText(text).width + 160; c.width = w; c.height = 140; x.font = '800 64px Montserrat';
+  if (NEON) { x.shadowColor = border; x.shadowBlur = 22; }
+  x.beginPath(); x.roundRect(20, 20, w - 40, 100, 50); x.fillStyle = bg; x.fill(); x.lineWidth = 7; x.strokeStyle = border; x.stroke();
+  x.shadowBlur = NEON ? 10 : 0; x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, w / 2, 74);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false })); s.scale.set(h * w / 140, h, 1); return s;
+}
+function card(lines, accent, h) {
+  const c = document.createElement('canvas'); c.width = 560; c.height = 300; const x = c.getContext('2d');
+  if (NEON) { x.shadowColor = accent; x.shadowBlur = 24; }
+  x.beginPath(); x.roundRect(16, 16, 528, 268, 28); x.fillStyle = NEON ? 'rgba(6,10,22,0.8)' : '#ffffff'; x.fill();
+  x.lineWidth = 6; x.strokeStyle = accent; x.stroke(); x.shadowBlur = 0;
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '800 30px Montserrat'; x.fillStyle = accent; x.fillText(lines[0], 280, 80);
+  x.font = '800 76px Montserrat'; x.fillStyle = NEON ? '#ffffff' : '#1f232b'; x.fillText(lines[1], 280, 165);
+  x.font = '800 24px Montserrat'; x.fillStyle = NEON ? 'rgba(255,255,255,0.6)' : '#8a909c'; x.fillText(lines[2], 280, 238);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false })); s.scale.set(h * 560 / 300, h, 1); return s;
+}
+
+// MR SECK
+const d = dolphin(); d.rotation.y = 0.35; d.userData.state.gesture = 'present'; d.userData.state.talk = () => 0.5; d.userData.tick(1.2);
+d.position.set(-0.9, 0, 0.8); sc.add(d);
+// Personne A (figure simple) + panneaux
+let fx = null, composer = null;
+if (!NEON) {
+  sc.background = new THREE.Color(0xeceef2);
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xc4cad4, 1.5));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(3, 6, 4); sc.add(dl);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshLambertMaterial({ color: 0xf4f5f7 })); floor.rotation.x = -Math.PI / 2; sc.add(floor);
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 32), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.12 })); sh.rotation.x = -Math.PI / 2; sh.position.set(-0.9, 0.005, 0.8); sc.add(sh);
+  // grille douce
+  const g = new THREE.GridHelper(40, 40, 0xd6dae1, 0xe2e5ea); g.position.y = 0.003; sc.add(g);
+  // objet : voiture cartoon simplifiée (boîtes arrondies)
+  const car = new THREE.Group(); car.position.set(1.6, 0, -1.6); car.rotation.y = -0.6; sc.add(car);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.6, 1.2), toon(0xf2a33a)); body.position.y = 0.55; car.add(body);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, 1.1), toon(0xf2a33a)); top.position.set(-0.2, 1.05, 0); car.add(top);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.32, 1.12), toon(0x9fd0f2)); win.position.set(-0.2, 1.08, 0); car.add(win);
+  for (const [x, z] of [[0.85, 0.6], [-0.85, 0.6], [0.85, -0.6], [-0.85, -0.6]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.25, 20), toon(0x2a2d34)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.3, z); car.add(w); }
+  const lb = pill('NOUVELLE VOITURE', '#1f232b', '#ffffff', '#f2a33a', 0.42); lb.position.set(1.6, 2.15, -1.6); sc.add(lb);
+  const cd = card(['MENSUALITÉ', '-1 500 $', 'EXEMPLE FICTIF'], '#e0262b', 1.05); cd.position.set(0.9, 3.7, -0.8); sc.add(cd);
+  fx = new OutlineEffect(r, { defaultThickness: 0.004, defaultColor: [0.12, 0.13, 0.16] });
+  const tag = document.getElementById('tag'); tag.textContent = 'OPTION A · IDENTITÉ OFFICIELLE'; tag.style.background = '#1f232b'; tag.style.color = '#fff';
+  const cap = document.getElementById('cap'); cap.textContent = 'voiture'; cap.style.color = '#1f232b'; cap.style.textShadow = '0 3px 0 #fff, 0 0 18px rgba(255,255,255,0.9)';
+} else {
+  sc.background = new THREE.Color(0x000000); sc.fog = new THREE.Fog(0x000000, 14, 40);
+  sc.add(new THREE.HemisphereLight(0x8090c0, 0x000000, 0.9));
+  const dl = new THREE.DirectionalLight(0xbfd0ff, 1.4); dl.position.set(3, 6, 5); sc.add(dl);
+  const rim = new THREE.DirectionalLight(0xffc94a, 1.2); rim.position.set(-4, 3, -3); sc.add(rim);
+  const refl = new Reflector(new THREE.PlaneGeometry(80, 80), { textureWidth: 360, textureHeight: 640, color: 0x6a6f80 }); refl.rotation.x = -Math.PI / 2; sc.add(refl);
+  const tint = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshBasicMaterial({ color: 0x03040a, transparent: true, opacity: 0.6, depthWrite: false })); tint.rotation.x = -Math.PI / 2; tint.position.y = 0.003; sc.add(tint);
+  const gh = new THREE.GridHelper(40, 20, 0x2b5fa8, 0x1d3f73); gh.position.y = 0.006; sc.add(gh);
+  const car = new THREE.Group(); car.position.set(1.6, 0, -1.6); car.rotation.y = -0.6; sc.add(car);
+  const mk = (geo, pos) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x0d111b, roughness: 0.5 })); m.position.set(...pos); car.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: new THREE.Color(2.2, 1.6, 0.5) })); e.position.copy(m.position); car.add(e); };
+  mk(new THREE.BoxGeometry(2.6, 0.6, 1.2), [0, 0.55, 0]); mk(new THREE.BoxGeometry(1.5, 0.5, 1.1), [-0.2, 1.05, 0]);
+  const lb = pill('NOUVELLE VOITURE', '#ffc94a', 'rgba(8,10,18,0.85)', '#ffc94a', 0.42); lb.position.set(1.6, 2.15, -1.6); sc.add(lb);
+  const cd = card(['MENSUALITÉ', '-1 500 $', 'EXEMPLE FICTIF'], '#ff4646', 1.05); cd.position.set(0.9, 3.7, -0.8); sc.add(cd);
+  composer = new EffectComposer(r); composer.addPass(new RenderPass(sc, cam)); composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.6, 0.45, 0.9)); composer.addPass(new OutputPass());
+  const tag = document.getElementById('tag'); tag.textContent = 'OPTION B · NÉON (RÉFÉRENCE)'; tag.style.background = '#ffc94a'; tag.style.color = '#000';
+  const cap = document.getElementById('cap'); cap.textContent = 'voiture'; cap.style.color = '#ffcf5a'; cap.style.textShadow = '0 4px 14px rgba(0,0,0,0.95)';
+}
+if (fx) fx.render(sc, cam); else composer.render();
+window.READY = true;
+</script></body></html>
