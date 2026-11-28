@@ -24,7 +24,7 @@ function serve() {
   const page = await browser.newPage({ viewport: { width: 720, height: 1280 } });
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://localhost:${srv.address().port}/index.html`);
+  await page.goto(`http://localhost:${srv.address().port}/index.html?ep=${process.env.EP || '1'}`);
   await page.waitForFunction(() => window.READY || window.ERROR, null, { timeout: 60000 });
   const err = await page.evaluate(() => window.ERROR);
   if (err) { console.error(err); process.exit(1); }

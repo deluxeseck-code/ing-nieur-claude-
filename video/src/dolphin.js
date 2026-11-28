@@ -199,9 +199,9 @@ export function dolphin() {
     tail.rotation.z = Math.sin(t * 2.2) * 0.12; tail.rotation.x = 0.02 + Math.sin(t * 1.7) * 0.03;
     const talk = st.talk(t);
     head.rotation.y = st.look + Math.sin(t * 0.7 + st.seed) * 0.1;
-    head.rotation.x = Math.sin(t * 5.3) * 0.025 * talk;
+    head.rotation.x = Math.sin(t * 5.3) * 0.025 * talk + (st.headDown || 0) * 0.38;
     head.rotation.z = Math.sin(t * 0.9) * 0.035;
-    mouth.scale.set(1, 0.65 + 0.55 * talk * (0.6 + 0.4 * Math.abs(Math.sin(t * 13))), 1);
+    mouth.scale.set(1 - 0.35 * (st.headDown || 0), (0.65 + 0.55 * talk * (0.6 + 0.4 * Math.abs(Math.sin(t * 13)))) * (1 - 0.55 * (st.headDown || 0)), 1);
     const b = (t + st.seed * 3) % 3.7; eyes.forEach(o => (o.lid.visible = b < 0.12));
     const [L, R] = arms; const sway = Math.sin(ph) * (w ? 0.45 : 0.04);
     L.sh.rotation.set(sway, 0, -0.08); R.sh.rotation.set(-sway, 0, 0.08);

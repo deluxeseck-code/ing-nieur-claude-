@@ -1,11 +1,14 @@
 import { THREE, scene, render, loadAssets, setOpacity, CAM, VOICE } from './engine.js';
-import { SCENES } from './scenes.js';
+const EP = new URLSearchParams(location.search).get('ep') || '1';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'\-]/g, ' ').replace(/[^a-z0-9 ]/g, '').trim();
 
 async function boot() {
   await loadAssets();
-  const { words: raw } = await (await fetch('/words.json')).json();
+  const MOD = await import(EP === '1' ? './scenes.js' : `./scenes_ep${EP}.js`);
+  const SCENES = MOD.SCENES;
+  if (MOD.END_ACT) document.querySelector('#end .act').innerHTML = MOD.END_ACT;
+  const { words: raw } = await (await fetch(EP === '1' ? '/words.json' : `/words_ep${EP}.json`)).json();
   const words = raw.filter(w => w.type === 'word' && norm(w.text));
 
   // ---- scene timing from anchors ----
@@ -23,7 +26,7 @@ async function boot() {
   const timeline = SCENES.map((sc, i) => ({ sc, start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : total }));
 
   // ---- captions: word-by-word, short words merged with next ----
-  const NUM = { 'deux mille dollars': '2 000 $', 'cinq mille dollars': '5 000 $', '2000 dollars': '2 000 $', '5000 dollars': '5 000 $', '2 000 dollars': '2 000 $', '5 000 dollars': '5 000 $' };
+  const NUM = { 'mister seck': 'Mister Seck', 'cent dollars': '100 $', '100 dollars': '100 $', 'deux mille dollars': '2 000 $', 'cinq mille dollars': '5 000 $', '2000 dollars': '2 000 $', '5000 dollars': '5 000 $', '2 000 dollars': '2 000 $', '5 000 dollars': '5 000 $' };
   let list = words.map(w => ({ text: w.text.replace(/[.,;:!?]+$/, ''), start: w.start, end: w.end }));
   const merged = [];
   for (let i = 0; i < list.length; i++) {
@@ -45,8 +48,8 @@ async function boot() {
   }
   caps.forEach((c, i) => { const nx = caps[i + 1]; c.until = nx && nx.start - c.end < 0.6 ? nx.start : c.end + 0.25; });
   const GOLD = /(gagn|salaire|revenu|depens|voiture|logement|dollar|2 000|5 000|argent|financer|mode|train|cout|chere)/;
-  const BLUE = /(patrimoine|epargn|invest|actif|riche|conserv|fructif|avenir|construi|valeur)/;
-  const RED = /(dette|inflation|probleme|doit)/;
+  const BLUE = /(mister|patrimoine|epargn|invest|actif|riche|conserv|fructif|avenir|construi|valeur)/;
+  const RED = /(dette|inflation|probleme|doit|perte|perd|peur|contrari)/;
   const capEl = document.getElementById('cap');
   // MR SECK parle quand un mot est prononcé (rampe douce)
   const spoken = words.filter(w => norm(w.text));
@@ -76,7 +79,7 @@ async function boot() {
     }
     const s = timeline[idx];
     CAM.sceneT = t - s.start; CAM.T = t;
-    discEl.style.opacity = FICTIF.has(s.sc.anchor) ? '1' : '0';
+    discEl.style.opacity = (s.sc.fictif || (EP === '1' && FICTIF.has(s.sc.anchor))) ? '1' : '0';
     { const e = Math.min(1, Math.max(0, (t - audioEnd - 0.1) / 0.35)); const el = document.getElementById('end'); el.style.opacity = String(e); el.style.transform = `scale(${0.94 + 0.06 * e})`; if (e > 0) capEl.style.visibility = 'hidden'; else capEl.style.visibility = 'visible'; }
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
