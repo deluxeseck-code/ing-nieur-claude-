@@ -9,11 +9,12 @@
 | D-005 | 28/11/2026 | **Refaire la vidéo 1** dans l'identité audiovisuelle officielle (Prompt 00, §11), avec le dauphin MR SECK. La version néon devient une archive de test technique. | MR SECK | Nouveau rendu : 3D cartoon mat, fonds clairs, sans brillance ni dorures. Les corrections de l'audit n°1 s'appliquent (chiffres « exemple fictif », retrait de « À CRÉDIT » et « BLOQUÉ », « 3 à 6 mois », signature MR SECK). |
 | D-006 | 28/11/2026 | **Voix officielle : Kev** (ElevenLabs `jGpnMdbhtKgQbVrYezOx`). | MR SECK | Voix de secours à désigner. Voix de la vidéo 1 régénérée avec Kev : 2 722 crédits. |
 | D-007 (proposée) | 28/11/2026 | Méthode de production du dauphin : **modèle 3D procédural** dans le moteur maison (three.js, rendu toon + contours). | Claude, **à valider par MR SECK** | 0 crédit par vidéo, personnage strictement identique d'un plan à l'autre. Fiche personnage v1 : `audit/MR-SECK-fiche-personnage-v1.png`. |
+| D-008 | 28/11/2026 | **Direction artistique néon adoptée** pour les vidéos MR SECK (fond noir, contours lumineux, sol réfléchissant, halo), avec le dauphin validé en fiche v2. **Modification majeure du Prompt 00, §11** (qui imposait fonds clairs, mat, sans brillance ni dorures). | MR SECK | Prompt 00 à passer en v2.3 (§11 réécrit). Risques signalés et acceptés : différenciation plus faible (style répandu), lisibilité du costume noir sur fond noir. Mesures prises : halo bleu derrière le dauphin, éclairage de contour, légère luminosité propre au personnage. D-007 validée (dauphin 3D procédural, fiche v2). |
 
 ## Décisions en attente (bloquantes pour la production)
 
 1. ~~Marchés prioritaires et règle de devise~~ → réglé par D-002, D-003 et D-004.
 2. ~~Sort de la vidéo 1~~ → D-005.
 3. ~~Voix officielle~~ → D-006 (voix de secours à désigner).
-4. Méthode de production du dauphin → D-007 proposée, **validation de la fiche personnage v1 attendue**.
+4. ~~Méthode de production du dauphin~~ → D-007 validée (fiche v2), D-008 (style néon).
 5. Décideur humain final et budget mensuel plafond.

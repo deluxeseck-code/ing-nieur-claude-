@@ -3,7 +3,7 @@
 import {
   THREE, C, P, label, panel, txt, check, text3d, pawn, car, villa, tower, bank, vault, coin, bar, banknotes,
   road, grid, checker, flag, neon, neonLines, loop, glow, floorGlow, glowMat, setOpacity,
-  setCam, orbitCam, dollyCam, pop, spring, ease, easeOut, prog, clamp, lerp,
+  setCam, orbitCam, dollyCam, pop, spring, ease, easeOut, prog, clamp, lerp, host,
 } from './engine.js';
 
 const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
@@ -85,7 +85,9 @@ export const SCENES = [
     const qg = glow(C.white, 3, 0.4); at(qg, 0, 3.4, 0); g.add(qg);
     const lb = at(label('Gagner plus = plus riche ?', C.gold, 0.55), 0, 5.4, 0); g.add(lb);
     const fg = floorGlow(C.gold, 6, 6, 0.6); g.add(fg);
+    const H = at(host('wave', 0.35), -2.3, 0, 1.2); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.05); H.userData.state.gesture = t < 1.0 ? 'wave' : 'think';
       notes.position.y = lerp(-1.8, 0, easeOut(prog(t, 0, 0.6)));
       notes.rotation.y = t * 0.6;
       pop(q, t - 0.3); q.rotation.y = Math.sin(t * 3) * 0.5; pop(qg, t - 0.3);
@@ -214,7 +216,9 @@ export const SCENES = [
     const beam = new THREE.Mesh(new THREE.ConeGeometry(1.6, 8, 24, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.38, 0.12), transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     at(beam, 1, 4, 1.5); g.add(beam);
     const lb = at(label('Réussite ?', C.gold, 0.6), 1, 3.0, 1.5); g.add(lb);
+    const H = at(host('think', 0.5), -2.0, 0, 2.2); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.2);
       pop(lb, t - 0.4);
       lb.material.opacity = t > 1.0 ? 0.75 + 0.25 * Math.sign(Math.sin(t * 22)) * (Math.sin(t * 3) > 0.6 ? 1 : 0) : 1;
       dollyCam(t / d, [2, 2.4, 7.5], [3, 3.6, 13], [0.6, 2, 0], [0, 2, -1.5]);
@@ -257,7 +261,7 @@ export const SCENES = [
     const frame = at(neon(new THREE.BoxGeometry(0.9, 3.2, 0.9), C.white, { body: false, width: 1.6, k: 1.3 }), 1.8, 1.6, 0.3); g.add(frame);
     const flow = coinStream(g, 14, C.gold, 0.22);
     const lb = at(label('Épargne de précaution', C.white, 0.5), 0.4, 4.4, 0.5); g.add(lb);
-    const cl = at(P.checklist(['6 mois de dépenses'], C.green, 0.75), 0.4, 3.6, 0.7); g.add(cl);
+    const cl = at(P.checklist(['3 à 6 mois de dépenses'], C.green, 0.75), 0.4, 3.6, 0.7); g.add(cl);
     return (t, d) => {
       pop(v, t - 0.05); pop(frame, t - 0.3);
       fill.scale.y = Math.max(0.01, 3.1 * easeOut(prog(t, 0.6, 4.4)));
@@ -309,7 +313,9 @@ export const SCENES = [
     R.add(at(vault(C.white), 2.6, 0, 2.2)); R.add(at(tower(C.white, 2, 5, 2, C.blue), 5.2, 0, -2)); R.add(at(tower(C.white, 1.4, 3, 1.4), 3, 0, -2.6)); R.add(at(pawn(C.white), 1.8, 0, 1));
     const div = neonLines([[0, 0.03, -12, 0, 0.03, 12], [0, 0, 0, 0, 7, 0]], C.white, 3, 2.6); g.add(div);
     const lb = at(label('10 ans plus tard', C.white, 1.0), 0, 6.5, 0); g.add(lb);
+    const H = at(host('explain', 0), 0, 0, 3.6); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.3);
       pop(lb, t - 0.15); pop(L, t - 0.05); pop(R, t - 0.25);
       dollyCam(t / d, [0, 4, 17], [0, 20, 9], [0, 2.2, 0], [0, 0, -0.5]);
     };
@@ -320,7 +326,9 @@ export const SCENES = [
     const a = at(pawn(C.gold), -1.7, 0, 0), b = at(pawn(C.white), 1.7, 0, 0); g.add(a, b);
     const ta = at(P.tag('Salaire', '5 000 $', C.gold, 0.85), -1.7, 3.3, 0), tb = at(P.tag('Salaire', '5 000 $', C.white, 0.85), 1.7, 3.3, 0); g.add(ta, tb);
     const lb = at(label('Salaire ≠ richesse', C.red, 0.6), 0, 4.8, 0.5); g.add(lb);
+    const H = at(host('explain', 0), 0, 0, 1.0); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.1);
       pop(ta, t); pop(tb, t);
       const k = prog(t, 0.7, 1.3);
       ta.material.color.setScalar(lerp(1.1, 0.3, k)); tb.material.color.setScalar(lerp(1.1, 0.3, k));
@@ -333,7 +341,7 @@ export const SCENES = [
     g.add(grid(60, 2, C.blue, 0.6));
     const v = at(villa(C.gold), -3, 0, -2); v.scale.setScalar(0.7); g.add(v);
     const c = at(car(C.gold), -2.6, 0, 2.4); c.scale.setScalar(0.7); g.add(c);
-    const s1 = at(P.stamp('À CRÉDIT', C.red, 0.8), -2.8, 3.6, -1); const s2 = at(P.stamp('À CRÉDIT', C.red, 0.6), -2.4, 2.0, 3); g.add(s1, s2);
+    const s1 = at(label('Dépensé', C.red, 0.5), -2.8, 3.6, -1); const s2 = at(label('Consommé', C.red, 0.4), -2.4, 2.2, 3); g.add(s1, s2);
     const tw = at(tower(C.white, 2, 5.5, 2, C.blue), 2.8, 0, -0.5); g.add(tw);
     const tg = at(glow(C.white, 7, 0.5), 2.8, 3, -0.5); g.add(tg);
     const ck = at(panel(220, 220, 1.1, (x, w, h, st) => check(x, w / 2, h / 2, 62, C.green.hex, st.p), { p: 0 }, C.green), 2.8, 6.8, -0.5); g.add(ck);
@@ -360,7 +368,9 @@ export const SCENES = [
     const arrows = [0, 1].map(i => { const a = neonLines([[xs[i] + 1.9, 2.6, 0, xs[i + 1] - 1.9, 2.6, 0], [xs[i + 1] - 2.3, 2.9, 0, xs[i + 1] - 1.9, 2.6, 0], [xs[i + 1] - 2.3, 2.3, 0, xs[i + 1] - 1.9, 2.6, 0]], C.white, 3, 2.4); g.add(a); return a; });
     const times = [0.2, ck, cf - 0.2];
     const bad = at(label('Pas garanti', C.red, 0.4), -3, 3.4, 0), bad2 = at(label('Pas garanti', C.red, 0.4), 3, 3.4, 0); g.add(bad, bad2);
+    const H = host('present', 0); H.userData.state.walking = true; H.rotation.y = Math.PI / 2; g.add(H);
     return (t, d) => {
+      { const cx0 = lerp(-6, 6, ease(prog(t, 0, d - 0.3))); at(H, cx0 - 1.7, 0, -0.6); }
       pills.forEach((p, i) => pop(p, t - times[i])); icons.forEach((p, i) => pop(p, t - times[i] - 0.1));
       arrows.forEach((a, i) => { a.visible = t > times[i + 1] - 0.5; });
       pop(bad, t - s1); pop(bad2, t - s2);
@@ -408,9 +418,9 @@ export const SCENES = [
     g.add(grid(60, 2, C.blue, 0.5));
     const ch = at(P.chart([
       { c: C.gold, pts: [0.1, 0.25, 0.42, 0.58, 0.75, 0.9], label: 'REVENUS' },
-      { c: C.red, pts: [0.05, 0.06, 0.05, 0.07, 0.06, 0.06], label: 'PATRIMOINE' },
+      { c: C.red, pts: [0.05, 0.07, 0.08, 0.1, 0.11, 0.13], label: 'PATRIMOINE' },
     ], C.white, 4.2, 'DANS LE TEMPS'), 0, 3.3, 0); g.add(ch);
-    const st = at(P.stamp('BLOQUÉ', C.red, 0.9), 0.6, 0.6, 0.5); g.add(st);
+    const st = at(label('Stagne ?', C.red, 0.55), 0.6, 0.7, 0.5); g.add(st);
     return (t, d) => {
       pop(ch, t - 0.05); ch.userData.update({ p: easeOut(prog(t, 0.6, cp - 0.1)) });
       const k = prog(t, cp, cp + 0.2); st.visible = t > cp; const sc = lerp(2.4, 1, easeOut(k));
@@ -429,7 +439,9 @@ export const SCENES = [
     for (let i = 0; i < 2; i++) { const b = at(neon(new THREE.BoxGeometry(0.45, 0.45, 0.45), C.red), (i - 0.5) * 0.55, -1.12, 0); pans[1].add(b); rb.push(b); }
     const la = label('Actifs', C.white, 0.42), ld = label('Dettes', C.red, 0.42); g.add(la, ld);
     const eq = at(P.equation('PATRIMOINE = ACTIFS − DETTES', C.gold, 0.75), 0, 6.0, 0); g.add(eq);
+    const H = at(host('present', 0.45), -3.7, 0, 0.9); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.2);
       wb.forEach((b, i) => pop(b, t - cpo - i * 0.12)); rb.forEach((b, i) => pop(b, t - cdo - i * 0.12));
       const tilt = 0.12 * clamp(t - cpo) - 0.05 * clamp(t - cdo);
       beam.rotation.z = tilt; pans.forEach(p => p.rotation.z = -tilt);
@@ -484,7 +496,9 @@ export const SCENES = [
     for (let i = 0; i < 12; i++) for (const x of [-4.2, 4.2]) { const p = at(neonLines([[0, 0, 0, 0, 2.2, 0]], C.white, 2, 1.4), x, 0, -i * 8); g.add(p); }
     const coinA = at(coin(C.gold, 0.4), -1.4, 1.2, 0); g.add(coinA);
     const tw = at(tower(C.white, 3, 8, 3, C.blue), 0, 0, -48); g.add(tw);
+    const H = host('idle', 0); H.userData.state.walking = true; H.rotation.y = Math.PI; g.add(H);
     return (t, d) => {
+      { const cz = lerp(7, -18, ease(t / d)); at(H, 1.3, 0, cz - 7); }
       pop(l1, t - cr); pop(coinA, t - cr - 0.1); coinA.rotation.y = t * 2;
       pop(l2, t - cpa); pop(tw, t - cpa - 0.2);
       sunDisc.material.opacity = clamp((t - cpa + 0.4) / 1.2);
@@ -498,7 +512,9 @@ export const SCENES = [
     const notes = at(banknotes(C.gold, 3), -2.2, 0, 0); g.add(notes);
     const lb = at(label('Gagner plus : important', C.gold, 0.5), -2.2, 4.4, 0.4); g.add(lb);
     const cl = at(P.checklist(['Plus de possibilités', 'Épargner plus', 'Investir plus'], C.green, 2.0), 1.8, 2.4, 0); g.add(cl);
+    const H = at(host('present', 0.35), -0.3, 0, 2.0); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.2); H.userData.state.gesture = t > k1 - 0.3 ? 'explain' : 'present';
       const n = Math.round(3 + 9 * easeOut(prog(t, 0.4, 2.2)));
       notes.children.forEach((c, i) => c.visible = i < n);
       while (notes.children.length < 12) { const b = neon(new THREE.BoxGeometry(2.4, 0.16, 1.2), C.gold, { width: 2, bodyHex: 0x0c1408 }); b.position.y = 0.08 + notes.children.length * 0.17; b.rotation.y = (notes.children.length % 3 - 1) * 0.06; b.visible = false; notes.add(b); }
@@ -540,7 +556,9 @@ export const SCENES = [
     const q = text3d('?', C.gold, 2.6, 0.5); at(q, 0, 1.2, -1); g.add(q);
     const tg = at(P.tag('Salaire mensuel', '??? $', C.gold, 1.05), 0, 6.6, 0); g.add(tg);
     const lb = at(label('Combien gagnes-tu ?', C.gold, 0.55), 0, 5.2, 0.4); g.add(lb);
+    const H = at(host('think', -0.45), 2.1, 0, 0.6); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.15);
       pop(q, t - 0.3); q.rotation.y = Math.sin(t * 1.2) * 0.4;
       pop(tg, t - cc); pop(lb, t - cc - 0.2);
       dollyCam(t / d, [0, 3, 13], [0, 3.4, 9.5], [0, 3, 0], [0, 3.2, 0]);
@@ -571,7 +589,9 @@ export const SCENES = [
     const flash = at(glow(C.white, 1, 1.5), 0, 1, 0); g.add(flash);
     const fg = floorGlow(C.white, 10, 10, 0.8); g.add(fg);
     const lb = at(label('Revenus → patrimoine', C.gold, 1.4), 0, 13.6, 0); g.add(lb);
+    const H = at(host('present', 0.4), -2.6, 0, 2.2); g.add(H);
     return (t, d) => {
+      pop(H, t - 0.1); H.userData.state.gesture = t > d - 2.2 ? 'wave' : 'present';
       cn.rotation.y = t * 3; pop(cn, t - 0.1);
       const k = prog(t, T, T + 2);
       cn.visible = t < T + 0.2;

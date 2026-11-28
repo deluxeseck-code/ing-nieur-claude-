@@ -11,6 +11,7 @@ import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 
+import { dolphin, PALETTE } from './dolphin.js';
 export { THREE };
 export const W = 720, H = 1280;
 
@@ -49,6 +50,7 @@ export const camera = new THREE.PerspectiveCamera(56, W / H, 0.1, 400);
 scene.add(new THREE.HemisphereLight(0x6070a0, 0x000000, 0.55));
 const key = new THREE.DirectionalLight(0xbfd0ff, 0.9); key.position.set(6, 12, 8); scene.add(key);
 const rim = new THREE.DirectionalLight(0xffd08a, 0.5); rim.position.set(-8, 5, -6); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(0x6fb6ff, 0.9); rim2.position.set(6, 4, -8); scene.add(rim2);
 
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
@@ -529,4 +531,21 @@ export function pop(obj, t, base = 1) {
     obj.rotation.y = obj.userData.baseRotY + (1 - clamp(spring(t))) * -2.2 * (t < 1.2 ? 1 : 0);
   }
   obj.visible = t > 0;
+}
+
+// ---------- MR SECK (présentateur) intégré à la DA néon ----------
+export const VOICE = { talk: () => 0 };
+export function host(gesture = 'present', look = 0) {
+  const d = dolphin();
+  d.traverse(n => {
+    if (n.isMesh && n.material.color) {
+      if (n.material.color.getHex() === PALETTE.suit) n.material.color.setHex(0x2e323d);
+      n.material.emissive = n.material.color.clone().multiplyScalar(0.28);
+    }
+  });
+  const st = d.userData.state; st.gesture = gesture; st.look = look; st.talk = t => VOICE.talk(t);
+  const halo = glow(C.blue, 3.6, 0.32); halo.position.set(0, 1.25, -0.4); d.add(halo);
+  const pool = floorGlow(C.blue, 3, 3, 0.55); d.add(pool);
+  d.scale.setScalar(1.1);
+  return d;
 }

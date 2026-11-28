@@ -1,4 +1,4 @@
-import { THREE, scene, render, loadAssets, setOpacity, CAM } from './engine.js';
+import { THREE, scene, render, loadAssets, setOpacity, CAM, VOICE } from './engine.js';
 import { SCENES } from './scenes.js';
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'\-]/g, ' ').replace(/[^a-z0-9 ]/g, '').trim();
@@ -48,6 +48,11 @@ async function boot() {
   const BLUE = /(patrimoine|epargn|invest|actif|riche|conserv|fructif|avenir|construi|valeur)/;
   const RED = /(dette|inflation|probleme|doit)/;
   const capEl = document.getElementById('cap');
+  // MR SECK parle quand un mot est prononcé (rampe douce)
+  const spoken = words.filter(w => norm(w.text));
+  VOICE.talk = t => { let v = 0; for (const w of spoken) { if (w.start - 0.08 > t) break; if (t < w.end + 0.08) v = Math.max(v, Math.min(1, (t - w.start + 0.08) / 0.08, (w.end + 0.08 - t) / 0.08)); } return v; };
+  const FICTIF = new Set(['la premiere gagne', 'la premiere a vu', 'elle possede une', 'habite dans', 'et depense davantage', 'la seconde elle aussi', 'susceptibles de produire', 'la reponse ne depend', 'c est ce qu on appelle', 'mais sans maitrise', 'finalement la veritable', 'mais plutot']);
+  const discEl = document.getElementById('disc');
 
   // ---- frame renderer ----
   let active = -1, root = null, update = null;
@@ -71,6 +76,8 @@ async function boot() {
     }
     const s = timeline[idx];
     CAM.sceneT = t - s.start; CAM.T = t;
+    discEl.style.opacity = FICTIF.has(s.sc.anchor) ? '1' : '0';
+    { const e = Math.min(1, Math.max(0, (t - audioEnd - 0.1) / 0.35)); const el = document.getElementById('end'); el.style.opacity = String(e); el.style.transform = `scale(${0.94 + 0.06 * e})`; if (e > 0) capEl.style.visibility = 'hidden'; else capEl.style.visibility = 'visible'; }
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
