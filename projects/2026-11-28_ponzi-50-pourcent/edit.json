@@ -1,0 +1,2377 @@
+{
+ "_note": "TIMING ESTIMÉ (≈180 mots/min) — relancer build_edit.py après tools/transcribe.py",
+ "fps": 30,
+ "background": "white",
+ "audio": null,
+ "subtitles": "08_subtitles.srt",
+ "subtitles_burn": true,
+ "subtitle_style": {
+  "size": 56,
+  "y": 1330,
+  "color": "ink",
+  "stroke": 7
+ },
+ "duration": 96.39,
+ "sfx": [
+  {
+   "t": 0.922,
+   "src": "../../assets/sfx/pop.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 2.671,
+   "src": "../../assets/sfx/ding.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 7.774,
+   "src": "../../assets/sfx/pop.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 11.041,
+   "src": "../../assets/sfx/ding.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 15.865,
+   "src": "../../assets/sfx/pop.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 21.241,
+   "src": "../../assets/sfx/buzz.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 25.253,
+   "src": "../../assets/sfx/whoosh.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 38.227,
+   "src": "../../assets/sfx/tick.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 40.023,
+   "src": "../../assets/sfx/tick.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 42.116,
+   "src": "../../assets/sfx/tick.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 45.748,
+   "src": "../../assets/sfx/buzz.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 49.673,
+   "src": "../../assets/sfx/buzz.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 54.609,
+   "src": "../../assets/sfx/whoosh.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 56.773,
+   "src": "../../assets/sfx/ding.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 61.599,
+   "src": "../../assets/sfx/ding.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 65.307,
+   "src": "../../assets/sfx/pop.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 68.615,
+   "src": "../../assets/sfx/pop.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 77.148,
+   "src": "../../assets/sfx/tick.wav",
+   "gain_db": -18
+  },
+  {
+   "t": 80.578,
+   "src": "../../assets/sfx/buzz.wav",
+   "gain_db": -16
+  },
+  {
+   "t": 83.508,
+   "src": "../../assets/sfx/buzz.wav",
+   "gain_db": -16
+  }
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "trigger": "Joey promet à Oggy",
+   "start": 0.0,
+   "end": 2.591,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG01_cut.png",
+     "x": 330,
+     "y": 1150,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "slide_right",
+     "bob": true,
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG02_cut.png",
+     "x": 760,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "pop",
+     "bob": true,
+     "in": 0.922
+    },
+    {
+     "type": "text",
+     "text": "?!",
+     "x": 760,
+     "y": 470,
+     "size": 90,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.8
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.06,
+    "focus": [
+     540,
+     900
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "trigger": "cinquante pour cent de bénéfice",
+   "start": 2.591,
+   "end": 5.671,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG01_cut.png",
+     "x": 330,
+     "y": 1150,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG02_cut.png",
+     "x": 760,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "+50 %",
+     "x": 540,
+     "y": 360,
+     "size": 150,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "en 45 jours",
+     "x": 540,
+     "y": 500,
+     "size": 70,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.715
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.05,
+    "focus": [
+     540,
+     700
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "trigger": "Oggy hésite",
+   "start": 5.671,
+   "end": 8.625,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG03_cut.png",
+     "x": 360,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "none",
+     "wiggle": true,
+     "wiggle_deg": 2,
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG04_cut.png",
+     "x": 780,
+     "y": 1150,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "slide_left",
+     "in": 1.251
+    },
+    {
+     "type": "text",
+     "text": "100 €",
+     "x": 560,
+     "y": 520,
+     "size": 100,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.103
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "trigger": "Quarante-cinq jours plus tard",
+   "start": 8.625,
+   "end": 10.191,
+   "transition_in": "fade",
+   "layers": [
+    {
+     "type": "text",
+     "text": "45 jours plus tard",
+     "x": 540,
+     "y": 860,
+     "size": 84,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "trigger": "Joey lui rend",
+   "start": 10.191,
+   "end": 12.665,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG05_cut.png",
+     "x": 330,
+     "y": 1150,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "slide_right",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG06_cut.png",
+     "x": 770,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.85
+    },
+    {
+     "type": "counter",
+     "from": 100,
+     "to": 150,
+     "suffix": " €",
+     "x": 540,
+     "y": 420,
+     "size": 120,
+     "color": "gain",
+     "weight": 800,
+     "count_dur": 0.6,
+     "in": 0.85
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "trigger": "Oggy n'en revient pas",
+   "start": 12.665,
+   "end": 14.136,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG06_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 680,
+     "anchor": "bottom",
+     "enter": "none",
+     "hop": true,
+     "hop_amp": 30,
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "+50 €",
+     "x": 540,
+     "y": 380,
+     "size": 130,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.08,
+    "focus": [
+     540,
+     850
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "trigger": "Alors il en parle",
+   "start": 14.136,
+   "end": 16.527,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG07_cut.png",
+     "x": 300,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 620,
+     "y": 760,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 1.729
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 730,
+     "y": 760,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 1.809
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 840,
+     "y": 760,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 1.889
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 950,
+     "y": 760,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 1.969
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 620,
+     "y": 930,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 2.049
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 730,
+     "y": 930,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 2.129
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 840,
+     "y": 930,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 2.209
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 950,
+     "y": 930,
+     "h": 150,
+     "anchor": "bottom",
+     "in": 2.289
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "trigger": "Le lendemain",
+   "start": 16.527,
+   "end": 20.202,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG09_cut.png",
+     "x": 860,
+     "y": 760,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "le lendemain",
+     "x": 540,
+     "y": 300,
+     "size": 60,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 760,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.051
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 665,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.111
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 570,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.171
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 475,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.231
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 380,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.291
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 285,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.351
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 190,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.411
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 95,
+     "y": 800,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.471
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 100,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.753
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 195,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.813
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 290,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.873
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 385,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.933
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 480,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 1.993
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 575,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 2.053
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 670,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 2.113
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 765,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 2.173
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 860,
+     "y": 1080,
+     "h": 130,
+     "anchor": "bottom",
+     "in": 2.233
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.08,
+    "zoom_to": 1.0,
+    "focus": [
+     540,
+     900
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "trigger": "Sauf que Joey",
+   "start": 20.202,
+   "end": 22.524,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG10_cut.png",
+     "x": 360,
+     "y": 1150,
+     "h": 520,
+     "anchor": "bottom",
+     "enter": "pop",
+     "wiggle": true,
+     "wiggle_deg": 3,
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG11_cut.png",
+     "x": 780,
+     "y": 1150,
+     "h": 380,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 1.039
+    },
+    {
+     "type": "text",
+     "text": "0 € investi",
+     "x": 780,
+     "y": 560,
+     "size": 72,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.39
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "trigger": "Les cinquante euros d'Oggy",
+   "start": 22.524,
+   "end": 26.496,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG06_cut.png",
+     "x": 180,
+     "y": 1150,
+     "h": 420,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG05_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 330,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 1.405
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG12_cut.png",
+     "x": 900,
+     "y": 1150,
+     "h": 380,
+     "anchor": "bottom",
+     "enter": "slide_left",
+     "in": 3.269
+    },
+    {
+     "type": "text",
+     "text": "nouveau",
+     "x": 900,
+     "y": 640,
+     "size": 48,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 3.269
+    },
+    {
+     "type": "arrow",
+     "from": [
+      820,
+      980
+     ],
+     "to": [
+      640,
+      980
+     ],
+     "color": "info",
+     "width": 16,
+     "in": 2.729
+    },
+    {
+     "type": "arrow",
+     "from": [
+      440,
+      980
+     ],
+     "to": [
+      280,
+      980
+     ],
+     "color": "info",
+     "width": 16,
+     "in": 3.129
+    },
+    {
+     "type": "text",
+     "text": "50 €",
+     "x": 360,
+     "y": 640,
+     "size": 72,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.31
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "trigger": "C'est tout le secret",
+   "start": 26.496,
+   "end": 30.852,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "text",
+     "text": "les premiers",
+     "x": 270,
+     "y": 560,
+     "size": 56,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.519
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 170,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 1.519
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 270,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 1.519
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 370,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 1.519
+    },
+    {
+     "type": "text",
+     "text": "les suivants",
+     "x": 810,
+     "y": 560,
+     "size": 56,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 3.654
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 690,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 3.654
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 775,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 3.704
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 860,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 3.754
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 945,
+     "y": 760,
+     "h": 140,
+     "anchor": "bottom",
+     "in": 3.804
+    },
+    {
+     "type": "arrow",
+     "from": [
+      660,
+      900
+     ],
+     "to": [
+      440,
+      900
+     ],
+     "color": "info",
+     "width": 18,
+     "in": 3.032
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG13_cut.png",
+     "x": 550,
+     "y": 980,
+     "h": 120,
+     "anchor": "center",
+     "enter": "pop",
+     "in": 3.032
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "trigger": "Et chaque client satisfait",
+   "start": 30.852,
+   "end": 34.894,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG14_cut.png",
+     "x": 400,
+     "y": 1150,
+     "h": 620,
+     "anchor": "bottom",
+     "enter": "pop",
+     "hop": true,
+     "hop_amp": 20,
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "meilleur vendeur",
+     "x": 560,
+     "y": 380,
+     "size": 66,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.026
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.06,
+    "focus": [
+     500,
+     850
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "trigger": "Le problème, c'est que",
+   "start": 34.894,
+   "end": 39.673,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG15_cut.png",
+     "x": 540,
+     "y": 560,
+     "h": 300,
+     "anchor": "bottom",
+     "enter": "drop",
+     "shake": true,
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 1.902
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 1.932
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 1.962
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 1.992
+    },
+    {
+     "type": "text",
+     "text": "100",
+     "x": 900,
+     "y": 680,
+     "size": 56,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.902
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 385.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.333
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.363
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.393
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.423
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.453
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 695.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 3.483
+    },
+    {
+     "type": "text",
+     "text": "150",
+     "x": 980,
+     "y": 800,
+     "size": 56,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 3.333
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "trigger": "Puis deux cent vingt-cinq",
+   "start": 39.673,
+   "end": 41.306,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG15_cut.png",
+     "x": 540,
+     "y": 560,
+     "h": 300,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.03
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.06
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.09
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 385.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.03
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.06
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.09
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.12
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 695.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.15
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 292.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.35
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 354.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.38
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 416.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.41
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 478.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.44
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 540.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.47
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 602.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.5
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 664.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.53
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 726.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.56
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 788.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "in": 0.59
+    },
+    {
+     "type": "text",
+     "text": "225",
+     "x": 1000,
+     "y": 920,
+     "size": 56,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 0.98,
+    "focus": [
+     540,
+     900
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "trigger": "Puis plus de trois cents",
+   "start": 41.306,
+   "end": 43.007,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG15_cut.png",
+     "x": 540,
+     "y": 560,
+     "h": 300,
+     "anchor": "bottom",
+     "enter": "none",
+     "shake": true,
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.03
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.06
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 720,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.09
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 385.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.03
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.06
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.09
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.12
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 695.0,
+     "y": 840,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.15
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 292.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 354.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.03
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 416.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.06
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 478.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.09
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 540.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.12
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 602.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.15
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 664.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.18
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 726.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.21
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 788.0,
+     "y": 960,
+     "h": 70,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.24
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 137.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.81
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 199.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.84
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 261.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.87
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 323.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.9
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 385.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.93
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 447.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.96
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 509.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 0.99
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 571.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.02
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 633.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.05
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 695.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.08
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 757.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.11
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 819.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.14
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 881.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.17
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG08_cut.png",
+     "x": 943.0,
+     "y": 1080,
+     "h": 66,
+     "anchor": "bottom",
+     "in": 1.2
+    },
+    {
+     "type": "text",
+     "text": "+ de 300",
+     "x": 540,
+     "y": 1180,
+     "size": 60,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "trigger": "Au bout de vingt tours",
+   "start": 43.007,
+   "end": 46.91,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG16_cut.png",
+     "x": 540,
+     "y": 1180,
+     "h": 760,
+     "anchor": "bottom",
+     "enter": "grow",
+     "enter_dur": 0.6,
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "après 20 tours",
+     "x": 540,
+     "y": 300,
+     "size": 58,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 300000,
+     "prefix": "+ de ",
+     "suffix": "",
+     "x": 540,
+     "y": 400,
+     "size": 100,
+     "color": "loss",
+     "weight": 800,
+     "count_dur": 0.9,
+     "in": 2.741
+    },
+    {
+     "type": "text",
+     "text": "nouveaux clients",
+     "x": 540,
+     "y": 490,
+     "size": 52,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.741
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.12,
+    "zoom_to": 1.0,
+    "focus": [
+     540,
+     900
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "trigger": "Un jour, plus personne",
+   "start": 46.91,
+   "end": 49.133,
+   "transition_in": "fade",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG09_cut.png",
+     "x": 540,
+     "y": 900,
+     "h": 480,
+     "anchor": "bottom",
+     "enter": "none",
+     "bob": true,
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "…",
+     "x": 540,
+     "y": 420,
+     "size": 120,
+     "color": "ink",
+     "weight": 800,
+     "enter": "fade",
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "trigger": "et tout s'écroule",
+   "start": 49.133,
+   "end": 50.875,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG16_cut.png",
+     "x": 540,
+     "y": 1180,
+     "h": 760,
+     "anchor": "bottom",
+     "enter": "none",
+     "shake": true,
+     "shake_amp": 24,
+     "shake_dur": 0.5,
+     "move": {
+      "dy": 900,
+      "from": 0.35,
+      "to": 1.2
+     },
+     "rotate": 0,
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "trigger": "Oggy, qui avait tout réinvesti",
+   "start": 50.875,
+   "end": 53.56,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG17_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 560,
+     "anchor": "bottom",
+     "enter": "drop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "0 €",
+     "x": 540,
+     "y": 420,
+     "size": 140,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.874
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.06,
+    "focus": [
+     540,
+     900
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "trigger": "Joey, lui, est déjà loin",
+   "start": 53.56,
+   "end": 55.72,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG18_cut.png",
+     "x": 260,
+     "y": 1150,
+     "h": 400,
+     "anchor": "bottom",
+     "enter": "none",
+     "move": {
+      "dx": 1000,
+      "from": 0.4,
+      "to": 1.6
+     },
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "trigger": "Cette histoire est vraie",
+   "start": 55.72,
+   "end": 57.353,
+   "transition_in": "fade",
+   "layers": [
+    {
+     "type": "text",
+     "text": "HISTOIRE VRAIE",
+     "x": 540,
+     "y": 900,
+     "size": 96,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "trigger": "En mille neuf cent vingt",
+   "start": 57.353,
+   "end": 61.519,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "text",
+     "text": "1920",
+     "x": 540,
+     "y": 380,
+     "size": 90,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "Boston",
+     "x": 540,
+     "y": 480,
+     "size": 64,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.552
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG19_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 620,
+     "anchor": "bottom",
+     "enter": "fade",
+     "enter_dur": 0.4,
+     "in": 2.172
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "trigger": "cinquante pour cent en quarante-cinq",
+   "start": 61.519,
+   "end": 63.977,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG19_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 620,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "+50 %",
+     "x": 540,
+     "y": 340,
+     "size": 150,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "en 45 jours",
+     "x": 540,
+     "y": 480,
+     "size": 70,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.282
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.05,
+    "focus": [
+     540,
+     800
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "trigger": "Son prétexte",
+   "start": 63.977,
+   "end": 70.439,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG20_cut.png",
+     "x": 270,
+     "y": 860,
+     "h": 300,
+     "anchor": "center",
+     "enter": "pop",
+     "in": 1.33
+    },
+    {
+     "type": "text",
+     "text": "coupon-réponse",
+     "x": 270,
+     "y": 660,
+     "size": 46,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.33
+    },
+    {
+     "type": "text",
+     "text": "Europe",
+     "x": 270,
+     "y": 1060,
+     "size": 58,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 3.005
+    },
+    {
+     "type": "arrow",
+     "from": [
+      440,
+      860
+     ],
+     "to": [
+      640,
+      860
+     ],
+     "color": "info",
+     "width": 18,
+     "in": 3.855
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG21_cut.png",
+     "x": 820,
+     "y": 860,
+     "h": 360,
+     "anchor": "center",
+     "enter": "pop",
+     "in": 4.638
+    },
+    {
+     "type": "text",
+     "text": "États-Unis",
+     "x": 820,
+     "y": 1060,
+     "size": 58,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 5.49
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "trigger": "Jusqu'à ce qu'un journaliste",
+   "start": 70.439,
+   "end": 74.502,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG22_cut.png",
+     "x": 420,
+     "y": 1150,
+     "h": 640,
+     "anchor": "bottom",
+     "enter": "slide_right",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "Clarence Barron",
+     "x": 600,
+     "y": 380,
+     "size": 60,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.038
+    },
+    {
+     "type": "text",
+     "text": "journaliste financier",
+     "x": 600,
+     "y": 460,
+     "size": 44,
+     "color": "muted",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.038
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "trigger": "Pour justifier tout cet argent",
+   "start": 74.502,
+   "end": 79.134,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG23_cut.png",
+     "x": 230,
+     "y": 1150,
+     "h": 480,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "box",
+     "x": 580,
+     "y": 880,
+     "w": 220,
+     "h": 520,
+     "fill": "muted",
+     "border": 6,
+     "in": 2.646
+    },
+    {
+     "type": "counter",
+     "from": 0,
+     "to": 160000000,
+     "x": 600,
+     "y": 480,
+     "size": 66,
+     "color": "ink",
+     "weight": 800,
+     "count_dur": 0.8,
+     "in": 2.646
+    },
+    {
+     "type": "text",
+     "text": "coupons nécessaires",
+     "x": 600,
+     "y": 555,
+     "size": 40,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.646
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "trigger": "Il n'en circulait",
+   "start": 79.134,
+   "end": 81.632,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG23_cut.png",
+     "x": 230,
+     "y": 1150,
+     "h": 480,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "box",
+     "x": 580,
+     "y": 880,
+     "w": 220,
+     "h": 520,
+     "fill": "muted",
+     "border": 6,
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "160 000 000",
+     "x": 600,
+     "y": 480,
+     "size": 66,
+     "color": "ink",
+     "weight": 800,
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "box",
+     "x": 830,
+     "y": 1137,
+     "w": 60,
+     "h": 6,
+     "fill": "loss",
+     "color": "loss",
+     "border": 3,
+     "in": 1.444
+    },
+    {
+     "type": "text",
+     "text": "env. 27 000",
+     "x": 830,
+     "y": 960,
+     "size": 52,
+     "color": "loss",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.444
+    },
+    {
+     "type": "arrow",
+     "from": [
+      830,
+      1000
+     ],
+     "to": [
+      830,
+      1115
+     ],
+     "color": "loss",
+     "width": 12,
+     "in": 1.644
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "trigger": "Quelques semaines plus tard",
+   "start": 81.632,
+   "end": 84.332,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG19_cut.png",
+     "x": 400,
+     "y": 1150,
+     "h": 620,
+     "anchor": "bottom",
+     "enter": "none",
+     "move": {
+      "dy": 40,
+      "from": 0.2,
+      "to": 0.6
+     },
+     "in": 0.0
+    },
+    {
+     "type": "image",
+     "src": "layers/IMG24_cut.png",
+     "x": 760,
+     "y": 900,
+     "h": 260,
+     "anchor": "center",
+     "enter": "drop",
+     "in": 1.605
+    },
+    {
+     "type": "text",
+     "text": "août 1920",
+     "x": 540,
+     "y": 380,
+     "size": 72,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 0.0
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "trigger": "Cet homme s'appelait",
+   "start": 84.332,
+   "end": 86.398,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG19_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 560,
+     "anchor": "bottom",
+     "enter": "none",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "CHARLES PONZI",
+     "x": 540,
+     "y": 380,
+     "size": 96,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.093
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.06,
+    "focus": [
+     540,
+     700
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "trigger": "Et depuis, cette arnaque",
+   "start": 86.398,
+   "end": 89.181,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG16_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 600,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "la « pyramide de Ponzi »",
+     "x": 540,
+     "y": 420,
+     "size": 64,
+     "color": "ink",
+     "weight": 800,
+     "enter": "pop",
+     "in": 1.443
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "trigger": "La prochaine fois",
+   "start": 89.181,
+   "end": 92.436,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG25_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 640,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "gain énorme",
+     "x": 540,
+     "y": 320,
+     "size": 72,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.012
+    },
+    {
+     "type": "text",
+     "text": "+ garanti",
+     "x": 540,
+     "y": 410,
+     "size": 72,
+     "color": "gain",
+     "weight": 800,
+     "enter": "pop",
+     "in": 2.634
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "trigger": "pose une seule question",
+   "start": 92.436,
+   "end": 96.39,
+   "transition_in": "cut",
+   "layers": [
+    {
+     "type": "image",
+     "src": "layers/IMG26_cut.png",
+     "x": 540,
+     "y": 1150,
+     "h": 640,
+     "anchor": "bottom",
+     "enter": "pop",
+     "in": 0.0
+    },
+    {
+     "type": "text",
+     "text": "D'où vient vraiment l'argent ?",
+     "x": 540,
+     "y": 380,
+     "size": 66,
+     "color": "ink",
+     "weight": 800,
+     "enter": "none",
+     "reveal": "words",
+     "word_dur": 0.22,
+     "in": 1.681
+    }
+   ],
+   "camera": {
+    "zoom_from": 1.0,
+    "zoom_to": 1.08,
+    "focus": [
+     540,
+     820
+    ]
+   }
+  }
+ ]
+}

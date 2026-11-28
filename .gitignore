@@ -1,0 +1,12 @@
+# médias lourds (non versionnés)
+*.mp4
+*.m4a
+*.wav
+!assets/sfx/*.wav
+exports/
+assets/test/frames/
+assets/test/layers/
+projects/*/frames_check/
+projects/*/review/
+__pycache__/
+.env

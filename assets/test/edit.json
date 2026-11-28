@@ -1,0 +1,23 @@
+{
+ "fps": 30, "audio": "test_voice.m4a", "subtitles": "test_subs.srt",
+ "music": null,
+ "sfx": [{"t":0.4,"src":"../sfx/pop.wav"},{"t":3.3,"src":"../sfx/ding.wav"},{"t":6.2,"src":"../sfx/buzz.wav"}],
+ "scenes": [
+  {"start":0,"end":3.0,"camera":{"zoom_from":1.0,"zoom_to":1.06,"focus":[540,900]},
+   "layers":[
+    {"type":"image","src":"layers/test_character_cut.png","x":420,"y":1150,"h":560,"anchor":"bottom","enter":"pop","bob":true},
+    {"type":"text","text":"20 000 $","x":540,"y":430,"size":110,"weight":800,"color":"gain","in":0.4,"enter":"pop"},
+    {"type":"image","src":"layers/test_object_cut.png","x":760,"y":980,"w":300,"in":1.2,"enter":"slide_left"}]},
+  {"start":3.0,"end":6.0,"transition_in":"fade",
+   "layers":[
+    {"type":"counter","from":0,"to":3000000,"suffix":" $","x":540,"y":450,"size":100,"weight":800,"color":"gain","in":0.2,"count_dur":1.2},
+    {"type":"image","src":"layers/test_character_cut.png","x":540,"y":1150,"h":520,"anchor":"bottom","enter":"drop","in":0.1,"wiggle":true},
+    {"type":"arrow","from":[860,620],"to":[650,800],"color":"loss","width":18,"in":1.4}]},
+  {"start":6.0,"end":8.0,
+   "layers":[
+    {"type":"box","x":540,"y":800,"w":260,"h":260,"label":"Société","enter":"pop"},
+    {"type":"text","text":"toutes les dépenses se déduisent","reveal":"words","word_dur":0.2,"x":540,"y":1050,"size":52,"in":0.3,"enter":"none"},
+    {"type":"cross","x":540,"y":800,"size":220,"in":1.2},
+    {"type":"image","src":"layers/test_character_cut.png","x":300,"y":1150,"h":420,"anchor":"bottom","enter":"slide_right","shake":true,"move":{"dx":-120}}]}
+ ]
+}

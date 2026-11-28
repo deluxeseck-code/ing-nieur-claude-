@@ -1,0 +1,613 @@
+{
+ "slug": "2026-11-28_ponzi-50-pourcent",
+ "title": "Ponzi : 50 % en 45 jours",
+ "groups": [
+  {
+   "id": "G01",
+   "name": "INTRODUCTION — L'offre impossible",
+   "generate": "Séparément : 1 conversation pour le groupe, 1 message = 1 image (IMG01 → IMG07, dans l'ordre).",
+   "references": [
+    "OGGY",
+    "JOEY"
+   ],
+   "continuity": "Joey (vendeur rusé, à GAUCHE au montage, tourné vers la droite) fait face à Oggy (à DROITE, tourné vers la gauche). Chaque image ne contient qu'UN personnage : ils sont réunis au montage. Les billets sont toujours les mêmes : billets génériques verts.",
+   "keep": [
+    "Couleurs et proportions exactes des planches de référence",
+    "Billets : même billet générique vert, sans chiffres ni texte",
+    "Fond blanc, ombre grise ovale au sol",
+    "Joey toujours orienté vers la droite, Oggy vers la gauche (sauf indication)"
+   ],
+   "change": [
+    "La pose et l'expression d'une image à l'autre",
+    "La quantité de billets : 1 billet (IMG03) → liasse (IMG05) → éventail (IMG06)"
+   ],
+   "images": [
+    {
+     "id": "IMG01",
+     "scenes": [
+      1,
+      2
+     ],
+     "title_fr": "Joey fait son offre (vendeur)",
+     "title_en": "Joey making a sales pitch",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, three-quarter view facing RIGHT, standing in the centre of the canvas, occupying about 40% of the canvas height.",
+     "pose": "Weight on his back leg, leaning slightly forward. Left hand on his hip. Right arm extended forward and to the right, palm open and facing up, as if presenting an amazing offer to someone off-frame on the right. Antennae curved up energetically.",
+     "expression": "Fake friendly salesman face: very wide toothy smile, eyebrows raised high, eyes wide open and shiny, one small sparkle on his teeth.",
+     "action": "Pitching an irresistible deal to someone on his right.",
+     "objects": "None.",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% of the canvas completely empty.",
+     "details": "Three small motion lines near the extended hand to suggest enthusiasm.",
+     "extra_negative": "no table, no papers, no money in this image, no second character, no hat.",
+     "edit_use": "Calque gauche des scènes 1–2 ; entrée glissée depuis la gauche, respiration."
+    },
+    {
+     "id": "IMG02",
+     "scenes": [
+      1,
+      2
+     ],
+     "title_fr": "Oggy écoute, intrigué",
+     "title_en": "Oggy listening, intrigued",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, three-quarter view facing LEFT, centred, occupying about 55% of the canvas height.",
+     "pose": "Standing, upper body leaning slightly toward the left as if listening closely. Right hand raised to his chin, index finger touching it. Left arm hanging relaxed. Tail curled behind him.",
+     "expression": "Intrigued and tempted: eyes wide, pupils looking left, eyebrows raised, small open-mouthed 'ooh' shape.",
+     "action": "Listening to an offer coming from the left.",
+     "objects": "None.",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "Two tiny curved curiosity lines above his head.",
+     "extra_negative": "no question marks, no money, no second character.",
+     "edit_use": "Calque droit des scènes 1–2 ; pop sur « à Oggy »."
+    },
+    {
+     "id": "IMG03",
+     "scenes": [
+      3
+     ],
+     "title_fr": "Oggy hésite et tend un billet",
+     "title_en": "Oggy hesitantly handing over one banknote",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, three-quarter view facing RIGHT, centred, about 55% of the canvas height.",
+     "pose": "Body slightly pulled back (hesitating), but his right arm is stretched forward to the right, holding ONE banknote between thumb and finger at arm's length. Left hand clutching his own belly nervously. Feet together.",
+     "expression": "Hesitant and nervous: eyebrows raised in the middle, wobbly uncertain smile, one big sweat drop on his forehead, eyes looking at the banknote.",
+     "action": "Reluctantly giving his money.",
+     "objects": "ONE generic green paper banknote (rectangular, simple ornamental border and a plain oval in the centre, NO numbers, NO text, NO currency sign), held at the tip of his right hand.",
+     "placement": "Feet at about 75% of the canvas height. The banknote is on the right side, at chest height, fully visible.",
+     "details": "",
+     "extra_negative": "no wallet, no coins, no second banknote, no second character.",
+     "edit_use": "Calque gauche scène 3 ; balancement léger (hésitation)."
+    },
+    {
+     "id": "IMG04",
+     "scenes": [
+      3
+     ],
+     "title_fr": "Joey reçoit, main ouverte",
+     "title_en": "Joey receiving with an open palm",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, three-quarter view facing LEFT, centred, about 40% of the canvas height.",
+     "pose": "Standing, both arms extended forward to the LEFT, palms open and cupped upward, ready to receive something. Antennae leaning forward.",
+     "expression": "Greedy innocent face: big sweet smile, eyes half-closed with satisfaction, eyebrows raised innocently.",
+     "action": "Waiting to receive money from someone on the left.",
+     "objects": "None (hands empty).",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no money in his hands, no second character.",
+     "edit_use": "Calque droit scène 3 ; entrée glissée depuis la droite."
+    },
+    {
+     "id": "IMG05",
+     "scenes": [
+      5,
+      10
+     ],
+     "title_fr": "Joey rend une liasse de billets",
+     "title_en": "Joey handing back a stack of banknotes",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, three-quarter view facing RIGHT, centred, about 40% of the canvas height.",
+     "pose": "Standing proudly, chest out. Right arm stretched forward to the right holding a small stack of banknotes. Left hand making a confident thumbs up near his chest.",
+     "expression": "Proud and generous-looking: wide confident grin, eyebrows up, one eye winking.",
+     "action": "Paying back an investor generously.",
+     "objects": "A small neat stack of about six generic green paper banknotes (same design: ornamental border, plain oval centre, NO numbers, NO text, NO currency sign), held in his right hand.",
+     "placement": "Feet at about 75% of the canvas height. Banknotes on the right at chest height.",
+     "details": "Two small yellow sparkles near the banknotes.",
+     "extra_negative": "no sack, no coins, no second character.",
+     "edit_use": "Scène 5 (à gauche) ; réutilisée scène 10 au centre (Joey intermédiaire du flux d'argent)."
+    },
+    {
+     "id": "IMG06",
+     "scenes": [
+      5,
+      6,
+      10
+     ],
+     "title_fr": "Oggy émerveillé avec ses billets",
+     "title_en": "Oggy amazed holding a fan of banknotes",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, FRONT view, centred, about 55% of the canvas height.",
+     "pose": "Standing, both arms raised in front of his face, holding a fan of banknotes in both hands, elbows out. Knees slightly bent with excitement. Tail up.",
+     "expression": "Amazed: eyes very wide and shining, mouth wide open in a big O, cheeks slightly flushed.",
+     "action": "Discovering that he really got his money back plus profit.",
+     "objects": "A fan of about seven generic green paper banknotes (same design: ornamental border, plain oval centre, NO numbers, NO text, NO currency sign).",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "Four small yellow sparkles around the banknotes.",
+     "extra_negative": "no coins, no wallet, no second character.",
+     "edit_use": "Scènes 5–6 (saut de joie) ; scène 10 à gauche (Oggy reçoit l'argent des nouveaux)."
+    },
+    {
+     "id": "IMG07",
+     "scenes": [
+      7
+     ],
+     "title_fr": "Oggy en parle à tout le monde",
+     "title_en": "Oggy enthusiastically telling everyone",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, three-quarter view facing RIGHT, centred, about 55% of the canvas height.",
+     "pose": "Standing, leaning forward to the right. Left hand cupped beside his mouth like a megaphone. Right arm stretched to the right with index finger pointing, inviting people. One foot lifted as if bouncing.",
+     "expression": "Overjoyed and excited: huge open smile, eyes closed in happy crescents, eyebrows up.",
+     "action": "Shouting the good news to his neighbours on the right.",
+     "objects": "None.",
+     "placement": "Feet at about 75% of the canvas height. Right third of the canvas left empty (pictograms will be added there in editing).",
+     "details": "Three small curved sound lines coming out of his mouth toward the right.",
+     "extra_negative": "no megaphone, no speech bubble, no people, no second character.",
+     "edit_use": "Scène 7, à gauche ; des pictogrammes « voisins » apparaissent à droite."
+    }
+   ]
+  },
+  {
+   "id": "G02",
+   "name": "LE MÉCANISME — Qui paie qui",
+   "generate": "Séparément : 1 conversation, 1 message = 1 image. IMG08 et IMG13 (pictogramme et billet seul) peuvent être faits à la suite des autres dans la même conversation, toujours un message par image.",
+   "references": [
+    "JOEY",
+    "DEE"
+   ],
+   "continuity": "Joey est le guichetier de l'arnaque. Dee Dee joue « un nouveau client » qui apporte son argent. Le pictogramme IMG08 représente toute personne anonyme (voisin, client) et sera dupliqué des dizaines de fois au montage : il doit être simple, plat et noir.",
+   "keep": [
+    "Même billet générique vert que G01",
+    "Même stand en bois pour Joey (IMG09) si regénéré",
+    "Pictogramme : silhouette noire plate unique"
+   ],
+   "change": [
+    "Joey : vendeur au stand → hausse les épaules (IMG10)",
+    "Apparition de Dee Dee (IMG12)"
+   ],
+   "images": [
+    {
+     "id": "IMG08",
+     "scenes": [
+      7,
+      8,
+      11,
+      13,
+      14,
+      15
+     ],
+     "title_fr": "Pictogramme « personne » (client anonyme)",
+     "title_en": "Flat black person pictogram",
+     "characters": [],
+     "composition": "ONE single flat pictogram of a generic person, centred, occupying about 50% of the canvas height.",
+     "pose": "Standing straight, front view, arms slightly away from the body.",
+     "expression": "No face at all.",
+     "action": "None.",
+     "objects": "The pictogram itself: a solid black (#111111) round head and a rounded trapezoid body with simple arms and legs, like a universal 'user' icon. Flat solid fill, no hatching, no outline variation, no shading, no shadow.",
+     "placement": "Centred with large white margins.",
+     "details": "Must look like a clean vector icon, NOT a cartoon character.",
+     "layout_override": "Keep the pictogram fully inside the canvas with at least 20% white margin on all sides. No other element.",
+     "extra_negative": "no face, no grey shadow under it, no ground, no colour other than black, no second pictogram.",
+     "edit_use": "Dupliqué en file d'attente, en rangées de pyramide, « premiers / suivants »."
+    },
+    {
+     "id": "IMG09",
+     "scenes": [
+      8,
+      17
+     ],
+     "title_fr": "Joey derrière son petit stand",
+     "title_en": "Joey behind a small wooden booth",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey standing BEHIND a small wooden booth/counter, front view, centred. The booth plus Joey occupy about 45% of the canvas height.",
+     "pose": "Joey's upper body visible above the counter, both hands on the counter top, rubbing his hands together.",
+     "expression": "Scheming: wide evil grin, eyebrows raised, eyes narrowed.",
+     "action": "Waiting for customers at his booth.",
+     "objects": "A small simple wooden market booth (light brown planks, black outline) with a closed grey metal cash box on the counter top. The booth front is completely blank: NO sign, NO lettering.",
+     "placement": "Booth base at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no sign, no awning text, no customers, no money visible, no second character.",
+     "edit_use": "Scène 8 (au bout de la file) et scène 17 (attend, plus personne ne vient)."
+    },
+    {
+     "id": "IMG10",
+     "scenes": [
+      9
+     ],
+     "title_fr": "Joey hausse les épaules (rien investi)",
+     "title_en": "Joey shrugging with empty hands",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, FRONT view, centred, about 40% of the canvas height.",
+     "pose": "Classic shrug: shoulders up, both forearms out to the sides, palms open and EMPTY facing up. Feet apart.",
+     "expression": "Sly and unashamed: crooked smirk, one eyebrow raised, eyes looking sideways at the viewer.",
+     "action": "Admitting he never invested anything.",
+     "objects": "None (hands visibly empty).",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no money, no question marks, no second character.",
+     "edit_use": "Scène 9, à gauche ; balancement comique."
+    },
+    {
+     "id": "IMG11",
+     "scenes": [
+      9
+     ],
+     "title_fr": "Coffre-fort vide (toile d'araignée)",
+     "title_en": "Empty open safe with a cobweb",
+     "characters": [],
+     "composition": "Close-up object: a small dark grey metal safe with its door wide open, three-quarter view, centred, occupying about 45% of the canvas width.",
+     "pose": "",
+     "expression": "",
+     "action": "",
+     "objects": "The safe is completely EMPTY inside, with one small cobweb in an upper inside corner and a tiny dust cloud at the bottom. Round combination dial on the open door. Semi-realistic clipart rendering with soft shading and black outline.",
+     "placement": "Bottom of the safe at about 70% of the canvas height, soft grey shadow under it.",
+     "details": "",
+     "extra_negative": "no money, no gold, no characters, no text or numbers on the dial.",
+     "edit_use": "Scène 9, à droite ; pop sur « jamais rien »."
+    },
+    {
+     "id": "IMG12",
+     "scenes": [
+      10
+     ],
+     "title_fr": "Dee Dee, nouveau client, tend son billet",
+     "title_en": "Dee Dee as a new client handing over a banknote",
+     "characters": [
+      "DEE"
+     ],
+     "composition": "Dee Dee alone, full body, three-quarter view facing LEFT, centred, about 40% of the canvas height.",
+     "pose": "Standing on tiptoes, leaning forward to the left, right arm stretched out to the left holding one banknote, left hand on his big round belly.",
+     "expression": "Greedy and eager: tongue sticking out of the side of his mouth, eyes wide and fixed on the money he hopes to earn, eyebrows up.",
+     "action": "Rushing to invest his money.",
+     "objects": "ONE generic green paper banknote (same design as before: ornamental border, plain oval centre, NO numbers, NO text, NO currency sign).",
+     "placement": "Feet at about 75% of the canvas height. Banknote on the left at chest height.",
+     "details": "One small drool drop at the corner of his mouth.",
+     "extra_negative": "no food, no second character, no wallet.",
+     "edit_use": "Scène 10, à droite, entrée glissée ; étiquette « nouveau » au-dessus."
+    },
+    {
+     "id": "IMG13",
+     "scenes": [
+      11
+     ],
+     "title_fr": "Un billet seul (icône de flux)",
+     "title_en": "A single banknote on its own",
+     "characters": [],
+     "composition": "Close-up object: ONE generic green paper banknote, flat, slightly tilted (about 10 degrees), centred, occupying about 60% of the canvas width.",
+     "objects": "Same banknote design as all other images: green paper, ornamental border, plain oval in the centre, NO numbers, NO text, NO currency sign. Semi-realistic clipart rendering, black outline.",
+     "placement": "Centred vertically and horizontally, soft grey shadow under it.",
+     "layout_override": "Keep the banknote fully inside the canvas with at least 15% white margin. No other element.",
+     "extra_negative": "no hand, no coins, no second banknote.",
+     "edit_use": "Scène 11, au milieu de la flèche « suivants → premiers »."
+    },
+    {
+     "id": "IMG14",
+     "scenes": [
+      12
+     ],
+     "title_fr": "Oggy, meilleur vendeur de l'arnaque (pouce levé)",
+     "title_en": "Oggy as an enthusiastic promoter, thumbs up",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, three-quarter view facing RIGHT, centred, about 55% of the canvas height.",
+     "pose": "Standing proudly, chest out, right hand giving a big thumbs up toward the viewer, left hand holding a red-and-white cartoon megaphone raised toward the right.",
+     "expression": "Proud and naive: huge confident smile, eyes closed in happy crescents.",
+     "action": "Promoting the scheme to everyone without realising it is a scam.",
+     "objects": "A small red-and-white cartoon megaphone (blank, no text) in his left hand.",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "Three short sound lines coming out of the megaphone.",
+     "extra_negative": "no text on the megaphone, no people, no second character.",
+     "edit_use": "Scène 12 ; saut de joie, étiquette « meilleur vendeur »."
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "name": "LA PYRAMIDE ET L'EFFONDREMENT",
+   "generate": "Séparément : 1 conversation, 1 message = 1 image (IMG15 → IMG18).",
+   "references": [
+    "OGGY",
+    "JOEY"
+   ],
+   "continuity": "Joey passe de l'inquiétude (IMG15) à la fuite (IMG18) ; Oggy perd tout (IMG17). La pyramide IMG16 est faite des mêmes pictogrammes noirs que IMG08.",
+   "keep": [
+    "Pictogramme identique à IMG08",
+    "Sac d'argent brun simple, sans symbole écrit"
+   ],
+   "change": [
+    "Émotion : panique (Joey) → désespoir (Oggy) → fuite (Joey)"
+   ],
+   "images": [
+    {
+     "id": "IMG15",
+     "scenes": [
+      13,
+      14,
+      15
+     ],
+     "title_fr": "Joey inquiet en haut de la pyramide",
+     "title_en": "Joey sweating and worried, looking down",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, FRONT view, centred, about 35% of the canvas height.",
+     "pose": "Standing stiffly, both hands pressed against his cheeks, knees slightly knocked together. Antennae drooping and trembling.",
+     "expression": "Panicked: eyes wide and looking DOWN, pupils tiny, mouth open in a nervous zigzag line, three big sweat drops flying off his head.",
+     "action": "Realising he needs more and more new people below him.",
+     "objects": "None.",
+     "placement": "Feet at about 60% of the canvas height (he will sit on top of a pyramid of pictograms in editing). Lower 40% empty.",
+     "details": "Small tremble lines on both sides of his body.",
+     "extra_negative": "no pyramid, no people, no ground, no second character.",
+     "edit_use": "Scènes 13–15, au sommet de la pyramide de pictogrammes ; tremblement."
+    },
+    {
+     "id": "IMG16",
+     "scenes": [
+      16,
+      18,
+      30
+     ],
+     "title_fr": "Pyramide géante de pictogrammes",
+     "title_en": "Huge pyramid made of tiny person pictograms",
+     "characters": [],
+     "composition": "A big triangle (pyramid) made of MANY tiny identical flat black person pictograms (round head + simple body), arranged in neat horizontal rows: 1 pictogram at the top, then each row wider than the one above, about 14 rows. The pyramid occupies about 80% of the canvas width and 55% of the canvas height, centred.",
+     "objects": "Only the pictograms, all identical, flat solid black (#111111), no faces, evenly spaced.",
+     "placement": "Base of the pyramid at about 78% of the canvas height. Upper 25% empty.",
+     "details": "The top pictogram is drawn in RED (#E01B2D) instead of black.",
+     "extra_negative": "no ground, no outline around the pyramid, no Egyptian pyramid, no stones, no characters.",
+     "edit_use": "Scène 16 (zoom arrière), scène 18 (elle s'écroule), scène 30 (symbole « pyramide de Ponzi »)."
+    },
+    {
+     "id": "IMG17",
+     "scenes": [
+      19
+     ],
+     "title_fr": "Oggy ruiné, à genoux, poches vides",
+     "title_en": "Oggy ruined, kneeling with empty pockets",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, FRONT view, centred, about 45% of the canvas height.",
+     "pose": "Kneeling on the ground, both arms hanging down holding two empty white pockets turned inside out on his sides (cartoon pockets popping out of his hips). Head tilted back.",
+     "expression": "Devastated: crying loudly, mouth wide open, two streams of tears flowing from his eyes, eyebrows sloping up in the middle.",
+     "action": "Realising he lost everything.",
+     "objects": "Two empty inside-out pockets, one small moth flying out of one pocket.",
+     "placement": "Knees at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no trousers or clothes (the pockets pop directly out of his hips), no money, no second character.",
+     "edit_use": "Scène 19 ; entrée en chute, chiffre rouge « 0 € »."
+    },
+    {
+     "id": "IMG18",
+     "scenes": [
+      20
+     ],
+     "title_fr": "Joey s'enfuit avec un sac d'argent",
+     "title_en": "Joey running away with a big money sack",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, SIDE PROFILE facing RIGHT, centred, about 40% of the canvas height.",
+     "pose": "Running fast to the right: body leaning forward, legs in a wide running stride, one foot off the ground. A big bulging money sack slung over his left shoulder, held with both hands.",
+     "expression": "Gleeful: wide mischievous grin, eyes narrowed, antennae streaming backwards from the speed.",
+     "action": "Escaping with all the money.",
+     "objects": "A big brown burlap sack, tied at the top, bulging, with a few green banknotes sticking out of the opening. NO symbol or writing on the sack.",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "Speed lines and a small dust cloud behind his feet (on the left).",
+     "extra_negative": "no dollar or euro sign on the sack, no road, no second character.",
+     "edit_use": "Scène 20 ; traverse l'écran vers la droite."
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "name": "HISTOIRE VRAIE — Boston, 1920",
+   "generate": "Séparément : 1 conversation, 1 message = 1 image (IMG19 → IMG24).",
+   "references": [
+    "MARKY"
+   ],
+   "continuity": "Partie réelle de l'histoire. Charles Ponzi n'est PAS dessiné comme un personnage : c'est une silhouette noire anonyme (IMG19). Marky joue le journaliste Clarence Barron (rôle illustratif, cohérent avec son caractère lucide).",
+   "keep": [
+    "Silhouette IMG19 identique dans toutes ses apparitions (une seule image réutilisée)",
+    "Marky : même calculatrice dans IMG22 et IMG23"
+   ],
+   "change": [
+    "Marky : calcule (IMG22) → révèle le résultat, surpris (IMG23)"
+   ],
+   "images": [
+    {
+     "id": "IMG19",
+     "scenes": [
+      22,
+      23,
+      28,
+      29
+     ],
+     "title_fr": "Silhouette d'un homme des années 1920 (Ponzi)",
+     "title_en": "Black silhouette of a 1920s man in a straw boater hat",
+     "characters": [],
+     "composition": "ONE full-body solid black silhouette of a slim man from the 1920s, three-quarter view facing right, centred, occupying about 55% of the canvas height.",
+     "pose": "Standing confidently, one hand on his hip, the other resting on a walking cane.",
+     "expression": "No facial features at all (pure silhouette).",
+     "objects": "Recognisable 1920s outline: straw boater hat, three-piece suit, cane. Everything is a flat solid black (#111111) shape, no inner details, no hatching.",
+     "placement": "Feet at about 75% of the canvas height. Soft light-grey oval shadow under the feet. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no face, no colour, no realistic portrait, no resemblance to any real photograph, no text, no second person.",
+     "edit_use": "Scènes 22–23, 28–29 : « un homme », Charles Ponzi (jamais de portrait réaliste)."
+    },
+    {
+     "id": "IMG20",
+     "scenes": [
+      24
+     ],
+     "title_fr": "Coupon-réponse postal d'époque (vierge)",
+     "title_en": "Vintage international postal reply coupon, blank",
+     "characters": [],
+     "composition": "Close-up object: one small rectangular vintage paper coupon, slightly tilted, centred, occupying about 55% of the canvas width.",
+     "objects": "Old cream-coloured paper slip with a decorative engraved-style border pattern and a blank circle in the middle, like an old postal voucher. NO letters, NO numbers, NO words anywhere. Semi-realistic clipart rendering with soft shading, black outline.",
+     "placement": "Centred, soft grey shadow under it.",
+     "layout_override": "Keep the coupon fully inside the canvas with at least 15% white margin. No other element.",
+     "extra_negative": "no text, no stamp marks with letters, no hand.",
+     "edit_use": "Scène 24, à gauche (« Europe »)."
+    },
+    {
+     "id": "IMG21",
+     "scenes": [
+      24
+     ],
+     "title_fr": "Petite pile de timbres d'époque",
+     "title_en": "Small pile of vintage postage stamps",
+     "characters": [],
+     "composition": "Close-up object: a small messy pile of about eight vintage postage stamps, centred, occupying about 55% of the canvas width.",
+     "objects": "Rectangular stamps with perforated edges, in muted red, blue and green, each with a simple blank oval vignette (no portrait, no letters, no numbers). Semi-realistic clipart rendering, black outline.",
+     "placement": "Centred, soft grey shadow under the pile.",
+     "layout_override": "Keep the pile fully inside the canvas with at least 15% white margin. No other element.",
+     "extra_negative": "no text, no numbers, no faces on the stamps, no envelope.",
+     "edit_use": "Scène 24, à droite (« États-Unis »)."
+    },
+    {
+     "id": "IMG22",
+     "scenes": [
+      25
+     ],
+     "title_fr": "Marky, journaliste, fait le calcul",
+     "title_en": "Marky as a financial journalist doing the maths",
+     "characters": [
+      "MARKY"
+     ],
+     "composition": "Marky alone, full body, three-quarter view facing RIGHT, centred, about 50% of the canvas height.",
+     "pose": "Standing, slightly hunched, a folded newspaper tucked under his left arm, holding a chunky beige vintage calculator in his left hand and typing on it with his right index finger.",
+     "expression": "Unimpressed and focused: heavy half-closed eyelids, one eyebrow raised, small sceptical mouth.",
+     "action": "Calculating whether the scheme is possible.",
+     "objects": "A chunky beige vintage calculator with a blank dark display and round buttons (no numbers visible), a folded newspaper with only grey wavy lines instead of text. Scene props: a small brown fedora hat with a white press card tucked in the band (the card is blank).",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no readable text or numbers anywhere, no desk, no second character.",
+     "edit_use": "Scène 25 ; nom « Clarence Barron » ajouté au montage."
+    },
+    {
+     "id": "IMG23",
+     "scenes": [
+      26,
+      27
+     ],
+     "title_fr": "Marky montre le résultat, surpris",
+     "title_en": "Marky pointing up at the result, eyes wide open",
+     "characters": [
+      "MARKY"
+     ],
+     "composition": "Marky alone, full body, three-quarter view facing RIGHT, centred, about 50% of the canvas height.",
+     "pose": "Standing upright, left hand holding the same beige calculator down by his side, right arm raised high pointing up and to the right with his index finger.",
+     "expression": "Surprised for once: eyelids FULLY open, eyebrows high, small 'o' mouth.",
+     "action": "Revealing a shocking number located on his upper right.",
+     "objects": "The same chunky beige vintage calculator (blank display). Same small brown fedora with blank press card.",
+     "placement": "Feet at about 75% of the canvas height. Right half of the canvas left empty (a bar chart will be added in editing).",
+     "details": "",
+     "extra_negative": "no chart, no numbers, no text, no second character.",
+     "edit_use": "Scènes 26–27, à gauche ; barres 160 000 000 / 27 000 ajoutées au montage à droite."
+    },
+    {
+     "id": "IMG24",
+     "scenes": [
+      28
+     ],
+     "title_fr": "Menottes",
+     "title_en": "Pair of handcuffs",
+     "characters": [],
+     "composition": "Close-up object: one pair of steel handcuffs, closed, slightly tilted, centred, occupying about 50% of the canvas width.",
+     "objects": "Shiny grey metal handcuffs linked by a short chain. Semi-realistic clipart rendering with soft shading, black outline.",
+     "placement": "Centred, soft grey shadow under them.",
+     "layout_override": "Keep the handcuffs fully inside the canvas with at least 15% white margin. No other element.",
+     "extra_negative": "no hands, no police badge, no text.",
+     "edit_use": "Scène 28 ; tombe à côté de la silhouette (« tout s'effondrait », arrestation en août 1920)."
+    }
+   ]
+  },
+  {
+   "id": "G05",
+   "name": "CONCLUSION — La question à se poser",
+   "generate": "Séparément : 1 conversation, 1 message = 1 image (IMG25, IMG26). Les deux regardent le spectateur (vue de face).",
+   "references": [
+    "JOEY",
+    "OGGY"
+   ],
+   "continuity": "Joey refait son offre, cette fois au SPECTATEUR ; Oggy a appris la leçon et devient méfiant. Les deux images doivent avoir la même taille de personnage relative à leur planche.",
+   "keep": [
+    "Billets identiques aux groupes précédents",
+    "Vue de face, regard caméra"
+   ],
+   "change": [
+    "Joey tente → Oggy se méfie"
+   ],
+   "images": [
+    {
+     "id": "IMG25",
+     "scenes": [
+      31
+     ],
+     "title_fr": "Joey tend des billets au spectateur",
+     "title_en": "Joey offering banknotes to the viewer",
+     "characters": [
+      "JOEY"
+     ],
+     "composition": "Joey alone, full body, FRONT view, centred, about 45% of the canvas height, looking straight at the viewer.",
+     "pose": "Standing, leaning slightly toward the viewer, right arm stretched toward the viewer holding a fan of banknotes, left hand hidden behind his back with crossed fingers (visible on one side).",
+     "expression": "Fake trustworthy face: big innocent smile, eyebrows raised, eyes wide and sparkling.",
+     "action": "Making a 'guaranteed' offer to the viewer.",
+     "objects": "A fan of about five generic green banknotes (same design, NO numbers, NO text, NO currency sign).",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "Two small yellow sparkles near the banknotes.",
+     "extra_negative": "no contract, no text, no second character.",
+     "edit_use": "Scène 31 ; « gain énorme + garanti » en vert au-dessus."
+    },
+    {
+     "id": "IMG26",
+     "scenes": [
+      32
+     ],
+     "title_fr": "Oggy méfiant, main au menton",
+     "title_en": "Oggy suspicious, hand on chin",
+     "characters": [
+      "OGGY"
+     ],
+     "composition": "Oggy alone, full body, FRONT view, centred, about 55% of the canvas height, looking straight at the viewer.",
+     "pose": "Standing, arms: left arm across his belly supporting his right elbow, right hand on his chin. Weight on one leg.",
+     "expression": "Suspicious and wise: one eye squinted almost shut, the other eye open looking sideways at the viewer, one eyebrow raised high, mouth a small sceptical flat line.",
+     "action": "Asking himself where the money really comes from.",
+     "objects": "None.",
+     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
+     "details": "",
+     "extra_negative": "no question marks, no money, no second character.",
+     "edit_use": "Scène 32 (finale) ; question écrite mot par mot au-dessus."
+    }
+   ]
+  }
+ ]
+}

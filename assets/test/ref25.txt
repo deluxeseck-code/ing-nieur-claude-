@@ -1,0 +1,10 @@
+[   0.00 -    2.76] Bob a investi 20 000 dollars dans une lavrie automatique.
+[   3.12 -    5.74] Trois ans plus tard, il encaissait 3 millions de dollars.
+[   6.06 -    8.60] Et il n'a jamais lavé un seul vêtement de sa vie.
+[   8.90 -   10.74] Au début, Bob ne connaît rien au lavrie.
+[  10.94 -   13.04] Il cherche juste un business qui tourne sans lui,
+[  13.22 -   15.62] sans employés et sans clients problématiques à gérer.
+[  15.84 -   16.62] Une lavrie c'est parfait.
+[  16.90 -   19.68] Les gens arrivent, ils payent en cash et la machine fait tout.
+[  19.88 -   22.70] Alors Bob décide de louer un local et achète 10 machines.
+[  23.02 -   24.88] Bob a ouvert sa première lavrie.
