@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>MR SECK fiche personnage</title>
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 700; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); }
+  html,body{margin:0;background:#eceef1;font-family:Montserrat,sans-serif}
+  #wrap{position:relative;width:1800px;height:1000px}
+  .lab{position:absolute;top:905px;width:300px;text-align:center;font:800 26px Montserrat;color:#2b2f38;letter-spacing:2px}
+  h1{position:absolute;left:40px;top:18px;margin:0;font:800 40px Montserrat;color:#1f232b;letter-spacing:3px}
+  h1 span{color:#d23b3b}
+  .sw{position:absolute;right:40px;top:26px;display:flex;gap:14px;font:700 16px Montserrat;color:#444}
+  .sw i{display:inline-block;width:22px;height:22px;border-radius:5px;vertical-align:middle;margin-right:6px;border:2px solid #1c1f26}
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="wrap">
+<h1>MR SECK <span>·</span> FICHE PERSONNAGE v1</h1>
+<div class="sw"><span><i style="background:#3f8ed8"></i>Peau</span><span><i style="background:#dcebf7"></i>Ventre</span><span><i style="background:#262a33"></i>Costume</span><span><i style="background:#f5f5f2"></i>Chemise</span><span><i style="background:#d23b3b"></i>Cravate</span></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { dolphin } from '/src/dolphin.js';
+const W = 1800, H = 1000;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); r.setClearColor(0xeceef1); r.setScissorTest(true);
+document.getElementById('wrap').prepend(r.domElement);
+const fx = new OutlineEffect(r, { defaultThickness: 0.006, defaultColor: [0.1, 0.11, 0.14] });
+const views = [
+  ['FACE', 0, 'idle'], ['TROIS-QUARTS', -0.65, 'idle'], ['PROFIL', -Math.PI / 2, 'idle'], ['DOS', Math.PI, 'idle'],
+  ['PRÉSENTE', -0.35, 'present'], ['EXPLIQUE', -0.2, 'explain'],
+];
+const cw = W / views.length;
+views.forEach(([name, rot, g], i) => {
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xffffff, 0xb8c0cc, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 1.7); d.position.set(2, 4, 3); sc.add(d);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(0.75, 40), new THREE.MeshBasicMaterial({ color: 0xd9dde3 }));
+  floor.rotation.x = -Math.PI / 2; sc.add(floor);
+  const m = dolphin(); m.rotation.y = rot; m.userData.state.gesture = g; m.userData.state.talk = () => (g === 'explain' ? 0.6 : 0.15);
+  m.userData.tick(0.6); sc.add(m);
+  const cam = new THREE.PerspectiveCamera(30, cw / 820, 0.1, 50); cam.position.set(0, 1.0, 6.0); cam.lookAt(0, 0.95, 0);
+  r.setViewport(i * cw, H - 880, cw, 820); r.setScissor(i * cw, H - 880, cw, 820);
+  fx.render(sc, cam);
+  const l = document.createElement('div'); l.className = 'lab'; l.style.left = (i * cw) + 'px'; l.textContent = name;
+  document.getElementById('wrap').appendChild(l);
+});
+window.READY = true;
+</script></body></html>
