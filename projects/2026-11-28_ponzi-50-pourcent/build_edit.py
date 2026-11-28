@@ -19,8 +19,16 @@ GROUND = 1150  # ligne des pieds
 tl = Timeline(HERE)
 
 
+# Images remplacées par des poses déjà validées (banque assets/character_refs/poses) : pas de génération
+POSES = {
+    15: "../../assets/character_refs/poses/joey_05_panique_cut.png",
+    17: "../../assets/character_refs/poses/oggy_06_effondre_cut.png",
+    26: "../../assets/character_refs/poses/oggy_08_mefiant_cut.png",
+}
+
+
 def img(i, x, h, y=GROUND, anchor="bottom", **kw):
-    d = {"type": "image", "src": f"layers/IMG{i:02d}_cut.png", "x": x, "y": y, "h": h, "anchor": anchor}
+    d = {"type": "image", "src": POSES.get(i, f"layers/IMG{i:02d}_cut.png"), "x": x, "y": y, "h": h, "anchor": anchor}
     d.update(kw)
     return d
 

@@ -948,7 +948,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG15_cut.png",
+     "src": "../../assets/character_refs/poses/joey_05_panique_cut.png",
      "x": 540,
      "y": 560,
      "h": 300,
@@ -1080,7 +1080,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG15_cut.png",
+     "src": "../../assets/character_refs/poses/joey_05_panique_cut.png",
      "x": 540,
      "y": 560,
      "h": 300,
@@ -1299,7 +1299,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG15_cut.png",
+     "src": "../../assets/character_refs/poses/joey_05_panique_cut.png",
      "x": 540,
      "y": 560,
      "h": 300,
@@ -1769,7 +1769,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG17_cut.png",
+     "src": "../../assets/character_refs/poses/oggy_06_effondre_cut.png",
      "x": 540,
      "y": 1150,
      "h": 560,
@@ -2342,7 +2342,7 @@
    "layers": [
     {
      "type": "image",
-     "src": "layers/IMG26_cut.png",
+     "src": "../../assets/character_refs/poses/oggy_08_mefiant_cut.png",
      "x": 540,
      "y": 1150,
      "h": 640,

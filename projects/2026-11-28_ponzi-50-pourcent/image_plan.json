@@ -346,28 +346,6 @@
    ],
    "images": [
     {
-     "id": "IMG15",
-     "scenes": [
-      13,
-      14,
-      15
-     ],
-     "title_fr": "Joey inquiet en haut de la pyramide",
-     "title_en": "Joey sweating and worried, looking down",
-     "characters": [
-      "JOEY"
-     ],
-     "composition": "Joey alone, full body, FRONT view, centred, about 35% of the canvas height.",
-     "pose": "Standing stiffly, both hands pressed against his cheeks, knees slightly knocked together. Antennae drooping and trembling.",
-     "expression": "Panicked: eyes wide and looking DOWN, pupils tiny, mouth open in a nervous zigzag line, three big sweat drops flying off his head.",
-     "action": "Realising he needs more and more new people below him.",
-     "objects": "None.",
-     "placement": "Feet at about 60% of the canvas height (he will sit on top of a pyramid of pictograms in editing). Lower 40% empty.",
-     "details": "Small tremble lines on both sides of his body.",
-     "extra_negative": "no pyramid, no people, no ground, no second character.",
-     "edit_use": "Scènes 13–15, au sommet de la pyramide de pictogrammes ; tremblement."
-    },
-    {
      "id": "IMG16",
      "scenes": [
       16,
@@ -383,26 +361,6 @@
      "details": "The top pictogram is drawn in RED (#E01B2D) instead of black.",
      "extra_negative": "no ground, no outline around the pyramid, no Egyptian pyramid, no stones, no characters.",
      "edit_use": "Scène 16 (zoom arrière), scène 18 (elle s'écroule), scène 30 (symbole « pyramide de Ponzi »)."
-    },
-    {
-     "id": "IMG17",
-     "scenes": [
-      19
-     ],
-     "title_fr": "Oggy ruiné, à genoux, poches vides",
-     "title_en": "Oggy ruined, kneeling with empty pockets",
-     "characters": [
-      "OGGY"
-     ],
-     "composition": "Oggy alone, full body, FRONT view, centred, about 45% of the canvas height.",
-     "pose": "Kneeling on the ground, both arms hanging down holding two empty white pockets turned inside out on his sides (cartoon pockets popping out of his hips). Head tilted back.",
-     "expression": "Devastated: crying loudly, mouth wide open, two streams of tears flowing from his eyes, eyebrows sloping up in the middle.",
-     "action": "Realising he lost everything.",
-     "objects": "Two empty inside-out pockets, one small moth flying out of one pocket.",
-     "placement": "Knees at about 75% of the canvas height. Upper 25% empty.",
-     "details": "",
-     "extra_negative": "no trousers or clothes (the pockets pop directly out of his hips), no money, no second character.",
-     "edit_use": "Scène 19 ; entrée en chute, chiffre rouge « 0 € »."
     },
     {
      "id": "IMG18",
@@ -586,28 +544,9 @@
      "details": "Two small yellow sparkles near the banknotes.",
      "extra_negative": "no contract, no text, no second character.",
      "edit_use": "Scène 31 ; « gain énorme + garanti » en vert au-dessus."
-    },
-    {
-     "id": "IMG26",
-     "scenes": [
-      32
-     ],
-     "title_fr": "Oggy méfiant, main au menton",
-     "title_en": "Oggy suspicious, hand on chin",
-     "characters": [
-      "OGGY"
-     ],
-     "composition": "Oggy alone, full body, FRONT view, centred, about 55% of the canvas height, looking straight at the viewer.",
-     "pose": "Standing, arms: left arm across his belly supporting his right elbow, right hand on his chin. Weight on one leg.",
-     "expression": "Suspicious and wise: one eye squinted almost shut, the other eye open looking sideways at the viewer, one eyebrow raised high, mouth a small sceptical flat line.",
-     "action": "Asking himself where the money really comes from.",
-     "objects": "None.",
-     "placement": "Feet at about 75% of the canvas height. Upper 25% empty.",
-     "details": "",
-     "extra_negative": "no question marks, no money, no second character.",
-     "edit_use": "Scène 32 (finale) ; question écrite mot par mot au-dessus."
     }
    ]
   }
- ]
+ ],
+ "_note": "IMG15, IMG17 et IMG26 sont couvertes par la banque de poses (joey_05_panique, oggy_06_effondre, oggy_08_mefiant) : pas à générer."
 }
