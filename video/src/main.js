@@ -26,12 +26,12 @@ async function boot() {
   const timeline = SCENES.map((sc, i) => ({ sc, start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : total }));
 
   // ---- captions: word-by-word, short words merged with next ----
-  const NUM = { 'mister seck': 'Mister Seck', 'cent dollars': '100 $', '100 dollars': '100 $', 'deux mille dollars': '2 000 $', 'cinq mille dollars': '5 000 $', '2000 dollars': '2 000 $', '5000 dollars': '5 000 $', '2 000 dollars': '2 000 $', '5 000 dollars': '5 000 $' };
+  const NUM = { 'mille huit cent quatre vingt dix neuf': '1899', 'mille neuf cent quatre vingt dix': '1990', 'dix mille dollars': '10 000 $', 'mister seck': 'Mister Seck', 'cent dollars': '100 $', '100 dollars': '100 $', 'deux mille dollars': '2 000 $', 'cinq mille dollars': '5 000 $', '2000 dollars': '2 000 $', '5000 dollars': '5 000 $', '2 000 dollars': '2 000 $', '5 000 dollars': '5 000 $' };
   let list = words.map(w => ({ text: w.text.replace(/[.,;:!?]+$/, ''), start: w.start, end: w.end }));
   const merged = [];
   for (let i = 0; i < list.length; i++) {
     let hit = false;
-    for (const n of [3, 2, 1]) {
+    for (const n of [4, 3, 2, 1]) {
       const key = list.slice(i, i + n).map(w => norm(w.text)).join(' ');
       if (list.length - i >= n && NUM[key]) { merged.push({ text: NUM[key], start: list[i].start, end: list[i + n - 1].end }); i += n - 1; hit = true; break; }
     }
