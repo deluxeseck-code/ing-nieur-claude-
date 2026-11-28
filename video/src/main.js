@@ -1,0 +1,91 @@
+import { THREE, scene, render, loadAssets, setOpacity } from './engine.js';
+import { SCENES } from './scenes.js';
+
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'\-]/g, ' ').replace(/[^a-z0-9 ]/g, '').trim();
+
+async function boot() {
+  await loadAssets();
+  const { words: raw } = await (await fetch('/words.json')).json();
+  const words = raw.filter(w => w.type === 'word' && norm(w.text));
+
+  // ---- scene timing from anchors ----
+  const toks = []; words.forEach((w, i) => norm(w.text).split(/\s+/).forEach(tk => toks.push({ tk, i })));
+  let cur = 0;
+  const starts = SCENES.map(sc => {
+    const a = norm(sc.anchor).split(/\s+/);
+    for (let j = cur; j <= toks.length - a.length; j++) {
+      if (a.every((x, k) => toks[j + k].tk === x)) { cur = j + a.length; return j === 0 ? 0 : words[toks[j].i].start - 0.12; }
+    }
+    throw new Error('anchor not found: ' + sc.anchor);
+  });
+  const audioEnd = words[words.length - 1].end;
+  const total = audioEnd + (SCENES[SCENES.length - 1].tail || 1.5);
+  const timeline = SCENES.map((sc, i) => ({ sc, start: starts[i], end: i + 1 < starts.length ? starts[i + 1] : total }));
+
+  // ---- captions: word-by-word, short words merged with next ----
+  const NUM = { 'deux mille dollars': '2 000 $', 'cinq mille dollars': '5 000 $', '2000 dollars': '2 000 $', '5000 dollars': '5 000 $', '2 000 dollars': '2 000 $', '5 000 dollars': '5 000 $' };
+  let list = words.map(w => ({ text: w.text.replace(/[.,;:!?]+$/, ''), start: w.start, end: w.end }));
+  const merged = [];
+  for (let i = 0; i < list.length; i++) {
+    let hit = false;
+    for (const n of [3, 2, 1]) {
+      const key = list.slice(i, i + n).map(w => norm(w.text)).join(' ');
+      if (list.length - i >= n && NUM[key]) { merged.push({ text: NUM[key], start: list[i].start, end: list[i + n - 1].end }); i += n - 1; hit = true; break; }
+    }
+    if (hit) continue;
+    merged.push({ ...list[i] });
+  }
+  const caps = [];
+  for (let i = 0; i < merged.length; i++) {
+    const w = { ...merged[i] };
+    while (norm(w.text).replace(/ /g, '').length <= 2 && i + 1 < merged.length && merged[i + 1].start - w.end < 0.35) {
+      i++; w.text += ' ' + merged[i].text; w.end = merged[i].end;
+    }
+    caps.push(w);
+  }
+  caps.forEach((c, i) => { const nx = caps[i + 1]; c.until = nx && nx.start - c.end < 0.6 ? nx.start : c.end + 0.25; });
+  const GOLD = /(gagn|salaire|revenu|depens|voiture|logement|dollar|2 000|5 000|argent|financer|mode|train|cout|chere)/;
+  const BLUE = /(patrimoine|epargn|invest|actif|riche|conserv|fructif|avenir|construi|valeur)/;
+  const RED = /(dette|inflation|probleme|doit)/;
+  const capEl = document.getElementById('cap');
+
+  // ---- frame renderer ----
+  let active = -1, root = null, update = null;
+  window.TOTAL = total;
+  window.renderAt = (t) => {
+    let idx = timeline.findIndex(s => t >= s.start && t < s.end); if (idx < 0) idx = timeline.length - 1;
+    if (idx !== active) {
+      if (root) { scene.remove(root); root.traverse(n => { n.geometry?.dispose?.(); }); }
+      root = new THREE.Group(); scene.add(root);
+      const sc0 = timeline[idx];
+      const cue = (phrase, nth = 0) => {
+        const a = norm(phrase).split(/\s+/);
+        for (let j = 0; j <= toks.length - a.length; j++) {
+          const w = words[toks[j].i];
+          if (w.start < sc0.start - 0.01 || w.start >= sc0.end) continue;
+          if (a.every((x, k) => toks[j + k].tk === x)) { if (nth-- === 0) return w.start - sc0.start; }
+        }
+        console.error('cue not found: ' + phrase + ' in ' + sc0.sc.anchor); return 0;
+      };
+      update = sc0.sc.build(root, cue); active = idx;
+    }
+    const s = timeline[idx];
+    update(t - s.start, s.end - s.start);
+    // fade from black at start, to black at end
+    const f = Math.min(1, t / 0.4, (total - t) / 0.8);
+    document.getElementById('fade').style.opacity = String(1 - Math.max(0, f));
+    const c = caps.find(c => t >= c.start - 0.03 && t < c.until);
+    if (c) {
+      const n = norm(c.text);
+      capEl.textContent = c.text;
+      capEl.style.color = RED.test(n) ? '#ff5a5a' : BLUE.test(n) ? '#7cc4ff' : GOLD.test(n) ? '#ffcf5a' : '#ffffff';
+      const k = Math.min(1, (t - c.start + 0.03) / 0.09);
+      capEl.style.transform = `translate(-50%,-50%) scale(${0.86 + 0.14 * k})`;
+      capEl.style.opacity = '1';
+    } else capEl.style.opacity = '0';
+    render();
+  };
+  window.SCENE_STARTS = timeline.map(s => [s.start, s.end]);
+  window.READY = true;
+}
+boot().catch(e => { window.ERROR = String(e.stack || e); console.error(e); });
