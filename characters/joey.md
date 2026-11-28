@@ -8,11 +8,11 @@ Le **plus petit** des trois cafards. Tête légèrement trop grande pour son cor
 ## Couleurs
 | Zone | Couleur | Code |
 |---|---|---|
-| Tête | violet | `#7B3FA0` |
-| Corps / carapace | rose | `#E9779A` |
-| Ligne centrale de la carapace | violet foncé | `#4A2163` |
-| Membres | foncés | `#2A1A33` |
-| Antennes | noir | `#111111` |
+| Tête | violet | `#8E4FB8` |
+| Ventre (segmenté) | rose vif | `#F0559A` |
+| Carapace (dos, 2 élytres) | magenta-bordeaux | `#8E2350` |
+| Bras, jambes, pieds | violet (comme la tête) | `#8E4FB8` |
+| Antennes | noir, très longues | `#111111` |
 
 > ⚠️ Couleurs reprises de la série (voir [character_bible.md](character_bible.md)). Ton brief disait « jaune » : à valider.
 
@@ -44,3 +44,7 @@ Selon l'épisode : petit chapeau melon de vendeur, sac de billets marqué d'un s
 - Toujours plus petit que Marky, jamais plus large que Dee Dee.
 - La paire **tête violette / corps rose** n'est jamais modifiée.
 - Jamais de vêtements complets (au maximum un accessoire de scène).
+
+## Référence validée
+- `assets/character_refs/joey_turnaround.png` (validée le 2026-11-28) : **vérité visuelle.** Sourcils épais et bas (air comploteur), ventre rose segmenté, carapace bordeaux en deux élytres, membres violets.
+- Cette planche fixe le **design commun des cafards** (ventre segmenté, carapace à deux élytres plus foncée, membres de la couleur de la tête), repris pour Dee Dee et Marky (bloc v1.2).

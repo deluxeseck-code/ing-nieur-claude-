@@ -9,8 +9,9 @@
 | Zone | Couleur | Code |
 |---|---|---|
 | Tête | orange | `#F08A24` |
-| Corps / carapace | bleu | `#3E6FD8` |
-| Membres | bleu foncé | `#22407F` |
+| Ventre (segmenté) | bleu | `#3E6FD8` |
+| Carapace (dos, 2 élytres) | bleu marine | `#1F3A80` |
+| Bras, jambes, pieds | orange (comme la tête) | `#F08A24` |
 | Antennes | noir | `#111111` |
 
 ## Proportions

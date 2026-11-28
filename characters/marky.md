@@ -9,8 +9,9 @@
 | Zone | Couleur | Code |
 |---|---|---|
 | Tête | vert | `#5DAA3C` |
-| Corps / carapace | gris | `#8A8F98` |
-| Membres | gris foncé | `#55595F` |
+| Ventre (segmenté) | gris | `#9AA0A8` |
+| Carapace (dos, 2 élytres) | gris ardoise | `#4E545C` |
+| Bras, jambes, pieds | vert (comme la tête) | `#5DAA3C` |
 | Antennes | noir | `#111111` |
 
 ## Proportions
