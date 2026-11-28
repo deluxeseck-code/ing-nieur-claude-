@@ -90,28 +90,22 @@ export function dolphin() {
   for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.13, 0.03, 0.02), P.lapel, torso, [0.19 * s, -0.08, zAt(0.19, -0.08) + 0.004], [0, 0.5 * s, 0]);
   add(new THREE.BoxGeometry(0.09, 0.012, 0.02), P.lapel, torso, [0.2, 0.36, zAt(0.2, 0.36) + 0.004], [0, 0.5, 0]);
 
-  // ---------- logo « MR SECK » brodé (poitrine + dos) ----------
-  const logoTex = (() => {
-    const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
-    x.font = "800 86px Montserrat, Arial Black, sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.letterSpacing = '10px'; x.fillStyle = '#ffffff'; x.fillText('MR SECK', 262, 68);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-  })();
-  const decal = (cx, cy, w, h, back) => {
-    const nx = 12, ny = 2, pos = [], uv = [], idx = [];
-    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-      const u = i / nx, v = j / ny, x = cx + (u - 0.5) * w, y = cy + (v - 0.5) * h;
-      const z = zAt(x, y) + 0.006;
-      pos.push(x, y, z); uv.push(u, v);
-      if (i < nx && j < ny) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
-    }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    g.setIndex(idx); g.computeVertexNormals();
-    const m = new THREE.Mesh(g, new THREE.MeshToonMaterial({ map: logoTex, gradientMap: gradientMap(), transparent: true, alphaTest: 0.3 }));
-    m.userData.noOutline = true; if (back) m.rotation.y = Math.PI; torso.add(m); return m;
-  };
-  decal(0.19, 0.4, 0.2, 0.05, false);   // poitrine (côté poche)
-  decal(0, 0.38, 0.42, 0.11, true);       // dos
+  // ---------- épinglette « MR SECK » au revers gauche (comme un pin's présidentiel) ----------
+  {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    x.fillStyle = '#d9b44a'; x.beginPath(); x.arc(128, 128, 126, 0, 7); x.fill();           // bord doré
+    x.fillStyle = '#1f6fd1'; x.beginPath(); x.arc(128, 128, 104, 0, 7); x.fill();           // fond bleu
+    x.strokeStyle = '#ffffff'; x.lineWidth = 6; x.beginPath(); x.arc(128, 128, 92, 0, 7); x.stroke();
+    x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = "800 92px Montserrat, Arial Black, sans-serif"; x.fillText('MS', 128, 120);
+    x.font = "800 24px Montserrat, Arial Black, sans-serif"; x.fillText('MR SECK', 128, 182);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const px = 0.13, py = 0.47, pz = zAt(px, py) + 0.016;
+    const pin = new THREE.Group(); pin.position.set(px, py, pz); pin.rotation.y = Math.asin(Math.min(0.9, px / (rAt(py) * SX))) * 0.9; torso.add(pin);
+    add(new THREE.CylinderGeometry(0.03, 0.03, 0.01, 28), 0xd9b44a, pin, [0, 0, 0], [Math.PI / 2, 0, 0]);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.029, 28), new THREE.MeshToonMaterial({ map: tex, gradientMap: gradientMap() }));
+    face.position.z = 0.0055; face.userData.noOutline = true; pin.add(face);
+  }
 
   // ---------- queue (sous la veste, dans le dos) ----------
   const tail = new THREE.Group(); tail.position.set(0, -0.17, -0.13); torso.add(tail);
