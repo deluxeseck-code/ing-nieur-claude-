@@ -23,12 +23,15 @@ Chaque couleur a **une seule signification**. Les noms entre parenthèses sont c
 | Oggy | pelage | `#4F9BD9` |
 | Oggy | ventre | `#DCEEFB` |
 | Oggy | nez | `#E0302B` |
-| Joey | tête | `#7B3FA0` |
-| Joey | corps | `#E9779A` |
-| Dee Dee | tête | `#F08A24` |
-| Dee Dee | corps | `#3E6FD8` |
-| Marky | tête | `#5DAA3C` |
-| Marky | corps | `#8A8F98` |
+| Joey | tête, membres | `#8E4FB8` |
+| Joey | ventre | `#F0559A` |
+| Joey | carapace | `#8E2350` |
+| Dee Dee | tête, membres | `#F08A24` |
+| Dee Dee | ventre | `#3E6FD8` |
+| Dee Dee | carapace | `#1F3A80` |
+| Marky | tête, membres | `#5DAA3C` |
+| Marky | ventre | `#9AA0A8` |
+| Marky | carapace | `#4E545C` |
 
 ## Contrastes vérifiés (sur blanc)
 - `ink` : contraste maximal (texte).
