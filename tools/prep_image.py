@@ -16,7 +16,7 @@ from collections import deque
 from PIL import Image, ImageFilter
 
 
-def remove_bg(im, tol=28, keep_shadow=False):
+def remove_bg(im, tol=28, keep_shadow=False, holes=True):
     im = im.convert("RGBA")
     w, h = im.size
     px = im.load()
@@ -54,6 +54,32 @@ def remove_bg(im, tol=28, keep_shadow=False):
         if x < w - 1: q.append((x + 1, y))
         if y > 0: q.append((x, y - 1))
         if y < h - 1: q.append((x, y + 1))
+    # Trous fermés (ex. blanc entre les jambes) : composantes blanches non reliées au bord,
+    # dont le centre est dans la moitié basse du sujet. Les yeux/dents (en haut) sont conservés.
+    if holes:
+        ys = [y for y in range(h) if any(mp[x, y] for x in range(0, w, 4))]
+        top, bot = (min(ys), max(ys)) if ys else (0, h)
+        limit = top + (bot - top) * 0.55
+        for sy in range(h):
+            for sx in range(w):
+                i = sy * w + sx
+                if seen[i] or not is_bg(px[sx, sy]):
+                    continue
+                comp, q2 = [], deque([(sx, sy)])
+                seen[i] = 1
+                while q2:
+                    x, y = q2.popleft()
+                    comp.append((x, y))
+                    for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                        if 0 <= nx < w and 0 <= ny < h:
+                            j = ny * w + nx
+                            if not seen[j] and is_bg(px[nx, ny]):
+                                seen[j] = 1
+                                q2.append((nx, ny))
+                cy = sum(c[1] for c in comp) / len(comp)
+                if cy > limit and len(comp) > 30:
+                    for x, y in comp:
+                        mp[x, y] = 0
     mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
     im.putalpha(mask)
     return im
@@ -67,9 +93,10 @@ def main():
     ap.add_argument("--tol", type=int, default=28)
     ap.add_argument("--pad", type=int, default=12)
     ap.add_argument("--keep-shadow", action="store_true")
+    ap.add_argument("--no-holes", action="store_true", help="ne pas retirer les trous blancs fermés")
     a = ap.parse_args()
     for src in a.inputs:
-        im = remove_bg(Image.open(src), a.tol, a.keep_shadow)
+        im = remove_bg(Image.open(src), a.tol, a.keep_shadow, not a.no_holes)
         bbox = im.getchannel("A").point(lambda v: 255 if v > 20 else 0).getbbox()
         if bbox:
             l, t, r, b = bbox
