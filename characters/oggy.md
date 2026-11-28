@@ -61,3 +61,7 @@ Face (explication, punchline) · trois-quarts (par défaut) · profil (marche) �
 - Les yeux sont **toujours** collés.
 - Jamais de vêtements, jamais de mains humaines.
 - Toujours le plus grand personnage de l'image (sauf objet géant voulu).
+
+## Référence validée
+- `assets/character_refs/oggy_turnaround.png` (validée le 2026-11-28) : **c'est la vérité visuelle.** Joins-la à chaque conversation ChatGPT où Oggy apparaît.
+- Le bloc texte (v1.1) a été aligné sur cette planche : oreilles pointues écartées, yeux ronds presque collés en haut du visage, sourire large jusqu'aux joues.
