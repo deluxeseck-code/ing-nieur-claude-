@@ -41,3 +41,6 @@ Calculatrice, loupe, carnet, journal. Précisés dans le prompt de la scène.
 - Toujours **le plus grand** des cafards.
 - Paupières **toujours** à moitié fermées, sauf l'expression « surpris » utilisée volontairement.
 - La paire **tête verte / corps gris** n'est jamais modifiée.
+
+## Référence validée
+- `assets/character_refs/marky_turnaround.png` (validée le 2026-11-28) : **vérité visuelle.** Long cou fin, tête large avec un long museau arrondi vers l'avant (visible de profil), paupières lourdes, ventre gris segmenté, carapace gris ardoise, membres verts. Bloc v1.3 aligné.
