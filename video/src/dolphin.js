@@ -90,6 +90,29 @@ export function dolphin() {
   for (const s of [-1, 1]) add(new THREE.BoxGeometry(0.13, 0.03, 0.02), P.lapel, torso, [0.19 * s, -0.08, zAt(0.19, -0.08) + 0.004], [0, 0.5 * s, 0]);
   add(new THREE.BoxGeometry(0.09, 0.012, 0.02), P.lapel, torso, [0.2, 0.36, zAt(0.2, 0.36) + 0.004], [0, 0.5, 0]);
 
+  // ---------- logo « MR SECK » brodé (poitrine + dos) ----------
+  const logoTex = (() => {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128; const x = c.getContext('2d');
+    x.font = "800 86px Montserrat, Arial Black, sans-serif"; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.letterSpacing = '10px'; x.fillStyle = '#ffffff'; x.fillText('MR SECK', 262, 68);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  })();
+  const decal = (cx, cy, w, h, back) => {
+    const nx = 12, ny = 2, pos = [], uv = [], idx = [];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+      const u = i / nx, v = j / ny, x = cx + (u - 0.5) * w, y = cy + (v - 0.5) * h;
+      const z = zAt(x, y) + 0.006;
+      pos.push(x, y, z); uv.push(u, v);
+      if (i < nx && j < ny) { const a = j * (nx + 1) + i, b = a + nx + 1; idx.push(a, a + 1, b, a + 1, b + 1, b); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, new THREE.MeshToonMaterial({ map: logoTex, gradientMap: gradientMap(), transparent: true, alphaTest: 0.3 }));
+    m.userData.noOutline = true; if (back) m.rotation.y = Math.PI; torso.add(m); return m;
+  };
+  decal(0.19, 0.4, 0.2, 0.05, false);   // poitrine (côté poche)
+  decal(0, 0.38, 0.42, 0.11, true);       // dos
+
   // ---------- queue (sous la veste, dans le dos) ----------
   const tail = new THREE.Group(); tail.position.set(0, -0.17, -0.13); torso.add(tail);
   const stalk = new THREE.CylinderGeometry(0.03, 0.07, 0.32, 14); stalk.translate(0, -0.16, 0);
