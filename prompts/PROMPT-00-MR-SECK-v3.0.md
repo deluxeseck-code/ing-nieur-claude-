@@ -416,7 +416,7 @@ Style officiel de toutes les vidéos MR SECK :
 
 ### 16.5 Fin de vidéo
 - Carton de fin MR SECK (logo néon) avec **une action concrète** propre à l'épisode.
-- Le slogan « Comprendre l'argent. Construire sa richesse. » est une proposition qui reste à valider.
+- Aucun slogan sur le carton de fin (D-024) : le logo MR SECK et l'action de fin seulement.
 
 ---
 

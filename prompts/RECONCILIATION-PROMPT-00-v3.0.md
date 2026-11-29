@@ -80,7 +80,7 @@ Note sur la numérotation : ta validation numérotait les décisions D-001 à D-
 | **C2** | **Budget 3 vidéos/jour.** Il reste environ 52 000 crédits jusqu'au renouvellement (vers le 28/12). 3 vidéos/jour demandent environ 83 000 crédits sur cette période. | (a) 2 vidéos/jour jusqu'au 28/12, puis 3/jour ; ou (b) acheter des crédits supplémentaires. **Décision attendue.** |
 | **C3** | **Format de 60–70 s (D-021).** Les 3 vidéos produites durent de 1 min 04 à 1 min 35. | Valider 60–70 s comme standard. Les formats plus longs restent possibles au cas par cas. |
 | **C4** | **Coûts de Claude et de l'infrastructure.** Inconnus du système (plan, limites, dépassements). | Me communiquer ton type d'abonnement ou le vérifier dans tes paramètres. La routine de 7 h et la production consomment de l'utilisation. |
-| **C5** | **Slogan** « Comprendre l'argent. Construire sa richesse. » sur le carton de fin. | Proposition de ma part : le valider, le remplacer ou le retirer. |
+| **C5** | **Slogan** « Comprendre l'argent. Construire sa richesse. » sur le carton de fin. | **Réglé par D-024 : slogan retiré.** |
 | **C6** | **Prompts 01 à 10** non rédigés ; le document d'audit v2.0 reste à transformer en Prompt 10. | À traiter un par un après validation du Prompt 00 (phase 8). |
 | **C7** | **Registre des décisions** dans `audit/` alors que la v3.0 prévoit `decisions/`. | Déplacement en phase 1, avec ton accord (c'est une modification de structure). |
 
