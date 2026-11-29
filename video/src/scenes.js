@@ -96,21 +96,21 @@ export const SCENES = [
     };
   } },
   // 2 — Two people
-  { anchor: 'imagine deux', build(g) {
+  { anchor: 'toi et mister seck', build(g) {
     g.add(grid(60, 2, C.blue, 0.9));
-    const a = at(pawn(C.gold), -1.8, 0, 0), b = at(pawn(C.white), 1.8, 0, 0); g.add(a, b); a.userData.wave = b.userData.wave = true;
-    const la = at(label('Personne A', C.gold, 0.42), -1.8, 2.75, 0), lb = at(label('Personne B', C.white, 0.42), 1.8, 2.75, 0); g.add(la, lb);
+    const a = at(pawn(C.gold), -1.8, 0, 0), b = at(host('wave', -0.2), 1.8, 0, 0); g.add(a, b); a.userData.wave = true;
+    const la = at(label('Toi', C.gold, 0.42), -1.8, 2.75, 0), lb = at(label('Mister Seck', C.blue, 0.42), 1.8, 2.85, 0); g.add(la, lb);
     return (t, d) => {
       pop(a, t - 0.0); pop(b, t - 0.12); pop(la, t - 0.25); pop(lb, t - 0.35);
       dollyCam(t / d, [0, 2.0, 6.5], [0, 2.6, 9], [0, 1.3, 0], [0, 1.4, 0]);
     };
   } },
   // 3 — Same start
-  { anchor: 'elles ont le meme', build(g, cue) {
-    const c1 = cue('age'), c2 = cue('secteur'), c3 = cue('revenus');
+  { anchor: 'avez le meme', build(g, cue) {
+    const c1 = cue('age'), c2 = cue('secteur'), c3 = cue('salaire');
     for (const x of [-1.8, 1.8]) { const r = road(60, 2.6); r.rotation.y = Math.PI / 2; r.position.x = x; g.add(r); }
     g.add(neonLines([[-3.4, 0.03, 1.2, 3.4, 0.03, 1.2]], C.white, 3, 2.5));
-    const a = at(pawn(C.gold), -1.8, 0, 0.4), b = at(pawn(C.white), 1.8, 0, 0.4); g.add(a, b);
+    const a = at(pawn(C.gold), -1.8, 0, 0.4), b = at(host('idle', -0.2), 1.8, 0, 0.4); g.add(a, b);
     const cl = at(P.checklist(['Même âge', 'Même secteur', 'Même salaire'], C.white, 2.1), 0, 4.0, -0.5); g.add(cl);
     return (t, d) => {
       cl.userData.update({ n: clamp((t - c1) / 0.35) + clamp((t - c2) / 0.35) + clamp((t - c3) / 0.35) });
@@ -119,23 +119,23 @@ export const SCENES = [
     };
   } },
   // 4 — 200 000 each
-  { anchor: 'la premiere gagne', build(g, cue) {
-    const c2 = cue('la seconde');
+  { anchor: 'deux mille dollars', fictif: true, build(g, cue) {
+    const c2 = 0.5;
     g.add(grid(60, 2, C.blue, 0.8));
-    const a = at(pawn(C.gold), -2, 0, 0), b = at(pawn(C.white), 2, 0, 0); g.add(a, b);
-    const ta = at(P.tag('Salaire', '2 000 $', C.gold, 1.05), -2, 3.2, 0), tb = at(P.tag('Salaire', '2 000 $', C.white, 1.05), 2, 3.2, 0); g.add(ta, tb);
+    const a = at(pawn(C.gold), -2, 0, 0), b = at(host('present', -0.3), 2, 0, 0); g.add(a, b);
+    const ta = at(P.tag('Toi', '2 000 $', C.gold, 1.05), -2, 3.2, 0), tb = at(P.tag('Mister Seck', '2 000 $', C.blue, 1.05), 2, 3.3, 0); g.add(ta, tb);
     const eq = text3d('=', C.white, 1.0, 0.25); at(eq, 0, 2.7, 0); g.add(eq);
     return (t, d) => {
-      pop(ta, t - 0.6); pop(tb, t - c2); pop(eq, t - c2 - 1.0); eq.rotation.y = Math.sin(t) * 0.3;
+      pop(ta, t - 0.2); pop(tb, t - c2); pop(eq, t - c2 - 1.0); eq.rotation.y = Math.sin(t) * 0.3;
       orbitCam(t / d, [0, 1.9, 0], 9.5, 1.4, Math.PI / 2 - 0.35, Math.PI / 2 + 0.25);
     };
   } },
   // 5 — Years later, paths diverge
-  { anchor: 'mais quelques annees', build(g) {
+  { anchor: 'quelques annees plus tard', build(g) {
     const ra = road(60, 2.4); ra.rotation.y = Math.PI / 2 + 0.2; at(ra, -3, 0, -22); g.add(ra);
     const rb = road(60, 2.4); rb.rotation.y = Math.PI / 2 - 0.2; at(rb, 3, 0, -22); g.add(rb);
-    const a = at(pawn(C.gold), -0.9, 0, 4), b = at(pawn(C.white), 0.9, 0, 4); g.add(a, b);
-    a.userData.walking = b.userData.walking = true; a.rotation.y = Math.PI + 0.2; b.rotation.y = Math.PI - 0.2;
+    const a = at(pawn(C.gold), -0.9, 0, 4), b = at(host('idle', 0), 0.9, 0, 4); g.add(a, b);
+    a.userData.walking = true; b.userData.state.walking = true; a.rotation.y = Math.PI + 0.2; b.rotation.y = Math.PI - 0.2;
     const cal = at(P.calendar(C.white, 2.4), 0, 6.5, -4); g.add(cal);
     return (t, d) => {
       pop(cal, t - 0.05);
@@ -146,7 +146,7 @@ export const SCENES = [
     };
   } },
   // 6 — A: salary climbs
-  { anchor: 'la premiere a vu', build(g, cue) {
+  { anchor: 'vos salaires montent', fictif: true, build(g, cue) {
     const c5 = cue('cinq mille');
     g.add(grid(60, 2, C.blue, 0.7));
     const a = at(pawn(C.gold), -1.4, 0, 0); g.add(a);
@@ -162,7 +162,7 @@ export const SCENES = [
     };
   } },
   // 7 — Expensive car
-  { anchor: 'elle possede une', build(g) {
+  { anchor: 'toi tu achetes', fictif: true, build(g) {
     g.add(road(140, 7));
     const c = car(C.gold); g.add(c);
     const lb = label('Nouvelle voiture', C.gold, 0.5); g.add(lb);
@@ -175,7 +175,7 @@ export const SCENES = [
     };
   } },
   // 8 — Premium home
-  { anchor: 'habite dans', build(g) {
+  { anchor: 'tu prends un logement', fictif: true, build(g) {
     g.add(checker(40, 4));
     const v = villa(C.gold); g.add(v);
     const parts = [...v.children];
@@ -188,7 +188,7 @@ export const SCENES = [
     };
   } },
   // 9 — Lifestyle ring
-  { anchor: 'et depense davantage', build(g) {
+  { anchor: 'et tu depenses davantage', fictif: true, build(g) {
     g.add(grid(60, 2, C.blue, 0.6));
     const a = pawn(C.gold); g.add(a);
     const items = [bag(C.gold), phone(C.white), watch(C.gold), cloche(C.white), bag(C.white)];
@@ -225,10 +225,10 @@ export const SCENES = [
     };
   } },
   // 11 — B: different choices
-  { anchor: 'la seconde elle aussi', build(g, cue) {
-    const cm = cue('mais elle'), cc = cue('choix');
+  { anchor: 'mister seck lui conserve', fictif: true, build(g, cue) {
+    const cm = 0.6, cc = 1.3;
     const r = road(140, 6); g.add(r);
-    const b = pawn(C.white); g.add(b); b.userData.walking = true; b.rotation.y = 0.5;
+    const b = host('idle', 0); g.add(b); b.userData.state.walking = true; b.rotation.y = 0.5;
     const tg = P.tag('Salaire mensuel', '5 000 $', C.white, 1.05); g.add(tg);
     const dirs = [[-2.2, 4.0, -1.5, 'Épargner', C.blue], [2.0, 4.6, -0.5, 'Investir', C.green], [-0.6, 1.6, 2.6, 'Vivre', C.gold]];
     const streams = dirs.map(([x, y, z, txt, c]) => {
@@ -253,7 +253,7 @@ export const SCENES = [
     };
   } },
   // 12 — Emergency savings
-  { anchor: 'elle a conserve', build(g, cue) {
+  { anchor: 'constitue une epargne', build(g, cue) {
     const ce = cue('epargne');
     g.add(grid(60, 2, C.blue, 0.8));
     const v = at(vault(C.white), -0.6, 0, 0); g.add(v);
@@ -272,7 +272,7 @@ export const SCENES = [
     };
   } },
   // 13 — Invest progressively
-  { anchor: 'et investi progressivement', build(g) {
+  { anchor: 'et investit progressivement', build(g) {
     g.add(grid(60, 2, C.blue, 1));
     const blocks = [
       at(tower(C.white, 1.6, 2, 1.6), -1.2, 0, 0),
@@ -290,11 +290,11 @@ export const SCENES = [
     };
   } },
   // 14 — Assets produce income
-  { anchor: 'susceptibles de produire', build(g) {
+  { anchor: 'susceptibles de produire', fictif: true, build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
     const bld = at(tower(C.white, 2, 4.5, 2, C.blue), -2.5, 0, -1); g.add(bld);
     const shop = at(tower(C.white, 2.4, 1.8, 1.6), -2.2, 0, 2.2); g.add(shop);
-    const b = at(pawn(C.white), 2.6, 0, 0.6); g.add(b);
+    const b = at(host('present', -0.5), 2.6, 0, 0.6); g.add(b);
     const f1 = coinStream(g, 12, C.gold, 0.22), f2 = coinStream(g, 12, C.gold, 0.22);
     const lb = at(label('Revenus passifs', C.green, 0.5), 2.6, 3.0, 0.6); g.add(lb);
     const tg = at(P.tag('Chaque mois', '+450 $', C.green, 0.95), 0, 5.6, -0.5); g.add(tg);
@@ -310,10 +310,10 @@ export const SCENES = [
     g.add(grid(60, 2, C.blue, 0.6));
     const L = new THREE.Group(), R = new THREE.Group(); g.add(L, R);
     L.add(at(villa(C.gold), -5.5, 0, -2.5)); const cc = at(car(C.gold), -4.2, 0, 2.6); cc.scale.setScalar(0.8); L.add(cc); L.add(at(pawn(C.gold), -1.8, 0, 1));
-    R.add(at(vault(C.white), 2.6, 0, 2.2)); R.add(at(tower(C.white, 2, 5, 2, C.blue), 5.2, 0, -2)); R.add(at(tower(C.white, 1.4, 3, 1.4), 3, 0, -2.6)); R.add(at(pawn(C.white), 1.8, 0, 1));
+    R.add(at(vault(C.white), 2.6, 0, 2.2)); R.add(at(tower(C.white, 2, 5, 2, C.blue), 5.2, 0, -2)); R.add(at(tower(C.white, 1.4, 3, 1.4), 3, 0, -2.6));
     const div = neonLines([[0, 0.03, -12, 0, 0.03, 12], [0, 0, 0, 0, 7, 0]], C.white, 3, 2.6); g.add(div);
     const lb = at(label('10 ans plus tard', C.white, 1.0), 0, 6.5, 0); g.add(lb);
-    const H = at(host('explain', 0), 0, 0, 3.6); g.add(H);
+    const H = at(host('present', -0.3), 1.8, 0, 1.2); g.add(H);
     return (t, d) => {
       pop(H, t - 0.3);
       pop(lb, t - 0.15); pop(L, t - 0.05); pop(R, t - 0.25);
@@ -321,14 +321,12 @@ export const SCENES = [
     };
   } },
   // 16 — Salary isn't wealth
-  { anchor: 'la reponse ne depend', build(g) {
+  { anchor: 'la reponse ne depend', fictif: true, build(g) {
     g.add(grid(60, 2, C.blue, 0.6));
-    const a = at(pawn(C.gold), -1.7, 0, 0), b = at(pawn(C.white), 1.7, 0, 0); g.add(a, b);
-    const ta = at(P.tag('Salaire', '5 000 $', C.gold, 0.85), -1.7, 3.3, 0), tb = at(P.tag('Salaire', '5 000 $', C.white, 0.85), 1.7, 3.3, 0); g.add(ta, tb);
+    const a = at(pawn(C.gold), -1.7, 0, 0), b = at(host('explain', -0.2), 1.7, 0, 0); g.add(a, b);
+    const ta = at(P.tag('Toi', '5 000 $', C.gold, 0.85), -1.7, 3.3, 0), tb = at(P.tag('Mister Seck', '5 000 $', C.blue, 0.85), 1.7, 3.4, 0); g.add(ta, tb);
     const lb = at(label('Salaire ≠ richesse', C.red, 0.6), 0, 4.8, 0.5); g.add(lb);
-    const H = at(host('explain', 0), 0, 0, 1.0); g.add(H);
     return (t, d) => {
-      pop(H, t - 0.1);
       pop(ta, t); pop(tb, t);
       const k = prog(t, 0.7, 1.3);
       ta.material.color.setScalar(lerp(1.1, 0.3, k)); tb.material.color.setScalar(lerp(1.1, 0.3, k));
@@ -337,7 +335,7 @@ export const SCENES = [
     };
   } },
   // 17 — What you do with it
-  { anchor: 'elle depend surtout', build(g) {
+  { anchor: 'elle depend de ce que', build(g) {
     g.add(grid(60, 2, C.blue, 0.6));
     const v = at(villa(C.gold), -3, 0, -2); v.scale.setScalar(0.7); g.add(v);
     const c = at(car(C.gold), -2.6, 0, 2.4); c.scale.setScalar(0.7); g.add(c);
@@ -356,7 +354,7 @@ export const SCENES = [
     };
   } },
   // 18 — Earn -> Keep -> Grow
-  { anchor: 'car gagner de', build(g, cue) {
+  { anchor: 'gagner de l argent', build(g, cue) {
     const ck = cue('le conserver'), cf = cue('fructifier'), s1 = cue('signifie'), s2 = cue('signifie', 1);
     g.add(checker(80, 4));
     const xs = [-6, 0, 6];
@@ -380,13 +378,13 @@ export const SCENES = [
     };
   } },
   // 19 — Expenses follow income
-  { anchor: 'lorsqu une personne', build(g, cue) {
+  { anchor: 'quand tes revenus', build(g, cue) {
     const cd = cue('depenses');
     g.add(grid(60, 2, C.blue, 0.7));
     const br = at(bar(C.gold, 1.4, 1.4, 0.01), -1.2, 0, 0), bd = at(bar(C.red, 1.4, 1.4, 0.01), 1.2, 0, 0); g.add(br, bd);
     const lr = label('Revenus', C.gold, 0.45), ld = label('Dépenses', C.red, 0.45); g.add(lr, ld);
     const lb = at(label('Les dépenses suivent', C.red, 0.55), 0, 6.9, 0); g.add(lb);
-    const extras = [['Voiture', cue('voiture')], ['Logement', cue('logement')], ['Habitudes', cue('habitudes')], ['Crédits', cue('engagements')]].map(([n, tt], i) => {
+    const extras = [['Voiture', cd + 0.5], ['Logement', cd + 0.9], ['Habitudes', cd + 1.3], ['Crédits', cd + 1.7]].map(([n, tt], i) => {
       const l = at(label(n, C.red, 0.4), 3.3, 0.7 + i * 0.75, 0.2); g.add(l); return [l, tt];
     });
     return (t, d) => {
@@ -399,7 +397,7 @@ export const SCENES = [
     };
   } },
   // 20 — Lifestyle inflation
-  { anchor: 'c est ce qu on appelle', build(g) {
+  { anchor: 'c est l inflation', fictif: true, build(g) {
     g.add(checker(40, 4));
     const v = villa(C.gold); g.add(v);
     const tags = ['-1 500 $', '-1 800 $', '-600 $', '-450 $'].map((p, i) => { const s = P.tag('', p, C.red, 0.55); g.add(s); return s; });
@@ -413,7 +411,7 @@ export const SCENES = [
     };
   } },
   // 21 — Wealth stuck
-  { anchor: 'le probleme', build(g, cue) {
+  { anchor: 'tes revenus montent', build(g, cue) {
     const cp = cue('progresse');
     g.add(grid(60, 2, C.blue, 0.5));
     const ch = at(P.chart([
@@ -429,7 +427,7 @@ export const SCENES = [
     };
   } },
   // 22 — Assets minus debts
-  { anchor: 'pourtant la richesse', build(g, cue) {
+  { anchor: 'or la richesse', build(g, cue) {
     const cdf = cue('difference'), cpo = cue('possede'), cdo = cue('doit');
     g.add(grid(60, 2, C.blue, 0.6));
     const sc = scaleBalance(); g.add(sc);
@@ -452,12 +450,12 @@ export const SCENES = [
     };
   } },
   // 23 — What a net worth includes
-  { anchor: 'un patrimoine peut', build(g, cue) {
-    const cm = cue('autres actifs') - 0.2, cdt = cue('dettes') - 0.3;
+  { anchor: 'epargne investissements', build(g, cue) {
+    const cm = cue('moins les dettes') - 0.9, cdt = cue('dettes') - 0.3;
     g.add(grid(60, 2, C.blue, 0.6));
     const items = [
       [vault(C.white), 'Épargne', cue('epargne'), 0.55], [bar(C.green, 0.9, 0.9, 2.2), 'Bourse', cue('investissements'), 1],
-      [tower(C.white, 1.6, 3, 1.6, C.gold), 'Immobilier', cue('immobiliers'), 1], [tower(C.white, 1.2, 4.2, 1.2, C.blue), 'Entreprises', cue('entreprises'), 1],
+      [tower(C.white, 1.6, 3, 1.6, C.gold), 'Immobilier', cue('immobilier'), 1], [tower(C.white, 1.2, 4.2, 1.2, C.blue), 'Entreprises', cue('entreprises'), 1],
     ].map(([o, n, tt, s], i) => {
       const ang = i / 4 * Math.PI * 2 + Math.PI / 4; const home = [Math.cos(ang) * 4, 0, Math.sin(ang) * 4];
       const wrap = new THREE.Group(); wrap.add(o); o.scale.setScalar(s); at(wrap, ...home); g.add(wrap);
@@ -485,7 +483,7 @@ export const SCENES = [
     };
   } },
   // 24 — Present vs future
-  { anchor: 'autrement dit', build(g, cue) {
+  { anchor: 'un revenu finance', build(g, cue) {
     const cr = cue('revenu'), cpa = cue('patrimoine');
     const r = road(200, 6); r.rotation.y = Math.PI / 2; at(r, 0, 0, -60); g.add(r);
     const l1 = at(label('Revenu = présent', C.gold, 0.55), -1.4, 2.2, 0), l2 = at(label('Patrimoine = avenir', C.white, 1.3), 0, 4, -45); g.add(l1, l2);
@@ -505,29 +503,11 @@ export const SCENES = [
       dollyCam(t / d, [0, 2.2, 7], [0, 3.2, -18], [0, 2, -10], [0, 3.5, -50]);
     };
   } },
-  // 25 — Earning more still matters
-  { anchor: 'bien sur gagner', build(g, cue) {
-    const k1 = cue('possibilites'), k2 = cue('epargne'), k3 = cue('investir');
-    g.add(grid(60, 2, C.blue, 0.7));
-    const notes = at(banknotes(C.gold, 3), -2.2, 0, 0); g.add(notes);
-    const lb = at(label('Gagner plus : important', C.gold, 0.5), -2.2, 4.4, 0.4); g.add(lb);
-    const cl = at(P.checklist(['Plus de possibilités', 'Épargner plus', 'Investir plus'], C.green, 2.0), 1.8, 2.4, 0); g.add(cl);
-    const H = at(host('present', 0.35), -0.3, 0, 2.0); g.add(H);
-    return (t, d) => {
-      pop(H, t - 0.2); H.userData.state.gesture = t > k1 - 0.3 ? 'explain' : 'present';
-      const n = Math.round(3 + 9 * easeOut(prog(t, 0.4, 2.2)));
-      notes.children.forEach((c, i) => c.visible = i < n);
-      while (notes.children.length < 12) { const b = neon(new THREE.BoxGeometry(2.4, 0.16, 1.2), C.gold, { width: 2, bodyHex: 0x0c1408 }); b.position.y = 0.08 + notes.children.length * 0.17; b.rotation.y = (notes.children.length % 3 - 1) * 0.06; b.visible = false; notes.add(b); }
-      pop(lb, t - 0.6); pop(cl, t - k1 + 0.9);
-      cl.userData.update({ n: clamp((t - k1) / 0.35) + clamp((t - k2) / 0.35) + clamp((t - k3) / 0.35) });
-      orbitCam(t / d, [0, 2.2, 0], 10.5, 1.5, Math.PI / 2 - 0.3, Math.PI / 2 + 0.15);
-    };
-  } },
   // 26 — Without control
-  { anchor: 'mais sans maitrise', build(g, cue) {
-    const x1 = cue('maitrise'), x2 = cue('strategie'), x3 = cue('decisions'), xr = cue('revenus'), xm = cue('mode');
+  { anchor: 'gagner davantage reste', fictif: true, build(g, cue) {
+    const x1 = cue('maitrise'), x2 = cue('strategie'), x3 = 999, xr = cue('revenus'), xm = cue('mode');
     g.add(checker(60, 4));
-    const items = ['Maîtrise des dépenses', 'Stratégie', 'Décisions cohérentes'];
+    const items = ['Maîtrise des dépenses', 'Stratégie'];
     const cl = at(panel(720, 120 + items.length * 110, 2.4, (x, w, h, st) => {
       items.forEach((it, i) => {
         const y = 100 + i * 110, p = clamp(st.n - i);
@@ -550,7 +530,7 @@ export const SCENES = [
     };
   } },
   // 27 — The real question
-  { anchor: 'finalement la veritable', build(g, cue) {
+  { anchor: 'alors ne te demande', fictif: true, build(g, cue) {
     const cc = cue('combien');
     g.add(grid(60, 2, C.blue, 0.7));
     const q = text3d('?', C.gold, 2.6, 0.5); at(q, 0, 1.2, -1); g.add(q);
@@ -565,7 +545,7 @@ export const SCENES = [
     };
   } },
   // 28 — Which part builds wealth
-  { anchor: 'mais plutot', build(g) {
+  { anchor: 'demande toi comme', fictif: true, build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
     const pile = at(banknotes(C.gold, 8), -2.4, 0, 0); g.add(pile);
     const tw = at(tower(C.white, 2, 6, 2, C.blue), 2.6, 0, -0.5); g.add(tw);
@@ -581,7 +561,7 @@ export const SCENES = [
     };
   } },
   // 29 — Outro: turn income into wealth
-  { anchor: 'parce que devenir', tail: 2.4, build(g, cue) {
+  { anchor: 'parce que comme le dit', tail: 2.4, build(g, cue) {
     const T = cue('transformer') + 0.1;
     g.add(grid(80, 2, C.blue, 0.9));
     const cn = at(coin(C.gold, 0.7), 0, 0.15, 0); g.add(cn);

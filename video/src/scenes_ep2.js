@@ -49,6 +49,8 @@ function scaleBalance() {
   return g;
 }
 const moodGauge = (h = 1.5) => P.gauge('HUMEUR', C.gold, h);
+// « Toi » : silhouette dorée compatible avec l'API d'état du dauphin (marche, geste ignoré)
+const toiFig = () => { const p = pawn(C.gold); const st = { gesture: '', headDown: 0, look: 0 }; Object.defineProperty(st, 'walking', { set(v) { p.userData.walking = v; }, get() { return p.userData.walking; } }); p.userData.state = st; return p; };
 
 export const SCENES = [
   // 1 — Question d'accroche
@@ -64,9 +66,9 @@ export const SCENES = [
     };
   } },
   // 2 — Mister Seck marche dans la rue
-  { anchor: 'mister seck marche', build(g) {
+  { anchor: 'toi tu trouves', build(g) {
     g.add(road(160, 7));
-    const H = host('idle', 0); H.userData.state.walking = true; H.rotation.y = Math.PI / 2; g.add(H);
+    const H = toiFig(); H.userData.state.walking = true; H.rotation.y = Math.PI / 2; g.add(H);
     const b = at(bill(C.green), 3.5, 0.05, 1.2); g.add(b);
     const bg = at(floorGlow(C.green, 2, 2, 1), 3.5, 0.02, 1.2); g.add(bg);
     return (t, d) => {
@@ -75,9 +77,9 @@ export const SCENES = [
     };
   } },
   // 3 — Il trouve un billet
-  { anchor: 'par terre il trouve', build(g) {
+  { anchor: 'dans la rue', build(g) {
     g.add(road(160, 7));
-    const H = at(host('point', 0.6), 2.2, 0, 0.6); H.rotation.y = 0.5; g.add(H);
+    const H = at(toiFig(), 2.2, 0, 0.6); H.rotation.y = 0.5; g.add(H);
     const b = at(bill(C.green), 3.3, 0.05, 1.3); g.add(b);
     const lb = at(label('+100 $', C.green, 0.6), 3.0, 3.4, 1.0); g.add(lb);
     return (t, d) => {
@@ -89,9 +91,9 @@ export const SCENES = [
     };
   } },
   // 4 — Content
-  { anchor: 'mister seck est content', build(g) {
+  { anchor: 'tu es content', build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
-    const H = at(host('wave', 0.2), -0.8, 0, 0.8); g.add(H);
+    const H = at(toiFig(), -0.8, 0, 0.8); H.userData.wave = true; g.add(H);
     const gg = at(moodGauge(1.7), 1.9, 2.4, 0.2); g.add(gg);
     const lb = at(label('Content', C.green, 0.5), -0.8, 3.1, 0.8); g.add(lb);
     return (t, d) => {
@@ -105,7 +107,7 @@ export const SCENES = [
   { anchor: 'le lendemain', build(g) {
     g.add(road(160, 7));
     const cal = at(P.calendar(C.white, 1.6), -2.2, 4.4, -1); g.add(cal);
-    const H = host('idle', 0); H.userData.state.walking = true; H.rotation.y = Math.PI / 2; g.add(H);
+    const H = toiFig(); H.userData.state.walking = true; H.rotation.y = Math.PI / 2; g.add(H);
     const b = bill(C.red); g.add(b);
     const lb = label('-100 $', C.red, 0.6); g.add(lb);
     return (t, d) => {
@@ -129,9 +131,9 @@ export const SCENES = [
     };
   } },
   // 7 — Contrarié toute la journée
-  { anchor: 'pourtant cette fois', build(g) {
+  { anchor: 'pourtant tu es', build(g) {
     g.add(grid(60, 2, C.blue, 0.7));
-    const H = at(host('think', 0.25), -0.8, 0, 0.8); g.add(H);
+    const H = at(toiFig(), -0.8, 0, 0.8); g.add(H);
     const gg = at(moodGauge(1.7), 1.9, 2.4, 0.2); g.add(gg);
     const lb = at(label('Contrarié', C.red, 0.5), -0.8, 3.1, 0.8); g.add(lb);
     const rain = []; for (let i = 0; i < 14; i++) { const r = neonLines([[0, 0, 0, 0, -0.25, 0]], C.blue, 1.6, 1.3); g.add(r); rain.push(r); }
@@ -144,7 +146,7 @@ export const SCENES = [
     };
   } },
   // 8 — Pourquoi la perte fait-elle plus mal ?
-  { anchor: 'pourquoi la perte', build(g) {
+  { anchor: 'mister seck lui connait', build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
     const q = text3d('?', C.gold, 2.4, 0.45); at(q, 1.2, 1.0, -0.5); g.add(q);
     const H = at(host('think', -0.4), -1.4, 0, 1.0); g.add(H);
@@ -154,7 +156,7 @@ export const SCENES = [
     };
   } },
   // 9 — L'aversion aux pertes
-  { anchor: 'mister seck vient', build(g) {
+  { anchor: 'il s appelle', build(g) {
     g.add(grid(60, 2, C.blue, 0.9));
     const H = at(host('present', 0.35), -1.8, 0, 1.0); g.add(H);
     const lb = at(label('Aversion aux pertes', C.red, 0.7), 0.6, 3.6, 0); g.add(lb);
@@ -199,9 +201,9 @@ export const SCENES = [
     };
   } },
   // 12 — Peur de perdre : il n'investit pas
-  { anchor: 'mais aujourd hui', build(g) {
+  { anchor: 'le probleme c est', build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
-    const H = at(host('think', 0.5), -1.7, 0, 1.2); g.add(H);
+    const H = at(toiFig(), -1.7, 0, 1.2); g.add(H);
     const v = at(vault(C.white), 1.2, 0, -0.2); g.add(v);
     const lb = at(label('Peur de perdre', C.red, 0.5), -1.7, 3.1, 1.2); g.add(lb);
     const no = at(label('Investir ?', C.green, 0.45), 1.2, 3.4, -0.2); g.add(no);
@@ -212,7 +214,7 @@ export const SCENES = [
     };
   } },
   // 13 — L'argent dort, l'inflation grignote
-  { anchor: 'et laisser son argent', fictif: true, build(g, cue) {
+  { anchor: 'et laisser ton argent', fictif: true, build(g, cue) {
     const ci = cue('inflation');
     g.add(grid(60, 2, C.blue, 0.7));
     const notes = at(banknotes(C.green, 10), -1.6, 0, 0.4); g.add(notes);
@@ -239,7 +241,7 @@ export const SCENES = [
     };
   } },
   // 15 — La méthode de Mister Seck
-  { anchor: 'alors mister seck', build(g, cue) {
+  { anchor: 'mister seck lui a une', build(g, cue) {
     const c1 = cue('reellement'), c2 = cue('ne faisant rien');
     g.add(grid(60, 2, C.blue, 0.8));
     const H = at(host('explain', 0.35), -1.9, 0, 1.0); g.add(H);
@@ -253,11 +255,11 @@ export const SCENES = [
     };
   } },
   // 16 — Conclusion
-  { anchor: 'parce que mister seck', tail: 2.6, build(g, cue) {
+  { anchor: 'parce que comme le dit', tail: 2.6, build(g, cue) {
     const ce = cue('eviter');
     g.add(grid(80, 2, C.blue, 0.9));
     const H = at(host('present', 0.1), 0, 0, 1.2); g.add(H);
-    const a = at(label('Éviter toute perte', C.red, 0.5), -1.6, 4.0, 0), b = at(label('= parfois renoncer à tout gain', C.green, 0.42), 1.0, 3.3, 0); g.add(a, b);
+    const a = at(label('Éviter toute perte', C.red, 0.46), 0, 4.5, 0), b = at(label('= parfois renoncer à tout gain', C.green, 0.36), 0, 3.85, 0); g.add(a, b);
     return (t, d) => {
       pop(H, t); pop(a, t - ce); pop(b, t - ce - 1.2);
       H.userData.state.gesture = t > d - 2.4 ? 'wave' : 'present';
