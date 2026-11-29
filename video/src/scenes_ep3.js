@@ -1,5 +1,5 @@
 // Épisode 3 (v2, D-012) — Paraître riche plutôt que le devenir.
-// Narrateur (Hugo Doré) raconte ; « toi » fait l'erreur ; Mister Seck (Tomas) réussit et explique face caméra.
+// Narrateur unique (Hugo Doré, D-014) ; « toi » fait l'erreur ; Mister Seck réussit (D-012), sans parler.
 // Sources : Veblen 1899 ; Stanley & Danko (États-Unis, années 1990).
 import {
   THREE, C, P, label, panel, txt, text3d, pawn, car, villa, tower, vault, coin, bar, banknotes,
@@ -124,7 +124,7 @@ export const SCENES = [
     };
   } },
   // 6 — Question du narrateur à Mister Seck
-  { anchor: 'alors mister seck pourquoi', build(g) {
+  { anchor: 'pourquoi est on si', build(g) {
     g.add(grid(60, 2, C.blue, 0.8));
     const H = at(host('think', 0.6), 0, 0, 0.8); g.add(H);
     const q = text3d('?', C.gold, 1.2, 0.3); at(q, 1.4, 2.4, 0); g.add(q);
@@ -193,7 +193,7 @@ export const SCENES = [
   } },
   // 11 — Stanley & Danko : « c'est exactement ce que je fais »
   { anchor: 'aux etats unis', build(g, cue) {
-    const cb = cue('beaucoup'), cm = cue('c est exactement');
+    const cb = cue('beaucoup'), cm = cue('exactement comme');
     g.add(grid(60, 2, C.blue, 0.6));
     const src = at(P.equation('STANLEY & DANKO', C.white, 0.6, 'ÉTATS-UNIS · ANNÉES 1990'), 0, 5.4, 0); g.add(src);
     const house = at(tower(C.white, 2.2, 1.7, 1.9), 1.4, 0, -1.2); g.add(house);
