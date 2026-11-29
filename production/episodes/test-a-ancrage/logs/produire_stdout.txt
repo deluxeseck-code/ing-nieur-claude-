@@ -1,0 +1,5 @@
+[04:13:07] 1/6 Voix déjà traitée : voix.mp3
+[04:13:07] 2/6 Validation pré-rendu
+Validation test-a-ancrage : 11 scènes, 58.11 s
+→ OK pour le rendu
+[04:13:07] 3/6 Rendu (58.11 s, 30 i/s)

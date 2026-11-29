@@ -1,2 +1,3 @@
 date,episode,duree_s,lufs,temps_rendu_s,temps_total_s,credits_voix,fichier
 2026-11-29T03:24:43+00:00,test-ep2-kit,64.410000,-12.7,220,233,,mr-seck-test-ep2-kit.mp4
+2026-11-29T04:13:03+00:00,test-b-survivant,60.000000,-12.0,261,273,1067,mr-seck-test-b-survivant.mp4

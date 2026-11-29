@@ -1,0 +1,2 @@
+Validation test-a-ancrage : 11 scènes, 58.11 s
+→ OK pour le rendu
