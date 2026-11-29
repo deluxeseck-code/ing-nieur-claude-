@@ -70,7 +70,7 @@ Les mesures réelles sont reportées dans `production/journal_production.csv`.
 | Voix narrateur, 60–80 s | 1 224 crédits (ép. 2), 1 421 (ép. 3), 1 852 (ép. 1, plus long) | Historique ElevenLabs |
 | Transcription | 0 crédit | Historique ElevenLabs |
 | Rendu, sans GPU | ≈ 0,33 s par image et par segment ; 3 segments en parallèle | Journaux de rendu |
-| Temps de rendu d'un épisode de 64 s | voir le journal (test kit) | `rapport.json` |
+| Temps de rendu d'un épisode de 64 s | **220 s** de rendu, **233 s** au total (test-ep2-kit, 0 erreur de page, −12,7 LUFS conforme) | `rapport.json` |
 | Utilisation de Claude, recherche, infrastructure | **non mesurable depuis le système** | À vérifier dans le compte de MR SECK |
 
 **Plafond actuel (D-021) :** 2 vidéos par jour maximum jusqu'au renouvellement des crédits (vers le 28/12/2026), avec une réserve pour les reprises. Aucun achat de crédits.

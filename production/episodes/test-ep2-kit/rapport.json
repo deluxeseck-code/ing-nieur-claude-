@@ -1,0 +1,12 @@
+{
+  "episode": "test-ep2-kit",
+  "date": "2026-11-29T03:24:43",
+  "fichier": "/home/user/ing-nieur-claude-/sorties/mr-seck-test-ep2-kit.mp4",
+  "duree_s": 64.41,
+  "taille_octets": 37693090,
+  "lufs": -12.7,
+  "lufs_conforme": "oui",
+  "temps_rendu_s": 220,
+  "temps_total_s": 233,
+  "credits_voix": ""
+}

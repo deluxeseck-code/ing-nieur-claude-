@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Sujet | n°5 Promotions | n°9 Chance et compétence | n°11 Plaisir immédiat |
 | Pilier | P1 → P4 | P1 → P7 | P1 → P4 |
-| Style éditorial | Erreurs et pièges | Expériences et simulations | Comparaisons financières |
+| Style éditorial (D-023) | Erreurs et pièges | Expériences et simulations | Histoires d'argent *(reclassé, ex-« Comparaisons »)* |
 | Style narratif | Contre-intuitif | Démonstratif | Narratif / identification |
 | Format | Démonstration chiffrée (étiquettes de prix) | Expérience de pensée (tournoi, élimination) | Simulation financière (deux trajectoires) |
 | Accroche | Paradoxe | Surprise | Identification |
@@ -80,6 +80,8 @@
 ---
 
 ## TEST C — « Le café à 5 $ qui coûte 60 000 $ ? »
+
+*Style : Histoires d'argent (D-023). Structure : accroche (le café), personnage (Toi), décision (chaque jour), tension (60 000 $ en jeu), révélation (le biais pour le présent). Histoire fictive, présentée comme telle.*
 
 **Connaissance :** le biais pour le présent et l'effet cumulé des petites dépenses répétées.
 **Besoin :** les spectateurs qui pensent que « les petites dépenses ne comptent pas ».
