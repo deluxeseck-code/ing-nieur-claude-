@@ -1,7 +1,7 @@
 # Épisodes de test de la chaîne — 3 approches différentes
 
 - **Date :** 29/11/2026
-- **Statut :** PROPOSÉ, en attente de validation de MR SECK. Aucune voix n'a été générée.
+- **Statut :** VALIDÉ par MR SECK le 29/11/2026 (« ok A, B, C »). B et A produits le 29/11 ; C prévu le 30/11 (plafond D-021).
 - **Règles respectées :** narrateur unique (D-014), « Toi » face à Mister Seck (D-012, D-017), néon (D-016), USD fictif (D-002), format cible 60–70 s (D-021).
 
 | | Test A | Test B | Test C |

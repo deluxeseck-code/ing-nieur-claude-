@@ -211,6 +211,7 @@ function buildScene(sc) {
           const { e, r, o } = it; const t0 = it.t0(d);
           if (r.pop !== false && !r.crowd) pop(o, t - t0);
           if (r.crowd) o.userData.people.forEach((pp, i) => pop(pp, t - t0 - i * 0.07));
+          if (r.pop === false && !r.crowd && !r.coins && !r.barre && e.t !== undefined) o.visible = t >= t0;
           if (it.tEnd && t > it.tEnd(d)) o.visible = false;
           if (e.tourne) o.rotation.y = (e.rot || 0) * DEG + t * e.tourne;
           if (e.tourne_z) o.rotation.z = t * e.tourne_z;
