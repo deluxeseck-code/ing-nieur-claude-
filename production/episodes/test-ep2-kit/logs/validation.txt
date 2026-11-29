@@ -1,0 +1,10 @@
+Validation test-ep2-kit : 16 scènes, 64.41 s
+  ! avert.  scène 3 très courte (0.63 s)
+  ! avert.  scène 4 très courte (0.87 s)
+  ! avert.  scène 6 très courte (0.75 s)
+  ! avert.  scène 1 élément 3 (label « Gagner 100 $ ») probablement hors cadre à 95 %
+  ! avert.  scène 1 élément 4 (label « Perdre 100 $ ») probablement hors cadre à 95 %
+  ! avert.  scène 2 élément 2 (billet) probablement hors cadre à 10 %
+  ! avert.  scène 2 élément 2 (billet) probablement hors cadre à 50 %
+  ! avert.  scène 2 élément 2 (billet) probablement hors cadre à 95 %
+→ OK pour le rendu

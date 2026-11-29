@@ -5,10 +5,18 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').repla
 
 async function boot() {
   await loadAssets();
-  const MOD = await import(EP === '1' ? './scenes.js' : `./scenes_ep${EP}.js`);
+  let MOD, wordsUrl;
+  const cfgRes = /^\d+$/.test(EP) ? null : await fetch(`/production/episodes/${EP}/episode.json`);
+  if (cfgRes && cfgRes.ok) {
+    const cfg = await cfgRes.json(); const kit = await import('./kit.js');
+    MOD = kit.buildEpisode(cfg); wordsUrl = `/production/episodes/${EP}/${cfg.mots || 'mots.json'}`;
+  } else {
+    MOD = await import(EP === '1' ? './scenes.js' : `./scenes_ep${EP}.js`);
+    wordsUrl = EP === '1' ? '/words.json' : `/words_ep${EP}.json`;
+  }
   const SCENES = MOD.SCENES;
   if (MOD.END_ACT) document.querySelector('#end .act').innerHTML = MOD.END_ACT;
-  const { words: raw } = await (await fetch(EP === '1' ? '/words.json' : `/words_ep${EP}.json`)).json();
+  const { words: raw } = await (await fetch(wordsUrl)).json();
   const words = raw.filter(w => w.type === 'word' && norm(w.text));
 
   // ---- scene timing from anchors ----
