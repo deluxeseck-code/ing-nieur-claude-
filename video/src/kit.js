@@ -242,6 +242,6 @@ function buildScene(sc) {
 
 export function buildEpisode(cfg) {
   const SCENES = cfg.scenes.map(buildScene);
-  SCENES[SCENES.length - 1].tail = cfg.queue ?? 2.6;
+  SCENES[SCENES.length - 1].tail = cfg.queue ?? 1.2;
   return { SCENES, END_ACT: cfg.fin && cfg.fin.action };
 }

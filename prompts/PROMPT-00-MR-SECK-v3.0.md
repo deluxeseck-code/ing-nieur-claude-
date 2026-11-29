@@ -416,7 +416,7 @@ Style officiel de toutes les vidéos MR SECK :
 
 ### 16.5 Fin de vidéo
 - Carton de fin MR SECK (logo néon) avec **une action concrète** propre à l'épisode.
-- Aucun slogan sur le carton de fin (D-024) : le logo MR SECK et l'action de fin seulement.
+- Aucun carton de fin (D-025) : la vidéo se termine sur la dernière scène, avec un fondu au noir.
 
 ---
 

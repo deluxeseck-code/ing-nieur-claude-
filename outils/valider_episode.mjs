@@ -31,9 +31,8 @@ const INTERDITS = /(chat\s*gpt|openai|garanti(?!e? non)|sans risque|riche rapide
 const cfgPath = path.join(dir, 'episode.json');
 let cfg;
 try { cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch (e) { E(`episode.json illisible : ${e.message}`); finish(); }
-for (const k of ['id', 'titre', 'scenes', 'mots', 'dimensions', 'fin']) if (cfg[k] === undefined) E(`champ obligatoire manquant : ${k}`);
+for (const k of ['id', 'titre', 'scenes', 'mots', 'dimensions']) if (cfg[k] === undefined) E(`champ obligatoire manquant : ${k}`);
 for (const k of ['editorial', 'narratif', 'format', 'accroche']) if (!cfg.dimensions || !cfg.dimensions[k]) E(`dimension de style manquante : ${k}`);
-if (!cfg.fin || !cfg.fin.action) E('action de fin (méthode de Mister Seck) manquante');
 let words = [];
 try { words = JSON.parse(fs.readFileSync(path.join(dir, cfg.mots), 'utf8')).words.filter(w => w.type === 'word'); } catch (e) { E(`fichier de mots illisible (${cfg.mots}) : ${e.message}`); finish(); }
 
@@ -50,7 +49,7 @@ cfg.scenes.forEach((sc, si) => {
   else starts.push(found === 0 ? 0 : W[toks[found].i].start - 0.12);
 });
 const audioEnd = W.length ? W[W.length - 1].end : 0;
-const total = audioEnd + (cfg.queue ?? 2.6);
+const total = audioEnd + (cfg.queue ?? 1.2);
 const ends = starts.map((s, i) => (i + 1 < starts.length ? starts[i + 1] : total));
 starts.forEach((s, i) => { if (s !== null && ends[i] !== null && ends[i] - s < 0.9) Wn(`scène ${i + 1} très courte (${(ends[i] - s).toFixed(2)} s)`); });
 function cueIn(si, phrase, nth = 0) {

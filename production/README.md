@@ -25,7 +25,7 @@ Elle repose sur une bibliothèque de **modules visuels combinables** (`video/src
 
 ```json
 { "id": "...", "titre": "...", "dimensions": { "editorial": "...", "narratif": "...", "format": "...", "accroche": "..." },
-  "mots": "mots.json", "fin": { "action": "<b>…</b>" }, "couts": { "credits_voix": 1150 },
+  "mots": "mots.json", "couts": { "credits_voix": 1150 },
   "scenes": [ { "ancre": "premiers mots de la scène", "fictif": true,
     "decor": ["grille", "separation"],
     "camera": { "type": "orbite", "centre": [0,2,0], "rayon": 9, "a0": 80, "a1": 105 },
@@ -43,6 +43,8 @@ Elle repose sur une bibliothèque de **modules visuels combinables** (`video/src
   - **effets :** `halo`, `lueur_sol`, `pluie`.
 - **Paramètres communs** : `pos`, `rot`, `echelle`, `t` (apparition avec rebond), `disparait`, `tourne`, `mouvement` (trajectoire), `marche` (personnages), `gestes`, `transparence`, `tete_basse`.
 
+**Fin de vidéo (D-025) :** pas de carton de fin. Dernière scène, puis fondu au noir 1,2 s après la voix (réglable par `queue`).
+
 ## 3. Validation automatique (`outils/valider_episode.mjs`)
 
 **Erreurs bloquantes :**
@@ -51,7 +53,7 @@ Elle repose sur une bibliothèque de **modules visuels combinables** (`video/src
 - montant affiché ($, €, FCFA…) sans `"fictif": true` sur la scène ;
 - terme interdit (ChatGPT, OpenAI, « garanti », « sans risque »…) ;
 - Mister Seck absent de l'épisode ;
-- dimension de style ou action de fin manquante.
+- dimension de style manquante.
 
 **Avertissements :**
 - élément probablement hors cadre (projection caméra au début, au milieu et à la fin de la scène) ;

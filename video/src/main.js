@@ -15,7 +15,6 @@ async function boot() {
     wordsUrl = EP === '1' ? '/words.json' : `/words_ep${EP}.json`;
   }
   const SCENES = MOD.SCENES;
-  if (MOD.END_ACT) document.querySelector('#end .act').innerHTML = MOD.END_ACT;
   const { words: raw } = await (await fetch(wordsUrl)).json();
   const words = raw.filter(w => w.type === 'word' && norm(w.text));
 
@@ -89,7 +88,6 @@ async function boot() {
     const s = timeline[idx];
     CAM.sceneT = t - s.start; CAM.T = t;
     discEl.style.opacity = (s.sc.fictif || (EP === '1' && FICTIF.has(s.sc.anchor))) ? '1' : '0';
-    { const e = Math.min(1, Math.max(0, (t - audioEnd - 0.1) / 0.35)); const el = document.getElementById('end'); el.style.opacity = String(e); el.style.transform = `scale(${0.94 + 0.06 * e})`; if (e > 0) capEl.style.visibility = 'hidden'; else capEl.style.visibility = 'visible'; }
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
