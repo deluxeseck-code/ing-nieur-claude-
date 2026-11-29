@@ -13,6 +13,7 @@ export const COULEURS = { or: C.gold, gold: C.gold, blanc: C.white, white: C.whi
 const col = (n, d = C.white) => (n ? COULEURS[n] || d : d);
 const at = (o, p) => { if (p) o.position.set(p[0] || 0, p[1] || 0, p[2] || 0); return o; };
 const DEG = Math.PI / 180;
+const fmtNombre = (v, dec = 0) => { const f = Number(v).toFixed(dec).split('.'); return f[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + (f[1] ? ',' + f[1] : ''); };
 
 // Temps : nombre (s) | "mot:phrase[#n][+/-décalage]" | "fin-1.5" (relatif à la fin de scène)
 export function parseTime(spec) {
@@ -145,6 +146,68 @@ export const ELEMENTS = {
   },
   source: (p) => ({ obj: P.equation(p.titre, col(p.couleur, C.white), p.taille || 0.62, p.sous_titre || '') }),
   equation: (p) => ({ obj: P.equation(p.texte, col(p.couleur, C.gold), p.taille || 0.75, p.sous_titre || '') }),
+  tasse: (p) => {
+    const g = new THREE.Group(), c = col(p.couleur, C.gold);
+    g.add(at(neon(new THREE.CylinderGeometry(0.62, 0.48, 1.25, 8, 1, true), c, { width: 3, k: 2.4, body: false }), [0, 0.63, 0]));
+    g.add(at(neon(new THREE.CylinderGeometry(0.66, 0.66, 0.12, 20), c, { width: 3, k: 2.6, body: false }), [0, 1.3, 0]));
+    const anse = neon(new THREE.TorusGeometry(0.28, 0.05, 6, 16, Math.PI * 1.2), c, { width: 3, k: 2.4, body: false }); anse.rotation.z = -Math.PI * 0.6; g.add(at(anse, [0.6, 0.7, 0]));
+    const vap = []; for (let i = 0; i < 3; i++) { const v = neonLines([[0, 0, 0, 0.08, 0.25, 0], [0.08, 0.25, 0, -0.06, 0.5, 0], [-0.06, 0.5, 0, 0.04, 0.75, 0]], C.white, 2, 1.4); at(v, [-0.25 + i * 0.25, 1.45, 0]); g.add(v); vap.push(v); }
+    g.userData.tick = (t) => vap.forEach((v, i) => { const u = (t * 0.6 + i / 3) % 1; v.position.y = 1.45 + u * 0.5; v.material && (v.material.opacity = 1 - u); v.scale.y = 0.6 + u; });
+    g.scale.setScalar(p.taille || 1);
+    return { obj: g };
+  },
+  compteur: (p) => {
+    const c = document.createElement('canvas'); c.width = 1100; c.height = 300; const x = c.getContext('2d');
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+    const h = p.taille || 1.4; sp.scale.set(h * c.width / c.height, h, 1); sp.renderOrder = 6; sp.userData.h = h;
+    const colr = col(p.couleur, C.gold).hex; let last = null;
+    sp.userData.update = (v) => {
+      const s = fmtNombre(v, p.decimales || 0); if (s === last) return; last = s;
+      x.clearRect(0, 0, c.width, c.height);
+      if (p.titre) txt(x, p.titre.toUpperCase(), c.width / 2, 48, 40, 'rgba(255,255,255,0.8)', 800, 'center', 6);
+      txt(x, (p.prefixe || '') + s + (p.suffixe ?? ' $'), c.width / 2, p.titre ? 180 : 150, 150, colr, 900);
+      tex.needsUpdate = true;
+    };
+    sp.userData.update(p.de ?? 0);
+    return { obj: sp, compteur: true };
+  },
+  ticket: (p) => {
+    const lignes = p.lignes || [], tot = p.total;
+    const H = 170 + lignes.length * 96 + (tot ? 130 : 0);
+    const o = panel(820, H, p.taille || 2.6, (x, w, h, st) => {
+      txt(x, (p.titre || 'LE CALCUL').toUpperCase(), w / 2, 84, 44, '#ffffff', 900, 'center', 8);
+      lignes.forEach((l, i) => {
+        const y = 170 + i * 96, k = clamp(st.n - i); if (k <= 0) return;
+        x.globalAlpha = k;
+        txt(x, l.texte, 70, y, 38, 'rgba(255,255,255,0.85)', 700, 'left');
+        txt(x, l.valeur, w - 70, y, 42, l.couleur ? col(l.couleur).hex : '#ffffff', 900, 'right');
+        x.globalAlpha = 1;
+      });
+      if (tot && st.n > lignes.length) {
+        const y = 170 + lignes.length * 96 + 20; x.globalAlpha = clamp(st.n - lignes.length);
+        x.strokeStyle = 'rgba(255,255,255,0.5)'; x.setLineDash([14, 10]); x.lineWidth = 4; x.beginPath(); x.moveTo(60, y - 30); x.lineTo(w - 60, y - 30); x.stroke(); x.setLineDash([]);
+        txt(x, tot.texte, 70, y + 30, 44, '#ffffff', 900, 'left');
+        txt(x, tot.valeur, w - 70, y + 30, 60, col(tot.couleur, C.gold).hex, 900, 'right');
+        x.globalAlpha = 1;
+      }
+    }, { n: 0 }, col(p.cadre, C.white));
+    return { obj: o, ticket: true };
+  },
+  etapes: (p) => {
+    const n = p.n || 3;
+    const o = panel(160 + n * 150, 230, p.taille || 0.9, (x, w, h, st) => {
+      if (p.titre) txt(x, p.titre.toUpperCase(), w / 2, 62, 36, 'rgba(255,255,255,0.85)', 800, 'center', 6);
+      for (let i = 0; i < n; i++) {
+        const cx = 80 + 75 + i * 150, cy = 150, on = st.a > i;
+        x.save(); x.shadowColor = C.gold.hex; x.shadowBlur = on ? 20 : 0;
+        x.beginPath(); x.arc(cx, cy, 46, 0, 7); x.fillStyle = on ? C.gold.hex : 'rgba(255,255,255,0.08)'; x.fill();
+        x.lineWidth = 5; x.strokeStyle = on ? C.gold.hex : 'rgba(255,255,255,0.4)'; x.stroke(); x.restore();
+        txt(x, String(i + 1), cx, cy + 2, 52, on ? '#0a0a12' : 'rgba(255,255,255,0.6)', 900);
+      }
+    }, { a: 0 }, C.white);
+    return { obj: o, etapes: true };
+  },
   halo: (p) => ({ obj: glow(col(p.couleur, C.blue), p.taille || 3, p.intensite || 0.6) }),
   lueur_sol: (p) => ({ obj: floorGlow(col(p.couleur, C.gold), p.taille || 4, p.taille || 4, p.intensite || 1), pop: false }),
   pluie: (p) => { const g = new THREE.Group(); const dr = []; for (let i = 0; i < 14; i++) { const r = neonLines([[0, 0, 0, 0, -0.25, 0]], C.blue, 1.6, 1.3); g.add(r); dr.push(r); } g.userData.drops = dr; return { obj: g, pop: false, rain: true }; },
@@ -197,6 +260,9 @@ function buildScene(sc) {
         if (r.graph) it.anim = { a: timer(e.t_anim0 ?? e.t ?? 0, cue), b: timer(e.t_anim1 ?? 'fin', cue) };
         if (r.cal) it.anim = { de: e.de ?? 2016, a: e.a ?? 2026, ta: timer(e.t_anim0 ?? e.t ?? 0, cue), tb: timer(e.t_anim1 ?? 'fin', cue), texte: e.texte };
         if (r.liste) it.anim = { coches: (e.coches || []).map(x => timer(x, cue)) };
+        if (r.compteur) it.anim = { v0: e.de ?? 0, v1: e.a ?? 0, a: timer(e.t_anim0 ?? e.t ?? 0, cue), b: timer(e.t_anim1 ?? 'fin', cue) };
+        if (r.ticket) it.anim = { coches: (e.revele || []).map(x => timer(x, cue)) };
+        if (r.etapes) it.anim = { coches: (e.actives || []).map(x => timer(x, cue)) };
         if (r.barre) it.anim = { h0: e.h0 ?? 0.3, h1: e.h1 ?? 4, a: timer(e.t_anim0 ?? e.t ?? 0, cue), b: timer(e.t_anim1 ?? 'fin', cue), lab: e.label ? label(e.label, col(e.couleur, C.gold), 0.34) : null };
         if (it.anim.lab) g.add(it.anim.lab);
         if (r.coins) it.anim = { de: e.de || [-2, 2, 0], a: e.a || [2, 1, 0], arc: e.arc ?? 0.8, a0: timer(e.t ?? 0, cue), b0: timer(e.t_fin ?? 'fin', cue), duree: e.duree || 1.0, ecart: e.ecart || 0.22 };
@@ -228,6 +294,9 @@ function buildScene(sc) {
           if (r.graph) o.userData.update({ p: easeOut(prog(t, it.anim.a(d), it.anim.b(d))) });
           if (r.cal) o.userData.update({ year: it.anim.texte || String(Math.round(lerp(it.anim.de, it.anim.a, prog(t, it.anim.ta(d), it.anim.tb(d))))) });
           if (r.liste) o.userData.update({ n: it.anim.coches.reduce((s, c) => s + clamp((t - c(d)) / 0.35), 0) });
+          if (r.compteur) { const k = ease(prog(t, it.anim.a(d), it.anim.b(d))); o.userData.update(lerp(it.anim.v0, it.anim.v1, k)); }
+          if (r.ticket) o.userData.update({ n: it.anim.coches.reduce((s, c) => s + clamp((t - c(d)) / 0.3), 0) });
+          if (r.etapes) o.userData.update({ a: it.anim.coches.filter(c => t >= c(d)).length });
           if (r.barre) { const k = easeOut(prog(t, it.anim.a(d), it.anim.b(d))); o.scale.y = Math.max(0.02, lerp(it.anim.h0, it.anim.h1, k)) * (t >= t0 ? 1 : 0.0001); if (it.anim.lab) { at(it.anim.lab, [o.position.x, o.scale.y + 0.45, o.position.z]); pop(it.anim.lab, t - t0 - 0.2); } }
           if (r.coins) { const A = it.anim; o.userData.coins.forEach((c, i) => { const st = A.a0(d) + i * A.ecart; const u = (t - st) / A.duree; if (st > A.b0(d) || u < 0 || u > 1) { c.visible = false; return; } c.visible = true; c.position.set(lerp(A.de[0], A.a[0], u), lerp(A.de[1], A.a[1], u) + Math.sin(Math.PI * u) * A.arc, lerp(A.de[2], A.a[2], u)); c.rotation.set(t * 3 + i, t * 2, 0.5); c.scale.setScalar(Math.min(1, u * 6, (1 - u) * 6)); }); }
           if (r.balance) { let v = 0; for (const x of it.anim.inc) if (t >= x.t(d)) v = x.v; const ud = o.userData; ud.beam.rotation.z += (v * DEG - ud.beam.rotation.z) * 0.15; ud.pans.forEach(pp => pp.rotation.z = -ud.beam.rotation.z); ud.blocks.flat().forEach((b, i) => { const tb = it.anim.blocs[i] ? it.anim.blocs[i](d) : t0; pop(b, t - tb); }); }
@@ -244,5 +313,5 @@ function buildScene(sc) {
 export function buildEpisode(cfg) {
   const SCENES = cfg.scenes.map(buildScene);
   SCENES[SCENES.length - 1].tail = cfg.queue ?? 1.2;
-  return { SCENES, END_ACT: cfg.fin && cfg.fin.action };
+  return { SCENES, END_ACT: cfg.fin && cfg.fin.action, DIRECT: cfg.demarrage === 'direct' };
 }

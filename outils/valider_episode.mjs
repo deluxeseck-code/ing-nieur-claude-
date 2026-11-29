@@ -24,7 +24,7 @@ const block = (name) => { const m = kitSrc.match(new RegExp(`export const ${name
 const ELEMENT_TYPES = block('ELEMENTS'), DECOR_TYPES = block('DECORS');
 const CAMERAS = ['dolly', 'orbite', 'suivi', 'fixe'];
 const COULEURS = ['or', 'gold', 'blanc', 'white', 'rouge', 'red', 'vert', 'green', 'bleu', 'blue'];
-const REQUIRED = { label: ['texte'], prix: ['valeur'], source: ['titre'], equation: ['texte'], liste: ['items'], graphique: ['series'], ligne: ['de', 'a'] };
+const REQUIRED = { compteur: ['a'], ticket: ['lignes'], label: ['texte'], prix: ['valeur'], source: ['titre'], equation: ['texte'], liste: ['items'], graphique: ['series'], ligne: ['de', 'a'] };
 const INTERDITS = /(chat\s*gpt|openai|garanti(?!e? non)|sans risque|riche rapidement|devenir riche vite)/i;
 
 // --- chargement ---
@@ -103,11 +103,14 @@ cfg.scenes.forEach((sc, si) => {
     if (e.type === 'toi') hasToi = true;
     ['t', 'disparait', 't_anim0', 't_anim1', 't_fin', 'tete_basse'].forEach(k => e[k] !== undefined && checkTime(si, e[k], `${where}.${k}`));
     (e.coches || []).forEach((x, i) => checkTime(si, x, `${where}.coches[${i}]`));
+    (e.revele || []).forEach((x, i) => checkTime(si, x, `${where}.revele[${i}]`));
+    (e.actives || []).forEach((x, i) => checkTime(si, x, `${where}.actives[${i}]`));
     (e.gestes || []).forEach((x, i) => checkTime(si, x.t, `${where}.gestes[${i}]`));
     (e.inclinaisons || []).forEach((x, i) => checkTime(si, x.t, `${where}.inclinaisons[${i}]`));
     if (e.mouvement) { checkTime(si, e.mouvement.t0, `${where}.mouvement.t0`); checkTime(si, e.mouvement.t1, `${where}.mouvement.t1`); }
     if (e.marche) { checkTime(si, e.marche.t0, `${where}.marche.t0`); checkTime(si, e.marche.t1, `${where}.marche.t1`); }
-    const texts = [e.texte, e.titre, e.valeur, e.sous_titre, ...(e.items || []), ...((e.series || []).map(s => s.label))].filter(Boolean).join(' ');
+    const texts = [e.texte, e.titre, e.valeur, e.sous_titre, ...(e.items || []), ...((e.series || []).map(s => s.label)), ...((e.lignes || []).flatMap(l => [l.texte, l.valeur])), e.total && e.total.texte, e.total && e.total.valeur, e.type === 'compteur' ? (e.suffixe ?? ' $') + (e.prefixe || '') : ''].filter(Boolean).join(' ');
+    if (e.type === 'texte3d' && /[^\x20-\x7EÀ-ÿ€]/.test(e.texte || '')) Wn(`scène ${si + 1} ${where} : caractère peut-être absent de la police 3D dans « ${e.texte} » (utiliser - au lieu de −)`);
     if (INTERDITS.test(texts)) E(`scène ${si + 1} ${where} : terme interdit (marque tierce ou promesse) dans « ${texts} »`);
     if (/[$€£]|fcfa|chf|cad/i.test(texts) && !sc.fictif && !/kahneman|veblen|stanley/i.test(texts)) E(`scène ${si + 1} ${where} : montant affiché sans « fictif: true » sur la scène`);
     if (e.type === 'label' && String(e.texte).length > 30) Wn(`scène ${si + 1} ${where} : étiquette longue (${String(e.texte).length} caractères)`);

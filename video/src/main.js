@@ -91,7 +91,7 @@ async function boot() {
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
-    const f = Math.min(1, t / 0.4, (total - t) / 0.8);
+    const f = Math.min(1, MOD.DIRECT ? 1 : t / 0.4, (total - t) / 0.8);
     document.getElementById('fade').style.opacity = String(1 - Math.max(0, f));
     const c = caps.find(c => t >= c.start - 0.03 && t < c.until);
     if (c) {
