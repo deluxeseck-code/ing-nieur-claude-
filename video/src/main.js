@@ -52,7 +52,8 @@ async function boot() {
   const RED = /(dette|inflation|probleme|doit|perte|perd|peur|contrari)/;
   const capEl = document.getElementById('cap');
   // MR SECK parle quand un mot est prononcé (rampe douce)
-  const spoken = words.filter(w => norm(w.text));
+  const hasSpk = words.some(w => w.speaker);
+  const spoken = words.filter(w => norm(w.text) && (!hasSpk || w.speaker === 'seck'));
   VOICE.talk = t => { let v = 0; for (const w of spoken) { if (w.start - 0.08 > t) break; if (t < w.end + 0.08) v = Math.max(v, Math.min(1, (t - w.start + 0.08) / 0.08, (w.end + 0.08 - t) / 0.08)); } return v; };
   const FICTIF = new Set(['la premiere gagne', 'la premiere a vu', 'elle possede une', 'habite dans', 'et depense davantage', 'la seconde elle aussi', 'susceptibles de produire', 'la reponse ne depend', 'c est ce qu on appelle', 'mais sans maitrise', 'finalement la veritable', 'mais plutot']);
   const discEl = document.getElementById('disc');
