@@ -1,0 +1,12 @@
+{
+  "episode": "test-a-ancrage",
+  "date": "2026-11-29T04:16:56",
+  "fichier": "/home/user/ing-nieur-claude-/sorties/mr-seck-test-a-ancrage.mp4",
+  "duree_s": 58.11,
+  "taille_octets": 25630645,
+  "lufs": -11.8,
+  "lufs_conforme": "oui",
+  "temps_rendu_s": 217,
+  "temps_total_s": 229,
+  "credits_voix": "1159"
+}
