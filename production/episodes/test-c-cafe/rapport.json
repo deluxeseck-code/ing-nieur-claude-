@@ -1,0 +1,12 @@
+{
+  "episode": "test-c-cafe",
+  "date": "2026-11-29T19:08:36",
+  "fichier": "/home/user/ing-nieur-claude-/sorties/mr-seck-test-c-cafe.mp4",
+  "duree_s": 74.37,
+  "taille_octets": 40429638,
+  "lufs": -11.9,
+  "lufs_conforme": "oui",
+  "temps_rendu_s": 321,
+  "temps_total_s": 341,
+  "credits_voix": "1364"
+}
