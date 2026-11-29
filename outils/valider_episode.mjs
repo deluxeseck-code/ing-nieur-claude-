@@ -25,7 +25,7 @@ const ELEMENT_TYPES = block('ELEMENTS'), DECOR_TYPES = block('DECORS');
 const CAMERAS = ['dolly', 'orbite', 'suivi', 'fixe'];
 const COULEURS = ['or', 'gold', 'blanc', 'white', 'rouge', 'red', 'vert', 'green', 'bleu', 'blue'];
 const REQUIRED = { compteur: ['a'], ticket: ['lignes'], label: ['texte'], prix: ['valeur'], source: ['titre'], equation: ['texte'], liste: ['items'], graphique: ['series'], ligne: ['de', 'a'] };
-const INTERDITS = /(chat\s*gpt|openai|garanti(?!e? non)|sans risque|riche rapidement|devenir riche vite)/i;
+const INTERDITS = /(chat\s*gpt|openai|(?<!non\s)garanti(?!e?\s+non)|sans risque|riche rapidement|devenir riche vite)/i;
 
 // --- chargement ---
 const cfgPath = path.join(dir, 'episode.json');

@@ -1,0 +1,1402 @@
+{
+ "id": "test-c-cafe",
+ "titre": "Le café à 5 $ qui peut coûter 60 000 $",
+ "statut": "TEST",
+ "pilier": "P1 → P4",
+ "demarrage": "direct",
+ "dimensions": {
+  "editorial": "Histoires d'argent",
+  "narratif": "Narratif / identification",
+  "format": "Calcul en étapes (compteur, ticket)",
+  "accroche": "Chiffre choc"
+ },
+ "mots": "mots.json",
+ "voix": "voix.mp3",
+ "queue": 1.2,
+ "couts": {
+  "credits_voix": 1364
+ },
+ "scenes": [
+  {
+   "ancre": "ce cafe coute",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.4,
+     6.2
+    ],
+    "a": [
+     0,
+     2.3,
+     5.2
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "tasse",
+     "taille": 1.6,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "or",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Ton café",
+     "de": 5,
+     "a": 5,
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.3,
+      0
+     ],
+     "t": -1
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "mais pour toi",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.2,
+     0
+    ],
+    "rayon": 6,
+    "hauteur": 0.6,
+    "a0": 75,
+    "a1": 105
+   },
+   "elements": [
+    {
+     "type": "tasse",
+     "taille": 1.6,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "rouge",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Ton café",
+     "de": 5,
+     "a": 60000,
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.3,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:soixante-0.4",
+     "t_anim1": "mot:dollars"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "toi chaque matin",
+   "decor": "route",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     1.6,
+     0.5
+    ],
+    "rayon": 7,
+    "hauteur": 0.8,
+    "a0": 105,
+    "a1": 85
+   },
+   "elements": [
+    {
+     "id": "toi",
+     "type": "toi",
+     "pos": [
+      -0.6,
+      0,
+      0.5
+     ],
+     "rot": 20
+    },
+    {
+     "type": "tasse",
+     "taille": 0.5,
+     "pos": [
+      0.9,
+      1.3,
+      0.5
+     ],
+     "t": "mot:cafe"
+    },
+    {
+     "type": "label",
+     "texte": "Chaque matin",
+     "couleur": "or",
+     "taille": 0.5,
+     "pos": [
+      0,
+      3.4,
+      0.5
+     ],
+     "t": "mot:matin"
+    }
+   ]
+  },
+  {
+   "ancre": "cinq dollars rien",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.6,
+     7.2
+    ],
+    "cible": [
+     0.2,
+     2.3,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "toi",
+     "pos": [
+      -1.5,
+      0,
+      0.8
+     ],
+     "rot": 20
+    },
+    {
+     "type": "prix",
+     "titre": "Café",
+     "valeur": "5 $",
+     "couleur": "or",
+     "taille": 1.1,
+     "pos": [
+      1.2,
+      3.2,
+      0
+     ],
+     "t": 0
+    },
+    {
+     "type": "label",
+     "texte": "Rien de grave ?",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      1.0,
+      1.5,
+      0.6
+     ],
+     "t": "mot:grave"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "mister seck lui a fait",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0.6,
+     2.6,
+     8
+    ],
+    "a": [
+     0.2,
+     2.3,
+     6.3
+    ],
+    "cible": [
+     0,
+     1.9,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "think",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      0.8
+     ],
+     "gestes": [
+      {
+       "t": "mot:calcul",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.2
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      0,
+      3.6,
+      0.8
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "label",
+     "texte": "Le calcul oublié",
+     "couleur": "or",
+     "taille": 0.45,
+     "pos": [
+      0,
+      4.4,
+      0.5
+     ],
+     "t": "mot:presque"
+    }
+   ]
+  },
+  {
+   "ancre": "etape un",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     7.5
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.2,
+      0
+     ],
+     "t": 0,
+     "actives": [
+      0.1
+     ]
+    },
+    {
+     "type": "equation",
+     "texte": "5 $ × 365",
+     "couleur": "or",
+     "taille": 1.2,
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "t": "mot:cinq"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.7,
+     "pos": [
+      -1.8,
+      0,
+      0.8
+     ],
+     "t": 0.1
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "mille huit cent",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     7.5
+    ],
+    "a": [
+     0,
+     3,
+     6.5
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.2,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1
+     ]
+    },
+    {
+     "type": "compteur",
+     "titre": "Par an",
+     "de": 0,
+     "a": 1825,
+     "taille": 1.4,
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "t": 0,
+     "t_anim0": 0,
+     "t_anim1": "mot:an"
+    },
+    {
+     "type": "liasse",
+     "couleur": "vert",
+     "pos": [
+      0,
+      0.6,
+      0.8
+     ],
+     "t": "mot:dollars"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "etape deux",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0.5,
+     2,
+     0
+    ],
+    "rayon": 8,
+    "hauteur": 1.2,
+    "a0": 100,
+    "a1": 82
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0.5,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 25,
+     "pos": [
+      -1.2,
+      0,
+      1.0
+     ],
+     "gestes": [
+      {
+       "t": "mot:place",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      -1.2,
+      3.5,
+      1.0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "coffre",
+     "pos": [
+      1.6,
+      0,
+      -0.2
+     ],
+     "t": 0.2
+    },
+    {
+     "type": "pieces",
+     "n": 8,
+     "de": [
+      -0.6,
+      1.6,
+      1.0
+     ],
+     "a": [
+      1.6,
+      1.4,
+      -0.2
+     ],
+     "arc": 1.2,
+     "duree": 0.6,
+     "ecart": 0.18,
+     "t": "mot:place"
+    }
+   ]
+  },
+  {
+   "ancre": "dans cet exemple fictif",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     7.8
+    ],
+    "a": [
+     0,
+     3,
+     6.4
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      -1
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Exemple fictif",
+     "couleur": "blanc",
+     "taille": 0.45,
+     "pos": [
+      0,
+      4.3,
+      0
+     ],
+     "t": "mot:exemple"
+    },
+    {
+     "type": "texte3d",
+     "texte": "5 %",
+     "couleur": "or",
+     "taille": 1.4,
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "t": "mot:cinq"
+    },
+    {
+     "type": "label",
+     "texte": "Hypothétique · non garanti",
+     "couleur": "rouge",
+     "taille": 0.4,
+     "pos": [
+      0,
+      1.0,
+      0.6
+     ],
+     "t": "mot:non"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "etape trois",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 7,
+    "hauteur": 0.5,
+    "a0": 85,
+    "a1": 97
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "calendrier",
+     "de": 2026,
+     "a": 2046,
+     "taille": 1.7,
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:temps",
+     "t_anim1": "fin-0.3"
+    },
+    {
+     "type": "label",
+     "texte": "20 ans",
+     "couleur": "or",
+     "taille": 0.6,
+     "pos": [
+      0,
+      1.2,
+      0.6
+     ],
+     "t": "mot:vingt"
+    }
+   ]
+  },
+  {
+   "ancre": "le calcul",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     8
+    ],
+    "a": [
+     0,
+     3,
+     6.8
+    ],
+    "cible": [
+     0,
+     2.9,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "ticket",
+     "titre": "Le calcul",
+     "taille": 2.6,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": 0,
+     "lignes": [
+      {
+       "texte": "Versé (20 × 1 825 $)",
+       "valeur": "36 500 $"
+      },
+      {
+       "texte": "Intérêts (5 %, fictif)",
+       "valeur": "≈ 23 845 $",
+       "couleur": "vert"
+      }
+     ],
+     "total": {
+      "texte": "Total",
+      "valeur": "≈ 60 345 $"
+     },
+     "revele": [
+      "mot:trente-six",
+      "mot:pres",
+      "mot:total"
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Hors frais et impôts",
+     "couleur": "blanc",
+     "taille": 0.32,
+     "pos": [
+      0,
+      1.0,
+      0.6
+     ],
+     "t": "mot:total"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "toi en vingt ans",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     1.6,
+     -0.8
+    ],
+    "rayon": 8,
+    "hauteur": 2.5,
+    "a0": 95,
+    "a1": 80
+   },
+   "elements": [
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      -2.2,
+      0,
+      -1.5
+     ],
+     "t": "mot:bu+0.00"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      -1.1,
+      0,
+      -1.5
+     ],
+     "t": "mot:bu+0.08"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      0.0,
+      0,
+      -1.5
+     ],
+     "t": "mot:bu+0.16"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      1.1,
+      0,
+      -1.5
+     ],
+     "t": "mot:bu+0.24"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      2.2,
+      0,
+      -1.5
+     ],
+     "t": "mot:bu+0.32"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      -2.2,
+      0,
+      -0.30000000000000004
+     ],
+     "t": "mot:bu+0.40"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      -1.1,
+      0,
+      -0.30000000000000004
+     ],
+     "t": "mot:bu+0.48"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      0.0,
+      0,
+      -0.30000000000000004
+     ],
+     "t": "mot:bu+0.56"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      1.1,
+      0,
+      -0.30000000000000004
+     ],
+     "t": "mot:bu+0.64"
+    },
+    {
+     "type": "tasse",
+     "taille": 0.45,
+     "pos": [
+      2.2,
+      0,
+      -0.30000000000000004
+     ],
+     "t": "mot:bu+0.72"
+    },
+    {
+     "type": "toi",
+     "pos": [
+      0,
+      0,
+      1.8
+     ],
+     "rot": 0,
+     "tete_basse": "mot:cafes"
+    },
+    {
+     "type": "compteur",
+     "titre": "Cafés bus",
+     "de": 0,
+     "a": 7300,
+     "suffixe": "",
+     "taille": 1.2,
+     "pos": [
+      0,
+      4.6,
+      -0.5
+     ],
+     "t": "mot:bu-0.2",
+     "t_anim0": "mot:sept-0.3",
+     "t_anim1": "mot:cafes"
+    }
+   ]
+  },
+  {
+   "ancre": "mister seck lui a soixante",
+   "decor": [
+    "grille",
+    "separation"
+   ],
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     2.8,
+     8.4
+    ],
+    "cible": [
+     0,
+     2.3,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "toi",
+     "pos": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "tete_basse": 0
+    },
+    {
+     "type": "tasse",
+     "taille": 0.5,
+     "pos": [
+      -1.6,
+      0,
+      1.6
+     ],
+     "t": -1
+    },
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": -15,
+     "pos": [
+      1.5,
+      0,
+      0.8
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      1.5,
+      1.8,
+      0.2
+     ]
+    },
+    {
+     "type": "compteur",
+     "de": 0,
+     "a": 60000,
+     "taille": 1.3,
+     "pos": [
+      1.4,
+      4.4,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:soixante-0.3",
+     "t_anim1": "mot:dollars"
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      1.5,
+      3.5,
+      0.8
+     ],
+     "t": 0.1
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "pourquoi est ce si difficile",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     7
+    ],
+    "a": [
+     0,
+     2.6,
+     5.8
+    ],
+    "cible": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "texte3d",
+     "texte": "?",
+     "couleur": "rouge",
+     "taille": 1.8,
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "t": 0,
+     "tourne": 1.5
+    }
+   ]
+  },
+  {
+   "ancre": "ton cerveau prefere",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.4,
+     0
+    ],
+    "rayon": 9.5,
+    "hauteur": 0.8,
+    "a0": 82,
+    "a1": 98
+   },
+   "elements": [
+    {
+     "type": "balance",
+     "gauche": {
+      "couleur": "or",
+      "blocs": 1
+     },
+     "droite": {
+      "couleur": "vert",
+      "blocs": 4
+     },
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "inclinaisons": [
+      {
+       "t": "mot:plaisir",
+       "v": 12
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Plaisir maintenant",
+     "couleur": "or",
+     "taille": 0.4,
+     "pos": [
+      -1.5,
+      5.0,
+      0
+     ],
+     "t": "mot:plaisir"
+    },
+    {
+     "type": "label",
+     "texte": "Gain plus tard",
+     "couleur": "vert",
+     "taille": 0.4,
+     "pos": [
+      1.5,
+      5.0,
+      0
+     ],
+     "t": "mot:gain"
+    }
+   ]
+  },
+  {
+   "ancre": "les economistes appellent",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.8,
+     7.5
+    ],
+    "a": [
+     0,
+     2.8,
+     6.2
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "anneau",
+     "rayon": 1.9,
+     "couleur": "or",
+     "pos": [
+      0,
+      2.6,
+      -0.3
+     ],
+     "tourne": 0.5,
+     "t": 0
+    },
+    {
+     "type": "label",
+     "texte": "Biais pour le présent",
+     "couleur": "or",
+     "taille": 0.6,
+     "pos": [
+      0,
+      2.6,
+      0.2
+     ],
+     "t": "mot:biais"
+    }
+   ]
+  },
+  {
+   "ancre": "david laibson",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     7.5
+    ],
+    "cible": [
+     0,
+     3,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "source",
+     "titre": "DAVID LAIBSON",
+     "sous_titre": "QJE · 1997",
+     "taille": 1.1,
+     "pos": [
+      0,
+      3.6,
+      0
+     ],
+     "t": 0
+    }
+   ]
+  },
+  {
+   "ancre": "mister seck ne supprime",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2,
+     0
+    ],
+    "rayon": 8.2,
+    "hauteur": 1.0,
+    "a0": 100,
+    "a1": 84
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "explain",
+     "regard": 20,
+     "pos": [
+      -1.4,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      -1.4,
+      3.6,
+      1.0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.4,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "tasse",
+     "taille": 0.8,
+     "pos": [
+      1.4,
+      0,
+      0.5
+     ],
+     "t": 0.2
+    },
+    {
+     "type": "label",
+     "texte": "Ceux qui comptent",
+     "couleur": "vert",
+     "taille": 0.45,
+     "pos": [
+      1.4,
+      2.6,
+      0.5
+     ],
+     "t": "mot:comptent"
+    }
+   ]
+  },
+  {
+   "ancre": "et avant chaque petite",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.8,
+     8
+    ],
+    "cible": [
+     0.2,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "point",
+     "regard": 15,
+     "pos": [
+      -1.8,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.8,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "equation",
+     "texte": "Dépense × 365",
+     "couleur": "or",
+     "taille": 1.0,
+     "pos": [
+      1.0,
+      3.4,
+      0
+     ],
+     "t": "mot:multiplie"
+    },
+    {
+     "type": "label",
+     "texte": "Petite dépense répétée",
+     "couleur": "blanc",
+     "taille": 0.38,
+     "pos": [
+      1.0,
+      2.1,
+      0.4
+     ],
+     "t": "mot:repetee"
+    }
+   ]
+  },
+  {
+   "ancre": "cinq dollars par jour soixante",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.4,
+     6.4
+    ],
+    "a": [
+     0,
+     2.3,
+     5.4
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "tasse",
+     "taille": 1.6,
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "or",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "En 20 ans",
+     "de": 5,
+     "a": 60000,
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.3,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:soixante-0.3",
+     "t_anim1": "mot:ans"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "le prix d un cafe",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     8
+    ],
+    "a": [
+     0,
+     2.4,
+     6.6
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      1.2
+     ],
+     "gestes": [
+      {
+       "t": "fin-1.2",
+       "geste": "wave"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.6
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Un café ≠ 5 $",
+     "couleur": "or",
+     "taille": 0.7,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": "mot:jamais"
+    }
+   ],
+   "fictif": true
+  }
+ ]
+}
