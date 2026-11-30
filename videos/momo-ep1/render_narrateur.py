@@ -136,6 +136,39 @@ SC = [
     (99.5, "night", [], "endcard", None, None, [(0, " ")]),
 ]
 
+def build_scenes(SC, VOICE):
+    total = r.probe(VOICE)
+    scenes = []
+    for i, row in enumerate(SC):
+        st, bg, chars, ov, spk, mood, timed = row[:7]
+        end = SC[i + 1][0] if i + 1 < len(SC) else total
+        sc = dict(bg=bg, chars=chars, overlay=ov, speaker=spk, mood=mood, timed=timed,
+                  start=st, dur=end - st, cap=" ".join(w for _, w in timed), chunks=[[" "]], vfile=None)
+        if len(row) > 7:
+            sc.update(row[7])
+        scenes.append(sc)
+    return total, scenes
+
+def voice_filter(SC):
+    """Coupe la voix (et le son TikTok de fin) au début de l'écran de fin, avec un fondu de 0,3 s."""
+    cut = SC[-1][0]
+    return f"[1:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st={cut - 0.3:.2f}:d=0.3[v];"
+
+def remix(SC, VOICE, OUT):
+    """Refait seulement le son d'une vidéo déjà rendue (image copiée telle quelle)."""
+    total, scenes = build_scenes(SC, VOICE)
+    r.SCENES = scenes
+    tmp = os.environ.get("TMPDIR", "/tmp")
+    mus = os.path.join(tmp, "narrateur_mus.wav")
+    r.build_audio(total, mus)
+    tmp_out = OUT + ".tmp.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", OUT, "-i", VOICE, "-i", mus, "-filter_complex",
+                    voice_filter(SC) + "[2:a]volume=0.45[m];[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
+                    "-movflags", "+faststart", tmp_out], check=True)
+    os.replace(tmp_out, OUT)
+    print("OK son refait ->", OUT)
+
 def run(SC, VOICE, OUT):
     """SC : liste de (début, décor, persos, incrustation, qui parle, humeur, sous-titres[, extra dict])."""
     total = r.probe(VOICE)
@@ -156,7 +189,7 @@ def run(SC, VOICE, OUT):
     print(f"Durée {total:.1f} s, {nframes} images, {len(scenes)} plans")
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{r.W}x{r.H}",
                            "-r", str(r.FPS), "-i", "-", "-i", VOICE, "-i", mus, "-filter_complex",
-                           "[1:a]aresample=44100,aformat=channel_layouts=stereo[v];[2:a]volume=0.45[m];"
+                           voice_filter(SC) + "[2:a]volume=0.45[m];"
                            "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]",
                            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", OUT],
