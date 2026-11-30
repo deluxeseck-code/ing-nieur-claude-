@@ -70,7 +70,7 @@ Les mesures réelles sont reportées dans `production/journal_production.csv`.
 | Poste | Valeur mesurée | Source |
 |---|---|---|
 | Voix narrateur, 60–80 s | 1 224 crédits (ép. 2), 1 421 (ép. 3), 1 852 (ép. 1, plus long) | Historique ElevenLabs |
-| Transcription | 0 crédit | Historique ElevenLabs |
+| Transcription | 0 crédit jusqu au 29/11, **165 crédits** le 30/11 (épisode immobilier, 114 s brutes) | Historique ElevenLabs |
 | Rendu, sans GPU | ≈ 0,33 s par image et par segment ; 3 segments en parallèle | Journaux de rendu |
 | Temps de rendu d'un épisode de 58–64 s | **217–261 s** de rendu, **229–273 s** au total (tests ép. 2, A, B ; 0 erreur de page) | `rapport.json` |
 | Voix tests A et B | 1 159 et 1 067 crédits | Compte ElevenLabs |

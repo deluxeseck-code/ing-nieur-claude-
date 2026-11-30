@@ -1,0 +1,9 @@
+Validation ep-credit-immo : 23 scènes, 84.72 s
+  ! avert.  scène 1 élément 1 (villa) probablement hors cadre à 95 %
+  ! avert.  scène 6 élément 4 (label « Mensualité ») probablement hors cadre à 95 %
+  ! avert.  scène 9 élément 3 (label « Mister Seck ») probablement hors cadre à 50 %
+  ! avert.  scène 9 élément 3 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  scène 19 élément 2 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  scène 22 élément 1 (villa) probablement hors cadre à 95 %
+  ! avert.  scènes 11 à 13 : même type de caméra trois fois de suite (dolly)
+→ OK pour le rendu

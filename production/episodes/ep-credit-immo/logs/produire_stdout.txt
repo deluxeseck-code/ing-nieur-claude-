@@ -1,0 +1,15 @@
+[00:04:21] 1/6 Voix déjà traitée : voix.mp3
+[00:04:21] 2/6 Validation pré-rendu
+Validation ep-credit-immo : 23 scènes, 84.72 s
+  ! avert.  scène 1 élément 1 (villa) probablement hors cadre à 95 %
+  ! avert.  scène 6 élément 4 (label « Mensualité ») probablement hors cadre à 95 %
+  ! avert.  scène 9 élément 3 (label « Mister Seck ») probablement hors cadre à 50 %
+  ! avert.  scène 9 élément 3 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  scène 19 élément 2 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  scène 22 élément 1 (villa) probablement hors cadre à 95 %
+  ! avert.  scènes 11 à 13 : même type de caméra trois fois de suite (dolly)
+→ OK pour le rendu
+[00:04:21] 3/6 Rendu (84.72 s, 30 i/s)
+[00:10:40] 4/6 Mixage
+[00:10:52] 5/6 Contrôles
+[00:11:00] 6/6 Terminé : /home/user/ing-nieur-claude-/sorties/mr-seck-ep-credit-immo.mp4 — 84.733333s, -12.1 LUFS (conforme : oui), rendu 379s, total 399s
