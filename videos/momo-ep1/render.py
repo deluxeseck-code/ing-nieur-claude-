@@ -195,6 +195,8 @@ def draw_char(name, mouth_open=False, mood=None, blink=False):
         d.chord((hx - HEAD_R, hy - HEAD_R, hx + HEAD_R, hy + HEAD_R - 40), 180, 360, fill=c["hair"], outline=o, width=lw)
     if c.get("hairstyle") == "bun":
         d.chord((hx - HEAD_R, hy - HEAD_R, hx + HEAD_R, hy + 20), 190, 350, fill=c["hair"], outline=o, width=lw)
+    if c.get("hairstyle") == "short":
+        d.chord((hx - HEAD_R, hy - HEAD_R - 6, hx + HEAD_R, hy + 10), 180, 360, fill=c["hair"], outline=o, width=lw)
     if c.get("tuft"):
         d.polygon([(hx - 10, hy - HEAD_R + 6), (hx + 30, hy - HEAD_R - 70), (hx + 40, hy - HEAD_R + 10)],
                   fill=(60, 120, 170), outline=o)
@@ -420,6 +422,7 @@ def caption_img(words):
 
 _cap_cache, _ov_cache = {}, {}
 BANNER = None
+BANNER_TEXT = "SALAIRE DE MOMO "
 
 def render_frame(s, lt, gt):
     global BANNER
@@ -472,15 +475,27 @@ def render_frame(s, lt, gt):
         frame.alpha_composite(im2, (ox, int(oy + (im.height - im2.height) / 2)))
     # bandeau fixe
     if BANNER is None:
-        a = text_img("SALAIRE DE MOMO ", 44, WHITE); b = text_img("0 €", 44, (255, 70, 60))
+        a = text_img(BANNER_TEXT, 44, WHITE); b = text_img("0 €", 44, (255, 70, 60))
         BANNER = Image.new("RGBA", (a.width + b.width + 70, max(a.height, b.height) + 34), (0, 0, 0, 0))
         d = ImageDraw.Draw(BANNER)
         d.rounded_rectangle((0, 0, BANNER.width - 1, BANNER.height - 1), radius=BANNER.height // 2,
                             fill=(15, 15, 17, 235), outline=(212, 160, 23), width=4)
         BANNER.alpha_composite(a, (35, 17)); BANNER.alpha_composite(b, (35 + a.width, 17))
-    if s.get("overlay") not in ("sale", "contract"):
+    if s.get("overlay") not in ("sale", "contract", "endcard"):
         frame.alpha_composite(BANNER, ((W - BANNER.width) // 2, 150))
     # sous-titres
+    if s.get("timed"):
+        cur = [w for t, w in s["timed"] if t <= lt + 1e-6]
+        words = (cur[-1] if cur else s["timed"][0][1]).split()
+        if not words:
+            return frame.convert("RGB")
+        key = " ".join(words)
+        if key not in _cap_cache:
+            _cap_cache[key] = caption_img(words)
+        cap = _cap_cache[key]
+        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard") else 1450
+        frame.alpha_composite(cap, ((W - cap.width) // 2, cy))
+        return frame.convert("RGB")
     chunks = s["chunks"]
     span = s.get("vdur", s["dur"]) if s.get("vfile") else s["dur"]
     span = min(span, s["dur"])
