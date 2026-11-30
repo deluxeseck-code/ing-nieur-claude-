@@ -260,8 +260,8 @@
     glow(540, 860, 1150, 'rgba(255,255,255,0.03)');
     glow(170 + 60 * Math.sin(t * 0.11), 430, 760, rgba(EP.players.mj.color, 0.075));
     glow(910 + 60 * Math.cos(t * 0.09), 1300, 820, rgba(EP.players.lbj.color, 0.06));
-    ctx.save(); ctx.globalAlpha = 0.022; const o = (Math.floor(t * 30) * 37) % 256;
-    ctx.translate(-o, -((o * 3) % 256)); ctx.fillStyle = S.noise; ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
+    // static dither (prevents banding in the dark gradients; static so it compresses well)
+    ctx.save(); ctx.globalAlpha = 0.016; ctx.fillStyle = S.noise; ctx.fillRect(0, 0, W, H); ctx.restore();
   }
 
   function overline(a) {
