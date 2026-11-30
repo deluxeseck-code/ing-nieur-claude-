@@ -1,10 +1,12 @@
-[19:02:55] 1/6 Voix déjà traitée : voix.mp3
-[19:02:55] 2/6 Validation pré-rendu
+[00:30:14] 1/6 Voix déjà traitée : voix.mp3
+[00:30:14] 2/6 Validation pré-rendu
 Validation test-c-cafe : 21 scènes, 74.37 s
   ! avert.  scène 8 élément 3 (label « Mister Seck ») probablement hors cadre à 50 %
   ! avert.  scène 8 élément 3 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  même style éditorial et même accroche que « ep-credit-immo »
 → OK pour le rendu
-[19:02:56] 3/6 Rendu (74.37 s, 30 i/s)
-[19:08:17] 4/6 Mixage
-[19:08:29] 5/6 Contrôles
-[19:08:36] 6/6 Terminé : /home/user/ing-nieur-claude-/sorties/mr-seck-test-c-cafe.mp4 — 74.370000s, -11.9 LUFS (conforme : oui), rendu 321s, total 341s
+[00:30:14] 3/6 Rendu (74.37 s, 30 i/s)
+[00:35:42] 4/6 Effets sonores et mixage
+sfx : 78 événements, 74.4 s
+[00:35:58] 5/6 Contrôles
+[00:36:06] 6/6 Terminé : /home/user/ing-nieur-claude-/sorties/mr-seck-test-c-cafe.mp4 — 74.370000s, -11.9 LUFS (conforme : oui), rendu 328s, total 352s

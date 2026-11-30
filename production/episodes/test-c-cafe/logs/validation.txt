@@ -1,4 +1,5 @@
 Validation test-c-cafe : 21 scènes, 74.37 s
   ! avert.  scène 8 élément 3 (label « Mister Seck ») probablement hors cadre à 50 %
   ! avert.  scène 8 élément 3 (label « Mister Seck ») probablement hors cadre à 95 %
+  ! avert.  même style éditorial et même accroche que « ep-credit-immo »
 → OK pour le rendu
