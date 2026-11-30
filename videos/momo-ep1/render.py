@@ -422,7 +422,28 @@ def caption_img(words):
 
 _cap_cache, _ov_cache = {}, {}
 BANNER = None
+BANNER_VAL = [None]
 BANNER_TEXT = "SALAIRE DE MOMO "
+
+BADGE_STYLES = {
+    "red": ((255, 90, 80), (60, 12, 12), (200, 40, 30)),
+    "grey": (WHITE, (45, 45, 48), (130, 130, 135)),
+    "green": (WHITE, (18, 90, 45), (50, 200, 100)),
+    "gold": ((255, 215, 90), (50, 38, 10), (212, 160, 23)),
+}
+def fmt_eur(v):
+    return f"{int(round(v)):,}".replace(",", " ") + " €"
+def badge_for(s, name, lt):
+    ov = s.get("badges", {}).get(name)
+    if ov is None:
+        return CHARS[name]["badge"]
+    a, b = ov["a"], ov.get("b", ov["a"])
+    t0, t1 = ov.get("t0", 0.0), ov.get("t1", 0.0)
+    k = 1.0 if t1 <= t0 else min(1.0, max(0.0, (lt - t0) / (t1 - t0)))
+    k = 1 - (1 - k) ** 2
+    v = a + (b - a) * k
+    st = ov.get("style") or ("red" if v < 1 else "grey" if v < 5000 else "green" if v < 100000 else "gold")
+    return (fmt_eur(v),) + BADGE_STYLES[st]
 
 def render_frame(s, lt, gt):
     global BANNER
@@ -442,8 +463,8 @@ def render_frame(s, lt, gt):
         if n == 1:
             scale = 1.12 + 0.03 * p; cx = W / 2; top = 430
         else:
-            scale = 0.55 if n == 3 else 0.64
-            cx = W * (i + 1) / (n + 1); top = 700 if n == 3 else 560
+            scale = {2: 0.64, 3: 0.55}.get(n, 0.46)
+            cx = W * (i + 1) / (n + 1); top = {2: 560, 3: 700}.get(n, 820)
         breathe = 1 + 0.012 * math.sin(gt * 3 + i)
         sc = scale * (0.92 + 0.08 * pop) * breathe
         mouth = bool(talk and name == speaking and int(gt * 9) % 2 == 0)
@@ -455,9 +476,9 @@ def render_frame(s, lt, gt):
         x = int(cx - sp.width / 2); y = int(top - (HEAD_C[1] - HEAD_R) * sc)
         frame.alpha_composite(sp, (x, y))
         # pastille salaire au-dessus de la tête
-        lbl, fg, bgc, border = CHARS[name]["badge"]
-        bsize = 58 if n == 1 else 40
-        b = _ov_cache.setdefault(("badge", name, bsize), pill(lbl, bsize, fg, bgc, border))
+        lbl, fg, bgc, border = badge_for(s, name, lt)
+        bsize = 58 if n == 1 else (40 if n <= 3 else 32)
+        b = _ov_cache.setdefault(("badge", lbl, fg, bsize), pill(lbl, bsize, fg, bgc, border))
         frame.alpha_composite(b, (int(cx - b.width / 2), int(y + (HEAD_C[1] - HEAD_R - 40) * sc - b.height)))
     # incrustation
     if s.get("overlay"):
@@ -474,8 +495,11 @@ def render_frame(s, lt, gt):
         ox = (W - im2.width) // 2 if ov != "box" else 640
         frame.alpha_composite(im2, (ox, int(oy + (im.height - im2.height) / 2)))
     # bandeau fixe
-    if BANNER is None:
-        a = text_img(BANNER_TEXT, 44, WHITE); b = text_img("0 €", 44, (255, 70, 60))
+    bval = s.get("banner", "0 €")
+    if BANNER is None or BANNER_VAL[0] != bval:
+        BANNER_VAL[0] = bval
+        a = text_img(BANNER_TEXT, 44, WHITE)
+        b = text_img(bval, 44, (255, 70, 60) if bval.startswith("0 ") else (70, 220, 120))
         BANNER = Image.new("RGBA", (a.width + b.width + 70, max(a.height, b.height) + 34), (0, 0, 0, 0))
         d = ImageDraw.Draw(BANNER)
         d.rounded_rectangle((0, 0, BANNER.width - 1, BANNER.height - 1), radius=BANNER.height // 2,
@@ -493,7 +517,7 @@ def render_frame(s, lt, gt):
         if key not in _cap_cache:
             _cap_cache[key] = caption_img(words)
         cap = _cap_cache[key]
-        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard") else 1450
+        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard", "screen", "idea") else 1500
         frame.alpha_composite(cap, ((W - cap.width) // 2, cy))
         return frame.convert("RGB")
     chunks = s["chunks"]

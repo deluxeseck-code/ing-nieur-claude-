@@ -136,18 +136,21 @@ SC = [
     (99.5, "night", [], "endcard", None, None, [(0, " ")]),
 ]
 
-def main():
+def run(SC, VOICE, OUT):
+    """SC : liste de (début, décor, persos, incrustation, qui parle, humeur, sous-titres[, extra dict])."""
     total = r.probe(VOICE)
     scenes = []
-    for i, (st, bg, chars, ov, spk, mood, timed) in enumerate(SC):
+    for i, row in enumerate(SC):
+        st, bg, chars, ov, spk, mood, timed = row[:7]
         end = SC[i + 1][0] if i + 1 < len(SC) else total
-        scenes.append(dict(bg=bg, chars=chars, overlay=ov, speaker=spk, mood=mood, timed=timed,
-                           start=st, dur=end - st, cap=" ".join(w for _, w in timed), chunks=[[" "]]))
+        sc = dict(bg=bg, chars=chars, overlay=ov, speaker=spk, mood=mood, timed=timed,
+                  start=st, dur=end - st, cap=" ".join(w for _, w in timed), chunks=[[" "]], vfile=None)
+        if len(row) > 7:
+            sc.update(row[7])
+        scenes.append(sc)
     r.SCENES = scenes
-    # mood s'applique à Momo (Bob) ; on autorise aussi "smug"
     tmp = os.environ.get("TMPDIR", "/tmp")
     mus = os.path.join(tmp, "narrateur_mus.wav")
-    for s in scenes: s["vfile"] = None
     r.build_audio(total, mus)
     nframes = int(total * r.FPS)
     print(f"Durée {total:.1f} s, {nframes} images, {len(scenes)} plans")
@@ -169,6 +172,9 @@ def main():
             print(f"  {f}/{nframes}", flush=True)
     ff.stdin.close(); ff.wait()
     print("OK ->", OUT)
+
+def main():
+    run(SC, VOICE, OUT)
 
 if __name__ == "__main__":
     main()
