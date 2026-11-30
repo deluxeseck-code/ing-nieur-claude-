@@ -152,6 +152,7 @@ def main():
         k = duration_of(narration) / sum(s["_dur"] for s in shots)
         for s in shots:
             s["_dur"] *= k
+    shots[-1]["_dur"] += 1.0   # laisse le dernier plan respirer avant la fin
 
     starts, t = [], 0.0
     for s in shots:
@@ -201,7 +202,8 @@ def main():
     build_ass(shots, starts, W, H, ass)
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-y", "-v", "error", "-i", str(work / "visual.mp4"), "-i", str(audio),
-         "-vf", f"ass={ass}", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+         "-vf", f"ass={ass}", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
          "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}", "-movflags", "+faststart",
          str(out)])
     print(f"OK -> {out}  ({total:.1f}s)")
