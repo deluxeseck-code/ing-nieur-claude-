@@ -1,0 +1,1083 @@
+{
+ "id": "ep-paiement-minimum",
+ "titre": "Le paiement minimum qui coûte le maximum",
+ "statut": "PRODUCTION",
+ "pilier": "Axe 1 — argent au quotidien (crédit)",
+ "demarrage": "direct",
+ "dimensions": {
+  "editorial": "Erreurs et pièges financiers",
+  "narratif": "Contre-intuitif",
+  "format": "Calcul en étapes (compteur, ticket, comparaison)",
+  "accroche": "Chiffre choc"
+ },
+ "mots": "mots.json",
+ "voix": "voix.mp3",
+ "queue": 1.2,
+ "couts": {
+  "credits_voix": 1246,
+  "credits_transcription": 165
+ },
+ "scenes": [
+  {
+   "ancre": "cinq mille dollars sur ta carte",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.8,
+     8
+    ],
+    "a": [
+     0,
+     2.7,
+     6.8
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "carte",
+     "couleur": "or",
+     "taille": 1.4,
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "t": -1,
+     "rot": -12
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "or",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Ta dette",
+     "de": 5000,
+     "a": 5000,
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "si tu paies seulement",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.6,
+     0
+    ],
+    "rayon": 7,
+    "hauteur": 0.6,
+    "a0": 72,
+    "a1": 105
+   },
+   "elements": [
+    {
+     "type": "carte",
+     "couleur": "rouge",
+     "taille": 1.4,
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "t": -1,
+     "rot": -12
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "rouge",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Ce que tu paies",
+     "de": 5000,
+     "a": 10413,
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:payer",
+     "t_anim1": "mot:dollars"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "toi tu as une dette",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.6,
+     7.5
+    ],
+    "cible": [
+     0.2,
+     2.2,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "toi",
+     "pos": [
+      -1.5,
+      0,
+      0.8
+     ],
+     "rot": 20
+    },
+    {
+     "type": "carte",
+     "couleur": "rouge",
+     "taille": 0.9,
+     "pos": [
+      1.1,
+      3.0,
+      0
+     ],
+     "t": 0.1,
+     "rot": -12
+    },
+    {
+     "type": "label",
+     "texte": "Dette : 5 000 $",
+     "couleur": "rouge",
+     "taille": 0.5,
+     "pos": [
+      1.1,
+      1.6,
+      0.3
+     ],
+     "t": "mot:cinq"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "chaque mois tu paies",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.2,
+     0
+    ],
+    "rayon": 7,
+    "hauteur": 0.8,
+    "a0": 95,
+    "a1": 82
+   },
+   "elements": [
+    {
+     "type": "toi",
+     "pos": [
+      -1.3,
+      0,
+      0.8
+     ],
+     "rot": 15
+    },
+    {
+     "type": "calendrier",
+     "texte": "Mois",
+     "taille": 1.2,
+     "pos": [
+      1.2,
+      3.8,
+      0
+     ],
+     "t": 0
+    },
+    {
+     "type": "prix",
+     "titre": "Minimum",
+     "valeur": "150 $",
+     "couleur": "vert",
+     "taille": 0.9,
+     "pos": [
+      1.2,
+      2.0,
+      0.3
+     ],
+     "t": "mot:minimum"
+    },
+    {
+     "type": "label",
+     "texte": "Confortable",
+     "couleur": "vert",
+     "taille": 0.45,
+     "pos": [
+      -0.9,
+      3.4,
+      0.8
+     ],
+     "t": "mot:confortable"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "mister seck lui regarde",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0.6,
+     2.6,
+     8
+    ],
+    "a": [
+     0.2,
+     2.3,
+     6.4
+    ],
+    "cible": [
+     0,
+     1.9,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "think",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      0.8
+     ],
+     "gestes": [
+      {
+       "t": "mot:durer",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      0,
+      3.6,
+      0.8
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.2
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Combien de temps ?",
+     "couleur": "or",
+     "taille": 0.5,
+     "pos": [
+      0,
+      4.5,
+      0.5
+     ],
+     "t": "mot:combien"
+    }
+   ]
+  },
+  {
+   "ancre": "etape un le taux",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     7.5
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      0.1
+     ]
+    },
+    {
+     "type": "texte3d",
+     "texte": "20 %",
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "t": "mot:vingt"
+    },
+    {
+     "type": "label",
+     "texte": "Exemple fictif",
+     "couleur": "blanc",
+     "taille": 0.4,
+     "pos": [
+      0,
+      4.3,
+      0
+     ],
+     "t": "mot:exemple"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "et un paiement minimum",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     7.5
+    ],
+    "a": [
+     0,
+     3,
+     6.5
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1
+     ]
+    },
+    {
+     "type": "equation",
+     "texte": "Minimum = 3 % du solde",
+     "couleur": "or",
+     "taille": 0.85,
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "carte",
+     "couleur": "or",
+     "taille": 0.8,
+     "pos": [
+      0,
+      1.2,
+      0.5
+     ],
+     "t": 0.2,
+     "rot": -12
+    }
+   ]
+  },
+  {
+   "ancre": "etape deux le temps",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 7,
+    "hauteur": 0.5,
+    "a0": 85,
+    "a1": 97
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "calendrier",
+     "de": 2026,
+     "a": 2041,
+     "taille": 1.7,
+     "pos": [
+      0,
+      3.0,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:payant",
+     "t_anim1": "mot:rembourser"
+    },
+    {
+     "type": "label",
+     "texte": "≈ 15 ans",
+     "couleur": "rouge",
+     "taille": 0.6,
+     "pos": [
+      0,
+      1.2,
+      0.6
+     ],
+     "t": "mot:quinze"
+    }
+   ]
+  },
+  {
+   "ancre": "etape trois le calcul",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     8.2
+    ],
+    "a": [
+     0,
+     3,
+     7
+    ],
+    "cible": [
+     0,
+     2.9,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.8,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "ticket",
+     "titre": "Le calcul",
+     "taille": 2.6,
+     "pos": [
+      0,
+      3.1,
+      0
+     ],
+     "t": 0,
+     "lignes": [
+      {
+       "texte": "Dette de départ",
+       "valeur": "5 000 $"
+      },
+      {
+       "texte": "Intérêts payés",
+       "valeur": "5 413 $",
+       "couleur": "rouge"
+      }
+     ],
+     "total": {
+      "texte": "Total payé",
+      "valeur": "10 413 $",
+      "couleur": "rouge"
+     },
+     "revele": [
+      0.1,
+      "mot:dont",
+      "mot:plus"
+     ]
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "mister seck lui rembourse",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0.4,
+     2,
+     0
+    ],
+    "rayon": 8,
+    "hauteur": 1.2,
+    "a0": 100,
+    "a1": 82
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 25,
+     "pos": [
+      -0.9,
+      0,
+      1.0
+     ],
+     "gestes": [
+      {
+       "t": "mot:rembourse",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      -0.9,
+      3.5,
+      1.0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -0.9,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "prix",
+     "titre": "Par mois",
+     "valeur": "250 $",
+     "couleur": "vert",
+     "taille": 1.1,
+     "pos": [
+      1.3,
+      3.0,
+      0
+     ],
+     "t": "mot:deux"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "resultat environ deux ans",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     8.4
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "barre",
+     "couleur": "rouge",
+     "h0": 0.2,
+     "h1": 4.2,
+     "label": "Minimum : 15 ans",
+     "pos": [
+      -1.3,
+      0,
+      0
+     ],
+     "t": -1,
+     "t_anim0": -1,
+     "t_anim1": -0.5
+    },
+    {
+     "type": "barre",
+     "couleur": "vert",
+     "h0": 0.2,
+     "h1": 0.6,
+     "label": "250 $ : 2 ans",
+     "pos": [
+      1.3,
+      0,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:deux",
+     "t_anim1": "mot:ans"
+    },
+    {
+     "type": "label",
+     "texte": "6 133 $ au total",
+     "couleur": "vert",
+     "taille": 0.5,
+     "pos": [
+      1.3,
+      2.4,
+      0.4
+     ],
+     "t": "mot:six"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "pourquoi le minimum",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     7
+    ],
+    "a": [
+     0,
+     2.6,
+     5.8
+    ],
+    "cible": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "texte3d",
+     "texte": "?",
+     "couleur": "rouge",
+     "taille": 1.8,
+     "pos": [
+      0,
+      1.6,
+      0
+     ],
+     "t": 0,
+     "tourne": 1.5
+    },
+    {
+     "type": "label",
+     "texte": "Le piège",
+     "couleur": "rouge",
+     "taille": 0.6,
+     "pos": [
+      0,
+      4.2,
+      0
+     ],
+     "t": "mot:piege"
+    }
+   ]
+  },
+  {
+   "ancre": "parce qu il baisse",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 7.5,
+    "hauteur": 0.5,
+    "a0": 82,
+    "a1": 96
+   },
+   "elements": [
+    {
+     "type": "graphique",
+     "titre": "PAIEMENT MINIMUM",
+     "series": [
+      {
+       "couleur": "rouge",
+       "points": [
+        0.9,
+        0.7,
+        0.55,
+        0.43,
+        0.34,
+        0.27,
+        0.21,
+        0.17
+       ],
+       "label": "CHAQUE MOIS"
+      }
+     ],
+     "taille": 3.0,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:baisse",
+     "t_anim1": "mot:dette"
+    }
+   ]
+  },
+  {
+   "ancre": "tu rembourses de moins",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     2.8,
+     8
+    ],
+    "cible": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "jauge",
+     "titre": "Intérêts",
+     "couleur": "rouge",
+     "taille": 2.2,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": 0,
+     "v0": 0.3,
+     "v1": 0.9,
+     "texte": "Ils courent",
+     "t_anim0": "mot:pendant",
+     "t_anim1": "mot:courir"
+    },
+    {
+     "type": "label",
+     "texte": "Tu rembourses moins vite",
+     "couleur": "blanc",
+     "taille": 0.32,
+     "pos": [
+      0,
+      1.2,
+      0.5
+     ],
+     "t": "mot:moins"
+    }
+   ]
+  },
+  {
+   "ancre": "les taux et les regles",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.4,
+     0
+    ],
+    "rayon": 6.2,
+    "hauteur": 0.8,
+    "a0": 82,
+    "a1": 98
+   },
+   "elements": [
+    {
+     "type": "liste",
+     "items": [
+      "Ton pays",
+      "Ta carte",
+      "Ton contrat"
+     ],
+     "taille": 2.2,
+     "pos": [
+      0,
+      2.8,
+      0
+     ],
+     "t": 0,
+     "coches": [
+      "mot:pays",
+      "mot:carte",
+      "mot:changent"
+     ]
+    }
+   ]
+  },
+  {
+   "ancre": "avant de payer le minimum",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.8,
+     8
+    ],
+    "cible": [
+     0.2,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "point",
+     "regard": 15,
+     "pos": [
+      -1.8,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.8,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "Combien de temps ?"
+     ],
+     "taille": 1.4,
+     "pos": [
+      0.7,
+      3.2,
+      0
+     ],
+     "t": "mot:demande",
+     "coches": [
+      "mot:rembourser"
+     ]
+    }
+   ]
+  },
+  {
+   "ancre": "cinq mille dollars de dette",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.8,
+     8
+    ],
+    "a": [
+     0,
+     2.7,
+     6.8
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "carte",
+     "couleur": "rouge",
+     "taille": 1.4,
+     "pos": [
+      0,
+      2.2,
+      0
+     ],
+     "t": -1,
+     "rot": -12
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "rouge",
+     "taille": 3,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Dette → remboursé",
+     "de": 5000,
+     "a": 10413,
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:dix-0.3",
+     "t_anim1": "mot:rembourses"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "le paiement minimum coute",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     8
+    ],
+    "a": [
+     0,
+     2.4,
+     6.6
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      1.2
+     ],
+     "gestes": [
+      {
+       "t": "fin-1.2",
+       "geste": "wave"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.6
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Minimum = maximum",
+     "couleur": "or",
+     "taille": 0.7,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": "mot:maximum-0.4"
+    }
+   ]
+  }
+ ]
+}

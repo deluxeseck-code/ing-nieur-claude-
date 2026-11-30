@@ -91,7 +91,7 @@ async function boot() {
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
-    const fl = idx > 0 && MOD.DIRECT ? Math.max(0, 1 - (t - s.start) / 0.14) * 0.22 : (idx === 0 && MOD.DIRECT ? Math.max(0, 1 - t / 0.25) * 0.5 : 0);
+    const fl = idx > 0 && MOD.DIRECT ? Math.max(0, 1 - (t - s.start) / 0.14) * 0.22 : 0;
     document.getElementById('flash').style.opacity = String(fl);
     const f = Math.min(1, MOD.DIRECT ? 1 : t / 0.4, (total - t) / 0.8);
     document.getElementById('fade').style.opacity = String(1 - Math.max(0, f));

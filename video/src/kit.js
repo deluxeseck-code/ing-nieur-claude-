@@ -156,6 +156,15 @@ export const ELEMENTS = {
     g.scale.setScalar(p.taille || 1);
     return { obj: g };
   },
+  carte: (p) => {
+    const g = new THREE.Group(), c = col(p.couleur, C.gold);
+    g.add(neon(new THREE.BoxGeometry(2.6, 1.6, 0.06), c, { width: 3, k: 2.6, body: false }));
+    g.add(at(neon(new THREE.BoxGeometry(0.42, 0.32, 0.04), C.gold, { width: 2, k: 2.2, body: false }), [-0.8, 0.15, 0.05]));
+    g.add(neonLines([[-1.0, -0.35, 0.05, 0.9, -0.35, 0.05], [-1.0, -0.55, 0.05, 0.0, -0.55, 0.05]], C.white, 2, 1.6));
+    g.add(at(label(p.texte || 'CRÉDIT', c, 0.22), [0.7, 0.45, 0.06]));
+    g.scale.setScalar(p.taille || 1);
+    return { obj: g };
+  },
   compteur: (p) => {
     const c = document.createElement('canvas'); c.width = 1100; c.height = 300; const x = c.getContext('2d');
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
