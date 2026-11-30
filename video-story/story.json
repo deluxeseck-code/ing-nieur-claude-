@@ -1,0 +1,33 @@
+{
+  "title": "Le bulletin de Maël",
+  "format": { "width": 1080, "height": 1920, "fps": 30 },
+  "style_prompt": "semi-realistic anime illustration, vertical 9:16, cinematic warm golden-hour lighting, soft bokeh, characters with luminous iridescent violet skin covered in tiny glowing star sparkles, dark navy school blazers with silver piping, highly detailed, emotional expression",
+  "characters": {
+    "Nina": "16-year-old girl, wavy chestnut hair in a loose ponytail, determined amber eyes",
+    "Maël": "16-year-old boy, neat black hair, sharp jaw, confident smirk hiding anxiety, smartwatch on left wrist",
+    "Tante Claire": "elegant woman in her 40s, cream silk blouse, beige trousers, strict look",
+    "Maman": "warm woman in her 40s, cardigan, tired smile"
+  },
+  "shots": [
+    { "id": "01", "duration": 4.0, "prompt": "Nina and Maël sitting side by side in a sunny classroom, each holding a graded math test, Maël's shows 19/20 in red, Nina's shows 14/20, Maël smirking", "text": "Chaque dimanche, ma tante compare mon bulletin à celui de mon cousin *Maël*." },
+    { "id": "02", "duration": 3.5, "prompt": "close-up of two report cards on a polished wooden table, one covered in praise, the other marked 'peut mieux faire'", "text": "Lui : premier partout. Moi : *peut mieux faire*." },
+    { "id": "03", "duration": 3.5, "prompt": "luxurious living room, Tante Claire on a beige sofa pointing at Maël proudly, Maman beside her, Nina sitting alone on an armchair looking down", "text": "Et à chaque fois, la même phrase : tu devrais faire *comme lui*." },
+    { "id": "04", "duration": 4.0, "prompt": "Nina studying late at night at her desk, desk lamp, stacks of notebooks, moonlight through the window, tired but focused", "text": "Alors j'ai bossé. Des nuits entières. Sans *rien lâcher*." },
+    { "id": "05", "duration": 3.5, "prompt": "grid of graded test papers pinned on a corkboard, names Nina and Maël, scores 15/20, 16/20, 19/20, 20/20", "text": "Mais peu importe ma note… la sienne était *toujours* meilleure." },
+    { "id": "06", "duration": 3.5, "prompt": "exam hall, Nina writing, glancing sideways at Maël who keeps checking his smartwatch under the desk", "text": "Jusqu'au jour où j'ai remarqué un *détail*." },
+    { "id": "07", "duration": 3.5, "prompt": "extreme close-up of a smartwatch screen under a desk glowing with tiny text messages, a boy's wrist, dramatic lighting", "text": "Pendant les contrôles, sa montre *s'allumait* sans arrêt." },
+    { "id": "08", "duration": 4.0, "prompt": "night, Nina peeking through a half-open bedroom door, Maël on his bed reading a group chat full of exam answers on his phone, blue screen glow", "text": "Un soir, j'ai vu son écran. Un groupe entier qui s'envoyait *les réponses*." },
+    { "id": "09", "duration": 3.5, "prompt": "Nina standing in a dark hallway, hand on her chest, conflicted expression, warm light behind her", "text": "J'aurais pu tout balancer. Mais j'ai eu une *meilleure idée*." },
+    { "id": "10", "duration": 4.0, "prompt": "family dinner table, Nina standing up confidently, pointing at Maël, Tante Claire and Maman surprised, Maël frozen with a fork in hand", "text": "Au dîner, je l'ai défié : prochain contrôle, montres et téléphones *sur la table*." },
+    { "id": "11", "duration": 3.5, "prompt": "close-up of Maël sweating slightly, forced smile, eyes wide in panic", "text": "Devant tout le monde, il ne pouvait pas *refuser*." },
+    { "id": "12", "duration": 3.5, "prompt": "teacher's desk with a smartwatch and two phones placed in a basket, exam papers being handed out, tense classroom", "text": "Le jour J, pour la première fois, il était *seul* face à sa copie." },
+    { "id": "13", "duration": 4.0, "prompt": "schoolyard, Nina holding a test marked 17/20 in red, Maël beside her holding a test marked 8/20, shocked", "text": "Résultat : moi *17*. Lui… *8*." },
+    { "id": "14", "duration": 3.5, "prompt": "living room, Tante Claire holding the 8/20 test with a horrified face, Maël looking at the floor", "text": "Ma tante est devenue *blanche*." },
+    { "id": "15", "duration": 4.0, "prompt": "Maël sitting on stairs, crying quietly, face in his hands, soft evening light", "text": "Et là, Maël a craqué. Il a tout *avoué*." },
+    { "id": "16", "duration": 4.5, "prompt": "Maël looking up at Nina with teary eyes, Nina kneeling in front of him, emotional moment", "text": "Il trichait parce qu'il avait *peur*. Peur de décevoir sa mère." },
+    { "id": "17", "duration": 3.5, "prompt": "close-up of Nina's face, realization, softening expression, sparkling skin catching the light", "text": "Je pensais qu'il était mon rival. En fait, on vivait *la même chose*." },
+    { "id": "18", "duration": 4.0, "prompt": "Nina and Maël studying together at a desk by a window at golden hour, sharing notes, smiling", "text": "Depuis, on révise *ensemble*. Sans montre. Sans triche." },
+    { "id": "19", "duration": 4.0, "prompt": "family Sunday lunch, everyone laughing, report cards ignored on the side table, warm atmosphere", "text": "Et le dimanche suivant… personne n'a *comparé* nos bulletins." },
+    { "id": "20", "duration": 3.0, "prompt": "Nina winking at the camera, Maël behind her rolling his eyes playfully", "text": "*Abonne-toi* pour la partie 2 !" }
+  ]
+}
