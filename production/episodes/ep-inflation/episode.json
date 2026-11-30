@@ -1,0 +1,1104 @@
+{
+ "id": "ep-inflation",
+ "titre": "L'argent qui dort ne dort jamais gratuitement",
+ "statut": "PRODUCTION",
+ "pilier": "Axe 3 — protection du patrimoine (inflation)",
+ "demarrage": "direct",
+ "dimensions": {
+  "editorial": "Expériences et simulations",
+  "narratif": "Démonstratif",
+  "format": "Calcul en étapes (compteur descendant, barres)",
+  "accroche": "Chiffre choc"
+ },
+ "mots": "mots.json",
+ "voix": "voix.mp3",
+ "queue": 1.2,
+ "couts": {
+  "credits_voix": 1467,
+  "credits_transcription": 165
+ },
+ "scenes": [
+  {
+   "ancre": "cent mille dollars bien ranges",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     8.5
+    ],
+    "a": [
+     0,
+     2.8,
+     7
+    ],
+    "cible": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "liasse",
+     "couleur": "vert",
+     "n": 10,
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "t": -1,
+     "echelle": 1.4
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "or",
+     "taille": 3.5,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Ton épargne",
+     "de": 100000,
+     "a": 100000,
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "label",
+     "texte": "0 %",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      0,
+      0.6,
+      1.4
+     ],
+     "t": "mot:rien"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "dans vingt ans",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.4,
+     0
+    ],
+    "rayon": 7.5,
+    "hauteur": 0.8,
+    "a0": 72,
+    "a1": 105
+   },
+   "elements": [
+    {
+     "type": "liasse",
+     "couleur": "vert",
+     "n": 10,
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "t": -1,
+     "echelle": 1.4
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "rouge",
+     "taille": 3.5,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Pouvoir d'achat",
+     "de": 100000,
+     "a": 67297,
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:valoir",
+     "t_anim1": "mot:dollars"
+    },
+    {
+     "type": "label",
+     "texte": "Dans 20 ans",
+     "couleur": "rouge",
+     "taille": 0.45,
+     "pos": [
+      0,
+      0.6,
+      1.4
+     ],
+     "t": "mot:vingt"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "toi tu gardes",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.6,
+     7.5
+    ],
+    "cible": [
+     0.2,
+     2.2,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "toi",
+     "pos": [
+      -1.5,
+      0,
+      0.8
+     ],
+     "rot": 20
+    },
+    {
+     "type": "coffre",
+     "pos": [
+      1.3,
+      0,
+      -0.3
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "label",
+     "texte": "Compte à 0 %",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      1.3,
+      4.2,
+      0
+     ],
+     "t": "mot:zero"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "tu te dis",
+   "decor": "grille",
+   "camera": {
+    "type": "suivi",
+    "element": "toi",
+    "decalage": [
+     2.4,
+     2.3,
+     8
+    ],
+    "cible_decalage": [
+     0.5,
+     1.5,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "id": "toi",
+     "type": "toi",
+     "pos": [
+      -0.4,
+      0,
+      0.6
+     ],
+     "rot": 10
+    },
+    {
+     "type": "label",
+     "texte": "Je ne perds rien",
+     "couleur": "vert",
+     "taille": 0.5,
+     "pos": [
+      -0.2,
+      3.3,
+      0.6
+     ],
+     "t": "mot:moins"
+    }
+   ]
+  },
+  {
+   "ancre": "mister seck lui sait",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0.6,
+     2.6,
+     8
+    ],
+    "a": [
+     0.2,
+     2.3,
+     6.4
+    ],
+    "cible": [
+     0,
+     1.9,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "think",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      0.8
+     ],
+     "gestes": [
+      {
+       "t": "mot:inflation",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      0,
+      3.6,
+      0.8
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.2
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Perte invisible",
+     "couleur": "rouge",
+     "taille": 0.5,
+     "pos": [
+      0,
+      4.5,
+      0.5
+     ],
+     "t": "mot:invisible"
+    }
+   ]
+  },
+  {
+   "ancre": "etape un les prix",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     7.8
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      0.1
+     ]
+    },
+    {
+     "type": "sac",
+     "couleur": "or",
+     "pos": [
+      0,
+      0.8,
+      0.6
+     ],
+     "t": 0.2,
+     "echelle": 1.3
+    },
+    {
+     "type": "prix",
+     "titre": "Prix",
+     "valeur": "↑",
+     "couleur": "rouge",
+     "taille": 1.5,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": "mot:montent-0.3"
+    }
+   ]
+  },
+  {
+   "ancre": "la banque centrale",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 7.5,
+    "hauteur": 0.6,
+    "a0": 96,
+    "a1": 84
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1
+     ]
+    },
+    {
+     "type": "source",
+     "titre": "BCE · BANQUE DU CANADA",
+     "sous_titre": "CIBLE D'INFLATION",
+     "taille": 0.85,
+     "pos": [
+      0,
+      4.0,
+      0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "texte3d",
+     "texte": "2 %",
+     "couleur": "or",
+     "taille": 1.2,
+     "pos": [
+      0,
+      1.6,
+      0.3
+     ],
+     "t": "mot:deux#1"
+    }
+   ]
+  },
+  {
+   "ancre": "etape deux il fait",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     8
+    ],
+    "a": [
+     0,
+     3,
+     6.8
+    ],
+    "cible": [
+     0,
+     2.8,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "equation",
+     "texte": "100 000 ÷ 1,02²⁰",
+     "couleur": "or",
+     "taille": 1.0,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": "mot:avec"
+    },
+    {
+     "type": "calendrier",
+     "de": 2026,
+     "a": 2046,
+     "taille": 1.1,
+     "pos": [
+      0,
+      1.3,
+      0.5
+     ],
+     "t": "mot:pendant",
+     "t_anim0": "mot:pendant",
+     "t_anim1": "mot:ans"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "cent mille dollars n achetent",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     3,
+     9.4
+    ],
+    "cible": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      -1
+     ]
+    },
+    {
+     "type": "barre",
+     "couleur": "vert",
+     "h0": 3.0,
+     "h1": 3.0,
+     "label": "Aujourd'hui",
+     "pos": [
+      -1.3,
+      0,
+      0
+     ],
+     "t": -1,
+     "t_anim0": -1,
+     "t_anim1": -0.5
+    },
+    {
+     "type": "barre",
+     "couleur": "rouge",
+     "h0": 3.0,
+     "h1": 2.0,
+     "label": "Dans 20 ans",
+     "pos": [
+      1.3,
+      0,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:achetent",
+     "t_anim1": "mot:aujourd"
+    },
+    {
+     "type": "label",
+     "texte": "≈ 67 297 $",
+     "couleur": "rouge",
+     "taille": 0.5,
+     "pos": [
+      1.3,
+      2.6,
+      0.4
+     ],
+     "t": "mot:soixante-sept"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "etape trois il regarde",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 7.5,
+    "hauteur": 0.5,
+    "a0": 82,
+    "a1": 96
+   },
+   "elements": [
+    {
+     "type": "etapes",
+     "n": 3,
+     "titre": "La méthode",
+     "taille": 1.2,
+     "pos": [
+      0,
+      5.4,
+      0
+     ],
+     "t": -1,
+     "actives": [
+      -1,
+      -1,
+      0.1
+     ]
+    },
+    {
+     "type": "graphique",
+     "titre": "INFLATION ANNUELLE",
+     "series": [
+      {
+       "couleur": "rouge",
+       "points": [
+        0.2,
+        0.22,
+        0.25,
+        0.4,
+        0.9,
+        0.5,
+        0.3
+       ],
+       "label": "2022 : PIC"
+      }
+     ],
+     "taille": 2.8,
+     "pos": [
+      0,
+      2.9,
+      0
+     ],
+     "t": 0.1,
+     "t_anim0": "mot:toujours",
+     "t_anim1": "mot:objectif"
+    },
+    {
+     "type": "label",
+     "texte": "Europe · Canada",
+     "couleur": "blanc",
+     "taille": 0.4,
+     "pos": [
+      0,
+      0.9,
+      0.5
+     ],
+     "t": "mot:europe"
+    }
+   ]
+  },
+  {
+   "ancre": "le chiffre ne baisse pas",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.8,
+     7.5
+    ],
+    "a": [
+     0,
+     2.8,
+     6.4
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "prix",
+     "titre": "Ton relevé",
+     "valeur": "100 000 $",
+     "couleur": "blanc",
+     "taille": 1.5,
+     "pos": [
+      0,
+      3.8,
+      0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "sac",
+     "couleur": "rouge",
+     "pos": [
+      0,
+      1.2,
+      0.4
+     ],
+     "t": "mot:acheter",
+     "echelle": 0.7
+    },
+    {
+     "type": "label",
+     "texte": "Ce qu'il achète baisse",
+     "couleur": "rouge",
+     "taille": 0.45,
+     "pos": [
+      0,
+      2.4,
+      0.6
+     ],
+     "t": "mot:baisse#1"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "pourquoi ceux qui gerent",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2.4,
+     0
+    ],
+    "rayon": 8.5,
+    "hauteur": 0.8,
+    "a0": 82,
+    "a1": 98
+   },
+   "elements": [
+    {
+     "type": "balance",
+     "gauche": {
+      "couleur": "or",
+      "blocs": 2
+     },
+     "droite": {
+      "couleur": "rouge",
+      "blocs": 2
+     },
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "inclinaisons": [
+      {
+       "t": 0.2,
+       "v": 0
+      }
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Placement",
+     "couleur": "or",
+     "taille": 0.4,
+     "pos": [
+      -1.5,
+      5.0,
+      0
+     ],
+     "t": "mot:placement"
+    },
+    {
+     "type": "label",
+     "texte": "Inflation",
+     "couleur": "rouge",
+     "taille": 0.4,
+     "pos": [
+      1.5,
+      5.0,
+      0
+     ],
+     "t": "mot:inflation"
+    },
+    {
+     "type": "label",
+     "texte": "Pas zéro",
+     "couleur": "blanc",
+     "taille": 0.45,
+     "pos": [
+      0,
+      1.0,
+      1.2
+     ],
+     "t": "mot:zero"
+    }
+   ]
+  },
+  {
+   "ancre": "parce que c est la seule",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0,
+     2.8,
+     8
+    ],
+    "cible": [
+     0,
+     2.5,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "jauge",
+     "titre": "Progrès réel",
+     "couleur": "vert",
+     "taille": 2.2,
+     "pos": [
+      0,
+      3.2,
+      0
+     ],
+     "t": 0,
+     "v0": 0.2,
+     "v1": 0.7,
+     "texte": "Au-dessus des prix ?",
+     "t_anim0": "mot:savoir",
+     "t_anim1": "mot:vraiment"
+    }
+   ]
+  },
+  {
+   "ancre": "mister seck garde",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2,
+     0
+    ],
+    "rayon": 8,
+    "hauteur": 1.0,
+    "a0": 100,
+    "a1": 84
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "explain",
+     "regard": 20,
+     "pos": [
+      -1.2,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Mister Seck",
+     "couleur": "bleu",
+     "taille": 0.38,
+     "pos": [
+      -1.2,
+      3.6,
+      1.0
+     ],
+     "t": 0.1
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.2,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "coffre",
+     "pos": [
+      1.4,
+      0,
+      -0.2
+     ],
+     "t": 0.2,
+     "echelle": 0.8
+    },
+    {
+     "type": "label",
+     "texte": "Épargne de précaution",
+     "couleur": "vert",
+     "taille": 0.38,
+     "pos": [
+      1.3,
+      3.6,
+      0
+     ],
+     "t": "mot:precaution"
+    }
+   ]
+  },
+  {
+   "ancre": "pour le reste",
+   "decor": "grille",
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.3,
+     2.8,
+     8
+    ],
+    "cible": [
+     0.2,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "point",
+     "regard": 15,
+     "pos": [
+      -1.8,
+      0,
+      1.0
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.8,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "Suit-il la hausse des prix ?"
+     ],
+     "taille": 1.4,
+     "pos": [
+      0.7,
+      3.3,
+      0
+     ],
+     "t": "mot:question",
+     "coches": [
+      "mot:prix"
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Toujours un risque",
+     "couleur": "rouge",
+     "taille": 0.4,
+     "pos": [
+      0.7,
+      1.9,
+      0.4
+     ],
+     "t": "mot:risques"
+    }
+   ]
+  },
+  {
+   "ancre": "cent mille dollars sur ton compte",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     3,
+     8.5
+    ],
+    "a": [
+     0,
+     2.8,
+     7
+    ],
+    "cible": [
+     0,
+     2.4,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "liasse",
+     "couleur": "vert",
+     "n": 10,
+     "pos": [
+      0,
+      1.2,
+      0
+     ],
+     "t": -1,
+     "echelle": 1.4
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "rouge",
+     "taille": 3.5,
+     "pos": [
+      0,
+      0.02,
+      0
+     ],
+     "t": -1
+    },
+    {
+     "type": "compteur",
+     "titre": "Compte → pouvoir d'achat",
+     "de": 100000,
+     "a": 67297,
+     "couleur": "rouge",
+     "taille": 1.3,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": -1,
+     "t_anim0": "mot:soixante-sept-0.3",
+     "t_anim1": "mot:achat"
+    }
+   ],
+   "fictif": true
+  },
+  {
+   "ancre": "l argent qui dort",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     8
+    ],
+    "a": [
+     0,
+     2.4,
+     6.6
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      1.2
+     ],
+     "gestes": [
+      {
+       "t": "fin-1.2",
+       "geste": "wave"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.6
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "L'argent qui dort coûte",
+     "couleur": "or",
+     "taille": 0.6,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": "mot:jamais"
+    }
+   ]
+  }
+ ]
+}

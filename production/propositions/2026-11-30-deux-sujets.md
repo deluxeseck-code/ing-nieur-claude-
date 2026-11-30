@@ -1,6 +1,6 @@
 # Fiche du 30/11/2026 — deux sujets
 
-- **Statut :** PROPOSÉ, en attente de validation de MR SECK. Aucune voix générée.
+- **Statut :** VALIDÉ (« Ok1 » puis « 2 », 30/11). Sujets 1 et 2 produits le 30/11. Chiffres BCE, Banque du Canada et Statistique Canada (6,8 % en 2022) vérifiés le 30/11 ; le chiffre zone euro 2022 (8,4 %) n'a pas pu être confirmé et n'est pas cité dans le script.
 - **Format :** compteur à l'image 1, étapes ① ② ③, ticket « LE CALCUL », effets sonores et animations automatiques. Scripts raccourcis (≈ 1 300 caractères) pour viser ≈ 70 s. **Coût estimé :** ≈ 1 300 crédits de voix + ≈ 150 de transcription par vidéo.
 - **Orientation :** D-026 (concret, pédagogique, pas de chaîne d'astuces).
 

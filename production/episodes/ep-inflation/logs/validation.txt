@@ -1,0 +1,2 @@
+Validation ep-inflation : 17 scènes, 76.64 s
+→ OK pour le rendu
