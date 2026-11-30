@@ -91,6 +91,8 @@ async function boot() {
     update(t - s.start, s.end - s.start);
     root.traverse(n => { if (n.userData.tick) n.userData.tick(t); });
     // fade from black at start, to black at end
+    const fl = idx > 0 && MOD.DIRECT ? Math.max(0, 1 - (t - s.start) / 0.14) * 0.22 : (idx === 0 && MOD.DIRECT ? Math.max(0, 1 - t / 0.25) * 0.5 : 0);
+    document.getElementById('flash').style.opacity = String(fl);
     const f = Math.min(1, MOD.DIRECT ? 1 : t / 0.4, (total - t) / 0.8);
     document.getElementById('fade').style.opacity = String(1 - Math.max(0, f));
     const c = caps.find(c => t >= c.start - 0.03 && t < c.until);
@@ -105,6 +107,20 @@ async function boot() {
     render();
   };
   window.SCENE_STARTS = timeline.map(s => [s.start, s.end]);
+  window.collectSFX = () => {
+    const out = [];
+    timeline.forEach((s0, i) => {
+      if (i > 0) out.push({ t: s0.start, k: 'whoosh' });
+      const g = new THREE.Group();
+      const cue = (phrase, nth = 0) => { const a = norm(phrase).split(/\s+/); for (let j = 0; j <= toks.length - a.length; j++) { const w = words[toks[j].i]; if (w.start < s0.start - 0.01 || w.start >= s0.end) continue; if (a.every((x, k) => toks[j + k].tk === x)) { if (nth-- === 0) return w.start - s0.start; } } return 0; };
+      const u = s0.sc.build(g, cue);
+      if (u && u.events) for (const e of u.events(s0.end - s0.start)) { const o = { ...e, t: e.t + s0.start }; if (e.t1 !== undefined) o.t1 = e.t1 + s0.start; out.push(o); }
+      g.traverse(n => { n.geometry?.dispose?.(); });
+    });
+    out.push({ t: 0, k: 'hook' });
+    return out.sort((a, b) => a.t - b.t);
+  };
+  if (MOD.DIRECT && window.collectSFX) { try { CAM.chocs = window.collectSFX().filter(e => e.k === 'impact' || e.k === 'hook' || e.k === 'caisse').map(e => e.k === 'caisse' ? e.t + 0.1 : e.t); } catch (e) { console.error('chocs', e); } }
   window.READY = true;
 }
 boot().catch(e => { window.ERROR = String(e.stack || e); console.error(e); });

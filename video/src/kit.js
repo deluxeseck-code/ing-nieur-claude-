@@ -269,10 +269,12 @@ function buildScene(sc) {
         if (r.balance) it.anim = { inc: (e.inclinaisons || []).map(x => ({ t: timer(x.t, cue), v: x.v })), blocs: (e.blocs_t || []).map(x => timer(x, cue)) };
         if (e.transparence) it.anim.fade = { a: timer(e.transparence.t0, cue), b: timer(e.transparence.t1, cue), v: e.transparence.valeur ?? 0.15 };
         if (r.perso && e.tete_basse) it.anim.head = { t: timer(e.tete_basse, cue) };
+        it.baseY = o.position.y; it.phase = items.length * 1.3;
+        it.flotte = !it.mv && !it.walk && !r.perso && !r.crowd && !r.coins && !r.barre && !r.balance && !['lueur_sol', 'ligne', 'halo', 'immeuble', 'villa', 'piedestal', 'grotte', 'miroir', 'pluie'].includes(e.type) && e.flotte !== false;
         items.push(it);
       }
       const cam = sc.camera || { type: 'dolly' };
-      return (t, d) => {
+      const upd = (t, d) => {
         for (const it of items) {
           const { e, r, o } = it; const t0 = it.t0(d);
           if (r.pop !== false && !r.crowd) pop(o, t - t0);
@@ -282,6 +284,7 @@ function buildScene(sc) {
           if (e.tourne) o.rotation.y = (e.rot || 0) * DEG + t * e.tourne;
           if (e.tourne_z) o.rotation.z = t * e.tourne_z;
           if (it.mv) { const k = easeOut(prog(t, it.mv.t0(d), it.mv.t1(d))); const p = it.mv.de.map((v, i) => lerp(v, it.mv.a[i], k)); p[1] += Math.sin(Math.PI * k) * it.mv.arc; at(o, p); }
+          if (it.flotte) o.position.y = it.baseY + Math.sin(t * 1.7 + it.phase) * 0.06;
           if (it.walk) {
             const a = it.walk.t0(d), b = it.walk.t1(d), k = prog(t, a, b);
             const x = lerp(it.walk.de[0], it.walk.a[0], k), z = lerp(it.walk.de[1], it.walk.a[1], k); o.position.x = x; o.position.z = z;
@@ -294,7 +297,7 @@ function buildScene(sc) {
           if (r.graph) o.userData.update({ p: easeOut(prog(t, it.anim.a(d), it.anim.b(d))) });
           if (r.cal) o.userData.update({ year: it.anim.texte || String(Math.round(lerp(it.anim.de, it.anim.a, prog(t, it.anim.ta(d), it.anim.tb(d))))) });
           if (r.liste) o.userData.update({ n: it.anim.coches.reduce((s, c) => s + clamp((t - c(d)) / 0.35), 0) });
-          if (r.compteur) { const k = ease(prog(t, it.anim.a(d), it.anim.b(d))); o.userData.update(lerp(it.anim.v0, it.anim.v1, k)); }
+          if (r.compteur) { const k = ease(prog(t, it.anim.a(d), it.anim.b(d))); o.userData.update(lerp(it.anim.v0, it.anim.v1, k)); const dt = t - it.anim.b(d); if (it.anim.v0 !== it.anim.v1 && dt > 0 && dt < 0.4) o.scale.multiplyScalar(1 + 0.16 * (1 - dt / 0.4)); }
           if (r.ticket) o.userData.update({ n: it.anim.coches.reduce((s, c) => s + clamp((t - c(d)) / 0.3), 0) });
           if (r.etapes) o.userData.update({ a: it.anim.coches.filter(c => t >= c(d)).length });
           if (r.barre) { const k = easeOut(prog(t, it.anim.a(d), it.anim.b(d))); o.scale.y = Math.max(0.02, lerp(it.anim.h0, it.anim.h1, k)) * (t >= t0 ? 1 : 0.0001); if (it.anim.lab) { at(it.anim.lab, [o.position.x, o.scale.y + 0.45, o.position.z]); pop(it.anim.lab, t - t0 - 0.2); } }
@@ -306,6 +309,21 @@ function buildScene(sc) {
         }
         cameraAt(cam, t, d, ids);
       };
+      // événements sonores (temps relatifs à la scène)
+      upd.events = (d) => {
+        const ev = [];
+        for (const it of items) {
+          const { e, r } = it; const t0 = it.t0(d);
+          if (e.t !== undefined && t0 >= 0 && !r.coins) ev.push({ t: t0, k: ['texte3d', 'prix', 'compteur', 'ticket'].includes(e.type) ? 'impact' : (r.perso || r.crowd ? 'whoosh_court' : 'pop') });
+          if (r.compteur && it.anim.v0 !== it.anim.v1) ev.push({ t: it.anim.a(d), t1: it.anim.b(d), k: 'compteur' });
+          if (r.ticket || r.liste) it.anim.coches.forEach((c, i, arr) => ev.push({ t: c(d), k: r.ticket ? (i === arr.length - 1 ? 'caisse' : 'tick') : 'tick' }));
+          if (r.etapes) it.anim.coches.forEach(c => { if (c(d) >= 0) ev.push({ t: c(d), k: 'ding' }); });
+          if (r.coins) ev.push({ t: it.anim.a0(d), k: 'pieces' });
+          if (r.jauge || r.barre || r.graph) ev.push({ t: it.anim.a(d), k: 'montee' });
+        }
+        return ev;
+      };
+      return upd;
     },
   };
 }

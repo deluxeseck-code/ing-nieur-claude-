@@ -510,6 +510,8 @@ export function setCam(pos, target) {
   const punch = 1 + 0.22 * Math.pow(1 - clamp(st / 0.45), 3);       // quick push-in at each cut
   const k = CAM.dist * punch;
   const sway = [Math.sin(T * 1.3) * 0.12 + Math.sin(T * 3.1) * 0.03, Math.sin(T * 1.7) * 0.08, 0];
+  // secousse brève sur les impacts (temps absolus dans CAM.chocs)
+  for (const tc of CAM.chocs || []) { const u = T - tc; if (u >= 0 && u < 0.35) { const a = 0.09 * (1 - u / 0.35); sway[0] += Math.sin(u * 90) * a; sway[1] += Math.cos(u * 77) * a; } }
   camera.position.set(...pos.map((v, i) => target[i] + (v - target[i]) * k + sway[i])); _t.set(...target); camera.lookAt(_t);
   camera.rotateZ(Math.sin(T * 0.9) * 0.025);
 }

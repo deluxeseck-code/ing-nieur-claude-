@@ -36,7 +36,7 @@ Elle repose sur une bibliothèque de **modules visuels combinables** (`video/src
 - **Temps** : en secondes, `"mot:phrase[#n][+/-décalage]"` (synchronisé sur la voix) ou `"fin-2"` (2 s avant la fin de la scène).
 - **Décors** : `grille`, `route` (axe x ou z), `damier`, `separation`. Ils se combinent.
 - **Caméras** : `dolly`, `orbite`, `suivi` (suit un élément qui a un `id`), `fixe`. S'y ajoutent automatiquement le zoom d'entrée et un léger balancement.
-- **Éléments** (31) :
+- **Éléments** (35, dont `compteur`, `ticket`, `etapes`, `tasse`) :
   - **personnages :** `mrseck`, `toi`, `foule` ;
   - **objets :** `billet`, `liasse`, `pieces`, `coffre`, `montre`, `piedestal`, `voiture`, `villa`, `immeuble`, `sac`, `enveloppe`, `balance`, `feu`, `grotte`, `miroir`, `barre`, `texte3d`, `anneau`, `ligne` ;
   - **panneaux :** `label`, `prix`, `jauge`, `graphique`, `calendrier`, `liste` (coches ou croix), `source`, `equation` ;
@@ -44,6 +44,10 @@ Elle repose sur une bibliothèque de **modules visuels combinables** (`video/src
 - **Paramètres communs** : `pos`, `rot`, `echelle`, `t` (apparition avec rebond), `disparait`, `tourne`, `mouvement` (trajectoire), `marche` (personnages), `gestes`, `transparence`, `tete_basse`.
 
 **Fin de vidéo (D-025) :** pas de carton de fin. Dernière scène, puis fondu au noir 1,2 s après la voix (réglable par `queue`).
+
+**Effets sonores (synthétisés, 0 crédit) :** `outils/sfx.py` génère une piste calée automatiquement sur les événements visuels (`node render.js sfx`) : *whoosh* à chaque changement de plan, *pop* aux apparitions, *impact* sur les chiffres et textes 3D, tic-tac montant + « ka-ching » sur les compteurs, caisse sur le total du ticket, *ding* sur les étapes, pièces, montée sur jauges et barres, gros impact au hook (image 1). Désactivable par `"effets": false`, volume par `"volume_effets"` (défaut 1,0). Liste des événements : `logs/evenements_sonores.json`.
+
+**Animation automatique :** flottement léger des objets et panneaux, flash bref à chaque coupe (mode `"demarrage": "direct"`), pulsation du compteur à l'arrivée, secousse de caméra sur les impacts, le hook et la caisse.
 
 ## 3. Validation automatique (`outils/valider_episode.mjs`)
 

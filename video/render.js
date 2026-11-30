@@ -34,7 +34,11 @@ function serve() {
   console.log('total', total.toFixed(2), 'scenes', JSON.stringify(await page.evaluate(() => window.SCENE_STARTS.map(s => s[0].toFixed(2)))));
   const shot = () => page.screenshot({ type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 720, height: 1280 } });
 
-  if (mode === 'stills') {
+  if (mode === 'sfx') {
+    const ev = await page.evaluate(() => window.collectSFX ? window.collectSFX() : []);
+    fs.writeFileSync(out, JSON.stringify({ total, events: ev }, null, 1));
+    console.log('sfx events', ev.length);
+  } else if (mode === 'stills') {
     fs.mkdirSync(out, { recursive: true });
     // render a short warm-up run up to each time so scene state is deterministic
     for (const ts of rest) {

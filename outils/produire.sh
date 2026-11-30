@@ -49,11 +49,20 @@ printf "file '%s'\nfile '%s'\nfile '%s'\n" "${ID}_s1.mp4" "${ID}_s2.mp4" "${ID}_
 ffmpeg -v error -y -f concat -safe 0 -i "out/${ID}_list.txt" -c copy "out/${ID}_silent.mp4"
 TR=$(( $(date +%s) - TR0 ))
 
-# 4) Mixage voix + musique (ducking), cible −12 LUFS
-log "4/6 Mixage"
+# 4) Effets sonores (synthétisés, 0 crédit) + mixage voix + musique (ducking), cible −12 LUFS
+log "4/6 Effets sonores et mixage"
+EFFETS=$(python3 -c "import json;print('oui' if json.load(open('$EPDIR/episode.json')).get('effets', True) else 'non')")
+if [ "$EFFETS" = "oui" ]; then
+  EP="$ID" node render.js sfx "out/${ID}_sfx.json" > "$EPDIR/logs/sfx.log" 2>&1
+  python3 "$ROOT/outils/sfx.py" "out/${ID}_sfx.json" "out/${ID}_sfx.wav" | tee -a "$EPDIR/logs/production.log"
+  cp "out/${ID}_sfx.json" "$EPDIR/logs/evenements_sonores.json"
+else
+  ffmpeg -v error -y -f lavfi -i anullsrc=r=44100:cl=mono -t "$TOTAL" "out/${ID}_sfx.wav"
+fi
+SFXVOL=$(python3 -c "import json;print(json.load(open('$EPDIR/episode.json')).get('volume_effets',1.0))")
 FO=$(python3 -c "print(round($TOTAL-2.8,2))")
 MUSIC=$(python3 -c "import json;print(json.load(open('$EPDIR/episode.json')).get('musique','assets/music.mp3'))")
-ffmpeg -v error -y -i "$EPDIR/voix.mp3" -i "$MUSIC" -filter_complex "[1:a]atrim=0:$TOTAL,asetpts=PTS-STARTPTS,loudnorm=I=-26:TP=-3,afade=t=in:d=0.3,afade=t=out:st=$FO:d=2.8,aformat=channel_layouts=stereo[m];[0:a]aformat=channel_layouts=stereo,apad=whole_dur=$TOTAL,asplit=2[v][vsc];[m][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];[v][md]amix=inputs=2:normalize=0,alimiter=limit=0.89,loudnorm=I=-12:TP=-1,atrim=0:$TOTAL[a]" -map "[a]" -ar 44100 -b:a 192k "out/${ID}_mix.m4a"
+ffmpeg -v error -y -i "$EPDIR/voix.mp3" -i "$MUSIC" -i "out/${ID}_sfx.wav" -filter_complex "[2:a]aformat=channel_layouts=stereo,loudnorm=I=-25:TP=-3,apad=whole_dur=$TOTAL,volume=$SFXVOL[s];[1:a]atrim=0:$TOTAL,asetpts=PTS-STARTPTS,loudnorm=I=-26:TP=-3,afade=t=in:d=0.3,afade=t=out:st=$FO:d=2.8,aformat=channel_layouts=stereo[m];[0:a]aformat=channel_layouts=stereo,apad=whole_dur=$TOTAL,asplit=2[v][vsc];[m][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=350[md];[v][md][s]amix=inputs=3:normalize=0,alimiter=limit=0.89,loudnorm=I=-12:TP=-1,atrim=0:$TOTAL[a]" -map "[a]" -ar 44100 -b:a 192k "out/${ID}_mix.m4a"
 FINAL="$OUTDIR/mr-seck-${ID}.mp4"
 ffmpeg -v error -y -i "out/${ID}_silent.mp4" -i "out/${ID}_mix.m4a" -map 0:v -map 1:a -c copy -movflags +faststart "$FINAL"
 
