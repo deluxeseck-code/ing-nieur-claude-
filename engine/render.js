@@ -26,11 +26,16 @@ const has = name => process.argv.includes('--' + name);
   const outDir = path.join(root, 'output');
   fs.mkdirSync(outDir, { recursive: true });
 
-  const fontDir = path.join(root, 'assets', 'fonts');
+  const fontDir = path.join(root, 'assets', 'fonts', 'inter');
   const fonts = [
-    ['Anton', 'anton-latin-400-normal.woff2', '400'],
-    ['Oswald', 'oswald-latin-500-normal.woff2', '500'],
-    ['Oswald', 'oswald-latin-700-normal.woff2', '700'],
+    ['Inter', 'Inter-Regular.otf', '400'],
+    ['Inter', 'Inter-Medium.otf', '500'],
+    ['Inter', 'Inter-SemiBold.otf', '600'],
+    ['Inter Display', 'InterDisplay-ExtraLight.otf', '200'],
+    ['Inter Display', 'InterDisplay-Light.otf', '300'],
+    ['Inter Display', 'InterDisplay-Medium.otf', '500'],
+    ['Inter Display', 'InterDisplay-SemiBold.otf', '600'],
+    ['Inter Display', 'InterDisplay-Bold.otf', '700'],
   ].map(([family, file, weight]) => ({ family, weight, b64: fs.readFileSync(path.join(fontDir, file)).toString('base64') }));
 
   const browser = await chromium.launch();

@@ -1,235 +1,1237 @@
 {
-  "title": ["MJ", "LEBRON"],
-  "subtitle": "AGE FOR AGE",
-  "chartLabel": "CAREER POINTS · REGULAR SEASON",
-  "brand": "",
-  "fps": 30,
-  "players": {
-    "mj": {
-      "name": "MICHAEL JORDAN", "short": "JORDAN", "initials": "MJ", "number": "23",
-      "born": "1963-02-17", "color": "#EE2A44", "dark": "#7A0E1E",
-      "jersey": "#D21F3C", "jerseyTrim": "#111111", "jerseyText": "#FFFFFF", "numberStroke": "#111111",
-      "nameWords": ["michael", "jordan", "jordans", "mj"]
-    },
-    "lbj": {
-      "name": "LEBRON JAMES", "short": "LEBRON", "initials": "LBJ", "number": "23",
-      "born": "1984-12-30", "color": "#FDB927", "dark": "#7A5A06",
-      "jersey": "#FDB927", "jerseyTrim": "#552583", "jerseyText": "#552583", "numberStroke": "#FFFFFF",
-      "nameWords": ["lebron", "lebrons", "james"]
-    }
+ "overline": "MJ vs LeBron  ·  Age for Age",
+ "brand": "",
+ "fps": 30,
+ "players": {
+  "mj": {
+   "name": "Michael Jordan",
+   "short": "Jordan",
+   "initials": "MJ",
+   "born": "1963-02-17",
+   "color": "#E5484D",
+   "nameWords": [
+    "michael",
+    "jordan",
+    "jordans",
+    "mj"
+   ]
   },
-
-  "seasons": {
-    "mj": [
-      ["1984-10-26", "1985-04-14", 2313],
-      ["1985-10-25", "1985-10-29", 70],
-      ["1986-03-15", "1986-04-13", 338],
-      ["1986-11-01", "1987-04-18", 3041],
-      ["1987-11-06", "1988-04-24", 2868],
-      ["1988-11-04", "1989-04-23", 2633],
-      ["1989-11-03", "1990-04-22", 2753],
-      ["1990-11-02", "1991-04-21", 2580],
-      ["1991-11-01", "1992-04-19", 2404],
-      ["1992-11-06", "1993-04-25", 2541],
-      ["1995-03-19", "1995-04-23", 457],
-      ["1995-11-03", "1996-04-21", 2491],
-      ["1996-11-01", "1997-04-19", 2431],
-      ["1997-10-31", "1998-04-18", 2357],
-      ["2001-10-30", "2002-04-14", 1375],
-      ["2002-10-29", "2003-04-16", 1640]
-    ],
-    "lbj": [
-      ["2003-10-29", "2004-04-14", 1654],
-      ["2004-11-03", "2005-04-20", 2175],
-      ["2005-11-02", "2006-04-19", 2478],
-      ["2006-11-01", "2007-04-18", 2132],
-      ["2007-10-31", "2008-04-16", 2250],
-      ["2008-10-28", "2009-04-15", 2304],
-      ["2009-10-27", "2010-04-14", 2258],
-      ["2010-10-26", "2011-04-13", 2111],
-      ["2011-12-25", "2012-04-26", 1683],
-      ["2012-10-30", "2013-04-17", 2036],
-      ["2013-10-29", "2014-04-16", 2089],
-      ["2014-10-30", "2015-04-15", 1743],
-      ["2015-10-27", "2016-04-13", 1920],
-      ["2016-10-25", "2017-04-12", 1954],
-      ["2017-10-17", "2018-04-11", 2251],
-      ["2018-10-18", "2019-04-09", 1505],
-      ["2019-10-22", "2020-03-10", 1545],
-      ["2020-07-30", "2020-08-14", 153],
-      ["2020-12-22", "2021-05-16", 1126],
-      ["2021-10-19", "2022-04-10", 1695],
-      ["2022-10-18", "2023-04-09", 1590],
-      ["2023-10-24", "2024-04-14", 1822],
-      ["2024-10-22", "2025-04-13", 1710],
-      ["2025-11-18", "2026-04-12", 1256]
-    ]
-  },
-  "pointAnchors": {
-    "lbj": [["2019-03-06", 32311], ["2023-02-07", 38390], ["2024-03-02", 40017], ["2026-02-22", 43008]]
-  },
-  "finalPointsLabel": { "lbj": "43,440+" },
-
-  "teams": {
-    "mj": [["1963-02-17", "HIGH SCHOOL"], ["1981-09-01", "UNC"], ["1984-06-19", "CHI"], ["1993-10-06", "RETIRED"],
-           ["1994-02-07", "BASEBALL"], ["1995-03-18", "CHI"], ["1999-01-13", "RETIRED"], ["2001-09-25", "WAS"],
-           ["2003-04-17", "RETIRED"]],
-    "lbj": [["1984-12-30", "HIGH SCHOOL"], ["2003-06-26", "CLE"], ["2010-07-08", "MIA"], ["2014-07-11", "CLE"],
-            ["2018-07-01", "LAL"], ["2026-07-24", "PHI"]]
-  },
-  "inactiveTeams": ["RETIRED", "BASEBALL"],
-
-  "counters": [
-    { "key": "rings", "label": "RINGS", "icon": "ring" },
-    { "key": "fmvp", "label": "FINALS MVP", "icon": "trophy" },
-    { "key": "mvp", "label": "MVP", "icon": "star" },
-    { "key": "gold", "label": "OLY. GOLD", "icon": "medal" }
-  ],
-
-  "events": [
-    { "id": "mj_unc",      "p": "mj", "date": "1981-11-28", "icon": "ball",     "label": "UNC FRESHMAN" },
-    { "id": "mj_ncaa",     "p": "mj", "date": "1982-03-29", "icon": "trophy",   "label": "NCAA CHAMPION" },
-    { "id": "mj_draft",    "p": "mj", "date": "1984-06-19", "icon": "ball",     "label": "DRAFTED #3" },
-    { "id": "mj_gold1",    "p": "mj", "date": "1984-08-10", "icon": "medal",    "label": "OLYMPIC GOLD", "add": { "gold": 1 } },
-    { "id": "mj_roy",      "p": "mj", "date": "1985-05-15", "icon": "star",     "label": "TOP ROOKIE" },
-    { "id": "mj_63",       "p": "mj", "date": "1986-04-20", "icon": "fire",     "label": "63 PTS vs BOS" },
-    { "id": "mj_score1",   "p": "mj", "date": "1987-04-18", "icon": "crown",    "label": "37.1 PPG" },
-    { "id": "mj_mvp1",     "p": "mj", "date": "1988-05-20", "icon": "star",     "label": "MVP + DPOY", "add": { "mvp": 1 } },
-    { "id": "mj_mvp2",     "p": "mj", "date": "1991-05-21", "icon": "star",     "label": "MVP #2", "add": { "mvp": 1 } },
-    { "id": "mj_ring1",    "p": "mj", "date": "1991-06-12", "icon": "ring",     "label": "RING #1", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_mvp3",     "p": "mj", "date": "1992-05-18", "icon": "star",     "label": "MVP #3", "add": { "mvp": 1 } },
-    { "id": "mj_ring2",    "p": "mj", "date": "1992-06-14", "icon": "ring",     "label": "RING #2", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_gold2",    "p": "mj", "date": "1992-08-08", "icon": "medal",    "label": "DREAM TEAM", "add": { "gold": 1 } },
-    { "id": "mj_ring3",    "p": "mj", "date": "1993-06-20", "icon": "ring",     "label": "RING #3", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_retire1",  "p": "mj", "date": "1993-10-06", "icon": "pause",    "label": "RETIRES" },
-    { "id": "mj_baseball", "p": "mj", "date": "1994-04-08", "icon": "baseball", "label": "PLAYS BASEBALL" },
-    { "id": "mj_return1",  "p": "mj", "date": "1995-03-18", "icon": "play",     "label": "\"I'M BACK\"" },
-    { "id": "mj_7210",     "p": "mj", "date": "1996-04-21", "icon": "fire",     "label": "72–10" },
-    { "id": "mj_mvp4",     "p": "mj", "date": "1996-05-20", "icon": "star",     "label": "MVP #4", "add": { "mvp": 1 } },
-    { "id": "mj_ring4",    "p": "mj", "date": "1996-06-16", "icon": "ring",     "label": "RING #4", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_ring5",    "p": "mj", "date": "1997-06-13", "icon": "ring",     "label": "RING #5", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_mvp5",     "p": "mj", "date": "1998-05-19", "icon": "star",     "label": "MVP #5", "add": { "mvp": 1 } },
-    { "id": "mj_ring6",    "p": "mj", "date": "1998-06-14", "icon": "ring",     "label": "RING #6", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "mj_retire2",  "p": "mj", "date": "1999-01-13", "icon": "pause",    "label": "RETIRES AGAIN" },
-    { "id": "mj_return2",  "p": "mj", "date": "2001-09-25", "icon": "play",     "label": "BACK · WIZARDS" },
-    { "id": "mj_43",       "p": "mj", "date": "2003-02-21", "icon": "fire",     "label": "43 PTS AT 40" },
-    { "id": "mj_final",    "p": "mj", "date": "2003-04-16", "icon": "pause",    "label": "FINAL GAME" },
-
-    { "id": "lbj_draft",   "p": "lbj", "date": "2003-06-26", "icon": "ball",    "label": "#1 PICK" },
-    { "id": "lbj_roy",     "p": "lbj", "date": "2004-04-20", "icon": "star",    "label": "TOP ROOKIE" },
-    { "id": "lbj_bronze",  "p": "lbj", "date": "2004-08-28", "icon": "medal",   "label": "OLYMPIC BRONZE" },
-    { "id": "lbj_score1",  "p": "lbj", "date": "2008-04-16", "icon": "crown",   "label": "SCORING TITLE" },
-    { "id": "lbj_gold1",   "p": "lbj", "date": "2008-08-24", "icon": "medal",   "label": "OLYMPIC GOLD", "add": { "gold": 1 } },
-    { "id": "lbj_mvp1",    "p": "lbj", "date": "2009-05-04", "icon": "star",    "label": "MVP #1", "add": { "mvp": 1 } },
-    { "id": "lbj_mvp2",    "p": "lbj", "date": "2010-05-02", "icon": "star",    "label": "MVP #2", "add": { "mvp": 1 } },
-    { "id": "lbj_miami",   "p": "lbj", "date": "2010-07-08", "icon": "play",    "label": "TO MIAMI" },
-    { "id": "lbj_mvp3",    "p": "lbj", "date": "2012-05-12", "icon": "star",    "label": "MVP #3", "add": { "mvp": 1 } },
-    { "id": "lbj_ring1",   "p": "lbj", "date": "2012-06-21", "icon": "ring",    "label": "RING #1", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "lbj_gold2",   "p": "lbj", "date": "2012-08-12", "icon": "medal",   "label": "OLYMPIC GOLD", "add": { "gold": 1 } },
-    { "id": "lbj_mvp4",    "p": "lbj", "date": "2013-05-04", "icon": "star",    "label": "MVP #4", "add": { "mvp": 1 } },
-    { "id": "lbj_ring2",   "p": "lbj", "date": "2013-06-20", "icon": "ring",    "label": "RING #2", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "lbj_cle",     "p": "lbj", "date": "2014-07-11", "icon": "play",    "label": "BACK TO CLE" },
-    { "id": "lbj_ring3",   "p": "lbj", "date": "2016-06-19", "icon": "ring",    "label": "RING #3", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "lbj_lal",     "p": "lbj", "date": "2018-07-01", "icon": "play",    "label": "TO THE LAKERS" },
-    { "id": "lbj_passmj",  "p": "lbj", "date": "2019-03-06", "icon": "fire",    "label": "PASSES MJ" },
-    { "id": "lbj_ring4",   "p": "lbj", "date": "2020-10-11", "icon": "ring",    "label": "RING #4", "add": { "rings": 1, "fmvp": 1 } },
-    { "id": "lbj_kareem",  "p": "lbj", "date": "2023-02-07", "icon": "crown",   "label": "SCORING KING" },
-    { "id": "lbj_40k",     "p": "lbj", "date": "2024-03-02", "icon": "fire",    "label": "40,000 PTS" },
-    { "id": "lbj_gold3",   "p": "lbj", "date": "2024-08-10", "icon": "medal",   "label": "GOLD #3", "add": { "gold": 1 } },
-    { "id": "lbj_bronny",  "p": "lbj", "date": "2024-10-22", "icon": "ball",    "label": "WITH BRONNY" },
-    { "id": "lbj_as22",    "p": "lbj", "date": "2026-02-01", "icon": "star",    "label": "22ND ALL-STAR" },
-    { "id": "lbj_43k",     "p": "lbj", "date": "2026-02-22", "icon": "fire",    "label": "43,000 PTS" },
-    { "id": "lbj_phi",     "p": "lbj", "date": "2026-07-24", "icon": "play",    "label": "TO PHILLY" },
-    { "id": "lbj_24th",    "p": "lbj", "date": "2026-10-21", "icon": "ball",    "label": "24TH SEASON" }
-  ],
-
-  "scenes": { "raceSeg": 1, "verdictSeg": 13, "questionSeg": 14 },
-
-  "ageKeys": [
-    { "seg": 1, "at": "start", "age": 18.0 },
-    { "seg": 1, "word": "number", "age": "ev:lbj_draft+0.03" },
-    { "seg": 1, "word": "freshman", "age": "ev:mj_unc+0.03" },
-    { "seg": 2, "word": "head", "age": 19.0 },
-    { "seg": 2, "word": "21", "age": 21.75 },
-    { "seg": 2, "word": "rookie", "age": 21.97 },
-    { "seg": 3, "word": "explodes", "age": 22.6 },
-    { "seg": 3, "word": "23", "age": "ev:mj_63+0.03" },
-    { "seg": 4, "word": "24", "age": "ev:lbj_mvp1+0.02" },
-    { "seg": 4, "word": "25", "age": "ev:lbj_mvp2+0.02" },
-    { "seg": 5, "word": "ring", "age": 27.3 },
-    { "seg": 5, "word": "27", "age": "ev:lbj_ring1+0.02" },
-    { "seg": 5, "word": "28", "age": "ev:mj_ring1+0.02" },
-    { "seg": 5, "word": "straight", "age": "ev:mj_ring3+0.02" },
-    { "seg": 5, "word": "30", "age": "ev:mj_retire1+0.02" },
-    { "seg": 5, "word": "baseball", "age": "ev:mj_baseball+0.02" },
-    { "seg": 6, "word": "31", "age": 31.3 },
-    { "seg": 6, "word": "anyway", "age": "ev:lbj_ring3+0.02" },
-    { "seg": 7, "word": "32", "age": "ev:mj_return1+0.02" },
-    { "seg": 7, "word": "72", "age": "ev:mj_7210+0.01" },
-    { "seg": 7, "word": "again", "age": "ev:mj_ring6+0.02" },
-    { "seg": 8, "word": "35", "age": 35.62 },
-    { "seg": 8, "word": "fourth", "age": "ev:lbj_ring4+0.02" },
-    { "seg": 9, "word": "hidden", "age": "ev:mj_retire2+0.03" },
-    { "seg": 10, "word": "meanwhile", "age": 36.3 },
-    { "seg": 10, "word": "38", "age": "ev:lbj_kareem+0.02" },
-    { "seg": 10, "word": "39", "age": "ev:lbj_40k+0.02" },
-    { "seg": 10, "word": "gold", "age": "ev:lbj_gold3+0.01" },
-    { "seg": 10, "word": "son", "age": "ev:lbj_bronny+0.02" },
-    { "seg": 11, "word": "40", "age": "ev:mj_43+0.02" },
-    { "seg": 11, "word": "drop", "age": "ev:mj_final+0.02" },
-    { "seg": 12, "word": "41", "age": "ev:lbj_43k+0.02" },
-    { "seg": 12, "word": "24th", "age": "ev:lbj_24th+0.02" }
-  ],
-
-  "cards": [
-    { "seg": 1, "word": "number", "p": "lbj", "kicker": "LEBRON · AGE 18 · 2003", "title": "#1 OVERALL PICK", "sub": "Straight out of high school" },
-    { "seg": 1, "word": "freshman", "p": "mj", "kicker": "JORDAN · AGE 18 · 1981", "title": "COLLEGE FRESHMAN (UNC)", "sub": "Hits the title-winning shot in 1982, at 19" },
-    { "seg": 2, "word": "head", "p": "analysis", "kicker": "ANALYSIS", "title": "THE 3-YEAR HEAD START", "sub": "NBA debut: LeBron at 18 · Jordan at 21" },
-    { "seg": 3, "word": "63", "p": "mj", "kicker": "JORDAN · AGE 23 · 1986", "title": "63 PTS vs THE CELTICS", "sub": "Still the NBA playoff single-game record" },
-    { "seg": 4, "word": "mvps", "p": "lbj", "kicker": "LEBRON · AGES 24 & 25", "title": "BACK-TO-BACK MVPs", "sub": "2009 & 2010, in Cleveland" },
-    { "seg": 4, "word": "jordan", "p": "mj", "kicker": "JORDAN · AGE 25 · 1988", "title": "MVP + DEFENSIVE POY", "sub": "First player ever to win both in one season" },
-    { "seg": 5, "word": "ring", "p": "both", "kicker": "FIRST RING", "title": "LEBRON 27 · JORDAN 28", "sub": "2012 Heat · 1991 Bulls" },
-    { "seg": 5, "word": "30", "p": "mj", "kicker": "JORDAN · AGE 30 · 1993", "title": "3 TITLES… THEN BASEBALL", "sub": "Retires at his peak, plays in the minors in 1994" },
-    { "seg": 6, "word": "three", "p": "lbj", "kicker": "LEBRON · AGE 31 · 2016", "title": "DOWN 3–1 vs A 73–9 TEAM", "sub": "First comeback from 3–1 in NBA Finals history" },
-    { "seg": 7, "word": "72", "p": "mj", "kicker": "JORDAN · AGE 33 · 1996", "title": "72–10 SEASON", "sub": "Best record in NBA history at the time" },
-    { "seg": 7, "word": "six", "p": "mj", "kicker": "JORDAN IN THE FINALS", "title": "6–0 · 6 FINALS MVPs", "sub": "Never needed a Game 7" },
-    { "seg": 8, "word": "35", "p": "lbj", "kicker": "LEBRON · AGE 35 · 2020", "title": "RING #4 · 3RD FRANCHISE", "sub": "Finals MVP with Cleveland, Miami and the Lakers" },
-    { "seg": 9, "word": "hidden", "p": "analysis", "kicker": "THE HIDDEN STAT", "title": "≈361 GAMES MISSED", "sub": "Jordan's 2 retirements: 1993–95 and 1998–2001", "ghost": { "p": "mj", "pts": 10873, "label": "361 MISSED GAMES × 30.1 PPG" } },
-    { "seg": 10, "word": "38", "p": "lbj", "kicker": "LEBRON · AGE 38 · 2023", "title": "ALL-TIME SCORING KING", "sub": "Passes Kareem's 38,387 points" },
-    { "seg": 10, "word": "39", "p": "lbj", "kicker": "LEBRON · AGE 39 · 2024", "title": "40K PTS · GOLD · BRONNY", "sub": "Three milestones in a single year" },
-    { "seg": 11, "word": "40", "p": "mj", "kicker": "JORDAN · AGE 40 · 2003", "title": "43 POINTS AT 40", "sub": "First 40-year-old ever to score 40+" },
-    { "seg": 12, "word": "41", "p": "lbj", "kicker": "LEBRON · AGE 41 · 2026", "title": "43,000+ PTS · 22 ALL-STARS", "sub": "Record 24th season — now in Philadelphia" }
-  ],
-
-  "intro": {
-    "mj":  { "top": "LAST GAME", "age": "40", "bottom": "2003", "word": "40" },
-    "lbj": { "top": "STILL PLAYING", "age": "41", "bottom": "2026", "word": "41" },
-    "tagline": ["AGE FOR AGE", "WHO DID MORE?"],
-    "taglineWords": ["age", "who"]
-  },
-
-  "scorecard": {
-    "headers": { "mj": "PEAK", "lbj": "LONGEVITY" },
-    "headerWords": { "mj": "peak", "lbj": "longevity" },
-    "rows": [
-      ["RINGS", "6", "4", "mj"],
-      ["FINALS RECORD", "6–0", "4–6", "mj"],
-      ["FINALS MVPs", "6", "4", "mj"],
-      ["MVPs", "5", "4", "mj"],
-      ["SCORING TITLES", "10", "1", "mj"],
-      ["POINTS PER GAME", "30.1", "26.8*", "mj"],
-      ["CAREER POINTS", "32,292", "43,440*", "lbj"],
-      ["ALL-NBA TEAMS", "11", "21", "lbj"],
-      ["ALL-STAR NODS", "14", "22", "lbj"],
-      ["SEASONS", "15", "24", "lbj"],
-      ["OLYMPIC GOLDS", "2", "3", "lbj"]
-    ],
-    "footnote": "*LeBron: regular season through 2025-26 · 24th season (2026-27) in progress"
-  },
-
-  "question": {
-    "lines": ["WHO'S YOUR", "GOAT?"],
-    "buttons": { "mj": "MJ", "lbj": "LEBRON" },
-    "cta": "COMMENT BELOW"
+  "lbj": {
+   "name": "LeBron James",
+   "short": "LeBron",
+   "initials": "LBJ",
+   "born": "1984-12-30",
+   "color": "#F0B43F",
+   "nameWords": [
+    "lebron",
+    "lebrons",
+    "james"
+   ]
   }
+ },
+ "chart": {
+  "ageMin": 18,
+  "ageMax": 42,
+  "valueMax": 45000,
+  "ageTicks": [
+   18,
+   22,
+   26,
+   30,
+   34,
+   38,
+   42
+  ],
+  "valueTicks": [
+   10000,
+   20000,
+   30000,
+   40000
+  ],
+  "label": "Career points · regular season"
+ },
+ "seasons": {
+  "mj": [
+   [
+    "1984-10-26",
+    "1985-04-14",
+    2313
+   ],
+   [
+    "1985-10-25",
+    "1985-10-29",
+    70
+   ],
+   [
+    "1986-03-15",
+    "1986-04-13",
+    338
+   ],
+   [
+    "1986-11-01",
+    "1987-04-18",
+    3041
+   ],
+   [
+    "1987-11-06",
+    "1988-04-24",
+    2868
+   ],
+   [
+    "1988-11-04",
+    "1989-04-23",
+    2633
+   ],
+   [
+    "1989-11-03",
+    "1990-04-22",
+    2753
+   ],
+   [
+    "1990-11-02",
+    "1991-04-21",
+    2580
+   ],
+   [
+    "1991-11-01",
+    "1992-04-19",
+    2404
+   ],
+   [
+    "1992-11-06",
+    "1993-04-25",
+    2541
+   ],
+   [
+    "1995-03-19",
+    "1995-04-23",
+    457
+   ],
+   [
+    "1995-11-03",
+    "1996-04-21",
+    2491
+   ],
+   [
+    "1996-11-01",
+    "1997-04-19",
+    2431
+   ],
+   [
+    "1997-10-31",
+    "1998-04-18",
+    2357
+   ],
+   [
+    "2001-10-30",
+    "2002-04-14",
+    1375
+   ],
+   [
+    "2002-10-29",
+    "2003-04-16",
+    1640
+   ]
+  ],
+  "lbj": [
+   [
+    "2003-10-29",
+    "2004-04-14",
+    1654
+   ],
+   [
+    "2004-11-03",
+    "2005-04-20",
+    2175
+   ],
+   [
+    "2005-11-02",
+    "2006-04-19",
+    2478
+   ],
+   [
+    "2006-11-01",
+    "2007-04-18",
+    2132
+   ],
+   [
+    "2007-10-31",
+    "2008-04-16",
+    2250
+   ],
+   [
+    "2008-10-28",
+    "2009-04-15",
+    2304
+   ],
+   [
+    "2009-10-27",
+    "2010-04-14",
+    2258
+   ],
+   [
+    "2010-10-26",
+    "2011-04-13",
+    2111
+   ],
+   [
+    "2011-12-25",
+    "2012-04-26",
+    1683
+   ],
+   [
+    "2012-10-30",
+    "2013-04-17",
+    2036
+   ],
+   [
+    "2013-10-29",
+    "2014-04-16",
+    2089
+   ],
+   [
+    "2014-10-30",
+    "2015-04-15",
+    1743
+   ],
+   [
+    "2015-10-27",
+    "2016-04-13",
+    1920
+   ],
+   [
+    "2016-10-25",
+    "2017-04-12",
+    1954
+   ],
+   [
+    "2017-10-17",
+    "2018-04-11",
+    2251
+   ],
+   [
+    "2018-10-18",
+    "2019-04-09",
+    1505
+   ],
+   [
+    "2019-10-22",
+    "2020-03-10",
+    1545
+   ],
+   [
+    "2020-07-30",
+    "2020-08-14",
+    153
+   ],
+   [
+    "2020-12-22",
+    "2021-05-16",
+    1126
+   ],
+   [
+    "2021-10-19",
+    "2022-04-10",
+    1695
+   ],
+   [
+    "2022-10-18",
+    "2023-04-09",
+    1590
+   ],
+   [
+    "2023-10-24",
+    "2024-04-14",
+    1822
+   ],
+   [
+    "2024-10-22",
+    "2025-04-13",
+    1710
+   ],
+   [
+    "2025-11-18",
+    "2026-04-12",
+    1256
+   ]
+  ]
+ },
+ "pointAnchors": {
+  "lbj": [
+   [
+    "2019-03-06",
+    32311
+   ],
+   [
+    "2023-02-07",
+    38390
+   ],
+   [
+    "2024-03-02",
+    40017
+   ],
+   [
+    "2026-02-22",
+    43008
+   ]
+  ]
+ },
+ "inProgress": {
+  "lbj": "Season 24 in progress"
+ },
+ "teams": {
+  "mj": [
+   [
+    "1963-02-17",
+    "High school"
+   ],
+   [
+    "1981-09-01",
+    "North Carolina"
+   ],
+   [
+    "1984-06-19",
+    "Chicago"
+   ],
+   [
+    "1993-10-06",
+    "Retired"
+   ],
+   [
+    "1994-02-07",
+    "Minor league baseball"
+   ],
+   [
+    "1995-03-18",
+    "Chicago"
+   ],
+   [
+    "1999-01-13",
+    "Retired"
+   ],
+   [
+    "2001-09-25",
+    "Washington"
+   ],
+   [
+    "2003-04-17",
+    "Retired"
+   ]
+  ],
+  "lbj": [
+   [
+    "1984-12-30",
+    "High school"
+   ],
+   [
+    "2003-06-26",
+    "Cleveland"
+   ],
+   [
+    "2010-07-08",
+    "Miami"
+   ],
+   [
+    "2014-07-11",
+    "Cleveland"
+   ],
+   [
+    "2018-07-01",
+    "Los Angeles"
+   ],
+   [
+    "2026-07-24",
+    "Philadelphia"
+   ]
+  ]
+ },
+ "breaks": {
+  "mj": [
+   [
+    "1993-10-06",
+    "1995-03-18"
+   ],
+   [
+    "1999-01-13",
+    "2001-10-30"
+   ]
+  ]
+ },
+ "whatIf": {
+  "p": "mj",
+  "ppg": 30.12,
+  "gaps": [
+   [
+    "1993-10-06",
+    "1995-03-18",
+    147
+   ],
+   [
+    "1999-01-13",
+    "2001-10-30",
+    214
+   ]
+  ],
+  "label": "361 games × 30.1 ppg"
+ },
+ "events": [
+  {
+   "id": "mj_unc",
+   "p": "mj",
+   "date": "1981-11-28",
+   "icon": "ball",
+   "label": "UNC FRESHMAN"
+  },
+  {
+   "id": "mj_ncaa",
+   "p": "mj",
+   "date": "1982-03-29",
+   "icon": "trophy",
+   "label": "NCAA CHAMPION"
+  },
+  {
+   "id": "mj_draft",
+   "p": "mj",
+   "date": "1984-06-19",
+   "icon": "ball",
+   "label": "DRAFTED #3"
+  },
+  {
+   "id": "mj_gold1",
+   "p": "mj",
+   "date": "1984-08-10",
+   "icon": "medal",
+   "label": "OLYMPIC GOLD",
+   "add": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "mj_roy",
+   "p": "mj",
+   "date": "1985-05-15",
+   "icon": "star",
+   "label": "TOP ROOKIE"
+  },
+  {
+   "id": "mj_63",
+   "p": "mj",
+   "date": "1986-04-20",
+   "icon": "fire",
+   "label": "63 PTS vs BOS"
+  },
+  {
+   "id": "mj_score1",
+   "p": "mj",
+   "date": "1987-04-18",
+   "icon": "crown",
+   "label": "37.1 PPG"
+  },
+  {
+   "id": "mj_mvp1",
+   "p": "mj",
+   "date": "1988-05-20",
+   "icon": "star",
+   "label": "MVP + DPOY",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "mj_mvp2",
+   "p": "mj",
+   "date": "1991-05-21",
+   "icon": "star",
+   "label": "MVP #2",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "mj_ring1",
+   "p": "mj",
+   "date": "1991-06-12",
+   "icon": "ring",
+   "label": "RING #1",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_mvp3",
+   "p": "mj",
+   "date": "1992-05-18",
+   "icon": "star",
+   "label": "MVP #3",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "mj_ring2",
+   "p": "mj",
+   "date": "1992-06-14",
+   "icon": "ring",
+   "label": "RING #2",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_gold2",
+   "p": "mj",
+   "date": "1992-08-08",
+   "icon": "medal",
+   "label": "DREAM TEAM",
+   "add": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "mj_ring3",
+   "p": "mj",
+   "date": "1993-06-20",
+   "icon": "ring",
+   "label": "RING #3",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_retire1",
+   "p": "mj",
+   "date": "1993-10-06",
+   "icon": "pause",
+   "label": "RETIRES"
+  },
+  {
+   "id": "mj_baseball",
+   "p": "mj",
+   "date": "1994-04-08",
+   "icon": "baseball",
+   "label": "PLAYS BASEBALL"
+  },
+  {
+   "id": "mj_return1",
+   "p": "mj",
+   "date": "1995-03-18",
+   "icon": "play",
+   "label": "\"I'M BACK\""
+  },
+  {
+   "id": "mj_7210",
+   "p": "mj",
+   "date": "1996-04-21",
+   "icon": "fire",
+   "label": "72–10"
+  },
+  {
+   "id": "mj_mvp4",
+   "p": "mj",
+   "date": "1996-05-20",
+   "icon": "star",
+   "label": "MVP #4",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "mj_ring4",
+   "p": "mj",
+   "date": "1996-06-16",
+   "icon": "ring",
+   "label": "RING #4",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_ring5",
+   "p": "mj",
+   "date": "1997-06-13",
+   "icon": "ring",
+   "label": "RING #5",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_mvp5",
+   "p": "mj",
+   "date": "1998-05-19",
+   "icon": "star",
+   "label": "MVP #5",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "mj_ring6",
+   "p": "mj",
+   "date": "1998-06-14",
+   "icon": "ring",
+   "label": "RING #6",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "mj_retire2",
+   "p": "mj",
+   "date": "1999-01-13",
+   "icon": "pause",
+   "label": "RETIRES AGAIN"
+  },
+  {
+   "id": "mj_return2",
+   "p": "mj",
+   "date": "2001-09-25",
+   "icon": "play",
+   "label": "BACK · WIZARDS"
+  },
+  {
+   "id": "mj_43",
+   "p": "mj",
+   "date": "2003-02-21",
+   "icon": "fire",
+   "label": "43 PTS AT 40"
+  },
+  {
+   "id": "mj_final",
+   "p": "mj",
+   "date": "2003-04-16",
+   "icon": "pause",
+   "label": "FINAL GAME"
+  },
+  {
+   "id": "lbj_draft",
+   "p": "lbj",
+   "date": "2003-06-26",
+   "icon": "ball",
+   "label": "#1 PICK"
+  },
+  {
+   "id": "lbj_roy",
+   "p": "lbj",
+   "date": "2004-04-20",
+   "icon": "star",
+   "label": "TOP ROOKIE"
+  },
+  {
+   "id": "lbj_bronze",
+   "p": "lbj",
+   "date": "2004-08-28",
+   "icon": "medal",
+   "label": "OLYMPIC BRONZE"
+  },
+  {
+   "id": "lbj_score1",
+   "p": "lbj",
+   "date": "2008-04-16",
+   "icon": "crown",
+   "label": "SCORING TITLE"
+  },
+  {
+   "id": "lbj_gold1",
+   "p": "lbj",
+   "date": "2008-08-24",
+   "icon": "medal",
+   "label": "OLYMPIC GOLD",
+   "add": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "lbj_mvp1",
+   "p": "lbj",
+   "date": "2009-05-04",
+   "icon": "star",
+   "label": "MVP #1",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "lbj_mvp2",
+   "p": "lbj",
+   "date": "2010-05-02",
+   "icon": "star",
+   "label": "MVP #2",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "lbj_miami",
+   "p": "lbj",
+   "date": "2010-07-08",
+   "icon": "play",
+   "label": "TO MIAMI"
+  },
+  {
+   "id": "lbj_mvp3",
+   "p": "lbj",
+   "date": "2012-05-12",
+   "icon": "star",
+   "label": "MVP #3",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "lbj_ring1",
+   "p": "lbj",
+   "date": "2012-06-21",
+   "icon": "ring",
+   "label": "RING #1",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "lbj_gold2",
+   "p": "lbj",
+   "date": "2012-08-12",
+   "icon": "medal",
+   "label": "OLYMPIC GOLD",
+   "add": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "lbj_mvp4",
+   "p": "lbj",
+   "date": "2013-05-04",
+   "icon": "star",
+   "label": "MVP #4",
+   "add": {
+    "mvp": 1
+   }
+  },
+  {
+   "id": "lbj_ring2",
+   "p": "lbj",
+   "date": "2013-06-20",
+   "icon": "ring",
+   "label": "RING #2",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "lbj_cle",
+   "p": "lbj",
+   "date": "2014-07-11",
+   "icon": "play",
+   "label": "BACK TO CLE"
+  },
+  {
+   "id": "lbj_ring3",
+   "p": "lbj",
+   "date": "2016-06-19",
+   "icon": "ring",
+   "label": "RING #3",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "lbj_lal",
+   "p": "lbj",
+   "date": "2018-07-01",
+   "icon": "play",
+   "label": "TO THE LAKERS"
+  },
+  {
+   "id": "lbj_passmj",
+   "p": "lbj",
+   "date": "2019-03-06",
+   "icon": "fire",
+   "label": "PASSES MJ"
+  },
+  {
+   "id": "lbj_ring4",
+   "p": "lbj",
+   "date": "2020-10-11",
+   "icon": "ring",
+   "label": "RING #4",
+   "add": {
+    "rings": 1,
+    "fmvp": 1
+   }
+  },
+  {
+   "id": "lbj_kareem",
+   "p": "lbj",
+   "date": "2023-02-07",
+   "icon": "crown",
+   "label": "SCORING KING"
+  },
+  {
+   "id": "lbj_40k",
+   "p": "lbj",
+   "date": "2024-03-02",
+   "icon": "fire",
+   "label": "40,000 PTS"
+  },
+  {
+   "id": "lbj_gold3",
+   "p": "lbj",
+   "date": "2024-08-10",
+   "icon": "medal",
+   "label": "GOLD #3",
+   "add": {
+    "gold": 1
+   }
+  },
+  {
+   "id": "lbj_bronny",
+   "p": "lbj",
+   "date": "2024-10-22",
+   "icon": "ball",
+   "label": "WITH BRONNY"
+  },
+  {
+   "id": "lbj_as22",
+   "p": "lbj",
+   "date": "2026-02-01",
+   "icon": "star",
+   "label": "22ND ALL-STAR"
+  },
+  {
+   "id": "lbj_43k",
+   "p": "lbj",
+   "date": "2026-02-22",
+   "icon": "fire",
+   "label": "43,000 PTS"
+  },
+  {
+   "id": "lbj_phi",
+   "p": "lbj",
+   "date": "2026-07-24",
+   "icon": "play",
+   "label": "TO PHILLY"
+  },
+  {
+   "id": "lbj_24th",
+   "p": "lbj",
+   "date": "2026-10-21",
+   "icon": "ball",
+   "label": "24TH SEASON"
+  }
+ ],
+ "scenes": {
+  "raceSeg": 1,
+  "verdictSeg": 13,
+  "questionSeg": 14
+ },
+ "ageKeys": [
+  {
+   "seg": 1,
+   "at": "start",
+   "age": 18.0
+  },
+  {
+   "seg": 1,
+   "word": "number",
+   "age": "ev:lbj_draft+0.03"
+  },
+  {
+   "seg": 1,
+   "word": "freshman",
+   "age": "ev:mj_unc+0.03"
+  },
+  {
+   "seg": 2,
+   "word": "head",
+   "age": 19.0
+  },
+  {
+   "seg": 2,
+   "word": "21",
+   "age": 21.75
+  },
+  {
+   "seg": 2,
+   "word": "rookie",
+   "age": 21.97
+  },
+  {
+   "seg": 3,
+   "word": "explodes",
+   "age": 22.6
+  },
+  {
+   "seg": 3,
+   "word": "23",
+   "age": "ev:mj_63+0.03"
+  },
+  {
+   "seg": 4,
+   "word": "24",
+   "age": "ev:lbj_mvp1+0.02"
+  },
+  {
+   "seg": 4,
+   "word": "25",
+   "age": "ev:lbj_mvp2+0.02"
+  },
+  {
+   "seg": 5,
+   "word": "ring",
+   "age": 27.3
+  },
+  {
+   "seg": 5,
+   "word": "27",
+   "age": "ev:lbj_ring1+0.02"
+  },
+  {
+   "seg": 5,
+   "word": "28",
+   "age": "ev:mj_ring1+0.02"
+  },
+  {
+   "seg": 5,
+   "word": "straight",
+   "age": "ev:mj_ring3+0.02"
+  },
+  {
+   "seg": 5,
+   "word": "30",
+   "age": "ev:mj_retire1+0.02"
+  },
+  {
+   "seg": 5,
+   "word": "baseball",
+   "age": "ev:mj_baseball+0.02"
+  },
+  {
+   "seg": 6,
+   "word": "31",
+   "age": 31.3
+  },
+  {
+   "seg": 6,
+   "word": "anyway",
+   "age": "ev:lbj_ring3+0.02"
+  },
+  {
+   "seg": 7,
+   "word": "32",
+   "age": "ev:mj_return1+0.02"
+  },
+  {
+   "seg": 7,
+   "word": "72",
+   "age": "ev:mj_7210+0.01"
+  },
+  {
+   "seg": 7,
+   "word": "again",
+   "age": "ev:mj_ring6+0.02"
+  },
+  {
+   "seg": 8,
+   "word": "35",
+   "age": 35.62
+  },
+  {
+   "seg": 8,
+   "word": "fourth",
+   "age": "ev:lbj_ring4+0.02"
+  },
+  {
+   "seg": 9,
+   "word": "hidden",
+   "age": "ev:mj_retire2+0.03"
+  },
+  {
+   "seg": 10,
+   "word": "meanwhile",
+   "age": 36.3
+  },
+  {
+   "seg": 10,
+   "word": "38",
+   "age": "ev:lbj_kareem+0.02"
+  },
+  {
+   "seg": 10,
+   "word": "39",
+   "age": "ev:lbj_40k+0.02"
+  },
+  {
+   "seg": 10,
+   "word": "gold",
+   "age": "ev:lbj_gold3+0.01"
+  },
+  {
+   "seg": 10,
+   "word": "son",
+   "age": "ev:lbj_bronny+0.02"
+  },
+  {
+   "seg": 11,
+   "word": "40",
+   "age": "ev:mj_43+0.02"
+  },
+  {
+   "seg": 11,
+   "word": "drop",
+   "age": "ev:mj_final+0.02"
+  },
+  {
+   "seg": 12,
+   "word": "41",
+   "age": "ev:lbj_43k+0.02"
+  },
+  {
+   "seg": 12,
+   "word": "24th",
+   "age": "ev:lbj_24th+0.02"
+  }
+ ],
+ "insights": [
+  {
+   "seg": 1,
+   "word": "number",
+   "p": "lbj",
+   "kicker": "LeBron · 18 · 2003",
+   "big": "No. 1",
+   "text": "overall pick, straight out of high school"
+  },
+  {
+   "seg": 1,
+   "word": "freshman",
+   "p": "mj",
+   "kicker": "Jordan · 18 · 1981",
+   "big": "UNC",
+   "text": "college freshman, hits the title-winning shot at 19"
+  },
+  {
+   "seg": 2,
+   "word": "head",
+   "p": "analysis",
+   "kicker": "Analysis",
+   "big": "3 yrs",
+   "text": "LeBron's head start: NBA debut at 18, Jordan at 21"
+  },
+  {
+   "seg": 3,
+   "word": "63",
+   "p": "mj",
+   "kicker": "Jordan · 23 · 1986",
+   "big": "63",
+   "text": "points vs. Boston, still the NBA playoff record"
+  },
+  {
+   "seg": 4,
+   "word": "mvps",
+   "p": "lbj",
+   "kicker": "LeBron · 24 & 25",
+   "big": "2×",
+   "text": "MVP, back to back, in Cleveland"
+  },
+  {
+   "seg": 4,
+   "word": "jordan",
+   "p": "mj",
+   "kicker": "Jordan · 25 · 1988",
+   "big": "MVP + DPOY",
+   "text": "in the same season, a first in NBA history"
+  },
+  {
+   "seg": 5,
+   "word": "ring",
+   "p": "both",
+   "kicker": "First championship",
+   "big": "27 vs 28",
+   "text": "LeBron in 2012 · Jordan in 1991"
+  },
+  {
+   "seg": 5,
+   "word": "30",
+   "p": "mj",
+   "kicker": "Jordan · 30 · 1993",
+   "big": "Retired",
+   "text": "after three straight titles, for minor league baseball"
+  },
+  {
+   "seg": 6,
+   "word": "three",
+   "p": "lbj",
+   "kicker": "LeBron · 31 · 2016",
+   "big": "3–1",
+   "text": "comeback vs. a 73-win team, a Finals first"
+  },
+  {
+   "seg": 7,
+   "word": "72",
+   "p": "mj",
+   "kicker": "Jordan · 33 · 1996",
+   "big": "72–10",
+   "text": "the best record in NBA history at the time"
+  },
+  {
+   "seg": 7,
+   "word": "six",
+   "p": "mj",
+   "kicker": "Jordan in the Finals",
+   "big": "6–0",
+   "text": "six rings, six Finals MVPs, never a Game 7"
+  },
+  {
+   "seg": 8,
+   "word": "35",
+   "p": "lbj",
+   "kicker": "LeBron · 35 · 2020",
+   "big": "Ring 4",
+   "text": "Finals MVP with a third franchise"
+  },
+  {
+   "seg": 9,
+   "word": "hidden",
+   "p": "analysis",
+   "kicker": "The hidden stat",
+   "big": "361",
+   "text": "games missed in two retirements, ≈ 10,900 points at 30.1 ppg",
+   "whatIf": true
+  },
+  {
+   "seg": 10,
+   "word": "38",
+   "p": "lbj",
+   "kicker": "LeBron · 38 · 2023",
+   "big": "No. 1",
+   "text": "all-time scorer, passing Kareem's 38,387"
+  },
+  {
+   "seg": 10,
+   "word": "39",
+   "p": "lbj",
+   "kicker": "LeBron · 39 · 2024",
+   "big": "40,000",
+   "text": "points, Olympic gold and a game with his son"
+  },
+  {
+   "seg": 11,
+   "word": "40",
+   "p": "mj",
+   "kicker": "Jordan · 40 · 2003",
+   "big": "43",
+   "text": "points at 40, the first 40-year-old to score 40+"
+  },
+  {
+   "seg": 12,
+   "word": "41",
+   "p": "lbj",
+   "kicker": "LeBron · 41 · 2026",
+   "big": "24",
+   "text": "seasons, a record, now in Philadelphia"
+  }
+ ],
+ "intro": {
+  "mj": {
+   "word": "40",
+   "age": "40",
+   "label": "Final game",
+   "sub": "April 16, 2003"
+  },
+  "lbj": {
+   "word": "41",
+   "age": "41",
+   "label": "Still playing",
+   "sub": "Season 24 · 2026–27"
+  },
+  "tagline": [
+   "Age for age.",
+   "Who really did more?"
+  ],
+  "taglineWords": [
+   "age",
+   "who"
+  ]
+ },
+ "verdict": {
+  "title": [
+   "Peak",
+   "Longevity"
+  ],
+  "titleWords": {
+   "mj": "peak",
+   "lbj": "longevity"
+  },
+  "rows": [
+   [
+    "Rings",
+    "6",
+    "4",
+    "mj"
+   ],
+   [
+    "Finals record",
+    "6–0",
+    "4–6",
+    "mj"
+   ],
+   [
+    "MVPs",
+    "5",
+    "4",
+    "mj"
+   ],
+   [
+    "Scoring titles",
+    "10",
+    "1",
+    "mj"
+   ],
+   [
+    "Points per game",
+    "30.1",
+    "26.8",
+    "mj"
+   ],
+   [
+    "Career points",
+    "32,292",
+    "43,440",
+    "lbj"
+   ],
+   [
+    "All-Star selections",
+    "14",
+    "22",
+    "lbj"
+   ],
+   [
+    "Seasons",
+    "15",
+    "24",
+    "lbj"
+   ]
+  ],
+  "footnote": "LeBron: regular season through 2025–26. Season 24 (2026–27) in progress."
+ },
+ "question": {
+  "lines": [
+   "Who's your",
+   "GOAT?"
+  ],
+  "options": {
+   "mj": "Michael Jordan",
+   "lbj": "LeBron James"
+  },
+  "cta": "Comment below"
+ }
 }

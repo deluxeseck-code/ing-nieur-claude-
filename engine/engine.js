@@ -1,16 +1,28 @@
-/* "Age for age" sports race renderer.
+/* "Age for Age" renderer — clean editorial design.
  * Deterministic: engine.render(t) draws the frame at time t (seconds) on a 1080x1920 canvas.
- * Everything (avatars, icons, charts, cards) is drawn in code: no photos, no logos.
+ * Everything is drawn in code (type, chart, markers): no photos, no logos.
  */
 (function () {
   'use strict';
-  const W = 1080, H = 1920;
+  const W = 1080, H = 1920, M = 72;
   const cv = document.getElementById('c');
   const ctx = cv.getContext('2d');
   const YEAR = 365.2425 * 86400000;
-  const GOLD = '#F5C542';
-  const TEAL = '#35E0B0';
-  const INK = '#0B0F16';
+  const C = {
+    bg: '#08080A', text: '#F4F4F5', text2: '#A1A1AA', text3: '#6B6B73', dim: '#45454C',
+    line: 'rgba(255,255,255,0.08)', line2: 'rgba(255,255,255,0.16)',
+  };
+  const DISP = 'Inter Display', TXT = 'Inter';
+  // vertical layout
+  const L = {
+    overline: 168,
+    ageLabel: 246, ageNum: 410,
+    legend: [500, 600],
+    divider: 680,
+    chartTop: 724, chartBottom: 1096, xLabels: 1136,
+    kicker: 1214, big: 1340,
+    capLines: [1452, 1506],
+  };
   let EP, TM, S;
 
   // ---------------------------------------------------------------- helpers
@@ -19,152 +31,60 @@
   const inv = (a, b, x) => clamp((x - a) / (b - a));
   const eio = k => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
   const eout = k => 1 - Math.pow(1 - k, 3);
-  const eback = k => { const s = 1.9; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+  const expo = k => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+  const back = k => { const s = 1.6; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
   const ms = d => Date.parse(d + 'T12:00:00Z');
   const norm = s => String(s).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9]/g, '');
   const fmt = n => Math.round(n).toLocaleString('en-US');
+  const F = (w, s, fam = TXT) => `${w} ${s}px "${fam}"`;
   function rgba(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
   }
-  function mix(hexA, hexB, k) {
-    const a = parseInt(hexA.slice(1), 16), b = parseInt(hexB.slice(1), 16);
-    const c = [16, 8, 0].map(s => Math.round(lerp((a >> s) & 255, (b >> s) & 255, k)));
+  function mixHex(a, b, k) {
+    const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+    const c = [16, 8, 0].map(s => Math.round(lerp((pa >> s) & 255, (pb >> s) & 255, k)));
     return `rgb(${c[0]},${c[1]},${c[2]})`;
   }
-  function font(f) { ctx.font = f; }
-  function measure(str, f, ls = 0) { ctx.font = f; ctx.letterSpacing = ls + 'px'; const w = ctx.measureText(str).width; ctx.letterSpacing = '0px'; return w; }
-  function text(str, x, y, f, color, align = 'left', o = {}) {
-    ctx.font = f; ctx.textAlign = align; ctx.textBaseline = o.baseline || 'alphabetic';
-    ctx.letterSpacing = (o.ls || 0) + 'px';
-    if (o.stroke) {
-      ctx.lineJoin = 'round'; ctx.miterLimit = 2; ctx.lineWidth = o.stroke;
-      ctx.strokeStyle = o.strokeColor || '#000'; ctx.strokeText(str, x, y);
-    }
-    ctx.fillStyle = color; ctx.fillText(str, x, y);
-    ctx.letterSpacing = '0px';
-  }
-  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
   function seeded(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
 
-  // ---------------------------------------------------------------- icons
-  const ICON = {
-    star(x, y, s, c) {
-      ctx.beginPath();
-      for (let i = 0; i < 10; i++) {
-        const r = i % 2 ? s * 0.21 : s * 0.5, a = -Math.PI / 2 + i * Math.PI / 5;
-        ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a));
-      }
-      ctx.closePath(); ctx.fillStyle = c || GOLD; ctx.fill();
-    },
-    ring(x, y, s, c) {
-      c = c || GOLD;
-      ctx.lineWidth = s * 0.13; ctx.strokeStyle = c;
-      ctx.beginPath(); ctx.ellipse(x, y + s * 0.14, s * 0.34, s * 0.31, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = c; rr(x - s * 0.27, y - s * 0.44, s * 0.54, s * 0.32, s * 0.07); ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath(); ctx.moveTo(x, y - s * 0.40); ctx.lineTo(x + s * 0.11, y - s * 0.28);
-      ctx.lineTo(x, y - s * 0.16); ctx.lineTo(x - s * 0.11, y - s * 0.28); ctx.closePath(); ctx.fill();
-    },
-    trophy(x, y, s, c) {
-      c = c || GOLD; ctx.fillStyle = c; ctx.strokeStyle = c;
-      ctx.beginPath(); ctx.moveTo(x - s * 0.30, y - s * 0.44); ctx.lineTo(x + s * 0.30, y - s * 0.44);
-      ctx.quadraticCurveTo(x + s * 0.30, y + s * 0.08, x, y + s * 0.10);
-      ctx.quadraticCurveTo(x - s * 0.30, y + s * 0.08, x - s * 0.30, y - s * 0.44); ctx.fill();
-      ctx.lineWidth = s * 0.075;
-      ctx.beginPath(); ctx.arc(x - s * 0.30, y - s * 0.25, s * 0.13, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x + s * 0.30, y - s * 0.25, s * 0.13, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
-      ctx.fillRect(x - s * 0.05, y + s * 0.08, s * 0.10, s * 0.20);
-      rr(x - s * 0.23, y + s * 0.27, s * 0.46, s * 0.15, s * 0.03); ctx.fill();
-    },
-    medal(x, y, s, c) {
-      ctx.fillStyle = '#3B82F6';
-      ctx.beginPath(); ctx.moveTo(x - s * 0.30, y - s * 0.50); ctx.lineTo(x - s * 0.08, y - s * 0.50);
-      ctx.lineTo(x + s * 0.09, y - s * 0.04); ctx.lineTo(x - s * 0.11, y - s * 0.04); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#EF4444';
-      ctx.beginPath(); ctx.moveTo(x + s * 0.30, y - s * 0.50); ctx.lineTo(x + s * 0.08, y - s * 0.50);
-      ctx.lineTo(x - s * 0.09, y - s * 0.04); ctx.lineTo(x + s * 0.11, y - s * 0.04); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = c || GOLD; ctx.beginPath(); ctx.arc(x, y + s * 0.18, s * 0.29, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = s * 0.045;
-      ctx.beginPath(); ctx.arc(x, y + s * 0.18, s * 0.19, 0, Math.PI * 2); ctx.stroke();
-    },
-    ball(x, y, s) {
-      ctx.fillStyle = '#F07B1D'; ctx.beginPath(); ctx.arc(x, y, s * 0.44, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#2A1405'; ctx.lineWidth = s * 0.05;
-      ctx.beginPath(); ctx.arc(x, y, s * 0.44, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x - s * 0.44, y); ctx.lineTo(x + s * 0.44, y); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x, y - s * 0.44); ctx.lineTo(x, y + s * 0.44); ctx.stroke();
-      ctx.save(); ctx.beginPath(); ctx.arc(x, y, s * 0.44, 0, Math.PI * 2); ctx.clip();
-      ctx.beginPath(); ctx.arc(x - s * 0.66, y, s * 0.46, -0.9, 0.9); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x + s * 0.66, y, s * 0.46, Math.PI - 0.9, Math.PI + 0.9); ctx.stroke();
-      ctx.restore();
-    },
-    fire(x, y, s) {
-      ctx.fillStyle = '#FF6A1A'; ctx.beginPath(); ctx.moveTo(x + s * 0.02, y - s * 0.52);
-      ctx.bezierCurveTo(x + s * 0.46, y - s * 0.10, x + s * 0.38, y + s * 0.46, x, y + s * 0.46);
-      ctx.bezierCurveTo(x - s * 0.38, y + s * 0.46, x - s * 0.42, y + s * 0.02, x - s * 0.14, y - s * 0.18);
-      ctx.bezierCurveTo(x - s * 0.12, y + s * 0.02, x - s * 0.02, y - s * 0.02, x + s * 0.02, y - s * 0.52); ctx.fill();
-      ctx.fillStyle = '#FFD23F'; ctx.beginPath(); ctx.ellipse(x, y + s * 0.24, s * 0.15, s * 0.21, 0, 0, Math.PI * 2); ctx.fill();
-    },
-    crown(x, y, s, c) {
-      ctx.fillStyle = c || GOLD; ctx.beginPath();
-      ctx.moveTo(x - s * 0.44, y + s * 0.30); ctx.lineTo(x - s * 0.48, y - s * 0.26); ctx.lineTo(x - s * 0.20, y - s * 0.02);
-      ctx.lineTo(x, y - s * 0.42); ctx.lineTo(x + s * 0.20, y - s * 0.02); ctx.lineTo(x + s * 0.48, y - s * 0.26);
-      ctx.lineTo(x + s * 0.44, y + s * 0.30); ctx.closePath(); ctx.fill();
-    },
-    pause(x, y, s, c) { ctx.fillStyle = c || '#C9D1DC'; ctx.fillRect(x - s * 0.27, y - s * 0.33, s * 0.19, s * 0.66); ctx.fillRect(x + s * 0.08, y - s * 0.33, s * 0.19, s * 0.66); },
-    play(x, y, s, c) { ctx.fillStyle = c || TEAL; ctx.beginPath(); ctx.moveTo(x - s * 0.24, y - s * 0.36); ctx.lineTo(x + s * 0.36, y); ctx.lineTo(x - s * 0.24, y + s * 0.36); ctx.closePath(); ctx.fill(); },
-    baseball(x, y, s) {
-      ctx.fillStyle = '#F4F1EA'; ctx.beginPath(); ctx.arc(x, y, s * 0.42, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#D62828'; ctx.lineWidth = s * 0.055;
-      ctx.save(); ctx.beginPath(); ctx.arc(x, y, s * 0.42, 0, Math.PI * 2); ctx.clip();
-      ctx.beginPath(); ctx.arc(x - s * 0.64, y, s * 0.42, -0.85, 0.85); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x + s * 0.64, y, s * 0.42, Math.PI - 0.85, Math.PI + 0.85); ctx.stroke();
-      ctx.restore();
-    },
-  };
-  function icon(name, x, y, s, c) { ctx.save(); (ICON[name] || ICON.star)(x, y, s, c); ctx.restore(); }
-
-  // ---------------------------------------------------------------- avatar (original jersey badge)
-  function avatar(p, x, y, r, o = {}) {
-    const pl = EP.players[p];
-    ctx.save();
-    if (o.glow) { ctx.shadowColor = rgba(pl.color, 0.7 * o.glow); ctx.shadowBlur = 40 * o.glow; }
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-    const g = ctx.createRadialGradient(x, y - r * 0.5, r * 0.1, x, y, r);
-    g.addColorStop(0, '#323B4F'); g.addColorStop(1, '#121722');
-    ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
-    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 1, 0, Math.PI * 2); ctx.clip();
-    // head + neck silhouette
-    ctx.fillStyle = '#465066';
-    ctx.beginPath(); ctx.ellipse(x, y - r * 0.33, r * 0.27, r * 0.31, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillRect(x - r * 0.12, y - r * 0.12, r * 0.24, r * 0.22);
-    // tank-top jersey
-    const jt = y + r * 0.02;
-    ctx.beginPath();
-    ctx.moveTo(x - r * 0.70, y + r * 1.1);
-    ctx.lineTo(x - r * 0.66, jt + r * 0.44);
-    ctx.quadraticCurveTo(x - r * 0.68, jt + r * 0.10, x - r * 0.42, jt + r * 0.0);
-    ctx.lineTo(x - r * 0.28, jt - r * 0.04);
-    ctx.quadraticCurveTo(x, jt + r * 0.34, x + r * 0.28, jt - r * 0.04);
-    ctx.lineTo(x + r * 0.42, jt + r * 0.0);
-    ctx.quadraticCurveTo(x + r * 0.68, jt + r * 0.10, x + r * 0.66, jt + r * 0.44);
-    ctx.lineTo(x + r * 0.70, y + r * 1.1);
-    ctx.closePath();
-    ctx.fillStyle = pl.jersey; ctx.fill();
-    ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = pl.jerseyTrim; ctx.stroke();
-    ctx.font = `${Math.round(r * 0.6)}px Anton`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(2, r * 0.07); ctx.strokeStyle = pl.numberStroke || pl.jerseyTrim;
-    ctx.strokeText(pl.number, x, y + r * 0.58);
-    ctx.fillStyle = pl.jerseyText; ctx.fillText(pl.number, x, y + r * 0.58);
-    if (o.inactive) { ctx.fillStyle = 'rgba(8,10,14,0.55)'; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
-    ctx.restore();
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.lineWidth = Math.max(3, r * 0.085); ctx.strokeStyle = o.inactive ? '#5B6475' : pl.color; ctx.stroke();
-    ctx.restore();
+  function txt(str, x, y, font, color, align = 'left', ls = 0) {
+    ctx.font = font; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+    ctx.letterSpacing = ls + 'px'; ctx.fillStyle = color; ctx.fillText(str, x, y);
+    ctx.letterSpacing = '0px';
   }
+  function tw(str, font, ls = 0) { ctx.font = font; ctx.letterSpacing = ls + 'px'; const w = ctx.measureText(str).width; ctx.letterSpacing = '0px'; return w; }
 
-  // ---------------------------------------------------------------- init
+  // tabular figures: every digit gets the same advance, so counters never jitter
+  const DW = {};
+  function digitW(font) {
+    if (DW[font] === undefined) { ctx.font = font; ctx.letterSpacing = '0px'; DW[font] = Math.max(...'0123456789'.split('').map(d => ctx.measureText(d).width)); }
+    return DW[font];
+  }
+  function numW(str, font) { ctx.font = font; ctx.letterSpacing = '0px'; let w = 0; for (const ch of str) w += /\d/.test(ch) ? digitW(font) : ctx.measureText(ch).width; return w; }
+  function num(str, x, y, font, color, align = 'left') {
+    const w = numW(str, font);
+    let cx = align === 'right' ? x - w : align === 'center' ? x - w / 2 : x;
+    ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '0px';
+    for (const ch of str) { const cw = /\d/.test(ch) ? digitW(font) : ctx.measureText(ch).width; ctx.fillText(ch, cx + cw / 2, y); cx += cw; }
+    return w;
+  }
+  // masked reveal: content slides up from below a clip edge
+  function reveal(k, x, y, w, h, draw) {
+    if (k <= 0) return;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+    ctx.translate(0, (1 - k) * h * 0.9); draw(); ctx.restore();
+  }
+  function alpha(a, draw) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= a; draw(); ctx.restore(); }
+  function glow(x, y, r, color) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  function hline(x0, x1, y, color = C.line, w = 2) { ctx.fillStyle = color; ctx.fillRect(x0, y - w / 2, x1 - x0, w); }
+  function dot(x, y, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2); ctx.fill(); }
+
+  // ---------------------------------------------------------------- data
   function wordRef(seg, word, nth = 1) {
     const target = norm(word); let n = 0;
     for (const w of TM.words) if (w.seg === seg && w.norm === target && ++n === nth) return w;
@@ -177,6 +97,7 @@
     const w = wordRef(a.seg, a.word, a.nth || 1);
     return (a.edge === 'end' ? w.end : w.start) + (a.offset || 0);
   }
+  const ageOfDate = (p, d) => (ms(d) - EP.players[p].bornMs) / YEAR;
   function resolveAge(v) {
     if (typeof v === 'number') return v;
     const m = /^ev:(\w+)([+-][\d.]+)?$/.exec(v);
@@ -188,8 +109,7 @@
     if (t <= k[0].t) return k[0].age;
     if (t >= k[k.length - 1].t) return k[k.length - 1].age;
     let i = 0; while (k[i + 1].t < t) i++;
-    const a = k[i], b = k[i + 1];
-    return lerp(a.age, b.age, eio(inv(a.t, b.t, t)));
+    return lerp(k[i].age, k[i + 1].age, eio(inv(k[i].t, k[i + 1].t, t)));
   }
   function timeOfAge(age) {
     const k = S.ageKeys;
@@ -199,12 +119,53 @@
     for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (ageAt(mid) >= age) hi = mid; else lo = mid; }
     return Math.max(hi, S.tRace);
   }
-  function ptsAt(p, age) {
-    const d = EP.players[p].bornMs + age * YEAR, k = S.knots[p];
-    if (d <= k[0][0]) return 0;
-    for (let i = 1; i < k.length; i++) {
-      if (d <= k[i][0]) return lerp(k[i - 1][1], k[i][1], (d - k[i - 1][0]) / Math.max(1, k[i][0] - k[i - 1][0]));
+  // smooth monotone career curve through season-end totals (Fritsch–Carlson)
+  function buildCurve(p) {
+    const anchors = ((EP.pointAnchors || {})[p] || []).map(([d, v]) => [ageOfDate(p, d), v]);
+    const pts = []; let cum = 0, prevEnd = null;
+    for (const [from, to, v] of EP.seasons[p]) {
+      const a0 = ageOfDate(p, from), a1 = ageOfDate(p, to);
+      if (prevEnd === null) pts.push([a0, 0]);
+      else if (a0 - prevEnd > 0.75) pts.push([a0, cum]);          // long break: flat
+      for (const [a, val] of anchors) if (a > a0 && a < a1) pts.push([a, val]);
+      cum += v; pts.push([a1, cum]); prevEnd = a1;
     }
+    const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]), n = xs.length, d = [], m = new Array(n).fill(0);
+    for (let i = 0; i < n - 1; i++) d.push((ys[i + 1] - ys[i]) / Math.max(1e-9, xs[i + 1] - xs[i]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+    for (let i = 0; i < n - 1; i++) {
+      if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+      const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b;
+      if (s > 9) { const k = 3 / Math.sqrt(s); m[i] = k * a * d[i]; m[i + 1] = k * b * d[i]; }
+    }
+    return { xs, ys, m, start: xs[0], end: xs[n - 1], final: cum };
+  }
+  function curveAt(c, x) {
+    const { xs, ys, m } = c, n = xs.length;
+    if (x <= xs[0]) return 0;
+    if (x >= xs[n - 1]) return ys[n - 1];
+    let lo = 0, hi = n - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+    const h = xs[hi] - xs[lo], u = (x - xs[lo]) / h, u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * ys[lo] + (u3 - 2 * u2 + u) * h * m[lo] + (-2 * u3 + 3 * u2) * ys[hi] + (u3 - u2) * h * m[hi];
+  }
+  // exact running total: linear between first and last game of each season, flat in between, real anchors
+  function buildExact(p) {
+    const anchors = ((EP.pointAnchors || {})[p] || []).map(([d, v]) => [ageOfDate(p, d), v]);
+    const k = []; let cum = 0;
+    for (const [from, to, v] of EP.seasons[p]) {
+      const a0 = ageOfDate(p, from), a1 = ageOfDate(p, to);
+      k.push([a0, cum]);
+      for (const [a, val] of anchors) if (a > a0 && a < a1) k.push([a, val]);
+      cum += v; k.push([a1, cum]);
+    }
+    return k;
+  }
+  function exactAt(p, age) {
+    const k = S.exact[p];
+    if (age <= k[0][0]) return 0;
+    for (let i = 1; i < k.length; i++) if (age <= k[i][0]) return lerp(k[i - 1][1], k[i][1], (age - k[i - 1][0]) / Math.max(1e-9, k[i][0] - k[i - 1][0]));
     return k[k.length - 1][1];
   }
   function teamAt(p, age) {
@@ -212,15 +173,18 @@
     for (const [date, team] of EP.teams[p]) if (ms(date) <= d) cur = team;
     return cur;
   }
+  function counter(p, key, t) {
+    let n = 0, last = -Infinity;
+    for (const e of S.events) if (e.p === p && e.add && e.add[key] && e.t <= t) { n += e.add[key]; last = e.t; }
+    return [n, last];
+  }
   function buildChunks() {
     const chunks = []; let cur = null;
     for (const w of TM.words) {
-      const clean = w.text.replace(/[—,.:;…]+$/, '');
-      if (!cur || cur.seg !== w.seg || cur.words.length >= 3 || cur.len + clean.length > 17) {
-        cur = { seg: w.seg, words: [], len: 0 }; chunks.push(cur);
-      }
-      cur.words.push(w); cur.len += clean.length + 1;
-      if (/[.?!…:—]$/.test(w.text) || (/,$/.test(w.text) && cur.words.length >= 2)) cur = null;
+      if (!cur || cur.seg !== w.seg) { cur = { seg: w.seg, words: [], len: 0 }; chunks.push(cur); }
+      cur.words.push(w); cur.len += w.text.length + 1;
+      const end = /[.?!…]$/.test(w.text), soft = /[,:;—]$/.test(w.text);
+      if (end || (soft && cur.len > 30) || cur.len > 50) cur = null;
     }
     chunks.forEach((c, i) => {
       c.start = c.words[0].start;
@@ -234,78 +198,56 @@
     EP = ep; TM = tm; S = {};
     S.dur = tm.duration;
     for (const p of ['mj', 'lbj']) EP.players[p].bornMs = ms(EP.players[p].born);
-    S.events = EP.events.map(e => ({ ...e, age: (ms(e.date) - EP.players[e.p].bornMs) / YEAR }));
+    S.events = EP.events.map(e => ({ ...e, age: ageOfDate(e.p, e.date) }));
     S.evById = Object.fromEntries(S.events.map(e => [e.id, e]));
-    S.knots = {}; S.final = {}; S.lastSeasonEndAge = {};
-    for (const p of ['mj', 'lbj']) {
-      const anchors = ((EP.pointAnchors || {})[p] || []).map(([d, v]) => [ms(d), v]);
-      const k = []; let cum = 0;
-      for (const [from, to, pts] of EP.seasons[p]) {
-        const a = ms(from), b = ms(to);
-        k.push([a, cum]);
-        for (const [d, v] of anchors) if (d > a && d < b) k.push([d, v]);
-        cum += pts; k.push([b, cum]);
-      }
-      S.knots[p] = k; S.final[p] = cum;
-      S.lastSeasonEndAge[p] = (k[k.length - 1][0] - EP.players[p].bornMs) / YEAR;
-    }
+    S.curve = { mj: buildCurve('mj'), lbj: buildCurve('lbj') };
+    S.exact = { mj: buildExact('mj'), lbj: buildExact('lbj') };
     const seg = i => TM.segments[i];
-    S.tRace = seg(EP.scenes.raceSeg).start - 0.35;
+    S.tRace = seg(EP.scenes.raceSeg).start - 0.4;
     S.tVerdict = seg(EP.scenes.verdictSeg).start - 0.3;
     S.tQuestion = seg(EP.scenes.questionSeg).start - 0.2;
     S.ageKeys = EP.ageKeys.map(k => ({ t: anchorTime(k), age: resolveAge(k.age) })).sort((a, b) => a.t - b.t);
     S.ageKeys.unshift({ t: S.tRace, age: S.ageKeys[0].age });
-    for (let i = 1; i < S.ageKeys.length; i++) {
-      if (S.ageKeys[i].age < S.ageKeys[i - 1].age) S.ageKeys[i].age = S.ageKeys[i - 1].age;
-    }
+    for (let i = 1; i < S.ageKeys.length; i++) if (S.ageKeys[i].age < S.ageKeys[i - 1].age) S.ageKeys[i].age = S.ageKeys[i - 1].age;
     for (const e of S.events) e.t = timeOfAge(e.age);
-    S.pills = { mj: [], lbj: [] };
-    for (const e of S.events.filter(e => isFinite(e.t)).sort((a, b) => a.t - b.t)) S.pills[e.p].push(e);
+    S.rings = { mj: [], lbj: [] };
+    for (const e of S.events) if (e.add && e.add.rings) S.rings[e.p].push(e);
     S.ageCross = {};
     for (let n = 17; n <= 45; n++) S.ageCross[n] = timeOfAge(n);
-    S.cards = EP.cards.map(c => ({ ...c, t: anchorTime(c) - 0.08 })).sort((a, b) => a.t - b.t);
+    S.insights = EP.insights.map(c => ({ ...c, t: anchorTime(c) - 0.06 })).sort((a, b) => a.t - b.t);
     S.chunks = buildChunks();
-    const w0 = TM.segments[0];
-    const iw = (key) => wordRef(0, key).start;
     S.intro = {
       mj: TM.words.find(w => w.seg === 0).start,
-      mjAge: iw(EP.intro.mj.word),
+      mjAge: wordRef(0, EP.intro.mj.word).start,
       lbj: wordRef(0, 'lebron').start,
-      lbjAge: iw(EP.intro.lbj.word),
-      tag1: iw(EP.intro.taglineWords[0]),
-      tag2: iw(EP.intro.taglineWords[1]),
-      end: w0.end,
+      lbjAge: wordRef(0, EP.intro.lbj.word).start,
+      tag1: wordRef(0, EP.intro.taglineWords[0]).start,
+      tag2: wordRef(0, EP.intro.taglineWords[1]).start,
     };
-    S.verdict = {
-      mj: wordRef(EP.scenes.verdictSeg, EP.scorecard.headerWords.mj).start,
-      lbj: wordRef(EP.scenes.verdictSeg, EP.scorecard.headerWords.lbj).start,
+    S.verdictT = {
+      mj: wordRef(EP.scenes.verdictSeg, EP.verdict.titleWords.mj).start,
+      lbj: wordRef(EP.scenes.verdictSeg, EP.verdict.titleWords.lbj).start,
     };
-    const r = seeded(7);
-    S.noise = document.createElement('canvas'); S.noise.width = S.noise.height = 256;
-    const nctx = S.noise.getContext('2d'), img = nctx.createImageData(256, 256);
+    S.breaks = Object.fromEntries(Object.entries(EP.breaks || {}).map(([p, list]) => [p, list.map(([a, b]) => [ageOfDate(p, a), ageOfDate(p, b)])]));
+    if (EP.whatIf) {
+      const w = EP.whatIf;
+      S.whatIf = { p: w.p, label: w.label, gaps: w.gaps.map(([a, b, g]) => [ageOfDate(w.p, a), ageOfDate(w.p, b), g * w.ppg]) };
+      S.whatIf.total = S.whatIf.gaps.reduce((s, g) => s + g[2], 0);
+    }
+    const r = seeded(11), nc = document.createElement('canvas'); nc.width = nc.height = 256;
+    const nx = nc.getContext('2d'), img = nx.createImageData(256, 256);
     for (let i = 0; i < img.data.length; i += 4) { const v = r() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
-    nctx.putImageData(img, 0, 0);
-    S.noisePattern = ctx.createPattern(S.noise, 'repeat');
+    nx.putImageData(img, 0, 0); S.noise = ctx.createPattern(nc, 'repeat');
     return { duration: S.dur, tRace: S.tRace, tVerdict: S.tVerdict, tQuestion: S.tQuestion };
   }
 
-  // ---------------------------------------------------------------- audio cue list (for the SFX track)
   function cues() {
-    const c = [];
-    c.push({ t: 0.0, type: 'hit' });
-    c.push({ t: S.intro.mjAge, type: 'impact' }, { t: S.intro.lbjAge, type: 'impact' });
-    c.push({ t: S.intro.tag1, type: 'swoosh' });
-    c.push({ t: S.tRace, type: 'whoosh' }, { t: S.tVerdict, type: 'whoosh' });
-    c.push({ t: S.tQuestion, type: 'impact' });
-    for (const cd of S.cards) c.push({ t: cd.t, type: 'swoosh' });
-    for (const e of S.events) {
-      if (!isFinite(e.t) || e.t > S.tVerdict) continue;
-      if (e.add && e.add.rings) c.push({ t: e.t, type: 'ding' });
-      else if (e.add) c.push({ t: e.t, type: 'pop' });
-      else c.push({ t: e.t, type: 'tick' });
-    }
-    EP.scorecard.rows.forEach((_, i) => c.push({ t: S.tVerdict + 0.35 + i * 0.1, type: 'tick' }));
-    c.push({ t: S.verdict.mj, type: 'pop' }, { t: S.verdict.lbj, type: 'pop' });
+    const c = [{ t: 0.0, type: 'swell' }];
+    c.push({ t: S.intro.mjAge, type: 'soft_hit' }, { t: S.intro.lbjAge, type: 'soft_hit' });
+    c.push({ t: S.tRace, type: 'whoosh' }, { t: S.tVerdict, type: 'whoosh' }, { t: S.tQuestion, type: 'soft_hit' });
+    for (const i of S.insights) c.push({ t: i.t + 0.04, type: 'tick' });
+    for (const p of ['mj', 'lbj']) for (const e of S.rings[p]) if (isFinite(e.t) && e.t < S.tVerdict) c.push({ t: e.t, type: 'chime' });
+    EP.verdict.rows.forEach((_, i) => c.push({ t: S.tVerdict + 0.5 + i * 0.09, type: 'tick' }));
     return {
       duration: S.dur, tRace: S.tRace, tVerdict: S.tVerdict, tQuestion: S.tQuestion,
       cues: c.filter(x => isFinite(x.t)).sort((a, b) => a.t - b.t),
@@ -314,478 +256,401 @@
 
   // ---------------------------------------------------------------- background
   function background(t) {
-    const g = ctx.createRadialGradient(540, 720, 60, 540, 860, 1350);
-    g.addColorStop(0, '#1C2434'); g.addColorStop(0.5, '#0F141E'); g.addColorStop(1, '#05070A');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // slow light sweep
-    const sx = ((t * 38) % 2600) - 800;
-    const lg = ctx.createLinearGradient(sx, 0, sx + 700, 700);
-    lg.addColorStop(0, 'rgba(255,255,255,0)'); lg.addColorStop(0.5, 'rgba(255,255,255,0.035)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
-    // half court drawn in faint lines
-    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.045)'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.arc(540, 1930, 640, Math.PI * 1.06, Math.PI * 1.94); ctx.stroke();
-    ctx.strokeRect(540 - 230, 1930 - 560, 460, 560);
-    ctx.beginPath(); ctx.arc(540, 1370, 170, Math.PI, 0); ctx.stroke();
-    ctx.beginPath(); ctx.arc(540, 1370, 170, 0, Math.PI); ctx.setLineDash([22, 18]); ctx.stroke(); ctx.setLineDash([]);
-    ctx.restore();
-    // film grain
-    ctx.save(); ctx.globalAlpha = 0.035; ctx.globalCompositeOperation = 'overlay';
-    const off = (Math.floor(t * 30) * 53) % 256;
-    ctx.translate(-off, -((off * 7) % 256)); ctx.fillStyle = S.noisePattern; ctx.fillRect(0, 0, W + 256, H + 256);
-    ctx.restore();
-    // vignette
-    const v = ctx.createRadialGradient(540, 960, 500, 540, 960, 1250);
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.55)');
-    ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    glow(540, 860, 1150, 'rgba(255,255,255,0.03)');
+    glow(170 + 60 * Math.sin(t * 0.11), 430, 760, rgba(EP.players.mj.color, 0.075));
+    glow(910 + 60 * Math.cos(t * 0.09), 1300, 820, rgba(EP.players.lbj.color, 0.06));
+    ctx.save(); ctx.globalAlpha = 0.022; const o = (Math.floor(t * 30) * 37) % 256;
+    ctx.translate(-o, -((o * 3) % 256)); ctx.fillStyle = S.noise; ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore();
   }
 
-  // ---------------------------------------------------------------- header
-  function header(t, kRace) {
-    const mj = EP.players.mj, lb = EP.players.lbj;
-    const f1 = '128px Anton', f2 = '62px Anton';
-    const a = EP.title[0], b = EP.title[1];
-    const wa = measure(a, f1), wv = measure('VS', f2), wb = measure(b, f1), gap = 26;
-    const total = wa + wv + wb + 2 * gap, x0 = 540 - total / 2, y = 262;
-    const kin = eout(inv(0, 0.45, t)), kvs = eback(inv(0.18, 0.55, t));
-    ctx.save();
-    ctx.globalAlpha = kin;
-    text(a, x0 - (1 - kin) * 160, y, f1, mj.color, 'left', { stroke: 10, strokeColor: INK });
-    text(b, x0 + wa + wv + 2 * gap + (1 - kin) * 160, y, f1, lb.color, 'left', { stroke: 10, strokeColor: INK });
-    ctx.globalAlpha = clamp(kvs);
-    ctx.save(); ctx.translate(x0 + wa + gap + wv / 2, y - 24); ctx.scale(kvs, kvs);
-    text('VS', 0, 22, f2, '#FFFFFF', 'center', { stroke: 8, strokeColor: INK });
-    ctx.restore();
-    ctx.globalAlpha = kRace;
-    text(EP.subtitle, 540, 318, '700 34px Oswald', '#8D97AA', 'center', { ls: 12 });
-    ctx.restore();
+  function overline(a) {
+    alpha(a, () => txt(EP.overline.toUpperCase(), M, L.overline, F(600, 23), C.text3, 'left', 5));
   }
 
-  // ---------------------------------------------------------------- intro (hook)
-  const INTRO_POS = { mj: [292, 650, 150], lbj: [788, 650, 150] };
-  function intro(t, alpha) {
+  // ---------------------------------------------------------------- intro
+  function intro(t, a) {
     const I = S.intro, E = EP.intro;
-    ctx.save(); ctx.globalAlpha = alpha;
-    for (const p of ['mj', 'lbj']) {
-      const pl = EP.players[p], [x, y, r] = INTRO_POS[p];
-      const tin = p === 'mj' ? I.mj - 0.15 : I.lbj - 0.15;
-      const k = eback(inv(tin, tin + 0.5, t));
-      const dx = (1 - clamp(k)) * (p === 'mj' ? -520 : 520);
-      if (t >= tin) {
-        if (t < S.tRace - 0.05) avatar(p, x + dx, y, r, { glow: 0.6 + 0.4 * Math.sin(t * 3) });
-        const kt = eout(inv(tin + 0.25, tin + 0.6, t));
-        ctx.globalAlpha = alpha * kt;
-        text(E[p].top, x, y + r + 60, '700 38px Oswald', p === 'mj' ? '#AEB6C4' : pl.color, 'center', { ls: 6 });
-        if (p === 'lbj') {   // "live" dot
-          const blink = 0.5 + 0.5 * Math.sin(t * 7);
-          const tw = measure(E[p].top, '700 38px Oswald', 6);
-          ctx.fillStyle = rgba('#FF3B3B', 0.35 + 0.65 * blink);
-          ctx.beginPath(); ctx.arc(x - tw / 2 - 24, y + r + 47, 10, 0, Math.PI * 2); ctx.fill();
-        }
+    const kTag = eio(inv(I.tag1 - 0.1, I.tag1 + 0.45, t));            // blocks give way to the tagline
+    const blocks = [
+      { p: 'mj', t0: I.mj, tAge: I.mjAge, nameY: 404, numY: 724, labelY: 604 },
+      { p: 'lbj', t0: I.lbj, tAge: I.lbjAge, nameY: 928, numY: 1248, labelY: 1128 },
+    ];
+    alpha(a * (1 - kTag), () => {
+      for (const b of blocks) {
+        const pl = EP.players[b.p], e = E[b.p];
+        const k1 = expo(inv(b.t0 - 0.1, b.t0 + 0.6, t));
+        reveal(k1, M, b.nameY - 40, 700, 56, () => txt(pl.name.toUpperCase(), M, b.nameY, F(600, 30), pl.color, 'left', 5));
+        const k2 = expo(inv(b.tAge - 0.12, b.tAge + 0.7, t));
+        reveal(k2, M - 30, b.numY - 300, 560, 330, () => num(e.age, M - 16, b.numY, F(200, 400, DISP), C.text));
+        const k3 = eout(inv(b.tAge + 0.1, b.tAge + 0.7, t));
+        alpha(k3, () => {
+          ctx.save(); ctx.translate((1 - k3) * 24, 0);
+          let x = 610;
+          if (b.p === 'lbj') {
+            const pulse = 0.55 + 0.45 * Math.sin(t * 5.5);
+            dot(x + 9, b.labelY - 14, 9, rgba('#4ADE80', pulse));
+            x += 32;
+          }
+          txt(e.label, x, b.labelY, F(500, 42), C.text);
+          txt(e.sub, 610, b.labelY + 54, F(400, 32), C.text2);
+          ctx.restore();
+        });
       }
-      const ta = p === 'mj' ? I.mjAge : I.lbjAge;
-      if (t >= ta - 0.05) {
-        const k2 = inv(ta - 0.05, ta + 0.25, t), sc = lerp(1.7, 1, eout(k2));
-        ctx.globalAlpha = alpha * clamp(k2 * 2);
-        ctx.save(); ctx.translate(x, y + r + 210); ctx.scale(sc, sc);
-        text('AGE ' + E[p].age, 0, 0, '150px Anton', pl.color, 'center', { stroke: 12, strokeColor: INK });
-        ctx.restore();
-        ctx.globalAlpha = alpha * eout(inv(ta + 0.15, ta + 0.5, t));
-        text(E[p].bottom, x, y + r + 262, '700 34px Oswald', '#7E889B', 'center', { ls: 8 });
-      }
-      ctx.globalAlpha = alpha;
-    }
-    // VS slash between the avatars
-    const kv = eback(inv(I.lbj, I.lbj + 0.45, t));
-    if (t >= I.lbj) {
-      ctx.save(); ctx.translate(540, 650); ctx.rotate(-0.12); ctx.scale(kv, kv);
-      ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = alpha * clamp(kv);
-      text('VS', 0, 30, '96px Anton', '#FFFFFF', 'center', { stroke: 10, strokeColor: INK });
-      ctx.restore();
-    }
+      const kl = eio(inv(I.lbj - 0.3, I.lbj + 0.5, t));
+      hline(M, M + (W - 2 * M) * kl, 820, C.line2, 2);
+    });
     // tagline
     const [l1, l2] = E.tagline;
-    if (t >= I.tag1 - 0.05) {
-      const k = eout(inv(I.tag1 - 0.05, I.tag1 + 0.35, t));
-      ctx.globalAlpha = alpha * k;
-      const w = measure(l1, '112px Anton');
-      text(l1, 540, 1250, '112px Anton', '#FFFFFF', 'center', { stroke: 10, strokeColor: INK });
-      ctx.fillStyle = TEAL; ctx.fillRect(540 - w / 2, 1270, w * k, 10);
-    }
-    if (t >= I.tag2 - 0.05) {
-      const k = eback(inv(I.tag2 - 0.05, I.tag2 + 0.35, t));
-      ctx.globalAlpha = alpha * clamp(k);
-      ctx.save(); ctx.translate(540, 1372); ctx.scale(k, k);
-      text(l2, 0, 0, '84px Anton', '#FFE14D', 'center', { stroke: 10, strokeColor: INK });
-      ctx.restore();
-    }
-    ctx.restore();
+    alpha(a, () => {
+      const k1 = expo(inv(I.tag1 - 0.05, I.tag1 + 0.7, t));
+      reveal(k1, 0, 830, W, 130, () => txt(l1, W / 2, 930, F(600, 112, DISP), C.text, 'center', -2));
+      const k2 = expo(inv(I.tag2 - 0.05, I.tag2 + 0.7, t));
+      reveal(k2, 0, 960, W, 90, () => txt(l2, W / 2, 1032, F(300, 64, DISP), C.text2, 'center', -1));
+    });
   }
 
-  // ---------------------------------------------------------------- age ruler
-  function ruler(t, age, alpha) {
-    const cx = 540, by = 334, bw = 260, bh = 106, ly = 474, ppy = 118;
-    ctx.save(); ctx.globalAlpha = alpha;
-    // ticks
-    for (let A = Math.floor(age) - 6; A <= Math.ceil(age) + 6; A++) {
-      for (let q = 0; q < 4; q++) {
-        const v = A + q / 4, x = cx + (v - age) * ppy, d = Math.abs(x - cx) / 520;
-        if (d > 1) continue;
-        const a = 1 - d * d;
-        ctx.fillStyle = `rgba(255,255,255,${(q === 0 ? 0.55 : 0.18) * a})`;
-        ctx.fillRect(x - 1.5, ly, 3, q === 0 ? 20 : 10);
-        if (q === 0) text(String(A), x, ly + 50, '700 28px Oswald', `rgba(190,198,212,${a})`, 'center');
+  // ---------------------------------------------------------------- age block + legend
+  function ageBlock(t, age, a) {
+    alpha(a, () => {
+      txt('AGE', M, L.ageLabel, F(600, 23), C.text3, 'left', 6);
+      const n = Math.floor(age + 1e-6), prev = String(n - 1), cur = String(n);
+      const tc = S.ageCross[n] || -9, k = expo(inv(tc, tc + 0.45, t));
+      const font = F(300, 196, DISP), dw = digitW(font);
+      ctx.save(); ctx.beginPath(); ctx.rect(M - 20, L.ageNum - 170, 2 * dw + 40, 205); ctx.clip();
+      for (let i = 0; i < cur.length; i++) {
+        const x = M - 8 + i * dw;
+        if (prev[i] !== cur[i] && k < 1 && n > 18) {
+          alpha(1 - k, () => num(prev[i], x, L.ageNum - k * 150, font, C.text));
+          alpha(k, () => num(cur[i], x, L.ageNum + (1 - k) * 150, font, C.text));
+        } else num(cur[i], x, L.ageNum, font, C.text);
       }
-    }
-    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(40, ly - 2, W - 80, 2);
-    // pointer
-    ctx.fillStyle = TEAL; ctx.beginPath(); ctx.moveTo(cx - 13, ly - 16); ctx.lineTo(cx + 13, ly - 16); ctx.lineTo(cx, ly + 2); ctx.closePath(); ctx.fill();
-    // box
-    rr(cx - bw / 2, by, bw, bh, 22); ctx.fillStyle = '#121925'; ctx.fill();
-    text('AGE', cx - bw / 2 + 28, by + 66, '700 32px Oswald', '#8D97AA', 'left', { ls: 4 });
-    const n = Math.floor(age + 1e-6), tc = S.ageCross[n] || 0, kf = eout(inv(tc, tc + 0.22, t));
-    ctx.save(); rr(cx - bw / 2 + 3, by + 3, bw - 6, bh - 6, 19); ctx.clip();
-    if (kf < 0.999 && n > 18) text(String(n - 1), cx + bw / 2 - 26, by + 90 - kf * 120, '86px Anton', '#FFFFFF', 'right');
-    text(String(n), cx + bw / 2 - 26, by + 90 + (1 - kf) * 120, '86px Anton', '#FFFFFF', 'right');
-    ctx.restore();
-    rr(cx - bw / 2, by, bw, bh, 22); ctx.lineWidth = 3; ctx.strokeStyle = rgba(TEAL, 0.85); ctx.stroke();
-    // calendar years of each player at this age
-    for (const p of ['mj', 'lbj']) {
-      const pl = EP.players[p], yr = new Date(pl.bornMs + age * YEAR).getUTCFullYear();
-      const left = p === 'mj';
-      text(String(yr), left ? cx - bw / 2 - 26 : cx + bw / 2 + 26, by + 58, '700 40px Oswald', pl.color, left ? 'right' : 'left');
-      text(pl.initials, left ? cx - bw / 2 - 26 : cx + bw / 2 + 26, by + 92, '700 24px Oswald', '#6F7A8E', left ? 'right' : 'left', { ls: 3 });
-    }
-    ctx.restore();
+      ctx.restore();
+      // calendar years at this age
+      [['mj', 330], ['lbj', 394]].forEach(([p, y]) => {
+        const pl = EP.players[p], yr = new Date(pl.bornMs + age * YEAR).getUTCFullYear();
+        dot(608, y - 11, 7, pl.color);
+        txt(pl.short, 628, y, F(500, 30), C.text2);
+        num(String(yr), W - M, y, F(500, 40, DISP), C.text, 'right');
+      });
+      hline(600, W - M, 352, C.line, 2);
+    });
   }
 
-  // ---------------------------------------------------------------- race chart
-  const ROWS = { mj: 556, lbj: 740 };
-  const X0 = 60, BMAX = 560, BH = 82, AR = 54;
-  function pill(p, t, x, y) {
-    const list = S.pills[p]; let e = null, next = null;
-    for (let i = 0; i < list.length; i++) if (list[i].t <= t) { e = list[i]; next = list[i + 1]; }
-    if (!e) return;
-    const end = Math.min(e.t + 1.9, next ? next.t : Infinity);
-    if (t > end) return;
-    const kin = eback(inv(e.t, e.t + 0.22, t)), kout = inv(end - 0.25, end, t);
-    const pl = EP.players[p], f = '700 27px Oswald';
-    const w = 58 + measure(e.label, f, 1) + 22, h = 50;
-    ctx.save(); ctx.globalAlpha *= clamp(kin) * (1 - kout);
-    ctx.translate(x + (1 - clamp(kin)) * 30, y);
-    rr(0, -h / 2, w, h, 25); ctx.fillStyle = 'rgba(16,21,31,0.96)'; ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = pl.color; ctx.stroke();
-    icon(e.icon, 30, 0, 32);
-    text(e.label, 54, 10, f, '#FFFFFF', 'left', { ls: 1 });
-    ctx.restore();
-  }
-  function race(t, age, alpha, kIn, kOut) {
-    const v = { mj: ptsAt('mj', age), lbj: ptsAt('lbj', age) };
-    // ghost "what if" bar of the active analysis card
-    let ghost = null;
-    for (let i = 0; i < S.cards.length; i++) {
-      const c = S.cards[i], nx = S.cards[i + 1];
-      if (c.ghost && t >= c.t) {
-        const k = eout(inv(c.t + 0.4, c.t + 1.3, t)) * (1 - inv((nx ? nx.t : S.tVerdict) - 0.3, nx ? nx.t : S.tVerdict, t));
-        if (k > 0) ghost = { ...c.ghost, k };
-      }
-    }
-    const top = Math.max(v.mj, v.lbj, ghost ? (v[ghost.p] + ghost.pts * ghost.k) : 0);
-    const D = Math.max(6000, top * 1.06);
-    const xOf = val => X0 + BMAX * val / D;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(0, -70 * kOut);
-    // grid + axis
-    const yTop = ROWS.mj + 64, yAxis = ROWS.lbj + 64 + BH + 22;
-    const step = 5000, sp = BMAX * step / D;
-    for (let val = 0; val <= D + 1; val += step) {
-      const x = xOf(val);
-      ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x - 1, yTop, 2, yAxis - yTop);
-      if (val % 10000 === 0 || sp >= 84) text(val === 0 ? '0' : (val / 1000) + 'K', x, yAxis + 34, '700 26px Oswald', '#7E889B', 'center');
-    }
-    ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fillRect(X0, yAxis - 2, BMAX, 3);
-    text(EP.chartLabel, X0, yAxis + 74, '700 25px Oswald', '#6F7A8E', 'left', { ls: 2 });
-    // MJ's final career total, once LeBron passes it
-    const pass = S.evById.lbj_passmj; S.markerLabel = null;
-    if (pass && t >= pass.t) {
-      const k = eout(inv(pass.t, pass.t + 0.5, t)), x = xOf(S.final.mj);
-      ctx.save(); ctx.globalAlpha *= k; ctx.setLineDash([10, 9]); ctx.strokeStyle = rgba(EP.players.mj.color, 0.85); ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(x, yTop - 8); ctx.lineTo(x, yAxis); ctx.stroke(); ctx.setLineDash([]);
-      S.markerLabel = { x, k };
-      ctx.restore();
-    }
-    // gap
-    const lead = v.lbj - v.mj;
-    if (Math.max(v.mj, v.lbj) > 150 && Math.abs(lead) > 40) {
-      const lp = lead > 0 ? 'lbj' : 'mj';
-      text(`${EP.players[lp].short} LEADS BY ${fmt(Math.abs(lead))}`, 1020, yAxis + 74, '700 28px Oswald', EP.players[lp].color, 'right', { ls: 1 });
-    }
-    for (const p of ['mj', 'lbj']) {
-      const pl = EP.players[p], y0 = ROWS[p], by = y0 + 64;
-      const team = teamAt(p, age), inactive = EP.inactiveTeams.includes(team);
-      // name + team chip
-      text(pl.name, X0, y0 + 36, '700 34px Oswald', pl.color, 'left', { ls: 2 });
-      const nw = measure(pl.name, '700 34px Oswald', 2), cf = '700 22px Oswald', cw = measure(team, cf, 2) + (inactive ? 52 : 26);
-      rr(X0 + nw + 16, y0 + 8, cw, 36, 9);
-      ctx.fillStyle = inactive ? '#2A303C' : 'rgba(255,255,255,0.08)'; ctx.fill();
-      if (inactive) icon(team === 'BASEBALL' ? 'baseball' : 'pause', X0 + nw + 16 + 22, y0 + 26, 24, '#C9D1DC');
-      text(team, X0 + nw + 16 + (inactive ? 40 : 13), y0 + 34, cf, inactive ? '#C9D1DC' : '#AEB6C4', 'left', { ls: 2 });
-      // value
-      const fin = EP.finalPointsLabel && EP.finalPointsLabel[p] && age >= S.lastSeasonEndAge[p];
-      const label = fin ? EP.finalPointsLabel[p] : fmt(v[p]);
-      text(label, 958, y0 + 50, '66px Anton', inactive ? '#8D97AA' : '#FFFFFF', 'right');
-      text('PTS', 1020, y0 + 50, '700 26px Oswald', '#7E889B', 'right', { ls: 2 });
-      // track + bar
-      rr(X0, by, BMAX + 2 * AR + 20, BH, 18); ctx.fillStyle = 'rgba(255,255,255,0.035)'; ctx.fill();
-      const bw = BMAX * v[p] / D;
-      if (bw > 2) {
-        ctx.save();
-        const g = ctx.createLinearGradient(X0, 0, X0 + bw, 0);
-        g.addColorStop(0, inactive ? '#2B313D' : pl.dark); g.addColorStop(1, inactive ? '#596274' : pl.color);
-        if (!inactive) { ctx.shadowColor = rgba(pl.color, 0.45); ctx.shadowBlur = 28; }
-        rr(X0, by, Math.max(bw, 18), BH, 16); ctx.fillStyle = g; ctx.fill();
-        ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.16)'; rr(X0 + 6, by + 6, Math.max(bw - 12, 6), 10, 5); ctx.fill();
-        ctx.restore();
-      }
-      const drawGhost = () => {
-        const gx = X0 + bw, gw = BMAX * ghost.pts * ghost.k / D;
-        ctx.save(); ctx.globalAlpha *= 0.9;
-        rr(gx, by + 6, gw, BH - 12, 12); ctx.save(); ctx.clip();
-        ctx.strokeStyle = rgba(pl.color, 0.55); ctx.lineWidth = 6;
-        for (let hx = gx - BH; hx < gx + gw + BH; hx += 22) { ctx.beginPath(); ctx.moveTo(hx, by + BH); ctx.lineTo(hx + BH, by); ctx.stroke(); }
-        ctx.restore();
-        ctx.setLineDash([10, 8]); ctx.lineWidth = 3; ctx.strokeStyle = rgba(pl.color, 0.9); rr(gx, by + 6, gw, BH - 12, 12); ctx.stroke(); ctx.setLineDash([]);
-        ctx.globalAlpha *= ghost.k;
-        text(`WHAT IF? ≈ ${fmt(v[p] + ghost.pts)}`, 1020, by + BH / 2 + 2, '700 30px Oswald', pl.color, 'right', { ls: 1 });
-        text(ghost.label, 1020, by + BH / 2 + 34, '700 22px Oswald', '#AEB6C4', 'right', { ls: 1 });
-        ctx.restore();
-      };
-      const ghostHere = ghost && ghost.p === p;
-      if (p === 'lbj' && S.markerLabel && t >= pass.t && bw > S.markerLabel.x - X0 + 4) {
-        ctx.save(); ctx.globalAlpha *= S.markerLabel.k;
-        text("MJ'S FINAL TOTAL", S.markerLabel.x - 12, by + BH / 2 + 10, '700 26px Oswald', '#3B2A00', 'right', { ls: 1 });
-        ctx.restore();
-      }
-      // avatar (flies in from the intro) + event pill
-      let ax = X0 + bw + AR + 4, ay = by + BH / 2, r = AR;
-      if (kIn < 1) {
-        const [ix, iy, ir] = INTRO_POS[p], k = eio(kIn);
-        ax = lerp(ix, ax, k); ay = lerp(iy, ay, k); r = lerp(ir, AR, k);
-      }
-      let bounce = 0;
-      for (const e of S.pills[p]) if (t >= e.t && t < e.t + 0.35) bounce = Math.sin(Math.PI * (t - e.t) / 0.35);
-      ctx.save(); ctx.globalAlpha = ghostHere ? 1 - 0.7 * ghost.k : 1;
-      avatar(p, ax, ay, r * (1 + 0.12 * bounce), { inactive, glow: inactive ? 0 : 0.35 + 0.4 * bounce });
-      ctx.restore();
-      if (ghostHere) drawGhost();
-      if (!(ghost && ghost.p === p)) { ctx.save(); ctx.globalAlpha = alpha; pill(p, t, Math.max(ax + r + 18, X0 + 300), ay); ctx.restore(); }
-    }
-    ctx.restore();
+  function legend(t, age, a) {
+    alpha(a, () => {
+      ['mj', 'lbj'].forEach((p, i) => {
+        const pl = EP.players[p], y = L.legend[i];
+        const team = teamAt(p, age), inactive = /retired|baseball/i.test(team);
+        const c = S.curve[p], v = exactAt(p, age), ended = age >= c.end;
+        ctx.fillStyle = pl.color; ctx.beginPath(); ctx.roundRect(M, y - 34, 5, 74, 3); ctx.fill();
+        txt(pl.name, M + 26, y, F(600, 36), C.text);
+        const [rings, lr] = counter(p, 'rings', t), [mvp, lm] = counter(p, 'mvp', t);
+        const parts = [[team, null]];
+        if (rings) parts.push([`${rings} ring${rings > 1 ? 's' : ''}`, lr]);
+        if (mvp) parts.push([`${mvp} MVP${mvp > 1 ? 's' : ''}`, lm]);
+        let x = M + 26;
+        parts.forEach(([s, last], j) => {
+          if (j) { txt('·', x + 10, y + 40, F(400, 26), C.text3); x += 30; }
+          const flash = last ? 1 - inv(last, last + 1.2, t) : 0;
+          const base = inactive && !j ? C.text3 : C.text2;
+          txt(s, x, y + 40, F(400, 26), flash > 0 ? mixHex(base, pl.color, flash) : base);
+          x += tw(s, F(400, 26));
+        });
+        const value = ended ? c.final : v;
+        num(fmt(value), W - M - 52, y + 22, F(600, 60, DISP), inactive || (ended && p === 'mj') ? C.text2 : C.text, 'right');
+        txt('pts', W - M, y + 22, F(500, 24), C.text3, 'right');
+      });
+      hline(M, W - M, L.divider, C.line, 2);
+    });
   }
 
-  // ---------------------------------------------------------------- trophy case
-  function counterAt(p, key, t) {
-    let n = 0, last = -Infinity;
-    for (const e of S.pills[p]) if (e.t <= t && e.add && e.add[key]) { n += e.add[key]; last = e.t; }
-    return [n, last];
+  // ---------------------------------------------------------------- chart
+  const X0 = M, X1 = W - M;
+  const ax = a => X0 + (a - EP.chart.ageMin) / (EP.chart.ageMax - EP.chart.ageMin) * (X1 - X0);
+  const vy = v => L.chartBottom - v / EP.chart.valueMax * (L.chartBottom - L.chartTop);
+
+  function chart(t, age, a, tIn) {
+    alpha(a, () => {
+      const kg = eout(inv(tIn, tIn + 0.8, t));
+      for (const v of EP.chart.valueTicks) {
+        const y = vy(v);
+        hline(X0, X0 + (X1 - X0) * kg, y, 'rgba(255,255,255,0.05)', 2);
+        alpha(kg, () => txt(v / 1000 + 'K', X0, y - 10, F(500, 22), C.text3, 'left'));
+      }
+      hline(X0, X0 + (X1 - X0) * kg, L.chartBottom, C.line2, 2);
+      alpha(kg, () => {
+        for (const A of EP.chart.ageTicks) num(String(A), ax(A), L.xLabels, F(500, 24), C.text3, 'center');
+        txt(EP.chart.label.toUpperCase(), X0, L.chartTop - 2, F(600, 20), C.text3, 'left', 3);
+      });
+      // retirement bands
+      for (const [p, list] of Object.entries(S.breaks)) {
+        for (const [b0, b1] of list) {
+          if (age <= b0) continue;
+          const xa = ax(b0), xb = ax(Math.min(age, b1));
+          ctx.fillStyle = rgba(EP.players[p].color, 0.075); ctx.fillRect(xa, L.chartTop + 30, xb - xa, L.chartBottom - L.chartTop - 30);
+          if (xb - xa > 34) txt('RETIRED', (xa + xb) / 2, L.chartBottom - 16, F(600, 17), rgba(EP.players[p].color, 0.9), 'center', 3);
+        }
+      }
+      // playhead
+      ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fillRect(ax(age) - 1, L.chartTop + 24, 2, L.chartBottom - L.chartTop - 24);
+      const wi = whatIfK(t);
+      if (wi > 0 && S.whatIf) drawWhatIf(wi);
+      for (const p of ['lbj', 'mj']) drawLine(p, age, t);
+    });
   }
-  function trophies(t, alpha, kOut) {
-    const y0 = 1030, cells = EP.counters, cw = 190, cx0 = 196;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.translate(0, -70 * kOut);
-    rr(40, y0 - 52, 1000 - 40 + 0, 250, 26); ctx.fillStyle = 'rgba(255,255,255,0.03)'; ctx.fill();
-    cells.forEach((c, i) => text(c.label, cx0 + i * cw + 64, y0 - 14, '700 24px Oswald', '#7E889B', 'center', { ls: 2 }));
-    ['mj', 'lbj'].forEach((p, row) => {
-      const pl = EP.players[p], y = y0 + 44 + row * 92;
-      rr(60, y - 34, 112, 68, 16); ctx.fillStyle = rgba(pl.color, 0.16); ctx.fill();
-      ctx.lineWidth = 2; ctx.strokeStyle = rgba(pl.color, 0.8); ctx.stroke();
-      text(pl.initials, 116, y + 17, '44px Anton', pl.color, 'center');
-      cells.forEach((c, i) => {
-        const [n, last] = counterAt(p, c.key, t);
-        const k = inv(last, last + 0.6, t), pop = n > 0 && k < 1 ? Math.sin(Math.PI * k) * (1 - k) : 0;
-        const x = cx0 + i * cw + 20;
-        ctx.save(); ctx.translate(x + 22, y); ctx.scale(1 + 0.5 * pop, 1 + 0.5 * pop);
-        ctx.globalAlpha = alpha * (n > 0 ? 1 : 0.28);
-        if (pop > 0) { ctx.shadowColor = GOLD; ctx.shadowBlur = 30 * pop; }
-        icon(c.icon, 0, 0, 46);
-        ctx.restore();
-        ctx.save(); ctx.globalAlpha = alpha * (n > 0 ? 1 : 0.35);
-        ctx.translate(x + 60, y + 22); ctx.scale(1 + 0.35 * pop, 1 + 0.35 * pop);
-        text(String(n), 0, 0, '62px Anton', pop > 0 ? '#FFE14D' : '#FFFFFF', 'left');
+
+  function linePath(p, a0, a1, extra) {
+    const c = S.curve[p], path = [];
+    for (let x = a0; x < a1; x += 0.025) path.push([ax(x), vy(curveAt(c, x) + (extra ? extra(x) : 0))]);
+    path.push([ax(a1), vy(curveAt(c, a1) + (extra ? extra(a1) : 0))]);
+    return path;
+  }
+  function stroke(path, color, width, dash) {
+    ctx.save(); ctx.beginPath(); path.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.lineWidth = width; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = color;
+    if (dash) ctx.setLineDash(dash);
+    ctx.stroke(); ctx.restore();
+  }
+  function drawLine(p, age, t) {
+    const c = S.curve[p], pl = EP.players[p];
+    const pre = Math.min(age, c.start);
+    if (pre > EP.chart.ageMin) stroke([[ax(EP.chart.ageMin), vy(0) - 3], [ax(pre), vy(0) - 3]], rgba(pl.color, 0.4), 3, [2, 10]);
+    if (age <= c.start) return;
+    const end = Math.min(age, c.end);
+    const path = linePath(p, c.start, end);
+    ctx.save(); ctx.beginPath(); path.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.lineTo(path[path.length - 1][0], L.chartBottom); ctx.lineTo(path[0][0], L.chartBottom); ctx.closePath();
+    const g = ctx.createLinearGradient(0, L.chartTop, 0, L.chartBottom);
+    g.addColorStop(0, rgba(pl.color, 0.16)); g.addColorStop(1, rgba(pl.color, 0));
+    ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    stroke(path, pl.color, 5);
+    if (age > c.end && EP.inProgress && EP.inProgress[p]) {
+      const y = vy(c.final);
+      stroke([[ax(c.end), y], [ax(age), y]], rgba(pl.color, 0.8), 4, [8, 10]);
+      alpha(inv(c.end + 0.2, c.end + 0.5, age), () => txt(EP.inProgress[p], ax(age) - 6, y - 26, F(500, 22), rgba(pl.color, 0.95), 'right'));
+    }
+    for (const e of S.rings[p]) {
+      if (t < e.t) continue;
+      const x = ax(e.age), y = vy(curveAt(c, e.age)), k = inv(e.t, e.t + 0.5, t), r = 9 * back(clamp(k));
+      if (k < 1) { ctx.strokeStyle = rgba(pl.color, 0.6 * (1 - k)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 9 + 34 * eout(k), 0, Math.PI * 2); ctx.stroke(); }
+      dot(x, y, r, pl.color); dot(x, y, r * 0.42, C.bg);
+    }
+    const hx = ax(end), hy = vy(curveAt(c, end));
+    if (age <= c.end) {
+      glow(hx, hy, 46, rgba(pl.color, 0.35));
+      dot(hx, hy, 10, pl.color); dot(hx, hy, 4, '#FFFFFF');
+    } else if (!(EP.inProgress && EP.inProgress[p])) {
+      dot(hx, hy, 8, pl.color);
+      alpha(inv(c.end, c.end + 0.25, age), () => {
+        txt('Final', hx + 40, hy + 40, F(500, 22), C.text3, 'right');
+        num(fmt(c.final), hx + 40, hy + 68, F(600, 26, DISP), pl.color, 'right');
+      });
+    }
+  }
+  function whatIfK(t) {
+    for (let i = 0; i < S.insights.length; i++) {
+      const c = S.insights[i], nx = S.insights[i + 1];
+      if (c.whatIf && t >= c.t) {
+        const end = nx ? nx.t : S.tVerdict;
+        return expo(inv(c.t + 0.5, c.t + 2.2, t)) * (1 - inv(end - 0.4, end, t));
+      }
+    }
+    return 0;
+  }
+  function drawWhatIf(k) {
+    const w = S.whatIf, c = S.curve[w.p], pl = EP.players[w.p];
+    const extra = x => w.gaps.reduce((s, [a, b, v]) => s + v * clamp((x - a) / (b - a)), 0);
+    const a0 = w.gaps[0][0], a1 = a0 + (c.end - a0) * clamp(k);
+    stroke(linePath(w.p, a0, a1, extra), rgba(pl.color, 0.8), 4, [3, 11]);
+    alpha(inv(0.85, 1, k), () => {
+      const x = ax(c.end), y = vy(c.final + w.total);
+      ctx.strokeStyle = pl.color; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.stroke();
+      const v = '≈ ' + fmt(c.final + w.total), f2 = F(600, 28, DISP);
+      num(v, x - 22, y + 6, f2, pl.color, 'right');
+      txt('What if?', x - 22 - numW(v, f2) - 12, y + 6, F(600, 24), C.text, 'right');
+    });
+  }
+
+  // ---------------------------------------------------------------- insight (one fact at a time)
+  function wrap(str, width, font) {
+    const words = str.split(' '), lines = []; let cur = '';
+    for (const w of words) { const s = cur ? cur + ' ' + w : w; if (tw(s, font) > width && cur) { lines.push(cur); cur = w; } else cur = s; }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function insight(t, a) {
+    let idx = -1;
+    for (let i = 0; i < S.insights.length; i++) if (S.insights[i].t <= t) idx = i;
+    if (idx < 0) return;
+    const drawOne = (c, kin, kout) => {
+      alpha(a * (1 - kout), () => {
+        ctx.save(); ctx.translate(0, -kout * 30);
+        const col = c.p === 'analysis' || c.p === 'both' ? C.text : EP.players[c.p].color;
+        const k1 = expo(clamp(kin / 0.7));
+        alpha(k1, () => {
+          let x = M;
+          if (c.p === 'both') { dot(M + 7, L.kicker - 8, 7, EP.players.lbj.color); dot(M + 25, L.kicker - 8, 7, EP.players.mj.color); x = M + 46; }
+          else if (c.p === 'analysis') { ctx.strokeStyle = C.text; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(M + 8, L.kicker - 8, 7, 0, Math.PI * 2); ctx.stroke(); x = M + 28; }
+          txt(c.kicker.toUpperCase(), x, L.kicker, F(600, 23), col, 'left', 5);
+        });
+        const bigFont = F(600, 128, DISP);
+        const kb = expo(clamp((kin - 0.08) / 0.8));
+        const numeric = /^[\d,]+$/.test(c.big);
+        const bw = numeric ? numW(c.big, bigFont) : tw(c.big, bigFont, -3);
+        reveal(kb, M - 10, L.big - 118, bw + 40, 150, () => {
+          if (numeric) {
+            const v = parseInt(c.big.replace(/,/g, ''), 10), cur = Math.round(v * kb);
+            num(v >= 1000 ? fmt(cur) : String(cur), M - 4, L.big, bigFont, C.text);
+          } else txt(c.big, M - 4, L.big, bigFont, C.text, 'left', -3);
+        });
+        const kt = eout(clamp((kin - 0.25) / 0.6));
+        const sideX = M + bw + 40, sideW = W - M - sideX, font = F(400, 34);
+        const side = sideW >= 330;
+        const lines = wrap(c.text, side ? sideW : W - 2 * M, font);
+        alpha(kt, () => {
+          ctx.save(); ctx.translate((1 - kt) * 16, 0);
+          if (side) {
+            const y0 = L.big - 52 - (lines.length - 2) * 23;
+            lines.forEach((ln, i) => txt(ln, sideX, y0 + i * 46, font, C.text2));
+          } else lines.forEach((ln, i) => txt(ln, M, L.big + 58 + i * 44, font, C.text2));
+          ctx.restore();
+        });
         ctx.restore();
       });
-    });
-    ctx.restore();
-  }
-
-  // ---------------------------------------------------------------- fact / analysis cards
-  function cards(t, alpha, kOut) {
-    let idx = -1;
-    for (let i = 0; i < S.cards.length; i++) if (S.cards[i].t <= t) idx = i;
-    if (idx < 0) return;
-    const y = 1236, h = 160, x = 60, w = 900;
-    const draw = (c, k, out) => {
-      const col = c.p === 'analysis' ? TEAL : c.p === 'both' ? '#FFFFFF' : EP.players[c.p].color;
-      ctx.save(); ctx.globalAlpha = alpha * clamp(k) * (1 - out);
-      ctx.translate((1 - clamp(k)) * -80, -out * 40 - 70 * kOut);
-      ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30;
-      rr(x, y, w, h, 22); ctx.fillStyle = 'rgba(17,22,32,0.95)'; ctx.fill(); ctx.shadowBlur = 0;
-      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.stroke();
-      ctx.save(); rr(x, y, w, h, 22); ctx.clip();
-      if (c.p === 'both') {
-        ctx.fillStyle = EP.players.lbj.color; ctx.fillRect(x, y, 12, h / 2);
-        ctx.fillStyle = EP.players.mj.color; ctx.fillRect(x, y + h / 2, 12, h / 2);
-      } else { ctx.fillStyle = col; ctx.fillRect(x, y, 12, h); }
-      ctx.restore();
-      text(c.kicker, x + 40, y + 44, '700 26px Oswald', col, 'left', { ls: 3 });
-      let tf = 58; while (measure(c.title, `${tf}px Anton`) > w - 70 && tf > 36) tf -= 2;
-      text(c.title, x + 40, y + 104, `${tf}px Anton`, '#FFFFFF', 'left');
-      text(c.sub, x + 40, y + 142, '500 29px Oswald', '#AEB6C4', 'left');
-      ctx.restore();
     };
-    const c = S.cards[idx], prev = S.cards[idx - 1];
-    if (prev && t < c.t + 0.3) draw(prev, 1, eout(inv(c.t, c.t + 0.25, t)));
-    draw(c, eback(inv(c.t, c.t + 0.38, t)), 0);
+    const c = S.insights[idx], prev = S.insights[idx - 1];
+    if (prev && t < c.t + 0.35) drawOne(prev, 9, eout(inv(c.t, c.t + 0.3, t)));
+    drawOne(c, t - c.t, 0);
   }
 
-  // ---------------------------------------------------------------- captions
+  // ---------------------------------------------------------------- captions (karaoke, two lines max)
   function captions(t) {
     let c = null;
-    for (const ch of S.chunks) if (ch.start - 0.06 <= t && t < Math.min(ch.next, ch.end + 0.7)) c = ch;
+    for (const ch of S.chunks) if (ch.start - 0.08 <= t && t < Math.min(ch.next, ch.end + 0.8)) c = ch;
     if (!c) return;
     const nameCol = {};
     for (const p of ['mj', 'lbj']) for (const n of EP.players[p].nameWords) nameCol[n] = EP.players[p].color;
-    const words = c.words.map(w => ({ w, s: w.text.replace(/[—,.:;…]+$/, '').toUpperCase() }));
-    let size = 82, f;
-    const widths = () => { f = `${size}px Anton`; return words.map(o => measure(o.s, f, 1)); };
-    let ws = widths(), sp = 22, total = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
-    while (total > 900 && size > 54) { size -= 4; ws = widths(); total = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1); }
-    const kin = eback(inv(c.start - 0.06, c.start + 0.12, t));
-    const cy = 1500;
-    let x = 510 - total / 2;
-    ctx.save();
-    ctx.translate(510, cy); ctx.scale(lerp(0.85, 1, clamp(kin)), lerp(0.85, 1, clamp(kin))); ctx.translate(-510, -cy);
-    words.forEach((o, i) => {
-      const active = t >= o.w.start - 0.03 && t < o.w.end + 0.06;
-      const col = active ? '#FFE14D' : (nameCol[o.w.norm] || '#FFFFFF');
-      ctx.save();
-      if (active) { ctx.translate(x + ws[i] / 2, cy); ctx.scale(1.08, 1.08); ctx.translate(-(x + ws[i] / 2), -cy); }
-      text(o.s, x, cy + size * 0.36, f, col, 'left', { stroke: 14, strokeColor: '#000000', ls: 1 });
-      ctx.restore();
-      x += ws[i] + sp;
-    });
-    ctx.restore();
-  }
-
-  // ---------------------------------------------------------------- verdict scorecard
-  function scorecard(t, kV, kQ) {
-    const sc = EP.scorecard, xs = { mj: 250, lbj: 830 };
-    ctx.save(); ctx.globalAlpha = kV * (1 - 0.95 * kQ); ctx.translate(0, (1 - kV) * 60);
-    for (const p of ['mj', 'lbj']) {
-      const pl = EP.players[p];
-      avatar(p, xs[p], 470, 70, { glow: 0.5 });
-      text(pl.short, xs[p], 584, '700 34px Oswald', '#FFFFFF', 'center', { ls: 4 });
-      const tw = S.verdict[p], k = eback(inv(tw - 0.05, tw + 0.35, t));
-      if (t >= tw - 0.05) {
-        ctx.save(); ctx.translate(xs[p], 640); ctx.scale(k, k); ctx.globalAlpha *= clamp(k);
-        text(sc.headers[p], 0, 0, '56px Anton', pl.color, 'center', { stroke: 8, strokeColor: INK });
-        ctx.restore();
+    const font = F(600, 44), space = tw(' ', font), maxW = 880;
+    const items = c.words.map(w => { const s = w.text.replace(/—$/, ' —'); return { w, s, ww: tw(s, font) }; });
+    const total = items.reduce((a, o) => a + o.ww, 0) + space * (items.length - 1);
+    let lines = [items];
+    if (total > maxW) {                      // two balanced lines
+      let best = 1, bestD = Infinity, acc = 0;
+      for (let i = 0; i < items.length - 1; i++) {
+        acc += items[i].ww + (i ? space : 0);
+        const d = Math.abs(acc - (total - acc - space));
+        if (d < bestD && acc <= maxW && total - acc - space <= maxW) { bestD = d; best = i + 1; }
       }
+      lines = [items.slice(0, best), items.slice(best)];
     }
-    text('VS', 540, 492, '64px Anton', '#5E687B', 'center');
-    sc.rows.forEach((row, i) => {
-      const [label, a, b, best] = row, y = 712 + i * 58;
-      const k = eout(inv(S.tVerdict + 0.35 + i * 0.1, S.tVerdict + 0.65 + i * 0.1, t));
-      ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - k) * 24);
-      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.05)'; rr(60, y - 42, 960, 54, 12); ctx.fill();
-      text(label, 540, y - 4, '700 25px Oswald', '#8D97AA', 'center', { ls: 2 });
-      for (const [p, val] of [['mj', a], ['lbj', b]]) {
-        const win = best === p, pl = EP.players[p];
-        if (win) { ctx.save(); ctx.shadowColor = rgba(pl.color, 0.8); ctx.shadowBlur = 18; }
-        text(val, xs[p], y + 2, '48px Anton', win ? pl.color : '#4E5768', 'center');
-        if (win) ctx.restore();
-      }
+    const k = eout(inv(c.start - 0.08, c.start + 0.18, t));
+    const ys = lines.length === 1 ? [L.capLines[0] + 26] : L.capLines;
+    alpha(k, () => {
+      ctx.save(); ctx.translate(0, (1 - k) * 10);
+      ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 20;
+      lines.slice(0, 2).forEach((ln, li) => {
+        const total = ln.reduce((s, o) => s + o.ww, 0) + space * (ln.length - 1);
+        let x = W / 2 - total / 2;
+        for (const o of ln) {
+          const spoken = t >= o.w.start - 0.02;
+          ctx.save(); ctx.globalAlpha *= spoken ? 1 : 0.36;
+          txt(o.s, x, ys[li], font, spoken ? (nameCol[o.w.norm] || C.text) : C.text, 'left');
+          ctx.restore();
+          x += o.ww + space;
+        }
+      });
       ctx.restore();
     });
-    const kf = eout(inv(S.tVerdict + 1.6, S.tVerdict + 2.1, t));
-    ctx.globalAlpha *= kf;
-    text(sc.footnote, 540, 1374, '500 22px Oswald', '#6F7A8E', 'center');
-    ctx.restore();
   }
 
-  // ---------------------------------------------------------------- final question
-  function question(t, kQ) {
+  // ---------------------------------------------------------------- verdict
+  function verdict(t, a) {
+    const V = EP.verdict, t0 = S.tVerdict;
+    alpha(a, () => {
+      const f = F(600, 96, DISP), fvs = F(300, 60, DISP), wvs = tw('vs', fvs) + 56;
+      const w1 = tw(V.title[0], f, -2), w2 = tw(V.title[1], f, -2);
+      const x0 = W / 2 - (w1 + wvs + w2) / 2;
+      const k1 = expo(inv(S.verdictT.mj - 0.1, S.verdictT.mj + 0.6, t)), k2 = expo(inv(S.verdictT.lbj - 0.1, S.verdictT.lbj + 0.6, t));
+      reveal(k1, x0 - 10, 220, w1 + 20, 130, () => txt(V.title[0], x0, 330, f, EP.players.mj.color, 'left', -2));
+      alpha(eout(inv(t0 + 0.1, t0 + 0.6, t)), () => txt('vs', x0 + w1 + wvs / 2, 322, fvs, C.text3, 'center'));
+      reveal(k2, x0 + w1 + wvs - 10, 220, w2 + 20, 130, () => txt(V.title[1], x0 + w1 + wvs, 330, f, EP.players.lbj.color, 'left', -2));
+      const xl = M + 150, xr = W - M - 150;
+      alpha(eout(inv(t0 + 0.2, t0 + 0.8, t)), () => {
+        txt(EP.players.mj.short.toUpperCase(), xl, 440, F(600, 24), C.text2, 'center', 5);
+        txt(EP.players.lbj.short.toUpperCase(), xr, 440, F(600, 24), C.text2, 'center', 5);
+        hline(M, W - M, 474, C.line2, 2);
+      });
+      V.rows.forEach(([label, a1, b1, best], i) => {
+        const y = 562 + i * 104, k = expo(inv(t0 + 0.5 + i * 0.09, t0 + 1.2 + i * 0.09, t));
+        alpha(k, () => {
+          ctx.save(); ctx.translate(0, (1 - k) * 18);
+          txt(label.toUpperCase(), W / 2, y - 4, F(600, 21), C.text3, 'center', 4);
+          num(a1, xl, y + 14, F(600, 64, DISP), best === 'mj' ? EP.players.mj.color : C.dim, 'center');
+          num(b1, xr, y + 14, F(600, 64, DISP), best === 'lbj' ? EP.players.lbj.color : C.dim, 'center');
+          hline(M, W - M, y + 50, C.line, 2);
+          ctx.restore();
+        });
+      });
+      alpha(eout(inv(t0 + 1.6, t0 + 2.2, t)), () => txt(V.footnote, W / 2, 1404, F(400, 22), C.text3, 'center'));
+    });
+  }
+
+  // ---------------------------------------------------------------- question
+  function question(t, a) {
     const Q = EP.question, t0 = S.tQuestion;
-    ctx.save();
-    ctx.globalAlpha = kQ * 0.7; ctx.fillStyle = '#05070A'; ctx.fillRect(0, 340, W, H - 340);
-    ctx.globalAlpha = 1;
-    const k1 = eout(inv(t0, t0 + 0.35, t));
-    ctx.globalAlpha = k1;
-    text(Q.lines[0], 540, 700 + (1 - k1) * 40, '118px Anton', '#FFFFFF', 'center', { stroke: 12, strokeColor: INK });
-    const k2 = eback(inv(t0 + 0.15, t0 + 0.6, t)), pulse = 1 + 0.035 * Math.sin((t - t0) * 6.2);
-    if (t >= t0 + 0.15) {
-      ctx.save(); ctx.translate(540, 905); ctx.scale(k2 * pulse, k2 * pulse); ctx.globalAlpha = clamp(k2);
-      const g = ctx.createLinearGradient(-330, 0, 330, 0);
-      g.addColorStop(0, EP.players.mj.color); g.addColorStop(1, EP.players.lbj.color);
-      text(Q.lines[1], 0, 90, '250px Anton', g, 'center', { stroke: 14, strokeColor: INK });
-      ctx.restore();
-    }
-    const kb = eback(inv(t0 + 0.45, t0 + 0.9, t));
-    if (t >= t0 + 0.45) {
-      for (const [p, x, ph] of [['mj', 300, 0], ['lbj', 780, Math.PI]]) {
-        const pl = EP.players[p], beat = 1 + 0.05 * Math.max(0, Math.sin((t - t0) * 4 + ph));
-        ctx.save(); ctx.translate(x, 1150); ctx.scale(kb * beat, kb * beat); ctx.globalAlpha = clamp(kb);
-        ctx.shadowColor = rgba(pl.color, 0.7); ctx.shadowBlur = 40;
-        rr(-180, -72, 360, 144, 72); ctx.fillStyle = pl.color; ctx.fill(); ctx.shadowBlur = 0;
-        text(Q.buttons[p], 0, 30, '84px Anton', p === 'mj' ? '#FFFFFF' : '#2A1A00', 'center');
-        ctx.restore();
-      }
-      text('OR', 540, 1176, '60px Anton', '#8D97AA', 'center');
-    }
-    const kc = eout(inv(t0 + 0.8, t0 + 1.2, t));
-    if (t >= t0 + 0.8) {
-      ctx.globalAlpha = kc;
-      text(Q.cta, 540, 1318, '700 46px Oswald', '#FFFFFF', 'center', { ls: 8 });
-      const bob = Math.sin((t - t0) * 7) * 8;
-      ctx.fillStyle = '#FFE14D'; ctx.beginPath();
-      ctx.moveTo(510, 1342 + bob); ctx.lineTo(570, 1342 + bob); ctx.lineTo(540, 1378 + bob); ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-  }
-
-  function progress(t) {
-    ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fillRect(0, 0, W, 8);
-    ctx.fillStyle = TEAL; ctx.fillRect(0, 0, W * clamp(t / S.dur), 8);
-  }
-
-  function brand() {
-    if (!EP.brand) return;
-    text(EP.brand, 540, 1610, '700 30px Oswald', 'rgba(255,255,255,0.55)', 'center', { ls: 4 });
+    alpha(a, () => {
+      const k1 = expo(inv(t0, t0 + 0.7, t));
+      reveal(k1, 0, 610, W, 110, () => txt(Q.lines[0], W / 2, 700, F(300, 84, DISP), C.text2, 'center', -1));
+      const k2 = expo(inv(t0 + 0.12, t0 + 0.9, t));
+      reveal(k2, 0, 720, W, 240, () => txt(Q.lines[1], W / 2, 930, F(700, 250, DISP), C.text, 'center', -6));
+      const k3 = expo(inv(t0 + 0.4, t0 + 1.1, t));
+      const pw = 420, ph = 96, gap = 24, y = 1040;
+      [['mj', W / 2 - gap / 2 - pw], ['lbj', W / 2 + gap / 2]].forEach(([p, x], i) => {
+        const pl = EP.players[p], breathe = 0.5 + 0.5 * Math.sin((t - t0) * 2.4 + i * Math.PI);
+        alpha(k3, () => {
+          ctx.save(); ctx.translate(0, (1 - k3) * 24);
+          ctx.shadowColor = rgba(pl.color, 0.35 * breathe); ctx.shadowBlur = 40;
+          ctx.beginPath(); ctx.roundRect(x, y, pw, ph, ph / 2); ctx.fillStyle = rgba(pl.color, 0.10); ctx.fill();
+          ctx.shadowBlur = 0; ctx.lineWidth = 2.5; ctx.strokeStyle = pl.color; ctx.stroke();
+          txt(Q.options[p], x + pw / 2, y + ph / 2 + 13, F(600, 36), C.text, 'center');
+          ctx.restore();
+        });
+      });
+      alpha(eout(inv(t0 + 0.8, t0 + 1.4, t)), () => {
+        txt(Q.cta.toUpperCase(), W / 2, 1238, F(600, 26), C.text2, 'center', 6);
+        const bob = ((t - t0) * 0.9) % 1;
+        ctx.fillStyle = C.text2; ctx.fillRect(W / 2 - 1, 1262 + bob * 20, 2, 28);
+        ctx.strokeStyle = C.text2; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(W / 2 - 9, 1300 + bob * 20); ctx.lineTo(W / 2, 1310 + bob * 20); ctx.lineTo(W / 2 + 9, 1300 + bob * 20); ctx.stroke();
+      });
+    });
   }
 
   // ---------------------------------------------------------------- frame
   function render(t) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.filter = 'none';
     background(t);
-    const kRace = eio(inv(S.tRace - 0.05, S.tRace + 0.55, t));
-    const kIntroOut = eio(inv(S.tRace - 0.05, S.tRace + 0.22, t));
-    const kRaceIn = eio(inv(S.tRace + 0.12, S.tRace + 0.55, t));
-    const kV = eio(inv(S.tVerdict, S.tVerdict + 0.55, t));
+    const kOut = eio(inv(S.tRace - 0.1, S.tRace + 0.3, t));
+    const kV = eio(inv(S.tVerdict, S.tVerdict + 0.5, t));
     const kQ = eio(inv(S.tQuestion, S.tQuestion + 0.45, t));
-    header(t, kRace * (1 - kV));
-    if (kRace < 1) intro(t, 1 - kIntroOut);
-    if (kRace > 0 && kV < 1) {
-      const age = ageAt(t), a = kRaceIn * (1 - kV);
-      ruler(t, age, a);
-      race(t, age, a, kRace, kV);
-      trophies(t, a, kV);
-      cards(t, a, kV);
+    overline(eout(inv(0.1, 0.8, t)));
+    if (kOut < 1) intro(t, 1 - kOut);
+    const raceA = 1 - kV;
+    if (t >= S.tRace && raceA > 0) {
+      const age = ageAt(t), t1 = S.tRace + 0.15;
+      ctx.save(); ctx.translate(0, -40 * kV);
+      ageBlock(t, age, expo(inv(t1, t1 + 0.7, t)) * raceA);
+      legend(t, age, expo(inv(t1 + 0.1, t1 + 0.8, t)) * raceA);
+      chart(t, age, expo(inv(t1 + 0.2, t1 + 0.9, t)) * raceA, t1 + 0.2);
+      insight(t, raceA);
+      ctx.restore();
     }
-    if (kV > 0) scorecard(t, kV, kQ);
+    if (kV > 0) verdict(t, kV * (1 - kQ));
     if (kQ > 0) question(t, kQ);
     if (!window.CLEAN) captions(t);
-    brand();
-    if (!window.CLEAN) progress(t);
-    if (window.DEBUG) text(`t=${t.toFixed(2)} age=${ageAt(t).toFixed(2)}`, 20, 1900, '700 26px Oswald', '#0F0');
+    if (EP.brand) txt(EP.brand, W / 2, 1600, F(600, 26), C.text3, 'center', 4);
+    if (window.DEBUG) txt(`t=${t.toFixed(2)} age=${ageAt(t).toFixed(2)}`, 20, 1900, F(600, 24), '#0F0');
   }
 
   window.engine = { init, render, cues, ageAt: t => ageAt(t) };

@@ -1,10 +1,17 @@
 # Sport « Age for Age » : vidéos verticales pour le public US
 
 Générateur de vidéos courtes (TikTok / Reels / YouTube Shorts) au format **« Age for Age »** : deux légendes
-comparées âge par âge, avec une course aux points animée, des compteurs de trophées, des cartes
-« analyse », des sous-titres synchronisés, une musique originale et une question finale qui fait commenter.
+comparées âge par âge, avec une courbe de carrière animée, des analyses, des sous-titres synchronisés,
+une musique originale et une question finale qui fait commenter.
 
-Tout est **créé en code** : avatars (maillots dessinés), icônes, graphiques, musique et bruitages.
+**Direction artistique** : éditoriale, épurée, haut de gamme.
+- Typographie : Inter / Inter Display (chiffres fins en très grand, chasse fixe pour que les compteurs ne tremblent pas).
+- Fond noir profond avec deux halos très discrets aux couleurs des joueurs.
+- Une seule information forte à l'écran à la fois.
+- Animations fluides : révélations masquées, chiffres qui défilent, courbes qui se tracent.
+- Sous-titres « karaoké » sobres, en deux lignes équilibrées.
+
+Tout est **créé en code** : graphiques, typographie animée, musique et bruitages.
 Aucune photo, aucun logo, aucun son récupéré ailleurs.
 
 ## Épisode 1 : *MJ vs LeBron, Age for Age*
@@ -20,11 +27,11 @@ Aucune photo, aucun logo, aucun son récupéré ailleurs.
 
 | Temps | Scène | Contenu |
 |---|---|---|
-| 0–7 s | Accroche | « Jordan a joué son dernier match à 40 ans. LeBron en a 41… et joue encore. » AGE 40 vs AGE 41 |
-| 7–79 s | Course âge par âge | Curseur d'âge (18 → 41) avec l'année réelle de chaque joueur, barres de points de carrière, équipe du moment (UNC, CHI, RETIRED, BASEBALL, WAS / CLE, MIA, LAL, PHI), pastilles d'événements, vitrine Bagues / Finals MVP / MVP / Or olympique, écart « LEBRON LEADS BY… » |
-| | Analyses | Avance de 3 ans · 63 pts vs Boston · MVP + DPOY · 1re bague 27 vs 28 · retraite pour le baseball · 3–1 vs 73–9 · 72–10 · 6–0 en Finales · **stat cachée : ≈361 matchs manqués (barre « WHAT IF? »)** · LeBron dépasse le total de MJ à 34 ans · 43 pts à 40 ans · 24e saison |
-| 79–85 s | Verdict | Tableau en 11 lignes, « PEAK » (MJ) contre « LONGEVITY » (LeBron) |
-| 85–92 s | Question | **WHO'S YOUR GOAT? MJ or LEBRON. Comment below** |
+| 0–7 s | Accroche | Typographie pleine page : « 40 · Final game, April 16, 2003 » / « 41 · Still playing, Season 24 », puis « Age for age. Who really did more? » |
+| 7–79 s | Courbe âge par âge | Âge en très grand avec l'année réelle de chaque joueur. Points de carrière exacts, équipe du moment, bagues et MVP. Courbe des points de 18 à 42 ans, avec un marqueur par titre, les retraites de Jordan en bandes « RETIRED » et la saison en cours de LeBron en pointillés |
+| | Analyses (une à la fois) | No. 1 · 3 yrs d'avance · 63 vs Boston · 2× MVP · MVP + DPOY · 27 vs 28 · Retired (baseball) · 3–1 · 72–10 · 6–0 · Ring 4 · **361 matchs manqués, avec une courbe « What if? » ≈ 43 165** · No. 1 marqueur all-time · 40,000 · 43 à 40 ans · 24 saisons |
+| 79–85 s | Verdict | « Peak vs Longevity » : 8 stats, le meilleur en couleur |
+| 85–92 s | Question | **Who's your GOAT?** Michael Jordan / LeBron James · Comment below |
 
 ### ⚠️ Voix off : à ajouter
 
@@ -70,17 +77,18 @@ Prérequis : Python 3 + numpy, Node + Playwright (Chromium), ffmpeg.
 
 ```bash
 python3 build.py episodes/mj-vs-lebron                      # preview sans voix
-node engine/render.js episodes/mj-vs-lebron --stills 4.6,30  # images fixes pour vérifier un plan
+node engine/render.js episodes/mj-vs-lebron --stills 4.8,30  # images fixes pour vérifier un plan
 ```
 
 | Fichier | Rôle |
 |---|---|
 | `episodes/<ep>/script.txt` | Voix off. **1 paragraphe = 1 scène** (balises `[excited]` lues par ElevenLabs, retirées des sous-titres) |
-| `episodes/<ep>/episode.json` | Toutes les données : joueurs, couleurs, saisons, événements datés, cartes, tableau final, question |
+| `episodes/<ep>/episode.json` | Toutes les données : joueurs, couleurs, saisons, événements datés, analyses, verdict, question |
 | `engine/timing.py` | Timing mot à mot : estimé, calé sur les pauses d'un audio, ou importé d'une transcription |
 | `engine/engine.js` | Moteur d'animation (canvas) : tout est dessiné image par image, de façon déterministe |
 | `engine/render.js` | Capture image par image avec Playwright, puis encodage ffmpeg. Exporte aussi `cues.json` (moments des bruitages) |
-| `engine/audio.py` | Musique (96 BPM, La mineur) et bruitages **synthétisés**, ducking sous la voix, normalisation -14 LUFS |
+| `engine/audio.py` | Musique cinématique minimaliste (piano feutré, nappe, pulsation douce, 92 BPM, La mineur) et sound design discret, **synthétisés** ; ducking sous la voix ; normalisation -14 LUFS |
+| `assets/fonts/inter/` | Inter et Inter Display (licence SIL OFL) |
 | `build.py` | Enchaîne tout et produit `output/<ep>_FINAL.mp4` (ou `_PREVIEW_sans_voix.mp4`) |
 
 ### Créer un nouvel épisode
@@ -88,12 +96,14 @@ node engine/render.js episodes/mj-vs-lebron --stills 4.6,30  # images fixes pour
 Copie `episodes/mj-vs-lebron` puis modifie :
 - `script.txt` : ton texte, avec un paragraphe par moment clé ;
 - `episode.json` :
-  - `players` : nom, date de naissance, couleurs, numéro ;
-  - `seasons` : `[début, fin, valeur]`, la valeur cumulée qui fait avancer la barre (points, yards, buts…) ;
-  - `events` : date, libellé, icône (`ring`, `trophy`, `star`, `medal`, `fire`, `crown`, `ball`, `baseball`, `play`, `pause`) et compteurs incrémentés ;
+  - `players` : nom, date de naissance, couleur ;
+  - `seasons` : `[début, fin, valeur]`, la valeur cumulée de la courbe (points, yards, buts…), et `pointAnchors` pour les jalons exacts ;
+  - `chart` : bornes d'âge et de valeur, graduations ;
+  - `teams`, `breaks` (retraites ou pauses, affichées en bandes) et `whatIf` (projection en pointillés, optionnelle) ;
+  - `events` : date et compteurs incrémentés (`rings` place un marqueur sur la courbe, `mvp` alimente la légende) ;
   - `ageKeys` : « quand la voix dit ce mot, le curseur est à tel âge » (`"ev:<id>+0.02"` = juste après un événement) ;
-  - `cards` : « quand la voix dit ce mot, afficher cette carte fait / analyse » ;
-  - `scorecard`, `question`.
+  - `insights` : « quand la voix dit ce mot, afficher ce fait », avec un surtitre, un grand chiffre ou mot (`big`) et une phrase courte ;
+  - `intro`, `verdict`, `question`.
 
 Idées d'épisodes pour le public US : **Brady vs Mahomes** (Super Bowls par âge), **Tiger vs Jack** (majeurs par âge),
 **Kobe vs MJ**, **Ohtani vs Babe Ruth** (two-way), **Caitlin Clark vs Diana Taurasi**.

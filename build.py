@@ -10,7 +10,7 @@
   python3 build.py episodes/mj-vs-lebron --voice voiceover.mp3 --words words.json
       -> FINAL video with word-accurate captions (word timestamps from a transcription, e.g. ElevenLabs Scribe)
 
-Options: --skip-render (reuse the last rendered frames), --cover 6.9 (time of the cover still)
+Options: --skip-render (reuse the last rendered frames), --cover 4.8 (time of the cover still)
 """
 import argparse
 import subprocess
@@ -31,7 +31,7 @@ def main():
     ap.add_argument('--voice', type=Path, help='voice-over audio file (mp3/wav/m4a)')
     ap.add_argument('--words', type=Path, help='word timestamps JSON of that voice-over')
     ap.add_argument('--skip-render', action='store_true')
-    ap.add_argument('--cover', type=float, default=6.9)
+    ap.add_argument('--cover', type=float, default=4.8)
     a = ap.parse_args()
     ep = a.episode.resolve()
     name = ep.name
