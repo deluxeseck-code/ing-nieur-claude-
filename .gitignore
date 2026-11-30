@@ -1,0 +1,6 @@
+output/stills/
+output/*_video.mp4
+output/*_audio.wav
+node_modules/
+__pycache__/
+*.pyc

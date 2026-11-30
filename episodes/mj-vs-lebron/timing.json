@@ -1,0 +1,2083 @@
+{
+ "source": "estimate",
+ "voice": null,
+ "duration": 91.867,
+ "segments": [
+  {
+   "i": 0,
+   "text": "Michael Jordan played his last game at 40. LeBron James is 41… and still going. So, age for age — who really did more?",
+   "start": 0.3,
+   "end": 7.086
+  },
+  {
+   "i": 1,
+   "text": "At 18, LeBron goes number one overall, straight out of high school. Jordan at 18? A college freshman.",
+   "start": 7.626,
+   "end": 13.327
+  },
+  {
+   "i": 2,
+   "text": "That head start is huge: by 21, LeBron has over 6,000 points. Jordan's just a rookie.",
+   "start": 13.807,
+   "end": 18.504
+  },
+  {
+   "i": 3,
+   "text": "Then Jordan explodes. At 23: 63 points on the Celtics — still the playoff record.",
+   "start": 18.984,
+   "end": 23.711
+  },
+  {
+   "i": 4,
+   "text": "The MVPs follow: LeBron at 24 and 25. Jordan at 25 — MVP AND Defensive Player of the Year, same season.",
+   "start": 24.191,
+   "end": 31.013
+  },
+  {
+   "i": 5,
+   "text": "First ring? LeBron at 27, Jordan at 28. Then Jordan wins three straight… and at 30, quits to play baseball.",
+   "start": 31.493,
+   "end": 38.309
+  },
+  {
+   "i": 6,
+   "text": "LeBron at 31: down three games to one against a 73-win team… and he wins it anyway.",
+   "start": 38.789,
+   "end": 44.369
+  },
+  {
+   "i": 7,
+   "text": "Jordan returns at 32, goes 72 and 10, and three-peats again. Six Finals, six rings — never even a Game 7.",
+   "start": 44.849,
+   "end": 51.571
+  },
+  {
+   "i": 8,
+   "text": "At 35, LeBron wins his fourth — with a third franchise.",
+   "start": 52.051,
+   "end": 54.841
+  },
+  {
+   "i": 9,
+   "text": "The hidden stat? Jordan walked away twice… that's about 360 games he never played.",
+   "start": 55.321,
+   "end": 60.526
+  },
+  {
+   "i": 10,
+   "text": "Meanwhile, LeBron keeps stacking: at 38, all-time scoring king. At 39: 40,000 points, Olympic gold, and a court shared with his son.",
+   "start": 61.006,
+   "end": 68.951
+  },
+  {
+   "i": 11,
+   "text": "Jordan's last season, at 40? The first 40-year-old ever to drop 40.",
+   "start": 69.431,
+   "end": 73.473
+  },
+  {
+   "i": 12,
+   "text": "And LeBron at 41: over 43,000 points… and a record 24th season.",
+   "start": 73.953,
+   "end": 78.819
+  },
+  {
+   "i": 13,
+   "text": "So it's peak versus longevity: six-for-six in the Finals… or more points than anyone, ever.",
+   "start": 79.299,
+   "end": 84.294
+  },
+  {
+   "i": 14,
+   "text": "Who's your GOAT? Comment MJ or LeBron — and the one stat that ends this debate.",
+   "start": 84.774,
+   "end": 88.667
+  }
+ ],
+ "words": [
+  {
+   "i": 0,
+   "seg": 0,
+   "text": "Michael",
+   "norm": "michael",
+   "start": 0.3,
+   "end": 0.657
+  },
+  {
+   "i": 1,
+   "seg": 0,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 0.657,
+   "end": 1.014
+  },
+  {
+   "i": 2,
+   "seg": 0,
+   "text": "played",
+   "norm": "played",
+   "start": 1.014,
+   "end": 1.193
+  },
+  {
+   "i": 3,
+   "seg": 0,
+   "text": "his",
+   "norm": "his",
+   "start": 1.193,
+   "end": 1.371
+  },
+  {
+   "i": 4,
+   "seg": 0,
+   "text": "last",
+   "norm": "last",
+   "start": 1.371,
+   "end": 1.55
+  },
+  {
+   "i": 5,
+   "seg": 0,
+   "text": "game",
+   "norm": "game",
+   "start": 1.55,
+   "end": 1.729
+  },
+  {
+   "i": 6,
+   "seg": 0,
+   "text": "at",
+   "norm": "at",
+   "start": 1.729,
+   "end": 1.907
+  },
+  {
+   "i": 7,
+   "seg": 0,
+   "text": "40.",
+   "norm": "40",
+   "start": 1.907,
+   "end": 2.264
+  },
+  {
+   "i": 8,
+   "seg": 0,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 2.544,
+   "end": 2.901
+  },
+  {
+   "i": 9,
+   "seg": 0,
+   "text": "James",
+   "norm": "james",
+   "start": 2.901,
+   "end": 3.259
+  },
+  {
+   "i": 10,
+   "seg": 0,
+   "text": "is",
+   "norm": "is",
+   "start": 3.259,
+   "end": 3.437
+  },
+  {
+   "i": 11,
+   "seg": 0,
+   "text": "41…",
+   "norm": "41",
+   "start": 3.437,
+   "end": 3.973
+  },
+  {
+   "i": 12,
+   "seg": 0,
+   "text": "and",
+   "norm": "and",
+   "start": 4.373,
+   "end": 4.551
+  },
+  {
+   "i": 13,
+   "seg": 0,
+   "text": "still",
+   "norm": "still",
+   "start": 4.551,
+   "end": 4.73
+  },
+  {
+   "i": 14,
+   "seg": 0,
+   "text": "going.",
+   "norm": "going",
+   "start": 4.73,
+   "end": 4.909
+  },
+  {
+   "i": 15,
+   "seg": 0,
+   "text": "So,",
+   "norm": "so",
+   "start": 5.189,
+   "end": 5.367
+  },
+  {
+   "i": 16,
+   "seg": 0,
+   "text": "age",
+   "norm": "age",
+   "start": 5.497,
+   "end": 5.676
+  },
+  {
+   "i": 17,
+   "seg": 0,
+   "text": "for",
+   "norm": "for",
+   "start": 5.676,
+   "end": 5.854
+  },
+  {
+   "i": 18,
+   "seg": 0,
+   "text": "age—",
+   "norm": "age",
+   "start": 5.854,
+   "end": 6.033
+  },
+  {
+   "i": 19,
+   "seg": 0,
+   "text": "who",
+   "norm": "who",
+   "start": 6.193,
+   "end": 6.371
+  },
+  {
+   "i": 20,
+   "seg": 0,
+   "text": "really",
+   "norm": "really",
+   "start": 6.371,
+   "end": 6.729
+  },
+  {
+   "i": 21,
+   "seg": 0,
+   "text": "did",
+   "norm": "did",
+   "start": 6.729,
+   "end": 6.907
+  },
+  {
+   "i": 22,
+   "seg": 0,
+   "text": "more?",
+   "norm": "more",
+   "start": 6.907,
+   "end": 7.086
+  },
+  {
+   "i": 23,
+   "seg": 1,
+   "text": "At",
+   "norm": "at",
+   "start": 7.626,
+   "end": 7.804
+  },
+  {
+   "i": 24,
+   "seg": 1,
+   "text": "18,",
+   "norm": "18",
+   "start": 7.804,
+   "end": 8.161
+  },
+  {
+   "i": 25,
+   "seg": 1,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 8.291,
+   "end": 8.649
+  },
+  {
+   "i": 26,
+   "seg": 1,
+   "text": "goes",
+   "norm": "goes",
+   "start": 8.649,
+   "end": 8.827
+  },
+  {
+   "i": 27,
+   "seg": 1,
+   "text": "number",
+   "norm": "number",
+   "start": 8.827,
+   "end": 9.184
+  },
+  {
+   "i": 28,
+   "seg": 1,
+   "text": "one",
+   "norm": "one",
+   "start": 9.184,
+   "end": 9.363
+  },
+  {
+   "i": 29,
+   "seg": 1,
+   "text": "overall,",
+   "norm": "overall",
+   "start": 9.363,
+   "end": 9.899
+  },
+  {
+   "i": 30,
+   "seg": 1,
+   "text": "straight",
+   "norm": "straight",
+   "start": 10.029,
+   "end": 10.207
+  },
+  {
+   "i": 31,
+   "seg": 1,
+   "text": "out",
+   "norm": "out",
+   "start": 10.207,
+   "end": 10.386
+  },
+  {
+   "i": 32,
+   "seg": 1,
+   "text": "of",
+   "norm": "of",
+   "start": 10.386,
+   "end": 10.564
+  },
+  {
+   "i": 33,
+   "seg": 1,
+   "text": "high",
+   "norm": "high",
+   "start": 10.564,
+   "end": 10.743
+  },
+  {
+   "i": 34,
+   "seg": 1,
+   "text": "school.",
+   "norm": "school",
+   "start": 10.743,
+   "end": 10.921
+  },
+  {
+   "i": 35,
+   "seg": 1,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 11.201,
+   "end": 11.559
+  },
+  {
+   "i": 36,
+   "seg": 1,
+   "text": "at",
+   "norm": "at",
+   "start": 11.559,
+   "end": 11.737
+  },
+  {
+   "i": 37,
+   "seg": 1,
+   "text": "18?",
+   "norm": "18",
+   "start": 11.737,
+   "end": 12.094
+  },
+  {
+   "i": 38,
+   "seg": 1,
+   "text": "A",
+   "norm": "a",
+   "start": 12.434,
+   "end": 12.613
+  },
+  {
+   "i": 39,
+   "seg": 1,
+   "text": "college",
+   "norm": "college",
+   "start": 12.613,
+   "end": 12.97
+  },
+  {
+   "i": 40,
+   "seg": 1,
+   "text": "freshman.",
+   "norm": "freshman",
+   "start": 12.97,
+   "end": 13.327
+  },
+  {
+   "i": 41,
+   "seg": 2,
+   "text": "That",
+   "norm": "that",
+   "start": 13.807,
+   "end": 13.986
+  },
+  {
+   "i": 42,
+   "seg": 2,
+   "text": "head",
+   "norm": "head",
+   "start": 13.986,
+   "end": 14.164
+  },
+  {
+   "i": 43,
+   "seg": 2,
+   "text": "start",
+   "norm": "start",
+   "start": 14.164,
+   "end": 14.343
+  },
+  {
+   "i": 44,
+   "seg": 2,
+   "text": "is",
+   "norm": "is",
+   "start": 14.343,
+   "end": 14.521
+  },
+  {
+   "i": 45,
+   "seg": 2,
+   "text": "huge:",
+   "norm": "huge",
+   "start": 14.521,
+   "end": 14.7
+  },
+  {
+   "i": 46,
+   "seg": 2,
+   "text": "by",
+   "norm": "by",
+   "start": 14.88,
+   "end": 15.059
+  },
+  {
+   "i": 47,
+   "seg": 2,
+   "text": "21,",
+   "norm": "21",
+   "start": 15.059,
+   "end": 15.594
+  },
+  {
+   "i": 48,
+   "seg": 2,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 15.724,
+   "end": 16.081
+  },
+  {
+   "i": 49,
+   "seg": 2,
+   "text": "has",
+   "norm": "has",
+   "start": 16.081,
+   "end": 16.26
+  },
+  {
+   "i": 50,
+   "seg": 2,
+   "text": "over",
+   "norm": "over",
+   "start": 16.26,
+   "end": 16.617
+  },
+  {
+   "i": 51,
+   "seg": 2,
+   "text": "6,000",
+   "norm": "6000",
+   "start": 16.617,
+   "end": 17.153
+  },
+  {
+   "i": 52,
+   "seg": 2,
+   "text": "points.",
+   "norm": "points",
+   "start": 17.153,
+   "end": 17.331
+  },
+  {
+   "i": 53,
+   "seg": 2,
+   "text": "Jordan's",
+   "norm": "jordans",
+   "start": 17.611,
+   "end": 17.969
+  },
+  {
+   "i": 54,
+   "seg": 2,
+   "text": "just",
+   "norm": "just",
+   "start": 17.969,
+   "end": 18.147
+  },
+  {
+   "i": 55,
+   "seg": 2,
+   "text": "a",
+   "norm": "a",
+   "start": 18.147,
+   "end": 18.326
+  },
+  {
+   "i": 56,
+   "seg": 2,
+   "text": "rookie.",
+   "norm": "rookie",
+   "start": 18.326,
+   "end": 18.504
+  },
+  {
+   "i": 57,
+   "seg": 3,
+   "text": "Then",
+   "norm": "then",
+   "start": 18.984,
+   "end": 19.163
+  },
+  {
+   "i": 58,
+   "seg": 3,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 19.163,
+   "end": 19.52
+  },
+  {
+   "i": 59,
+   "seg": 3,
+   "text": "explodes.",
+   "norm": "explodes",
+   "start": 19.52,
+   "end": 20.056
+  },
+  {
+   "i": 60,
+   "seg": 3,
+   "text": "At",
+   "norm": "at",
+   "start": 20.336,
+   "end": 20.514
+  },
+  {
+   "i": 61,
+   "seg": 3,
+   "text": "23:",
+   "norm": "23",
+   "start": 20.514,
+   "end": 21.05
+  },
+  {
+   "i": 62,
+   "seg": 3,
+   "text": "63",
+   "norm": "63",
+   "start": 21.23,
+   "end": 21.766
+  },
+  {
+   "i": 63,
+   "seg": 3,
+   "text": "points",
+   "norm": "points",
+   "start": 21.766,
+   "end": 21.944
+  },
+  {
+   "i": 64,
+   "seg": 3,
+   "text": "on",
+   "norm": "on",
+   "start": 21.944,
+   "end": 22.123
+  },
+  {
+   "i": 65,
+   "seg": 3,
+   "text": "the",
+   "norm": "the",
+   "start": 22.123,
+   "end": 22.301
+  },
+  {
+   "i": 66,
+   "seg": 3,
+   "text": "Celtics—",
+   "norm": "celtics",
+   "start": 22.301,
+   "end": 22.659
+  },
+  {
+   "i": 67,
+   "seg": 3,
+   "text": "still",
+   "norm": "still",
+   "start": 22.819,
+   "end": 22.997
+  },
+  {
+   "i": 68,
+   "seg": 3,
+   "text": "the",
+   "norm": "the",
+   "start": 22.997,
+   "end": 23.176
+  },
+  {
+   "i": 69,
+   "seg": 3,
+   "text": "playoff",
+   "norm": "playoff",
+   "start": 23.176,
+   "end": 23.354
+  },
+  {
+   "i": 70,
+   "seg": 3,
+   "text": "record.",
+   "norm": "record",
+   "start": 23.354,
+   "end": 23.711
+  },
+  {
+   "i": 71,
+   "seg": 4,
+   "text": "The",
+   "norm": "the",
+   "start": 24.191,
+   "end": 24.37
+  },
+  {
+   "i": 72,
+   "seg": 4,
+   "text": "MVPs",
+   "norm": "mvps",
+   "start": 24.37,
+   "end": 24.549
+  },
+  {
+   "i": 73,
+   "seg": 4,
+   "text": "follow:",
+   "norm": "follow",
+   "start": 24.549,
+   "end": 24.906
+  },
+  {
+   "i": 74,
+   "seg": 4,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 25.086,
+   "end": 25.443
+  },
+  {
+   "i": 75,
+   "seg": 4,
+   "text": "at",
+   "norm": "at",
+   "start": 25.443,
+   "end": 25.621
+  },
+  {
+   "i": 76,
+   "seg": 4,
+   "text": "24",
+   "norm": "24",
+   "start": 25.621,
+   "end": 26.157
+  },
+  {
+   "i": 77,
+   "seg": 4,
+   "text": "and",
+   "norm": "and",
+   "start": 26.157,
+   "end": 26.336
+  },
+  {
+   "i": 78,
+   "seg": 4,
+   "text": "25.",
+   "norm": "25",
+   "start": 26.336,
+   "end": 26.871
+  },
+  {
+   "i": 79,
+   "seg": 4,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 27.151,
+   "end": 27.509
+  },
+  {
+   "i": 80,
+   "seg": 4,
+   "text": "at",
+   "norm": "at",
+   "start": 27.509,
+   "end": 27.687
+  },
+  {
+   "i": 81,
+   "seg": 4,
+   "text": "25—",
+   "norm": "25",
+   "start": 27.687,
+   "end": 28.223
+  },
+  {
+   "i": 82,
+   "seg": 4,
+   "text": "MVP",
+   "norm": "mvp",
+   "start": 28.383,
+   "end": 28.919
+  },
+  {
+   "i": 83,
+   "seg": 4,
+   "text": "AND",
+   "norm": "and",
+   "start": 28.919,
+   "end": 29.097
+  },
+  {
+   "i": 84,
+   "seg": 4,
+   "text": "Defensive",
+   "norm": "defensive",
+   "start": 29.097,
+   "end": 29.633
+  },
+  {
+   "i": 85,
+   "seg": 4,
+   "text": "Player",
+   "norm": "player",
+   "start": 29.633,
+   "end": 29.811
+  },
+  {
+   "i": 86,
+   "seg": 4,
+   "text": "of",
+   "norm": "of",
+   "start": 29.811,
+   "end": 29.99
+  },
+  {
+   "i": 87,
+   "seg": 4,
+   "text": "the",
+   "norm": "the",
+   "start": 29.99,
+   "end": 30.169
+  },
+  {
+   "i": 88,
+   "seg": 4,
+   "text": "Year,",
+   "norm": "year",
+   "start": 30.169,
+   "end": 30.347
+  },
+  {
+   "i": 89,
+   "seg": 4,
+   "text": "same",
+   "norm": "same",
+   "start": 30.477,
+   "end": 30.656
+  },
+  {
+   "i": 90,
+   "seg": 4,
+   "text": "season.",
+   "norm": "season",
+   "start": 30.656,
+   "end": 31.013
+  },
+  {
+   "i": 91,
+   "seg": 5,
+   "text": "First",
+   "norm": "first",
+   "start": 31.493,
+   "end": 31.671
+  },
+  {
+   "i": 92,
+   "seg": 5,
+   "text": "ring?",
+   "norm": "ring",
+   "start": 31.671,
+   "end": 31.85
+  },
+  {
+   "i": 93,
+   "seg": 5,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 32.19,
+   "end": 32.547
+  },
+  {
+   "i": 94,
+   "seg": 5,
+   "text": "at",
+   "norm": "at",
+   "start": 32.547,
+   "end": 32.726
+  },
+  {
+   "i": 95,
+   "seg": 5,
+   "text": "27,",
+   "norm": "27",
+   "start": 32.726,
+   "end": 33.44
+  },
+  {
+   "i": 96,
+   "seg": 5,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 33.57,
+   "end": 33.927
+  },
+  {
+   "i": 97,
+   "seg": 5,
+   "text": "at",
+   "norm": "at",
+   "start": 33.927,
+   "end": 34.106
+  },
+  {
+   "i": 98,
+   "seg": 5,
+   "text": "28.",
+   "norm": "28",
+   "start": 34.106,
+   "end": 34.641
+  },
+  {
+   "i": 99,
+   "seg": 5,
+   "text": "Then",
+   "norm": "then",
+   "start": 34.921,
+   "end": 35.1
+  },
+  {
+   "i": 100,
+   "seg": 5,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 35.1,
+   "end": 35.457
+  },
+  {
+   "i": 101,
+   "seg": 5,
+   "text": "wins",
+   "norm": "wins",
+   "start": 35.457,
+   "end": 35.636
+  },
+  {
+   "i": 102,
+   "seg": 5,
+   "text": "three",
+   "norm": "three",
+   "start": 35.636,
+   "end": 35.814
+  },
+  {
+   "i": 103,
+   "seg": 5,
+   "text": "straight…",
+   "norm": "straight",
+   "start": 35.814,
+   "end": 35.993
+  },
+  {
+   "i": 104,
+   "seg": 5,
+   "text": "and",
+   "norm": "and",
+   "start": 36.393,
+   "end": 36.571
+  },
+  {
+   "i": 105,
+   "seg": 5,
+   "text": "at",
+   "norm": "at",
+   "start": 36.571,
+   "end": 36.75
+  },
+  {
+   "i": 106,
+   "seg": 5,
+   "text": "30,",
+   "norm": "30",
+   "start": 36.75,
+   "end": 37.107
+  },
+  {
+   "i": 107,
+   "seg": 5,
+   "text": "quits",
+   "norm": "quits",
+   "start": 37.237,
+   "end": 37.416
+  },
+  {
+   "i": 108,
+   "seg": 5,
+   "text": "to",
+   "norm": "to",
+   "start": 37.416,
+   "end": 37.594
+  },
+  {
+   "i": 109,
+   "seg": 5,
+   "text": "play",
+   "norm": "play",
+   "start": 37.594,
+   "end": 37.773
+  },
+  {
+   "i": 110,
+   "seg": 5,
+   "text": "baseball.",
+   "norm": "baseball",
+   "start": 37.773,
+   "end": 38.309
+  },
+  {
+   "i": 111,
+   "seg": 6,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 38.789,
+   "end": 39.146
+  },
+  {
+   "i": 112,
+   "seg": 6,
+   "text": "at",
+   "norm": "at",
+   "start": 39.146,
+   "end": 39.324
+  },
+  {
+   "i": 113,
+   "seg": 6,
+   "text": "31:",
+   "norm": "31",
+   "start": 39.324,
+   "end": 39.86
+  },
+  {
+   "i": 114,
+   "seg": 6,
+   "text": "down",
+   "norm": "down",
+   "start": 40.04,
+   "end": 40.219
+  },
+  {
+   "i": 115,
+   "seg": 6,
+   "text": "three",
+   "norm": "three",
+   "start": 40.219,
+   "end": 40.397
+  },
+  {
+   "i": 116,
+   "seg": 6,
+   "text": "games",
+   "norm": "games",
+   "start": 40.397,
+   "end": 40.754
+  },
+  {
+   "i": 117,
+   "seg": 6,
+   "text": "to",
+   "norm": "to",
+   "start": 40.754,
+   "end": 40.933
+  },
+  {
+   "i": 118,
+   "seg": 6,
+   "text": "one",
+   "norm": "one",
+   "start": 40.933,
+   "end": 41.111
+  },
+  {
+   "i": 119,
+   "seg": 6,
+   "text": "against",
+   "norm": "against",
+   "start": 41.111,
+   "end": 41.469
+  },
+  {
+   "i": 120,
+   "seg": 6,
+   "text": "a",
+   "norm": "a",
+   "start": 41.469,
+   "end": 41.647
+  },
+  {
+   "i": 121,
+   "seg": 6,
+   "text": "73-win",
+   "norm": "73win",
+   "start": 41.647,
+   "end": 42.54
+  },
+  {
+   "i": 122,
+   "seg": 6,
+   "text": "team…",
+   "norm": "team",
+   "start": 42.54,
+   "end": 42.719
+  },
+  {
+   "i": 123,
+   "seg": 6,
+   "text": "and",
+   "norm": "and",
+   "start": 43.119,
+   "end": 43.297
+  },
+  {
+   "i": 124,
+   "seg": 6,
+   "text": "he",
+   "norm": "he",
+   "start": 43.297,
+   "end": 43.476
+  },
+  {
+   "i": 125,
+   "seg": 6,
+   "text": "wins",
+   "norm": "wins",
+   "start": 43.476,
+   "end": 43.654
+  },
+  {
+   "i": 126,
+   "seg": 6,
+   "text": "it",
+   "norm": "it",
+   "start": 43.654,
+   "end": 43.833
+  },
+  {
+   "i": 127,
+   "seg": 6,
+   "text": "anyway.",
+   "norm": "anyway",
+   "start": 43.833,
+   "end": 44.369
+  },
+  {
+   "i": 128,
+   "seg": 7,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 44.849,
+   "end": 45.206
+  },
+  {
+   "i": 129,
+   "seg": 7,
+   "text": "returns",
+   "norm": "returns",
+   "start": 45.206,
+   "end": 45.563
+  },
+  {
+   "i": 130,
+   "seg": 7,
+   "text": "at",
+   "norm": "at",
+   "start": 45.563,
+   "end": 45.741
+  },
+  {
+   "i": 131,
+   "seg": 7,
+   "text": "32,",
+   "norm": "32",
+   "start": 45.741,
+   "end": 46.277
+  },
+  {
+   "i": 132,
+   "seg": 7,
+   "text": "goes",
+   "norm": "goes",
+   "start": 46.407,
+   "end": 46.586
+  },
+  {
+   "i": 133,
+   "seg": 7,
+   "text": "72",
+   "norm": "72",
+   "start": 46.586,
+   "end": 47.3
+  },
+  {
+   "i": 134,
+   "seg": 7,
+   "text": "and",
+   "norm": "and",
+   "start": 47.3,
+   "end": 47.479
+  },
+  {
+   "i": 135,
+   "seg": 7,
+   "text": "10,",
+   "norm": "10",
+   "start": 47.479,
+   "end": 47.657
+  },
+  {
+   "i": 136,
+   "seg": 7,
+   "text": "and",
+   "norm": "and",
+   "start": 47.787,
+   "end": 47.966
+  },
+  {
+   "i": 137,
+   "seg": 7,
+   "text": "three-peats",
+   "norm": "threepeats",
+   "start": 47.966,
+   "end": 48.323
+  },
+  {
+   "i": 138,
+   "seg": 7,
+   "text": "again.",
+   "norm": "again",
+   "start": 48.323,
+   "end": 48.68
+  },
+  {
+   "i": 139,
+   "seg": 7,
+   "text": "Six",
+   "norm": "six",
+   "start": 48.96,
+   "end": 49.139
+  },
+  {
+   "i": 140,
+   "seg": 7,
+   "text": "Finals,",
+   "norm": "finals",
+   "start": 49.139,
+   "end": 49.496
+  },
+  {
+   "i": 141,
+   "seg": 7,
+   "text": "six",
+   "norm": "six",
+   "start": 49.626,
+   "end": 49.804
+  },
+  {
+   "i": 142,
+   "seg": 7,
+   "text": "rings—",
+   "norm": "rings",
+   "start": 49.804,
+   "end": 49.983
+  },
+  {
+   "i": 143,
+   "seg": 7,
+   "text": "never",
+   "norm": "never",
+   "start": 50.143,
+   "end": 50.5
+  },
+  {
+   "i": 144,
+   "seg": 7,
+   "text": "even",
+   "norm": "even",
+   "start": 50.5,
+   "end": 50.857
+  },
+  {
+   "i": 145,
+   "seg": 7,
+   "text": "a",
+   "norm": "a",
+   "start": 50.857,
+   "end": 51.036
+  },
+  {
+   "i": 146,
+   "seg": 7,
+   "text": "Game",
+   "norm": "game",
+   "start": 51.036,
+   "end": 51.214
+  },
+  {
+   "i": 147,
+   "seg": 7,
+   "text": "7.",
+   "norm": "7",
+   "start": 51.214,
+   "end": 51.571
+  },
+  {
+   "i": 148,
+   "seg": 8,
+   "text": "At",
+   "norm": "at",
+   "start": 52.051,
+   "end": 52.23
+  },
+  {
+   "i": 149,
+   "seg": 8,
+   "text": "35,",
+   "norm": "35",
+   "start": 52.23,
+   "end": 52.766
+  },
+  {
+   "i": 150,
+   "seg": 8,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 52.896,
+   "end": 53.253
+  },
+  {
+   "i": 151,
+   "seg": 8,
+   "text": "wins",
+   "norm": "wins",
+   "start": 53.253,
+   "end": 53.431
+  },
+  {
+   "i": 152,
+   "seg": 8,
+   "text": "his",
+   "norm": "his",
+   "start": 53.431,
+   "end": 53.61
+  },
+  {
+   "i": 153,
+   "seg": 8,
+   "text": "fourth—",
+   "norm": "fourth",
+   "start": 53.61,
+   "end": 53.789
+  },
+  {
+   "i": 154,
+   "seg": 8,
+   "text": "with",
+   "norm": "with",
+   "start": 53.949,
+   "end": 54.127
+  },
+  {
+   "i": 155,
+   "seg": 8,
+   "text": "a",
+   "norm": "a",
+   "start": 54.127,
+   "end": 54.306
+  },
+  {
+   "i": 156,
+   "seg": 8,
+   "text": "third",
+   "norm": "third",
+   "start": 54.306,
+   "end": 54.484
+  },
+  {
+   "i": 157,
+   "seg": 8,
+   "text": "franchise.",
+   "norm": "franchise",
+   "start": 54.484,
+   "end": 54.841
+  },
+  {
+   "i": 158,
+   "seg": 9,
+   "text": "The",
+   "norm": "the",
+   "start": 55.321,
+   "end": 55.5
+  },
+  {
+   "i": 159,
+   "seg": 9,
+   "text": "hidden",
+   "norm": "hidden",
+   "start": 55.5,
+   "end": 55.857
+  },
+  {
+   "i": 160,
+   "seg": 9,
+   "text": "stat?",
+   "norm": "stat",
+   "start": 55.857,
+   "end": 56.036
+  },
+  {
+   "i": 161,
+   "seg": 9,
+   "text": "Jordan",
+   "norm": "jordan",
+   "start": 56.376,
+   "end": 56.733
+  },
+  {
+   "i": 162,
+   "seg": 9,
+   "text": "walked",
+   "norm": "walked",
+   "start": 56.733,
+   "end": 57.09
+  },
+  {
+   "i": 163,
+   "seg": 9,
+   "text": "away",
+   "norm": "away",
+   "start": 57.09,
+   "end": 57.447
+  },
+  {
+   "i": 164,
+   "seg": 9,
+   "text": "twice…",
+   "norm": "twice",
+   "start": 57.447,
+   "end": 57.626
+  },
+  {
+   "i": 165,
+   "seg": 9,
+   "text": "that's",
+   "norm": "thats",
+   "start": 58.026,
+   "end": 58.204
+  },
+  {
+   "i": 166,
+   "seg": 9,
+   "text": "about",
+   "norm": "about",
+   "start": 58.204,
+   "end": 58.561
+  },
+  {
+   "i": 167,
+   "seg": 9,
+   "text": "360",
+   "norm": "360",
+   "start": 58.561,
+   "end": 59.454
+  },
+  {
+   "i": 168,
+   "seg": 9,
+   "text": "games",
+   "norm": "games",
+   "start": 59.454,
+   "end": 59.811
+  },
+  {
+   "i": 169,
+   "seg": 9,
+   "text": "he",
+   "norm": "he",
+   "start": 59.811,
+   "end": 59.99
+  },
+  {
+   "i": 170,
+   "seg": 9,
+   "text": "never",
+   "norm": "never",
+   "start": 59.99,
+   "end": 60.347
+  },
+  {
+   "i": 171,
+   "seg": 9,
+   "text": "played.",
+   "norm": "played",
+   "start": 60.347,
+   "end": 60.526
+  },
+  {
+   "i": 172,
+   "seg": 10,
+   "text": "Meanwhile,",
+   "norm": "meanwhile",
+   "start": 61.006,
+   "end": 61.541
+  },
+  {
+   "i": 173,
+   "seg": 10,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 61.671,
+   "end": 62.029
+  },
+  {
+   "i": 174,
+   "seg": 10,
+   "text": "keeps",
+   "norm": "keeps",
+   "start": 62.029,
+   "end": 62.207
+  },
+  {
+   "i": 175,
+   "seg": 10,
+   "text": "stacking:",
+   "norm": "stacking",
+   "start": 62.207,
+   "end": 62.564
+  },
+  {
+   "i": 176,
+   "seg": 10,
+   "text": "at",
+   "norm": "at",
+   "start": 62.744,
+   "end": 62.923
+  },
+  {
+   "i": 177,
+   "seg": 10,
+   "text": "38,",
+   "norm": "38",
+   "start": 62.923,
+   "end": 63.459
+  },
+  {
+   "i": 178,
+   "seg": 10,
+   "text": "all-time",
+   "norm": "alltime",
+   "start": 63.589,
+   "end": 63.946
+  },
+  {
+   "i": 179,
+   "seg": 10,
+   "text": "scoring",
+   "norm": "scoring",
+   "start": 63.946,
+   "end": 64.303
+  },
+  {
+   "i": 180,
+   "seg": 10,
+   "text": "king.",
+   "norm": "king",
+   "start": 64.303,
+   "end": 64.481
+  },
+  {
+   "i": 181,
+   "seg": 10,
+   "text": "At",
+   "norm": "at",
+   "start": 64.761,
+   "end": 64.94
+  },
+  {
+   "i": 182,
+   "seg": 10,
+   "text": "39:",
+   "norm": "39",
+   "start": 64.94,
+   "end": 65.476
+  },
+  {
+   "i": 183,
+   "seg": 10,
+   "text": "40,000",
+   "norm": "40000",
+   "start": 65.656,
+   "end": 66.37
+  },
+  {
+   "i": 184,
+   "seg": 10,
+   "text": "points,",
+   "norm": "points",
+   "start": 66.37,
+   "end": 66.549
+  },
+  {
+   "i": 185,
+   "seg": 10,
+   "text": "Olympic",
+   "norm": "olympic",
+   "start": 66.679,
+   "end": 67.214
+  },
+  {
+   "i": 186,
+   "seg": 10,
+   "text": "gold,",
+   "norm": "gold",
+   "start": 67.214,
+   "end": 67.393
+  },
+  {
+   "i": 187,
+   "seg": 10,
+   "text": "and",
+   "norm": "and",
+   "start": 67.523,
+   "end": 67.701
+  },
+  {
+   "i": 188,
+   "seg": 10,
+   "text": "a",
+   "norm": "a",
+   "start": 67.701,
+   "end": 67.88
+  },
+  {
+   "i": 189,
+   "seg": 10,
+   "text": "court",
+   "norm": "court",
+   "start": 67.88,
+   "end": 68.059
+  },
+  {
+   "i": 190,
+   "seg": 10,
+   "text": "shared",
+   "norm": "shared",
+   "start": 68.059,
+   "end": 68.416
+  },
+  {
+   "i": 191,
+   "seg": 10,
+   "text": "with",
+   "norm": "with",
+   "start": 68.416,
+   "end": 68.594
+  },
+  {
+   "i": 192,
+   "seg": 10,
+   "text": "his",
+   "norm": "his",
+   "start": 68.594,
+   "end": 68.773
+  },
+  {
+   "i": 193,
+   "seg": 10,
+   "text": "son.",
+   "norm": "son",
+   "start": 68.773,
+   "end": 68.951
+  },
+  {
+   "i": 194,
+   "seg": 11,
+   "text": "Jordan's",
+   "norm": "jordans",
+   "start": 69.431,
+   "end": 69.789
+  },
+  {
+   "i": 195,
+   "seg": 11,
+   "text": "last",
+   "norm": "last",
+   "start": 69.789,
+   "end": 69.967
+  },
+  {
+   "i": 196,
+   "seg": 11,
+   "text": "season,",
+   "norm": "season",
+   "start": 69.967,
+   "end": 70.324
+  },
+  {
+   "i": 197,
+   "seg": 11,
+   "text": "at",
+   "norm": "at",
+   "start": 70.454,
+   "end": 70.633
+  },
+  {
+   "i": 198,
+   "seg": 11,
+   "text": "40?",
+   "norm": "40",
+   "start": 70.633,
+   "end": 70.99
+  },
+  {
+   "i": 199,
+   "seg": 11,
+   "text": "The",
+   "norm": "the",
+   "start": 71.33,
+   "end": 71.509
+  },
+  {
+   "i": 200,
+   "seg": 11,
+   "text": "first",
+   "norm": "first",
+   "start": 71.509,
+   "end": 71.687
+  },
+  {
+   "i": 201,
+   "seg": 11,
+   "text": "40-year-old",
+   "norm": "40yearold",
+   "start": 71.687,
+   "end": 72.401
+  },
+  {
+   "i": 202,
+   "seg": 11,
+   "text": "ever",
+   "norm": "ever",
+   "start": 72.401,
+   "end": 72.759
+  },
+  {
+   "i": 203,
+   "seg": 11,
+   "text": "to",
+   "norm": "to",
+   "start": 72.759,
+   "end": 72.937
+  },
+  {
+   "i": 204,
+   "seg": 11,
+   "text": "drop",
+   "norm": "drop",
+   "start": 72.937,
+   "end": 73.116
+  },
+  {
+   "i": 205,
+   "seg": 11,
+   "text": "40.",
+   "norm": "40",
+   "start": 73.116,
+   "end": 73.473
+  },
+  {
+   "i": 206,
+   "seg": 12,
+   "text": "And",
+   "norm": "and",
+   "start": 73.953,
+   "end": 74.131
+  },
+  {
+   "i": 207,
+   "seg": 12,
+   "text": "LeBron",
+   "norm": "lebron",
+   "start": 74.131,
+   "end": 74.489
+  },
+  {
+   "i": 208,
+   "seg": 12,
+   "text": "at",
+   "norm": "at",
+   "start": 74.489,
+   "end": 74.667
+  },
+  {
+   "i": 209,
+   "seg": 12,
+   "text": "41:",
+   "norm": "41",
+   "start": 74.667,
+   "end": 75.203
+  },
+  {
+   "i": 210,
+   "seg": 12,
+   "text": "over",
+   "norm": "over",
+   "start": 75.383,
+   "end": 75.74
+  },
+  {
+   "i": 211,
+   "seg": 12,
+   "text": "43,000",
+   "norm": "43000",
+   "start": 75.74,
+   "end": 76.633
+  },
+  {
+   "i": 212,
+   "seg": 12,
+   "text": "points…",
+   "norm": "points",
+   "start": 76.633,
+   "end": 76.811
+  },
+  {
+   "i": 213,
+   "seg": 12,
+   "text": "and",
+   "norm": "and",
+   "start": 77.211,
+   "end": 77.39
+  },
+  {
+   "i": 214,
+   "seg": 12,
+   "text": "a",
+   "norm": "a",
+   "start": 77.39,
+   "end": 77.569
+  },
+  {
+   "i": 215,
+   "seg": 12,
+   "text": "record",
+   "norm": "record",
+   "start": 77.569,
+   "end": 77.926
+  },
+  {
+   "i": 216,
+   "seg": 12,
+   "text": "24th",
+   "norm": "24th",
+   "start": 77.926,
+   "end": 78.461
+  },
+  {
+   "i": 217,
+   "seg": 12,
+   "text": "season.",
+   "norm": "season",
+   "start": 78.461,
+   "end": 78.819
+  },
+  {
+   "i": 218,
+   "seg": 13,
+   "text": "So",
+   "norm": "so",
+   "start": 79.299,
+   "end": 79.477
+  },
+  {
+   "i": 219,
+   "seg": 13,
+   "text": "it's",
+   "norm": "its",
+   "start": 79.477,
+   "end": 79.656
+  },
+  {
+   "i": 220,
+   "seg": 13,
+   "text": "peak",
+   "norm": "peak",
+   "start": 79.656,
+   "end": 79.834
+  },
+  {
+   "i": 221,
+   "seg": 13,
+   "text": "versus",
+   "norm": "versus",
+   "start": 79.834,
+   "end": 80.191
+  },
+  {
+   "i": 222,
+   "seg": 13,
+   "text": "longevity:",
+   "norm": "longevity",
+   "start": 80.191,
+   "end": 80.906
+  },
+  {
+   "i": 223,
+   "seg": 13,
+   "text": "six-for-six",
+   "norm": "sixforsix",
+   "start": 81.086,
+   "end": 81.621
+  },
+  {
+   "i": 224,
+   "seg": 13,
+   "text": "in",
+   "norm": "in",
+   "start": 81.621,
+   "end": 81.8
+  },
+  {
+   "i": 225,
+   "seg": 13,
+   "text": "the",
+   "norm": "the",
+   "start": 81.8,
+   "end": 81.979
+  },
+  {
+   "i": 226,
+   "seg": 13,
+   "text": "Finals…",
+   "norm": "finals",
+   "start": 81.979,
+   "end": 82.336
+  },
+  {
+   "i": 227,
+   "seg": 13,
+   "text": "or",
+   "norm": "or",
+   "start": 82.736,
+   "end": 82.914
+  },
+  {
+   "i": 228,
+   "seg": 13,
+   "text": "more",
+   "norm": "more",
+   "start": 82.914,
+   "end": 83.093
+  },
+  {
+   "i": 229,
+   "seg": 13,
+   "text": "points",
+   "norm": "points",
+   "start": 83.093,
+   "end": 83.271
+  },
+  {
+   "i": 230,
+   "seg": 13,
+   "text": "than",
+   "norm": "than",
+   "start": 83.271,
+   "end": 83.45
+  },
+  {
+   "i": 231,
+   "seg": 13,
+   "text": "anyone,",
+   "norm": "anyone",
+   "start": 83.45,
+   "end": 83.807
+  },
+  {
+   "i": 232,
+   "seg": 13,
+   "text": "ever.",
+   "norm": "ever",
+   "start": 83.937,
+   "end": 84.294
+  },
+  {
+   "i": 233,
+   "seg": 14,
+   "text": "Who's",
+   "norm": "whos",
+   "start": 84.774,
+   "end": 84.953
+  },
+  {
+   "i": 234,
+   "seg": 14,
+   "text": "your",
+   "norm": "your",
+   "start": 84.953,
+   "end": 85.131
+  },
+  {
+   "i": 235,
+   "seg": 14,
+   "text": "GOAT?",
+   "norm": "goat",
+   "start": 85.131,
+   "end": 85.31
+  },
+  {
+   "i": 236,
+   "seg": 14,
+   "text": "Comment",
+   "norm": "comment",
+   "start": 85.65,
+   "end": 86.007
+  },
+  {
+   "i": 237,
+   "seg": 14,
+   "text": "MJ",
+   "norm": "mj",
+   "start": 86.007,
+   "end": 86.364
+  },
+  {
+   "i": 238,
+   "seg": 14,
+   "text": "or",
+   "norm": "or",
+   "start": 86.364,
+   "end": 86.543
+  },
+  {
+   "i": 239,
+   "seg": 14,
+   "text": "LeBron—",
+   "norm": "lebron",
+   "start": 86.543,
+   "end": 86.9
+  },
+  {
+   "i": 240,
+   "seg": 14,
+   "text": "and",
+   "norm": "and",
+   "start": 87.06,
+   "end": 87.239
+  },
+  {
+   "i": 241,
+   "seg": 14,
+   "text": "the",
+   "norm": "the",
+   "start": 87.239,
+   "end": 87.417
+  },
+  {
+   "i": 242,
+   "seg": 14,
+   "text": "one",
+   "norm": "one",
+   "start": 87.417,
+   "end": 87.596
+  },
+  {
+   "i": 243,
+   "seg": 14,
+   "text": "stat",
+   "norm": "stat",
+   "start": 87.596,
+   "end": 87.774
+  },
+  {
+   "i": 244,
+   "seg": 14,
+   "text": "that",
+   "norm": "that",
+   "start": 87.774,
+   "end": 87.953
+  },
+  {
+   "i": 245,
+   "seg": 14,
+   "text": "ends",
+   "norm": "ends",
+   "start": 87.953,
+   "end": 88.131
+  },
+  {
+   "i": 246,
+   "seg": 14,
+   "text": "this",
+   "norm": "this",
+   "start": 88.131,
+   "end": 88.31
+  },
+  {
+   "i": 247,
+   "seg": 14,
+   "text": "debate.",
+   "norm": "debate",
+   "start": 88.31,
+   "end": 88.667
+  }
+ ]
+}
