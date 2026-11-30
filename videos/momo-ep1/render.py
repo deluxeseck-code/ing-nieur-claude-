@@ -517,7 +517,7 @@ def render_frame(s, lt, gt):
         if key not in _cap_cache:
             _cap_cache[key] = caption_img(words)
         cap = _cap_cache[key]
-        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard", "screen", "idea") else 1500
+        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard", "screen", "idea", "dcontract", "dcontract14", "project") else 1500
         frame.alpha_composite(cap, ((W - cap.width) // 2, cy))
         return frame.convert("RGB")
     chunks = s["chunks"]
