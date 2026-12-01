@@ -201,6 +201,7 @@ def render_frame(s, lt, gt):
         kc = (lt - t_chunk) / 0.11
         if kc < 1:
             f = 1.28 - 0.28 * ease_out_back(kc, 2.5)
+            f = min(f, (W - 30) / cap.width)
             cap = cap.resize((max(1, int(cap.width * f)), max(1, int(cap.height * f))), Image.BILINEAR)
         cy = 1500 if ovk in LOW_CAPTION else 1020
         frame.alpha_composite(cap, ((W - cap.width) // 2, int(cy - (cap.height - r._cap_cache[key].height) / 2)))
