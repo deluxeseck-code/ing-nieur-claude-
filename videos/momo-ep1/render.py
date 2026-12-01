@@ -135,7 +135,7 @@ BG_FUNCS = {
 CHARS = {
     "momo":     dict(head=(143, 211, 244), skin=(143, 211, 244), shirt=(245, 243, 238), pants=(120, 80, 50),
                      badge=("0 €", (255, 90, 80), (60, 12, 12), (200, 40, 30)), glasses=True, tuft=True,
-                     bow=(40, 170, 90), brows="happy"),
+                     bow=(40, 170, 90), brows="happy", hero=True),
     "sandrine": dict(skin=(242, 201, 160), shirt=(217, 165, 32), inner=(250, 245, 235), pants=(60, 60, 70),
                      hair=(200, 80, 40), hairstyle="bob", badge=("2 700 €", WHITE, (45, 45, 48), (130, 130, 135)),
                      brows="worried"),
@@ -163,7 +163,7 @@ def draw_char(name, mouth_open=False, mood=None, blink=False):
     # bras
     for x in (95, 525):
         d.rounded_rectangle((x, 520, x + 80, 1060), radius=36, fill=c["shirt"], outline=o, width=lw)
-        d.ellipse((x + 4, 1030, x + 76, 1110), fill=c["skin"] if name != "momo" else c["head"], outline=o, width=lw)
+        d.ellipse((x + 4, 1030, x + 76, 1110), fill=c.get("head", c["skin"]), outline=o, width=lw)
     # torse
     d.rounded_rectangle((150, 470, 550, 1130), radius=70, fill=c["shirt"], outline=o, width=lw)
     if "inner" in c:
@@ -171,6 +171,8 @@ def draw_char(name, mouth_open=False, mood=None, blink=False):
         d.line((290, 480, 330, 1120), fill=o, width=6); d.line((410, 480, 370, 1120), fill=o, width=6)
     if "tie" in c:
         d.polygon([(335, 490), (365, 490), (380, 820), (350, 870), (320, 820)], fill=c["tie"], outline=o)
+    for (sx_, sy_, sr_) in c.get("stains", []):  # taches
+        d.ellipse((sx_ - sr_, sy_ - sr_, sx_ + sr_, sy_ + sr_), fill=(150, 110, 60))
     if name == "kevin":  # capuche + poche
         d.rounded_rectangle((230, 820, 470, 960), radius=30, outline=(60, 60, 64), width=8)
         d.line((310, 480, 300, 640), fill=WHITE, width=8); d.line((390, 480, 400, 640), fill=WHITE, width=8)
@@ -229,11 +231,16 @@ def draw_char(name, mouth_open=False, mood=None, blink=False):
     if c.get("glasses"):
         d.line((hx - 12, ey, hx + 12, ey), fill=o, width=9)
     # joues momo
-    if name == "momo":
+    if c.get("hero") and not c.get("beard"):
         for sx in (-1, 1):
             d.ellipse((hx + sx * 110 - 28, hy + 50, hx + sx * 110 + 28, hy + 84), fill=(240, 150, 160))
     # moustache
     my = hy + 85
+    if c.get("beard"):  # barbe de trois jours
+        d.chord((hx - HEAD_R + 8, hy - HEAD_R + 8, hx + HEAD_R - 8, hy + HEAD_R - 8), 22, 158, fill=c["beard"])
+        for _ in range(60):
+            bx, by2 = hx + random.randint(-120, 120), hy + random.randint(80, 160)
+            d.ellipse((bx - 4, by2 - 4, bx + 4, by2 + 4), fill=(40, 60, 80))
     if c.get("moustache"):
         d.polygon([(hx - 70, my - 6), (hx, my - 22), (hx + 70, my - 6), (hx + 40, my + 4), (hx, my - 6), (hx - 40, my + 4)],
                   fill=(40, 30, 25))
@@ -469,9 +476,9 @@ def render_frame(s, lt, gt):
         sc = scale * (0.92 + 0.08 * pop) * breathe
         mouth = bool(talk and name == speaking and int(gt * 9) % 2 == 0)
         blink = (int(gt * 10) + i * 7) % 38 == 0
-        mood = s.get("mood") if name == "momo" else None
+        mood = s.get("mood") if CHARS[name].get("hero") else None
         sp = char_sprite(name, mouth, mood, blink, round(sc, 2))
-        if s.get("fast") and name == "momo":
+        if s.get("fast") and CHARS[name].get("hero"):
             cx += 18 * math.sin(gt * 40)
         x = int(cx - sp.width / 2); y = int(top - (HEAD_C[1] - HEAD_R) * sc)
         frame.alpha_composite(sp, (x, y))
@@ -499,7 +506,7 @@ def render_frame(s, lt, gt):
     if BANNER is None or BANNER_VAL[0] != bval:
         BANNER_VAL[0] = bval
         a = text_img(BANNER_TEXT, 44, WHITE)
-        b = text_img(bval, 44, (255, 70, 60) if bval.startswith("0 ") else (70, 220, 120))
+        b = text_img(bval, 44, (255, 70, 60) if (bval.startswith("0 ") or s.get("banner_red")) else (70, 220, 120))
         BANNER = Image.new("RGBA", (a.width + b.width + 70, max(a.height, b.height) + 34), (0, 0, 0, 0))
         d = ImageDraw.Draw(BANNER)
         d.rounded_rectangle((0, 0, BANNER.width - 1, BANNER.height - 1), radius=BANNER.height // 2,
