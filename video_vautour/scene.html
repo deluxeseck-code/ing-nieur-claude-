@@ -9,7 +9,7 @@ html,body{margin:0;padding:0;background:#000;overflow:hidden}
 <body><svg id="v" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
 <script>
 // ---------- helpers ----------
-const OL='#2a1f1a';
+const OL='#2a1f1a'; let T=0, SA=0;
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const lerp=(a,b,k)=>a+(b-a)*k;
 const easeOut=k=>1-Math.pow(1-k,3);
@@ -24,13 +24,14 @@ const g=(c,tr='')=>`<g transform="${tr}">${c}</g>`;
 function cloud(x,y,s){return g(`<g fill="#fff"><ellipse cx="0" cy="0" rx="110" ry="42"/><ellipse cx="-50" cy="-25" rx="60" ry="45"/><ellipse cx="40" cy="-35" rx="65" ry="55"/></g>`,`translate(${x},${y}) scale(${s})`);}
 function acacia(x,y,s){return g(`<path d="M0,0 L-6,-120 M-4,-90 L-50,-150 M-2,-110 L40,-160" stroke="#5c4632" stroke-width="12" fill="none" stroke-linecap="round"/>
 <ellipse cx="-10" cy="-165" rx="120" ry="28" fill="#6f8f4e" stroke="${OL}" stroke-width="5"/>`,`translate(${x},${y}) scale(${s})`);}
-function tuft(x,y,s){return g(`<path d="M0,0 L-30,-70 M0,0 L-10,-85 M0,0 L12,-80 M0,0 L35,-60 M0,0 L-45,-40" stroke="#b8933f" stroke-width="7" stroke-linecap="round" fill="none"/>`,`translate(${x},${y}) scale(${s})`);}
+function tuft(x,y,s){return g(`<g transform="rotate(${Math.sin(T*2.2+x)*6})"><path d="M0,0 L-30,-70 M0,0 L-10,-85 M0,0 L12,-80 M0,0 L35,-60 M0,0 L-45,-40" stroke="#b8933f" stroke-width="7" stroke-linecap="round" fill="none"/></g>`,`translate(${x},${y}) scale(${s})`);}
 function savanna(t,o={}){
   const sky=o.sky||'#cfe8f6', sand=o.sand||'#ebc98f';
   let s=`<rect width="1080" height="1920" fill="${sky}"/>`;
   s+=cloud(((t*12)%1400)-200,260,1)+cloud(((t*8+700)%1400)-200,520,.8)+cloud(((t*10+350)%1400)-200,140,.6);
   s+=`<path d="M0,1080 C200,1010 380,1060 560,1030 C760,995 900,1050 1080,1020 L1080,1200 L0,1200Z" fill="#c9d3a6" stroke="${OL}" stroke-width="4"/>`;
   s+=`<path d="M0,1130 C250,1100 500,1140 760,1110 C900,1095 1000,1120 1080,1110 L1080,1200 L0,1200Z" fill="#b5c48f"/>`;
+  for(let i=0;i<3;i++){const bx=((t*60+i*420)%1500)-200, by=380+i*90+Math.sin(t*2+i)*20, f=Math.sin(t*12+i)*14;s+=`<path d="M${bx-24},${by-f} Q${bx-10},${by-6} ${bx},${by} Q${bx+10},${by-6} ${bx+24},${by-f}" stroke="${OL}" stroke-width="5" fill="none" stroke-linecap="round"/>`;}
   s+=acacia(130,1150,1)+acacia(880,1120,.6);
   s+=`<rect y="1150" width="1080" height="770" fill="${sand}"/><line x1="0" y1="1150" x2="1080" y2="1150" stroke="${OL}" stroke-width="5"/>`;
   for(let i=0;i<22;i++){const x=rnd(i)*1080,y=1190+rnd(i+50)*700;s+=`<ellipse cx="${x}" cy="${y}" rx="${8+rnd(i+9)*10}" ry="${5+rnd(i+3)*4}" fill="#8a8178" stroke="${OL}" stroke-width="3"/>`;}
@@ -84,6 +85,8 @@ function vulture(o,t){
   if(o.target){const p=o.target;s+=g(`<circle r="110" fill="none" stroke="#e23b3b" stroke-width="10"/><circle r="55" fill="none" stroke="#e23b3b" stroke-width="8"/><path d="M-150,0 L-60,0 M60,0 L150,0 M0,-150 L0,-60 M0,60 L0,150" stroke="#e23b3b" stroke-width="10"/>`,`translate(0,-200) scale(${p}) rotate(${t*40})`);}
   // body group (bobs)
   let b='';
+  const wing=(sx,a)=>g(`<path d="M0,0 C-80,-200 -300,-260 -430,-210 L-385,-170 L-415,-130 L-350,-112 L-372,-70 L-295,-60 C-200,-40 -80,-20 0,0Z" fill="${bodyC}" stroke="${OL}" stroke-width="8" stroke-linejoin="round"/><path d="M-60,-40 C-150,-120 -260,-170 -380,-180" stroke="rgba(0,0,0,.25)" stroke-width="8" fill="none"/>`,`translate(${sx>0?-60:60},-500) scale(${sx},1) rotate(${a})`);
+  if(o.fly){const a=Math.sin(t*18)*28;b+=wing(-1,a);}
   const bodyPath=`M-150,-560 C-230,-470 -190,-330 -70,-300 L300,-170 C270,-260 240,-430 140,-560 C70,-640 -80,-650 -150,-560Z`;
   b+=`<path d="${bodyPath}" fill="${bodyC}" stroke="${OL}" stroke-width="9"/>`;
   b+=`<path d="M-70,-300 l25,-25 l10,32 l28,-28 l10,32 l28,-28 l12,32 l26,-26 l14,30 l28,-22 l14,30 l30,-20 l16,28 l28,-16 l16,26 l30,-10" fill="${bodyC}" stroke="${OL}" stroke-width="7" stroke-linejoin="round"/>`;
@@ -118,10 +121,11 @@ function vulture(o,t){
   if(o.cap)h+=`<path d="M-55,-30 Q0,-95 62,-30 Q0,-48 -55,-30Z" fill="#46b3a8" stroke="${OL}" stroke-width="6"/>`;
   if(o.ice)h+=`<g transform="translate(5,-70) rotate(10)"><ellipse rx="52" ry="24" fill="#7db6e8" stroke="${OL}" stroke-width="6"/><path d="M-30,-6 q30,-14 60,0" stroke="#fff" stroke-width="5" fill="none"/></g>`;
   if(o.sweat){for(let i=0;i<2;i++){const k=((t*.9+i*.5)%1);h+=`<path d="M${40+i*20},${-30+k*60} q-10,16 0,22 q10,-6 0,-22Z" fill="#8fd0f5" stroke="${OL}" stroke-width="3" opacity="${1-k}"/>`;}}
-  b+=g(h,`translate(${hx},${hY}) rotate(${-dive*70})`);
+  if(o.fly){const a=Math.sin(t*18)*28;b+=wing(1,a);}
+  b+=g(h,`translate(${hx},${hY}) rotate(${-dive*70+Math.sin(t*1.7+(o.x||0))*6*(1-dive)})`);
   s+=g(b,`translate(0,${bob})`);
-  const sc=o.s||1;
-  return g(s,`translate(${o.x},${o.y}) scale(${o.flip?-sc:sc},${sc})`);
+  const sc=o.s||1; const en=o.enter===false?1:pop(t,o.enter??SA,.45); const sx=sc*(1+(1-Math.min(en,1))*.25), sy=sc*Math.max(en,0.001);
+  return g(s,`translate(${o.x},${o.y}) scale(${o.flip?-sx:sx},${sy})`);
 }
 function zebra(x,y,s,t,o={}){
   let z='';
@@ -210,6 +214,7 @@ function stomach(cx,cy,t,o={}){
   s+=`</g>`;
   return g(s,`translate(${cx},${cy}) scale(${o.s||1})`);
 }
+function dust(x,y,t,t0,n=7,sz=1){const k=(t-t0)/.7;if(k<0||k>1)return '';let s='';for(let i=0;i<n;i++){const a=Math.PI*(1+i/(n-1));s+=`<circle cx="${x+Math.cos(a)*160*k*sz}" cy="${y+Math.sin(a)*50*k*sz}" r="${(30+rnd(i)*20)*(1-k*.4)*sz}" fill="#f3e2bf" stroke="${OL}" stroke-width="4" opacity="${1-k}"/>`;}return s;}
 function cam(content,zoom,cx,cy){cx=clamp(cx,540/zoom,1080-540/zoom);cy=clamp(cy,960/zoom,1920-960/zoom);return g(content,`translate(540,960) scale(${zoom}) translate(${-cx},${-cy})`);}
 
 // ---------- captions ----------
@@ -243,7 +248,8 @@ function caption(t){
   let s=`<rect x="${-W/2+6}" y="${-H/2+10}" width="${W}" height="${H}" rx="40" fill="${OL}" opacity=".35"/><rect x="${-W/2}" y="${-H/2}" width="${W}" height="${H}" rx="40" fill="#fffdf6" stroke="${OL}" stroke-width="8"/>`;
   let x=-total/2;
   words.forEach((w,i)=>{ if(w===c[2]||(c[2].includes(' ')&&c[2].split(' ').includes(w))){s+=`<rect x="${x-12}" y="-38" width="${ws[i]+24}" height="74" rx="16" fill="#ffd23a"/>`;}
-    s+=`<text x="${x}" y="23" font-family="Cap" font-weight="700" font-size="${fs}" fill="${OL}">${w}</text>`; x+=ws[i]+sp;});
+    const wp=backOut(clamp((t-c[0]-i*.05)/.18)), cx=x+ws[i]/2;
+    s+=`<g transform="translate(${cx},${(1-wp)*30}) scale(${.6+.4*wp}) translate(${-cx},0)"><text x="${x}" y="23" font-family="Cap" font-weight="700" font-size="${fs}" fill="${OL}">${w}</text></g>`; x+=ws[i]+sp;});
   return g(s,`translate(540,${y}) scale(${sc})`);
 }
 
@@ -261,12 +267,13 @@ sc(4.4,7.4,(t,l)=>{let s=savanna(t)+sun(860,250,.8,'neutral',t);
   const w=clamp((t-6.6)/0.8)*.5;
   s+=vulture(V({x:600,y:1500,legsWhite:w,drip:t>6.6,eye:t<5.9?'bored':'wide'}),t);
   if(t<5.9)s+=nope(230,560,pop(t,4.6)*.75,`<path d="M-50,40 l0,-70 m25,70 l0,-90 m25,90 l0,-80 m25,80 l0,-60 M-60,40 q40,60 110,0" stroke="${OL}" stroke-width="16" stroke-linecap="round" fill="none"/>`);
-  if(t>=6.6)s+=poopDrop(560,1100+((t-6.6)*500%300),.6);
+  if(t>=6.6&&t<7.1)s+=poopDrop(560,lerp(1150,1470,prog(t,6.6,.5)),.6);
+  if(t>=7.1)s+=g(`<ellipse rx="${70*pop(t,7.1,.25)}" ry="18" fill="#fbfbf6" stroke="${OL}" stroke-width="5"/>`,`translate(560,1490)`);
   return cam(s,1+(t-4.4)*.02,560,1000);});
 // C: x2 x3
 sc(7.4,10.7,(t)=>{let s=savanna(t)+sun(860,250,.8,'neutral',t);
   const w=.5+clamp((t-8.2)/2.2)*.5;
-  s+=vulture(V({x:600,y:1500,legsWhite:w,drip:1,eye:'bored'}),t);
+  s+=vulture(V({x:600,y:1500,legsWhite:w,drip:1,eye:'bored',enter:false}),t);
   if(t>=8.2&&t<8.9)s+=badge(330,560,pop(t,8.2),'x2');
   if(t>=8.9&&t<9.6)s+=badge(330,560,pop(t,8.9),'x3');
   if(t>=9.6)s+=badge(330,560,pop(t,9.6),'x5');
@@ -288,14 +295,14 @@ sc(16.9,21.6,(t)=>{let s=savanna(t,{sky:'#d8e6ef'})+sun(820,260,lerp(.8,1.1,prog
   if(t>18.6)s+=heatWaves(t,1100);
   s+=zebra(560,1460,1,t,{flies:1,stink:t>18.6});
   if(t>=19.2){const p=prog(t,20.4,.6);s+=hyena(lerp(900,1300,easeInOut(p)),1560,.9,t,{flip:p>0});}
-  if(t>=20.8){const p=easeOut(prog(t,20.8,.6));s+=vulture(V({x:280,y:lerp(500,1560,p),s:.8,flip:1,eye:'wide',bob:0}),t);}
+  if(t>=20.8){const p=easeOut(prog(t,20.8,.6));s+=vulture(V({x:280,y:lerp(500,1560,p),s:.8,flip:1,eye:'wide',bob:0,fly:p<1,enter:false}),t);s+=dust(280,1560,t,21.35);}
   return cam(s,1.03,540,1000);});
 // G: head inside carcass
 sc(21.6,27.7,(t)=>{let s=savanna(t,{sky:'#d8e6ef'})+sun(860,240,.8,'angry',t);
   const bl=clamp((t-24.4)/1);
   if(bl>0)s+=`<ellipse cx="560" cy="1560" rx="${380*bl}" ry="${70*bl}" fill="#a3161f" stroke="${OL}" stroke-width="5"/>`;
   const dv=easeInOut(prog(t,21.7,.7));
-  s+=vulture(V({x:330,y:1580,s:.85,flip:1,dive:dv,blood:bl,eye:'happy'}),t);
+  s+=vulture(V({enter:false,x:330,y:1580,s:.85,flip:1,dive:dv,blood:bl,eye:'happy'}),t);
   s+=zebra(700,1480,.9,t,{flies:1});
   if(t>=26.2){s+=magnifier(330,780,230,t,{n:9,ms:.7*pop(t,26.3)});}
   return cam(s,1.05+(t-21.6)*.01,560,1050);});
@@ -314,7 +321,7 @@ sc(32.6,37.3,(t)=>{let s=`<rect width="1080" height="1920" fill="#2a2523"/>`;
   return s;});
 // J: sick vs healthy
 sc(37.3,42.6,(t)=>{const sick=t<40.2;let s=savanna(t,{sky:sick?'#c9d7c5':'#cfe8f6'});
-  s+=vulture(V({x:600,y:1500,body:sick?'#5d6b3f':undefined,neck:sick?'#a9c48a':undefined,thermo:sick,ice:sick,eye:sick?'bored':'happy',bob:sick?2:8}),t);
+  s+=vulture(V({x:600,y:1500,body:sick?'#5d6b3f':undefined,neck:sick?'#a9c48a':undefined,thermo:sick,ice:sick,eye:sick?'bored':'happy',bob:sick?2:8,enter:sick?SA:40.2}),t);
   if(sick&&t>39){for(let i=0;i<3;i++)s+=sparkle(0,0,0,t);}
   if(!sick){for(let i=0;i<6;i++){const a=i/6*Math.PI*2+t;s+=sparkle(600+Math.cos(a)*330,950+Math.sin(a)*420,.8*pop(t,40.3),t,i);}
     s+=g(`<path d="M0,-110 L90,-75 L90,10 Q90,90 0,130 Q-90,90 -90,10 L-90,-75Z" fill="#6cc04a" stroke="${OL}" stroke-width="9"/><path d="M-40,5 L-8,40 L48,-30" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,`translate(250,520) scale(${pop(t,41.3)})`);}
@@ -373,7 +380,7 @@ sc(68.5,72.5,(t)=>{let s=`<rect width="1080" height="1920" fill="#7a2a33"/>`;
 // S: clean poop, scientists
 sc(72.5,78.5,(t)=>{let s=savanna(t)+sun(880,240,.7,'happy',t);
   s+=vulture(V({x:t<75.4?600:760,y:1500,s:t<75.4?1:.85,eye:'happy'}),t);
-  if(t>=74.1&&t<75.4){s+=poopDrop(300,900,1.6*pop(t,74.1));for(let i=0;i<5;i++)s+=sparkle(300+Math.cos(i*1.3)*170,900+Math.sin(i*1.3)*170,.8*pop(t,74.7),t,i);}
+  if(t>=74.1&&t<75.4){s+=poopDrop(300,900-Math.abs(Math.sin((t-74.1)*6))*60,1.6*pop(t,74.1));for(let i=0;i<5;i++)s+=sparkle(300+Math.cos(i*1.3)*170,900+Math.sin(i*1.3)*170,.8*pop(t,74.7),t,i);}
   if(t>=75.4){const p=easeOut(prog(t,75.4,.5));s+=human(lerp(-200,280,p),1560,.9,t,{coat:1,glasses:1,clip:1});}
   if(t>=76.6)s+=magnifier(760,560,190,t,{id:2,n:5,ms:.6,alive:i=>1-clamp((t-77.6-i*.15)/.3)});
   return cam(s,1.02,540,1000);});
@@ -382,7 +389,7 @@ sc(78.5,86.4,(t)=>{let s=savanna(t,{sky:'#d8e6ef'});
   const bl=1-clamp((t-82.6)/1.2), w=clamp((t-82.2)/1.2);
   s+=zebra(940,1460,.7,t,{flies:1});
   const walk=easeInOut(prog(t,78.6,1.2));
-  s+=vulture(V({x:lerp(800,540,walk),y:1520,blood:bl,legsWhite:w,drip:t>82.2&&t<84.5,eye:t>84?'happy':'bored'}),t);
+  s+=vulture(V({enter:false,x:lerp(800,540,walk),y:1520,blood:bl,legsWhite:w,drip:t>82.2&&t<84.5,eye:t>84?'happy':'bored'}),t);
   if(t>=79.7&&t<84.4){for(let i=0;i<4;i++){const k=clamp((t-83.4-i*.18)/.35);if(k>=1)continue;s+=`<g opacity="${1-k}">${microbe(lerp(800,540,walk)-60+(i%2)*120,1380-Math.floor(i/2)*150,(.55+k*.5)*pop(t,79.8+i*.1),MC[i],t,i)}</g>`;}}
   if(t>=83.8)for(let i=0;i<6;i++)s+=sparkle(440+rnd(i)*200,1200+rnd(i+4)*280,.7*pop(t,83.8+i*.05),t,i);
   return cam(s,lerp(1.35,1.05,easeInOut(prog(t,84.6,1))),lerp(600,560,easeInOut(prog(t,84.6,1))),lerp(1250,1000,easeInOut(prog(t,84.6,1))));});
@@ -395,14 +402,20 @@ sc(86.4,92.1,(t)=>{let s=bathroom(t)+sink(420,1150)+water(430,940,t,200);
   let o=1-clamp((t-90.2)/1.4);
   return `<g opacity="${o}">${cam(s,1.03,540,960)}</g>`;});
 
+const IMP=[4.6,7.1,8.2,8.9,9.6,15.6,21.4,24.4,29.4,35.8,40.2,41.3,44.2,45.1,46.3,51.6,58.6,63.1,66.9,67.3,74.1,82.2,87.0];
 function render(t){
-  let sc=S.find(x=>t>=x.a&&t<x.b)||S[S.length-1];
+  T=t; let sc=S.find(x=>t>=x.a&&t<x.b)||S[S.length-1]; SA=sc.a;
   let out=sc.f(t);
+  let dx=0,dy=0;for(const e of IMP){const k=t-e;if(k>=0&&k<.4){const a=18*Math.exp(-k*9);dx+=Math.sin(k*70)*a;dy+=Math.cos(k*55)*a;}}
+  const pk=clamp((t-sc.a)/.25), pz=sc.a>0?1+.07*(1-easeOut(pk)):1;
+  const seed=Math.floor(t*8)%4;
+  out=`<g filter="url(#boil${seed})"><g transform="translate(${540+dx},${960+dy}) scale(${pz}) translate(-540,-960)">${out}</g></g>`;
   // flash transition at scene start
   const k=clamp((t-sc.a)/.12); if(k<1&&sc.a>0)out+=`<rect width="1080" height="1920" fill="#fff" opacity="${(1-k)*.35}"/>`;
   if(t<88.3)out+=caption(t);
-  document.getElementById('v').innerHTML=`<rect width="1080" height="1920" fill="#000"/>`+out;
+  document.getElementById('v').innerHTML=BOIL+`<rect width="1080" height="1920" fill="#000"/>`+out;
 }
+const BOIL='<defs>'+[0,1,2,3].map(i=>`<filter id="boil${i}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="${i*7+1}"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>`).join('')+'</defs>';
 window.render=render;
 document.fonts.ready.then(()=>{window.READY=true;});
 </script></body></html>
