@@ -417,7 +417,7 @@ sc(18.8,23.4,(t)=>{let s=tiles(t);
 // G: snout + ears
 sc(23.4,26.9,(t)=>{let s=tiles(t);
   s+=mouse({x:520,y:1500,s:2.6,sniff:t<25,enter:false},t);
-  if(t>=23.5){s+=label(820,560,pop(t,23.5),'HOCICO FINITO');s+=arrowDown(860,700,pop(t,23.6),t);}
+  if(t>=23.5){s+=label(690,560,pop(t,23.5),'HOCICO FINITO');s+=arrowDown(860,700,pop(t,23.6),t);}
   if(t>=25.1){s+=label(330,1200,pop(t,25.1),'OREJAS ENORMES','#f3a1b0');}
   return cam(s,1.02,540,960);});
 // H: rat monster
@@ -478,7 +478,7 @@ sc(51.4,60.3,(t)=>{let s=room(t);
 sc(60.3,67.3,(t)=>{let s=room(t);
   s+=trap(720,1560,1,t,{web:t>63.3});
   s+=eyesInDark(170,1180,1,t);
-  if(t>=62.5)s+=label(330,560,pop(t,62.5),'EVITA LA TRAMPA','#e23b3b','#fff');
+  if(t>=62.5)s+=label(540,820,pop(t,62.5),'EVITA LA TRAMPA','#e23b3b','#fff');
   if(t>=63.3){const n=1+Math.min(3,Math.floor((t-63.3)/1.0));s+=calendar(820,560,pop(t,63.3),'SEMANA',n);}
   if(t>=65.5){for(let i=0;i<3;i++){const k=(t*.5+i/3)%1;s+=`<circle cx="${640+i*60}" cy="${1480-k*200}" r="${10+k*20}" fill="#d9c7a8" opacity="${(1-k)*.6}"/>`;}}
   return cam(s,1.03,540,1000);});
