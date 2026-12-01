@@ -503,7 +503,7 @@ sc(0,4.7,(t)=>{let s=kitchen(t);
   s+=roach(R({x:640,y:1350,eye:'bored',enter:false}),t);
   s+=wasp({x:lerp(-200,200,easeOut(prog(t,1.2,1.5))),y:1200,s:.9,flip:1,evil:1,enter:false},t);
   s+=bigText([["CETTE GUÊPE",'#fff',96],["TRANSFORME LE",'#fff',80],["CAFARD EN ZOMBIE","#8ed14a",88]],260,t,.1);
-  return cam(s,1.15,540,1100);});
+  return cam(s,1.03,540,1000);});
 sc(4.7,8.5,(t)=>{let s=kitchen(t);
   s+=roach(R({x:600,y:1350,s:1.3,eye:t>7.6?'happy':'open'}),t);
   if(t>=6.0){s+=wasp({x:300,y:900,s:.7*pop(t,6.0),flip:1,enter:false},t);s+=badge(820,760,pop(t,6.0),'x2');}
