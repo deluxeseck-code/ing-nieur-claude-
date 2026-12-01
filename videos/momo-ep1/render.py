@@ -499,7 +499,7 @@ def render_frame(s, lt, gt):
     if BANNER is None or BANNER_VAL[0] != bval:
         BANNER_VAL[0] = bval
         a = text_img(BANNER_TEXT, 44, WHITE)
-        b = text_img(bval, 44, (255, 70, 60) if bval.startswith("0 ") else (70, 220, 120))
+        b = text_img(bval, 44, (255, 70, 60) if bval.startswith(("0 ", "-")) else (70, 220, 120))
         BANNER = Image.new("RGBA", (a.width + b.width + 70, max(a.height, b.height) + 34), (0, 0, 0, 0))
         d = ImageDraw.Draw(BANNER)
         d.rounded_rectangle((0, 0, BANNER.width - 1, BANNER.height - 1), radius=BANNER.height // 2,
@@ -517,7 +517,7 @@ def render_frame(s, lt, gt):
         if key not in _cap_cache:
             _cap_cache[key] = caption_img(words)
         cap = _cap_cache[key]
-        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard", "screen", "idea", "dcontract", "dcontract14", "project") else 1500
+        cy = 1020 if not s.get("overlay") in ("sale", "contract", "postit", "error", "notebook", "endcard", "screen", "idea", "dcontract", "dcontract14", "project", "dc14big") else 1500
         frame.alpha_composite(cap, ((W - cap.width) // 2, cy))
         return frame.convert("RGB")
     chunks = s["chunks"]
