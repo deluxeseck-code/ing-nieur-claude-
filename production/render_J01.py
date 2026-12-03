@@ -614,10 +614,26 @@ def SCENE(i, lt, tt):
     if key.startswith("old"): return OLD(int(key[3:]), lt, tt)
     return NEW(int(key[3:]), lt, tt, CLIPS[i]["words"])
 
-_person = R.person
+# ---------- personnages v2 (cast.py) : silhouettes distinctes, expressions, gestes ----------
+import cast
+CURKEY = [None]
+EMO = {
+    "e1": {"new1": {"max": "neutral"}, "old2": {"max": "greedy"}, "new3": {"max": "neutral"}, "new4": {"max": "greedy"},
+           "old3": {"lea": "suspicious"}, "new5": {"lea": "suspicious", "max": "greedy"}, "new6": {"max": "greedy"},
+           "old5": {"max": "greedy"}, "old6": {"max": "greedy"}, "old7": {"max": "happy", "lea": "suspicious"},
+           "old8": {"lea": "shocked"}, "old9": {"lea": "shocked"}, "new9": {"max": "happy"}},
+    "e2": {"old0": {"max": "happy"}, "old3": {"max": "shocked", "karim": "shocked"}, "old2": {"karim": "neutral", "max": "shocked"}, "new2": {"max": "shocked", "karim": "sad"},
+           "new3": {"lea": "shocked"}, "new6": {"karim": "sad"}, "old6": {"max": "scared"}, "old7": {"max": "scared"},
+           "new7": {"max": "angry"}, "new8": {"victor": "smug"}, "old8": {"max": "scared"}},
+    "e3": {"old0": {"max": "scared"}, "old1": {"lea": "angry", "max": "scared"}, "new2": {"max": "scared", "lea": "suspicious"},
+           "new3": {"lea": "angry"}, "new4": {"karim": "sad"}, "new6": {"max": "sad"}, "old6": {"max": "sad"},
+           "new8": {"lea": "shocked", "max": "scared"}, "old8": {"max": "neutral"}},
+}[EP]
+def emo(kind): return EMO.get(CURKEY[0], {}).get(kind)
 def _bob(talk, tt, x): return int((7 if talk else 4) * math.sin(tt * (10 if talk else 3) + x * 0.01))
-R.person = lambda d, x, y, kind, talk, tt, pose=None: _person(d, x, y + _bob(talk, tt, x), kind, talk, tt, pose)
-_victor, _karim = victor, karim
+R.person = lambda d, x, y, kind, talk, tt, pose=None: cast.draw(d, kind, x, y + _bob(talk, tt, x), talk, tt, pose, emo(kind))
+_victor = lambda d, x, y, talk, tt: cast.draw(d, "victor", x, y, talk, tt, None, emo("victor"))
+_karim = lambda d, x, y, talk, tt: cast.draw(d, "karim", x, y, talk, tt, None, emo("karim"))
 victor = lambda d, x, y, talk, tt: _victor(d, x, y + _bob(talk, tt, x), talk, tt)
 karim = lambda d, x, y, talk, tt: _karim(d, x, y + _bob(talk, tt, x), talk, tt)
 
@@ -758,6 +774,7 @@ def frame(tt):
     if k == 0: sfx("boom", 0.0, key="hook")
     else: sfx("whoosh", max(0, STARTS[k] - 0.12), key=("wh", k))
     if key in SHAKE and k > 0: sfx("boom", STARTS[k] + 0.02, key=("shake", k))
+    CURKEY[0] = key
     im, d, acc = SCENE(i, lt, tt)
     # compteur : « ka-ching » quand il monte, sifflet quand il descend
     if acc and LAST["acc"] and acc != LAST["acc"] and LAST["k"] == k:
