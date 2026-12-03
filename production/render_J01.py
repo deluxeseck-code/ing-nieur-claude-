@@ -19,19 +19,26 @@ ROLE = {"Hugo": "seck", "Solan": "victor", "Agathe": "lea", "Julien": "max", "Mr
 
 EP = sys.argv[1]
 CLIPS = json.load(open(os.path.join(ADIR, "clips.json")))[EP]
-GAP, HEAD, END = 0.3, 0.3, 3.0
-HOLD = {"e1": {4: 0.8, 9: 0.6}, "e2": {1: 0.6, 3: 0.4, 7: 0.8}, "e3": {3: 0.6, 4: 0.8, 6: 0.4}}[EP]
+import tighten
+CLIPS = tighten.tighten(CLIPS, ADIR)
+COLD = {"e1": 2, "e2": 1, "e3": 1}[EP]          # plan rejoué en ouverture (hook)
+ORDER = [COLD] + list(range(len(CLIPS)))
+GAP, HEAD, END = 0.06, 0.0, 2.6
+HOLD = {}
 STARTS, t = [], HEAD
-for i, c in enumerate(CLIPS):
-    STARTS.append(t); t += c["dur"] + GAP + HOLD.get(i, 0)
+for i in ORDER:
+    STARTS.append(t); t += CLIPS[i]["dur"] + GAP
 TOTAL = t + END
 TITLE = {"e1": "ÉPISODE 1 · LE DÎNER", "e2": "ÉPISODE 2 · LE VIREMENT", "e3": "ÉPISODE 3 · LES FRAIS"}[EP]
 NEXT = {"e1": "SUITE À 12 H", "e2": "SUITE À 19 H", "e3": "SUITE DEMAIN"}[EP]
 
+def pos(tt):
+    for k in range(len(ORDER) - 1, -1, -1):
+        if tt >= STARTS[k]: return k
+    return 0
+
 def shot(tt):
-    for i in range(len(CLIPS) - 1, -1, -1):
-        if tt >= STARTS[i]: return i, tt - STARTS[i]
-    return 0, 0.0
+    k = pos(tt); return ORDER[k], tt - STARTS[k]
 
 def talking(role, tt):
     i, lt = shot(tt)
@@ -150,7 +157,7 @@ def scene_e1(i, lt, tt):
         banner(d, "LE SAVAIS-TU ?", 200, (36, 52, 92), 40)
         big(d, "Rendement élevé", 380, WHITE, 50); big(d, "= risque élevé", 450, GOLD, 50)
         if lt > 3.0: big(d, "« Garanti » + « énorme »", 580, WHITE, 40); big(d, "= ALERTE", 645, (255, 110, 110), 52)
-        R.dolphin(d, 520, 860, 0.9, talking("seck", tt), tt, "point"); acc = "10 000 €"
+        acc = "10 000 €"
     elif i == 5:
         R.person(d, 360, 720, "max", False, tt, "phone"); R.table(d)
         v = 10000 * (1 - ease((lt - 1.2) / 1.2))
@@ -206,8 +213,6 @@ def scene_e2(i, lt, tt):
         R.person(dd, 220, 720, "max", False, 0); karim(dd, 500, 720, False, 0); R.table(dd)
         im = dim(gray(base), 0.2); d = ImageDraw.Draw(im)
         big(d, "STOP", 300, (255, 110, 110), 110)
-        x = 560 + int(300 * (1 - ease(lt / 0.6)))
-        R.dolphin(d, x, 820, 0.85, talking("seck", tt), tt, "point")
     elif i in (4, 5):
         im = R.FINAL.copy(); d = ImageDraw.Draw(im)
         banner(d, "PYRAMIDE DE PONZI", 170, RED, 38)
@@ -263,7 +268,6 @@ def scene_e3(i, lt, tt):
         big(d, "STOP", 220, (255, 110, 110), 100)
         big(d, "NE JAMAIS PAYER", 380, WHITE, 52); big(d, "POUR « DÉBLOQUER »", 450, GOLD, 50)
         if lt > 3.6: big(d, "L'argent ne revient pas.", 560, WHITE, 38)
-        R.dolphin(d, 520, 860, 0.9, talking("seck", tt), tt, "tie")
     elif i == 3:
         im = R.BOARDBG.copy(); d = ImageDraw.Draw(im); f = font(34)
         lines = [(0.0, "LE BILAN", GOLD), (0.9, "Max a versé : 10 000 €", WHITE), (3.0, "Max a récupéré : 2 000 €", WHITE),
@@ -291,7 +295,6 @@ def scene_e3(i, lt, tt):
         banner(d, "LE SAVAIS-TU ?", 200, (36, 52, 92), 40)
         big(d, "AVANT de verser :", 380, WHITE, 46); big(d, "vérifie que l'intermédiaire", 450, WHITE, 38)
         big(d, "est AUTORISÉ", 515, GOLD, 52); big(d, "dans ton pays", 580, WHITE, 38)
-        R.dolphin(d, 520, 860, 0.9, talking("seck", tt), tt, "point")
     elif i == 6:
         im = dim(R.ROOM.copy(), 0.35); d = ImageDraw.Draw(im)
         banner(d, "TROIS JOURS PLUS TARD", 150, (36, 52, 92), 32)
@@ -307,6 +310,13 @@ def scene_e3(i, lt, tt):
         R.person(d, 360, 720, "max", talking("max", tt), tt, "phone")
         badge(d, 360, 590, "− ??? €", (255, 110, 110), 28)
     return im, d, acc
+
+_person = R.person
+def _bob(talk, tt, x): return int((7 if talk else 4) * math.sin(tt * (10 if talk else 3) + x * 0.01))
+R.person = lambda d, x, y, kind, talk, tt, pose=None: _person(d, x, y + _bob(talk, tt, x), kind, talk, tt, pose)
+_victor, _karim = victor, karim
+victor = lambda d, x, y, talk, tt: _victor(d, x, y + _bob(talk, tt, x), talk, tt)
+karim = lambda d, x, y, talk, tt: _karim(d, x, y + _bob(talk, tt, x), talk, tt)
 
 SCENE = {"e1": scene_e1, "e2": scene_e2, "e3": scene_e3}[EP]
 
@@ -329,10 +339,14 @@ def caption(d, tt):
     words = [ws[k][0].rstrip(".,:;") for k in group]
     size = 52
     while d.textlength(" ".join(words), font=font(size)) > W - 60: size -= 2
-    f = font(size); tw = d.textlength(" ".join(words), font=f); x = (W - tw) / 2
-    for k, wd in zip(group, words):
+    a0 = next(a for w, a, b in [ws[cur]])
+    pop = 1 + 0.18 * (1 - ease((lt - a0) / 0.15))
+    fonts = [font(int(size * (1.12 * pop if k == cur else 1))) for k in group]
+    sp = d.textlength(" ", font=font(size))
+    tw = sum(d.textlength(wd, font=f) for wd, f in zip(words, fonts)) + sp * (len(words) - 1); x = (W - tw) / 2
+    for k, wd, f in zip(group, words, fonts):
         d.text((x, 1080), wd, font=f, fill=GOLD if k == cur else WHITE, stroke_width=7, stroke_fill=INK, anchor="ls")
-        x += d.textlength(wd + " ", font=f)
+        x += d.textlength(wd, font=f) + sp
 
 def end_card(tt):
     k = tt - (TOTAL - END)
@@ -348,19 +362,59 @@ def end_card(tt):
     d.text((W / 2, 1220), "Histoire fictive · Contenu éducatif, pas un conseil en investissement", font=font(17), fill=(200, 200, 210), anchor="mm")
     return im
 
+SHAKE = {"e1": {5, 6}, "e2": {1, 3, 7}, "e3": {1, 2}}[EP]
+HOOK = {"e1": ("10 000 € DE PRIME…", "ET UN INCONNU QUI PROMET 20 % PAR MOIS"),
+        "e2": ("CE VIREMENT", "CACHE UN SECRET DE FAMILLE"),
+        "e3": ("UN SEUL CLIC", "PEUT LUI COÛTER ENCORE PLUS")}[EP]
+
+def voice_tag(d, tt):
+    """MR SECK n'apparaît plus : un badge sonore indique que c'est sa voix."""
+    x0, y0 = 470, 100
+    d.rounded_rectangle([x0, y0, x0 + 220, y0 + 44], 22, fill=(20, 20, 28), outline=GOLD, width=2)
+    d.text((x0 + 18, y0 + 22), "MR SECK", font=font(22), fill=GOLD, anchor="lm")
+    for j in range(5):
+        h = 6 + 14 * abs(math.sin(tt * 11 + j * 1.3))
+        x = x0 + 140 + j * 13
+        d.rectangle([x, y0 + 22 - h, x + 7, y0 + 22 + h], fill=GOLD)
+
 def frame(tt):
     if tt >= TOTAL - END: return end_card(tt)
-    i, lt = shot(tt)
+    k = pos(tt); i, lt = ORDER[k], tt - STARTS[k]; dur = max(CLIPS[i]["dur"], 0.1)
     im, d, acc = SCENE(i, lt, tt)
+    if k == 0: im = dim(im, 0.35)
+    # caméra : zoom lent + petit coup de zoom au changement de plan
+    z = 1.0 + 0.08 * min(1.0, lt / dur) + 0.07 * (1 - ease(lt / 0.3))
+    if k == 0: z = 1.18 - 0.1 * ease(lt / dur)
+    ox = oy = 0
+    if i in SHAKE and k > 0 and lt < 0.5:
+        amp = 14 * (1 - lt / 0.5); ox, oy = int(amp * math.sin(lt * 90)), int(amp * math.cos(lt * 70))
+    cw, ch = W / z, H / z
+    z = max(z, 1.04)
+    cw, ch = W / z, H / z
+    cx = min(max(W / 2 + ox, cw / 2), W - cw / 2); cy = min(max(H / 2 - 40 + oy, ch / 2), H - ch / 2)
+    im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    if k > 0 and lt < 0.12:  # flash de transition
+        im = Image.blend(im, Image.new("RGB", (W, H), WHITE), 0.45 * (1 - lt / 0.12))
+    d = ImageDraw.Draw(im)
+    if k == 0:  # ouverture choc
+        pop = 1 + 0.25 * (1 - ease(lt / 0.25))
+        s0 = 54
+        while d.textlength(HOOK[0], font=font(s0)) > W - 50: s0 -= 2
+        big(d, HOOK[0], 300, WHITE, int(s0 * pop))
+        size = 40
+        while d.textlength(HOOK[1], font=font(size)) > W - 50: size -= 2
+        big(d, HOOK[1], 370, GOLD, int(size * pop))
+        if int(tt * 4) % 2 == 0: d.rectangle([6, 6, W - 7, H - 7], outline=RED, width=10)
     header(d, acc or "2 000 €", (255, 110, 110) if acc and acc.startswith("0") else GOLD)
-    if tt < 3.0: banner(d, TITLE, 100, RED, 28)
-    if tt < 3.0 and EP == "e1": d.text((W / 2, 1230), "Histoire fictive", font=font(20), fill=(220, 220, 230), anchor="mm")
+    if k == 1 and lt < 2.5: banner(d, TITLE, 160, RED, 28)
+    if k <= 1 and EP == "e1": d.text((W / 2, 1230), "Histoire fictive", font=font(20), fill=(220, 220, 230), anchor="mm")
+    if talking("seck", tt): voice_tag(d, tt)
     caption(d, tt)
     return im
 
 def main():
     out = sys.argv[2]
-    files = [os.path.join(ADIR, c["file"]) for c in CLIPS]
+    files = [os.path.join(ADIR, CLIPS[i]["file"]) for i in ORDER]
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
     for f in files: cmd += ["-i", f]
     n = len(files)

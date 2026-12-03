@@ -1,0 +1,243 @@
+{
+ "_doc": "Jour 1 version 2 : ordre complet de chaque épisode. 'old' = réplique déjà produite (audio_J01/eX/NN.mp3), 'new' = [voix, texte] à générer. MR SECK = voix off uniquement.",
+ "e1": [
+  {
+   "new": [
+    "seck",
+    "Ce soir, quelqu'un va voler Tonton Max. Sans arme. Sans effraction. Avec une seule phrase."
+   ]
+  },
+  {
+   "old": "e1/01"
+  },
+  {
+   "old": "e1/02"
+  },
+  {
+   "new": [
+    "seck",
+    "Montre en or, voiture de sport, et des photos de vacances plein son téléphone. Victor a l'air riche. C'est exactement ce qu'il veut."
+   ]
+  },
+  {
+   "new": [
+    "victor",
+    "Tu sais, Max, l'argent qui dort à la banque, c'est de l'argent qui meurt."
+   ]
+  },
+  {
+   "old": "e1/03"
+  },
+  {
+   "new": [
+    "max",
+    "Vingt pour cent ? Par mois ? Victor, tu es mon nouveau meilleur ami !"
+   ]
+  },
+  {
+   "old": "e1/04"
+  },
+  {
+   "new": [
+    "lea",
+    "Et ton placement, il est autorisé par qui ?"
+   ]
+  },
+  {
+   "new": [
+    "victor",
+    "Les autorisations, c'est pour les petits joueurs. Max, il me reste seulement trois places. Ce soir uniquement."
+   ]
+  },
+  {
+   "old": "e1/05"
+  },
+  {
+   "new": [
+    "seck",
+    "Retiens ces trois signaux : un gain énorme, une garantie, et une urgence. Les trois ensemble, c'est presque toujours une arnaque."
+   ]
+  },
+  {
+   "old": "e1/06"
+  },
+  {
+   "new": [
+    "seck",
+    "Sur la plateforme de Victor, un joli tableau de bord affiche dix mille euros. Mais sur le vrai compte bancaire de Tonton Max : zéro."
+   ]
+  },
+  {
+   "old": "e1/07"
+  },
+  {
+   "old": "e1/08"
+  },
+  {
+   "new": [
+    "max",
+    "Je l'ai dit à toute la famille ! Même à Karim !"
+   ]
+  },
+  {
+   "old": "e1/09"
+  },
+  {
+   "old": "e1/10"
+  }
+ ],
+ "e2": [
+  {
+   "new": [
+    "seck",
+    "Deux mille euros d'intérêts. Tonton Max se croit riche. Mais ce virement cache un secret… et ce secret porte un prénom."
+   ]
+  },
+  {
+   "old": "e2/01"
+  },
+  {
+   "old": "e2/02"
+  },
+  {
+   "new": [
+    "max",
+    "Karim ? Mais pourquoi Karim me paierait mes intérêts ?"
+   ]
+  },
+  {
+   "old": "e2/03"
+  },
+  {
+   "new": [
+    "lea",
+    "Attends… Ton argent est allé chez Victor, et Victor s'en est servi pour payer Tonton ?"
+   ]
+  },
+  {
+   "old": "e2/04"
+  },
+  {
+   "old": "e2/05"
+  },
+  {
+   "new": [
+    "seck",
+    "Pour verser vingt pour cent par mois à tout le monde, Victor a besoin de toujours plus de nouveaux clients. Le mois suivant, il en faut encore plus. Puis encore plus."
+   ]
+  },
+  {
+   "old": "e2/06"
+  },
+  {
+   "new": [
+    "seck",
+    "Et quand ça s'écroule, ce sont les derniers arrivés qui perdent presque tout. Ici, le dernier arrivé… c'est Karim."
+   ]
+  },
+  {
+   "new": [
+    "karim",
+    "Mes cinq mille euros… C'était toutes mes économies."
+   ]
+  },
+  {
+   "old": "e2/07"
+  },
+  {
+   "old": "e2/08"
+  },
+  {
+   "new": [
+    "max",
+    "Mille cinq cents euros ?! Mais c'est mon propre argent !"
+   ]
+  },
+  {
+   "new": [
+    "victor",
+    "Désolé, Max. Ce sont les règles. Pour débloquer ton argent, il faut d'abord payer des frais. Sinon, tout est perdu."
+   ]
+  },
+  {
+   "old": "e2/09"
+  }
+ ],
+ "e3": [
+  {
+   "new": [
+    "seck",
+    "Un seul clic. Mille cinq cents euros. Et Tonton Max pense que c'est le seul moyen de sauver son argent."
+   ]
+  },
+  {
+   "old": "e3/01"
+  },
+  {
+   "old": "e3/02"
+  },
+  {
+   "new": [
+    "max",
+    "Mais Léa, si je ne paie pas, je perds tout !"
+   ]
+  },
+  {
+   "old": "e3/03"
+  },
+  {
+   "new": [
+    "lea",
+    "Si tu paies, tu perds tout. Plus les mille cinq cents euros."
+   ]
+  },
+  {
+   "old": "e3/04"
+  },
+  {
+   "new": [
+    "karim",
+    "Et moi, cinq mille euros. Deux ans d'économies."
+   ]
+  },
+  {
+   "new": [
+    "seck",
+    "Une arnaque n'est pas une question d'intelligence. Elle joue sur deux émotions : l'envie de gagner vite, et la peur de tout perdre."
+   ]
+  },
+  {
+   "old": "e3/05"
+  },
+  {
+   "old": "e3/06"
+  },
+  {
+   "new": [
+    "max",
+    "Si seulement j'avais vérifié avant…"
+   ]
+  },
+  {
+   "old": "e3/07"
+  },
+  {
+   "new": [
+    "seck",
+    "Attention : les victimes d'une arnaque sont souvent recontactées par d'autres escrocs. Ils savent qu'elles veulent récupérer leur argent."
+   ]
+  },
+  {
+   "old": "e3/08"
+  },
+  {
+   "new": [
+    "lea",
+    "Tonton… raccroche !"
+   ]
+  },
+  {
+   "old": "e3/09"
+  }
+ ]
+}
