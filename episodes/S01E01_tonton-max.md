@@ -82,7 +82,7 @@ Une baisse et une hausse du même pourcentage ne s'annulent jamais. Identifie le
 - Costume noir, chemise blanche, cravate rouge, chaussures noires.
 - Expression : professeur sûr de lui et bienveillant.
 - Vues : face, profil, trois-quarts, et 5 expressions (neutre, malicieux, surpris, pointe du doigt, réajuste sa cravate).
-- Style : 3D cartoon, rendu mat, flat shading, formes arrondies, contours nets, couleurs douces et opaques, éclairage diffus. Pas de brillance, pas de métal, pas de dorure.
+- Technique : vrais modèles 3D prêts pour l'animation (décision D-004). Style : 3D cartoon, rendu mat, flat shading, formes arrondies, contours nets, couleurs douces et opaques, éclairage diffus. Pas de brillance, pas de métal, pas de dorure.
 
 **Éléments à créer pour cet épisode**
 
