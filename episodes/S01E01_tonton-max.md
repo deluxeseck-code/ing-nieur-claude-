@@ -75,24 +75,27 @@ Une baisse et une hausse du même pourcentage ne s'annulent jamais. Identifie le
 
 ---
 
-## 3. Prompts visuels (direction artistique MR SECK)
+## 3. Brief visuel (création humaine uniquement — aucune image générée par IA, décision D-001)
 
-**Style commun à ajouter à chaque prompt :**
-`3D cartoon, matte finish, flat shading, rounded shapes, clean outlines, soft opaque colors, diffuse lighting, plain white or light grey background, no text, no glossy, no metallic, no gold, vertical 9:16`
+**Fiche de référence de MR SECK (à dessiner une seule fois par l'illustrateur, puis réutilisée dans tous les épisodes)**
+- Dauphin anthropomorphique bleu, debout.
+- Costume noir, chemise blanche, cravate rouge, chaussures noires.
+- Expression : professeur sûr de lui et bienveillant.
+- Vues : face, profil, trois-quarts, et 5 expressions (neutre, malicieux, surpris, pointe du doigt, réajuste sa cravate).
+- Style : 3D cartoon, rendu mat, flat shading, formes arrondies, contours nets, couleurs douces et opaques, éclairage diffus. Pas de brillance, pas de métal, pas de dorure.
 
-1. **MR SECK, fiche de référence (à créer UNE fois et à réutiliser pour garder le même personnage)**
-   `Anthropomorphic blue dolphin character, standing upright, wearing a black suit, white shirt, red tie, black shoes, friendly confident professor expression, full body, front view, side view and three-quarter view on one character sheet`
-2. **Plan 1 — Dîner de famille**
-   `Cozy simple family dining table, a cheerful middle-aged uncle character raising a fork proudly, a young woman sitting next to him listening, simple plates of food, warm neutral home interior`
-3. **Plan 4 — Le gel**
-   `Same family dinner scene frozen and desaturated grey, the blue dolphin in black suit and red tie stepping into the frame in full color, pointing at the uncle`
-4. **Plans 6 à 9 — Tableau**
-   `Blue dolphin in black suit and red tie standing next to a clean white board showing a simple bar chart, one tall bar and one shorter bar, minimal`
-   *(Les chiffres seront ajoutés au montage, pas générés dans l'image.)*
-5. **Plan 12 — Conclusion**
-   `Blue dolphin in black suit and red tie facing camera, adjusting his tie with a small knowing smile, plain white background`
+**Éléments à créer pour cet épisode**
 
----
+| Élément | Plans | Description pour l'illustrateur ou l'animateur |
+|---|---|---|
+| Décor « salle à manger » | 1, 2, 3, 10, 11 | Table de famille simple, intérieur neutre et chaleureux. Décor réutilisable pour toute la saison « L'argent en famille ». |
+| Tonton Max | 1, 3, 10, 11 | Homme jovial d'une cinquantaine d'années, poses : fier avec fourchette levée, figé, s'étouffe. |
+| Léa | 2, 10, 11 | Jeune femme vive, poses : hoche la tête, regard malicieux, montre son téléphone. |
+| Effet « gel » | 3, 4 | Scène désaturée en gris, MR SECK seul en couleur. Effet réalisé au montage. |
+| Tableau blanc et jauges | 6 à 9 | Barres 1 000 € / 500 € / 750 €, flèches −50 % et +100 %. Animation graphique faite dans le logiciel de montage (texte et chiffres ajoutés à la main). |
+| Plan final | 12 | MR SECK face caméra sur fond blanc, réajuste sa cravate. |
+
+**Livrables attendus de l'illustrateur :** fichiers séparés par personnage et par pose (fond transparent), décor seul, format vertical 1080 × 1920.
 
 ## 4. Distribution des voix
 
