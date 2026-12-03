@@ -12,7 +12,7 @@
 | Niveau | N1 — Découverte |
 | Durée cible | 40 à 45 s |
 | Format | Vertical 9:16 (TikTok, Reels, Shorts, Facebook) |
-| Statut | À AUDITER |
+| Statut | SCRIPT VALIDÉ — VOIX PRODUITE — VISUELS ET MONTAGE À FAIRE |
 
 ---
 
@@ -99,8 +99,27 @@ Une baisse et une hausse du même pourcentage ne s'annulent jamais. Identifie le
 | Rôle | Profil recherché | Proposition (à écouter en aperçu gratuit avant de valider) |
 |---|---|---|
 | MR SECK | Posé, crédible, élégant | « Hugo » (voix de caractère, rassurante, posée) |
-| Tonton Max | Jovial, sûr de lui, la cinquantaine | À choisir dans la bibliothèque (critères : français, homme, âge moyen, chaleureux) |
-| Léa | Jeune, vive, naturelle | À choisir dans la bibliothèque (critères : français, femme, jeune, naturelle) |
+| Tonton Max | Jovial, sûr de lui, la cinquantaine | « Julien — voix acting dynamique » (personnages de dessin animé) |
+| Léa | Jeune, vive, naturelle | « Agathe — short, réseau social » (naturelle, expressive) |
+
+### Production audio — réalisée le 03/12/2026
+
+- Outil : ElevenLabs, modèle haute qualité v4, 1 prise par réplique, 9 fichiers (flow « MR SECK — S01E01 »).
+- Coût réel facturé : **1 047 crédits** (environ 1,1 crédit par caractère ; l'estimation affichée avant lancement était plus élevée, environ 2 340).
+- Durée totale des voix : **60 s**, soit plus que la cible de 40 à 45 s. L'explication de MR SECK dure à elle seule 25,5 s.
+- À faire au montage : réduire les pauses de l'explication (environ −3 s), enchaîner les répliques sans blanc. Si c'est encore trop long, couper la phrase « Pourquoi ? Parce que le deuxième pourcentage s'applique à une somme plus petite. » (environ −4,5 s, le schéma du plan 9 la montre déjà).
+
+| Fichier | Rôle | Durée |
+|---|---|---|
+| 01 | Tonton : « … J'ai rien perdu ! » | 10,5 s |
+| 02 | Léa : « Ah bah… c'est bien alors ! » | 2,2 s |
+| 03 | MR SECK : « Stop. Vous avez vu le piège ? » | 4,8 s |
+| 04 | MR SECK : explication et calcul | 25,5 s |
+| 05 | Tonton : reprise | 4,5 s |
+| 06 | Léa : « Donc t'as perdu un quart, Tonton. » | 2,3 s |
+| 07 | Tonton : toux, « Qui t'a appris ça ? » | 2,4 s |
+| 08 | Léa : « Un dauphin. » | 1,5 s |
+| 09 | MR SECK : conclusion et appel à l'action | 6,5 s |
 
 ---
 
