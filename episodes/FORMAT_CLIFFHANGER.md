@@ -1,0 +1,37 @@
+# MR SECK — Format quotidien « LE COMPTEUR » (feuilleton à suspense)
+
+Référence fournie par la direction le 03/12/2026 (vidéo d'un autre compte, 92 s). On en reprend **la mécanique**, jamais les personnages, le nom ni les visuels.
+
+## Ce qu'on reprend de la référence
+
+| Élément | Dans la référence | Chez MR SECK |
+|---|---|---|
+| Feuilleton numéroté | « Épisode 5 » | 3 épisodes par jour, une histoire par jour (ou sur plusieurs jours) |
+| Compteur permanent en haut | « Salaire de Bob 5 000 000 € » | « COMPTE DE TONTON MAX 10 000 € » : l'argent **réel** du héros, qui bouge en direct |
+| Badge au-dessus de chaque personnage | Son argent | Son argent, ou « ??? € » pour un inconnu |
+| Narration rapide, un plan toutes les 2 à 3 s | Voix off unique | **MR SECK raconte** (voix « Hugo »), quelques répliques courtes des personnages |
+| Documents qui révèlent un rebondissement | Signalement, annexe de comptes | Relevé bancaire, contrat, SMS, courrier : faits à la main au montage |
+| Sous-titres géants mot par mot au centre | Blanc + mot clé en jaune | Identique (blanc, mot actif en or MR SECK) |
+| Fin en suspens | « Bob va s'en sortir ? » | Question + carton « SUITE À 12 H » / « SUITE À 19 H » / « SUITE DEMAIN » |
+
+## Ce qu'on ajoute (exigence MR SECK : crédibilité avant viralité)
+
+1. **Une vraie leçon par épisode**, vérifiable, montrée sur un carton « LE SAVAIS-TU ? » ou par un « STOP » de MR SECK.
+2. **Rappel de 5 s** au début de chaque épisode (« Précédemment… ») pour qu'un nouvel abonné comprenne.
+3. **Fiction annoncée** : « Histoire fictive » en petit sur le premier plan.
+4. Le suspense ne ment jamais : la réponse promise arrive dans l'épisode suivant.
+
+## Rythme de la journée
+
+| Heure | Épisode | Rôle |
+|---|---|---|
+| Matin | 1 | Mise en place + piège qui s'ouvre. Fin : rebondissement. |
+| Midi | 2 | Révélation + explication. Fin : danger immédiat. |
+| Soir | 3 | Dénouement + bilan chiffré + leçon. Fin : accroche pour demain. |
+
+## Règles de production
+
+- Durée : 60 à 90 s par épisode.
+- Visuels : style 2D plat, personnages originaux (Tonton Max, Léa, Karim, nouveaux venus). **Aucune image générée par IA (D-001).** Les décors photo flous de la référence ne sont **pas** repris tels quels : décors dessinés par un humain, ou photos réelles sous licence.
+- Voix : ElevenLabs uniquement (D-002). Narrateur unique = coût réduit.
+- Aperçu du style : `videos/format_cliffhanger_apercu.png` (images-tests dessinées par code).
