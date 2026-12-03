@@ -11,6 +11,20 @@
 | Mention | Histoire fictive. Contenu éducatif, pas un conseil en investissement. |
 | Statut | VIDÉOS MONTÉES : videos/J01_e1.mp4, J01_e2.mp4, J01_e3.mp4 (voix ElevenLabs, 2 259 crédits) |
 
+## Brief communauté (D-005)
+
+**Message central :** on ne se fait pas arnaquer parce qu'on est bête, mais parce qu'on écoute ses émotions : l'envie de gagner vite, puis la peur de tout perdre.
+
+| Épisode | Leçon |
+|---|---|
+| 1 · Le dîner | Les 3 signaux d'alarme : gain énorme + garantie + urgence. Le solde affiché par une plateforme n'est pas de l'argent réel. |
+| 2 · Le virement | La pyramide de Ponzi : les « intérêts » sont l'argent des nouveaux clients ; les derniers arrivés perdent tout. |
+| 3 · Les frais | Ne jamais payer de « frais de déblocage ». Avant d'investir : vérifier l'autorisation. Après une arnaque : arrêter de payer, garder les preuves, prévenir sa banque, porter plainte. |
+
+**Après la série, la communauté sait :** repérer une promesse trop belle, distinguer solde affiché et argent réel, reconnaître un Ponzi, refuser des frais pour récupérer son argent, réagir après une arnaque.
+
+---
+
 **Compteur en haut de l'écran = l'argent réel sur le compte bancaire de Tonton Max.**
 Le badge au-dessus de sa tête montre parfois le solde **affiché** par la plateforme : l'écart entre les deux est la leçon visuelle de toute la journée.
 

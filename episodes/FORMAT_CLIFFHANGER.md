@@ -31,7 +31,20 @@ Référence fournie par la direction le 03/12/2026 (vidéo d'un autre compte, 92
 
 ## Règles de production
 
-- Durée : 60 à 90 s par épisode.
+- Durée : **minimum 1 min 15 s** par épisode (D-005), idéalement 1 min 15 à 1 min 30.
+- MR SECK : **voix off uniquement**, pas de visage à l'écran.
+- Accroche dans les 2 premières secondes, pauses de voix off resserrées.
 - Visuels : style 2D plat, personnages originaux (Tonton Max, Léa, Karim, nouveaux venus). **Aucune image générée par IA (D-001).** Les décors photo flous de la référence ne sont **pas** repris tels quels : décors dessinés par un humain, ou photos réelles sous licence.
 - Voix : ElevenLabs uniquement (D-002). Narrateur unique = coût réduit.
 - Aperçu du style : `videos/format_cliffhanger_apercu.png` (images-tests dessinées par code).
+
+## Étape obligatoire avant chaque série : le brief communauté (D-005)
+
+Avant d'écrire ou de produire une série, MR SECK soumet à la direction un brief court :
+
+1. **Message central** : la phrase que la communauté doit retenir.
+2. **Réflexes concrets** (3 à 5) : ce que chacun saura faire après la série.
+3. **Épisode par épisode** : la leçon de chaque épisode.
+4. **Vérifications** : chiffres, sources, points sensibles.
+
+La série n'est écrite et produite qu'après validation du brief.

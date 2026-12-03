@@ -6,5 +6,7 @@
 | D-002 | 03/12/2026 | ElevenLabs est utilisé **uniquement pour les voix**. | Production audio, Prompt 08 | VALIDÉ |
 | D-003 | 03/12/2026 | Voix retenues pour S01E01 : MR SECK = « Hugo », Tonton Max = « Julien », Léa = « Agathe ». | S01E01 | VALIDÉ (S01E01) |
 | D-004 | 03/12/2026 | Technique visuelle : **vrais modèles 3D** (personnages et décors), prêts pour l'animation, rendus en cartoon mat à ombrage plat. Coût initial plus élevé, mais chaque nouvelle pose ou animation coûte ensuite peu, et les personnages restent identiques d'un épisode à l'autre. | Identité audiovisuelle, Prompts 07 et 08 | VALIDÉ |
+| D-005 | 03/12/2026 | Format « Le compteur » : **chaque épisode dure au minimum 1 min 15 s**. MR SECK n'apparaît plus à l'image (voix off uniquement). **Avant chaque série, un « brief communauté » est soumis à la direction** : ce que la série veut apprendre à la communauté (message central, réflexes concrets, ce que le public doit savoir faire après). Aucune série n'est produite avant validation de ce brief. | Format quotidien, toutes les séries | VALIDÉ |
+
 
 Toute modification d'une décision validée doit être soumise à la direction générale (Prompt 00) et documentée ici.
