@@ -9,7 +9,7 @@
 | Niveau | N1 |
 | Personnages | MR SECK (narrateur), Tonton Max, Léa, Karim, **Victor** (nouveau : l'escroc, lunettes noires, montre en or) |
 | Mention | Histoire fictive. Contenu éducatif, pas un conseil en investissement. |
-| Statut | SCRIPTS À VALIDER — voix non générées |
+| Statut | VIDÉOS MONTÉES : videos/J01_e1.mp4, J01_e2.mp4, J01_e3.mp4 (voix ElevenLabs, 2 259 crédits) |
 
 **Compteur en haut de l'écran = l'argent réel sur le compte bancaire de Tonton Max.**
 Le badge au-dessus de sa tête montre parfois le solde **affiché** par la plateforme : l'écart entre les deux est la leçon visuelle de toute la journée.
@@ -96,5 +96,6 @@ Accroche de demain (Jour 2) : l'arnaque à la « récupération de fonds », qui
 | MR SECK (narrateur) | Hugo | existante |
 | Tonton Max | Julien | existante |
 | Léa | Agathe | existante |
-| Karim | à choisir (homme, 25 ans) | nouvelle |
-| Victor + voix au téléphone | à choisir (homme, voix douce et assurée) | nouvelle |
+| Karim | « Mr Aroa » (jeune, accent africain francophone) | produite |
+| Victor | « Jean / Solan » (doux, assuré) | produite |
+| Voix au téléphone | « Antoine » (ton de standardiste) | produite |
