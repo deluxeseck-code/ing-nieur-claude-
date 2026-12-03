@@ -9,7 +9,7 @@
 | Niveau | N1 |
 | Personnages | MR SECK (narrateur), Tonton Max, Léa, Karim, **Victor** (nouveau : l'escroc, lunettes noires, montre en or) |
 | Mention | Histoire fictive. Contenu éducatif, pas un conseil en investissement. |
-| Statut | VIDÉOS MONTÉES : videos/J01_e1.mp4, J01_e2.mp4, J01_e3.mp4 (voix ElevenLabs, 2 259 crédits) |
+| Statut | **VERSION FINALE v2** : videos/J01_e1.mp4 (1 min 22), J01_e2.mp4 (1 min 19), J01_e3.mp4 (1 min 19). Voix ElevenLabs : 2 259 crédits (v1) + 2 594 crédits (25 répliques v2). MR SECK en voix off uniquement. Ordre des répliques : production/j01_v2_ajouts.json |
 
 ## Brief communauté (D-005) — AVANT
 
@@ -115,3 +115,17 @@ Accroche de demain (Jour 2) : l'arnaque à la « récupération de fonds », qui
 | Karim | « Mr Aroa » (jeune, accent africain francophone) | produite |
 | Victor | « Jean / Solan » (doux, assuré) | produite |
 | Voix au téléphone | « Antoine » (ton de standardiste) | produite |
+
+---
+
+## Bilan d'enseignement (D-005) — APRÈS
+
+**Sujet exact enseigné :** les arnaques au placement miracle (pyramide de Ponzi) et le piège des « frais de déblocage ».
+
+| Épisode | Ce qui est réellement enseigné à l'écran | Où |
+|---|---|---|
+| 1 · Le dîner (1 min 22) | Un escroc soigne son image de richesse (montre, voiture, photos) : c'est une mise en scène. Faire peur (« l'argent qui dort meurt ») est une technique. Les **3 signaux d'alarme** : gain énorme + garantie + urgence = arnaque. Rendement élevé = risque élevé. **Solde affiché ≠ argent réel** (10 000 € à l'écran, 0 € sur le compte). Demander « autorisé par qui ? ». | Cartons « Les 3 signaux d'alarme », « Le savais-tu ? », écran partagé Plateforme / Vrai compte, carton de fin |
+| 2 · Le virement (1 min 19) | **Pyramide de Ponzi** : les « intérêts » de Max sont l'argent de Karim. Il faut toujours plus de nouveaux clients (1, 2, 4, 8, 16…), puis tout s'écroule et **les derniers arrivés perdent presque tout**. « Frais de déblocage » = 2e piège, qui joue sur la peur. | Schéma Karim → Victor → Max, pyramide animée, carton de fin |
+| 3 · Les frais (1 min 19) | **Ne jamais payer pour « débloquer »** : s'il paie, il perd 8 000 € + 1 500 €. Bilan : − 8 000 € (− 80 %), Karim − 5 000 €. Une arnaque joue sur **l'envie de gagner vite et la peur de tout perdre**, pas sur l'intelligence. **Que faire** : ne plus rien verser, garder les preuves, prévenir sa banque, porter plainte et signaler. **Vérifier l'autorisation AVANT de verser.** Les victimes sont **recontactées par d'autres escrocs**. | Équation « S'il paie / S'il ne paie pas », bilan, liste « Que faire ? », « Le savais-tu ? », carton de fin |
+
+**Écarts avec le brief :** ajoutés : « l'image de richesse est une mise en scène », « faire peur est une technique », « demander qui autorise », et l'avertissement sur les victimes recontactées (qui prépare le Jour 2). Rien n'a été retiré.

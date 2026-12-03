@@ -18,12 +18,11 @@ ADIR = os.path.join(HERE, "audio_J01")
 ROLE = {"Hugo": "seck", "Solan": "victor", "Agathe": "lea", "Julien": "max", "Mr": "karim", "Antoine": "phone"}
 
 EP = sys.argv[1]
-CLIPS = json.load(open(os.path.join(ADIR, "clips.json")))[EP]
+CLIPS = json.load(open(os.path.join(ADIR, "clips_v2.json")))[EP]   # ordre v2 (j01_v2_ajouts.json)
 import tighten
 CLIPS = tighten.tighten(CLIPS, ADIR)
-COLD = {"e1": 2, "e2": 1, "e3": 1}[EP]          # plan rejoué en ouverture (hook)
-ORDER = [COLD] + list(range(len(CLIPS)))
-GAP, HEAD, END = 0.06, 0.0, 2.6
+ORDER = list(range(len(CLIPS)))                  # le plan 0 = accroche parlée par MR SECK
+GAP, HEAD, END = 0.06, 0.0, 5.0
 HOLD = {}
 STARTS, t = [], HEAD
 for i in ORDER:
@@ -198,7 +197,7 @@ def scene_e2(i, lt, tt):
     elif i == 1:
         im = dim(im); d = ImageDraw.Draw(im)
         card(d, (110, 250, 610, 800), "RELEVÉ · VIREMENT REÇU", [("MONTANT", "+ 2 000 €", GREEN), ("LIBELLÉ", "« Intérêts du mois »", INK), ("ÉMETTEUR", "", INK)])
-        kt = CLIPS[1]["words"][-1][1]
+        kt = okey("old1")["words"][-1][1]
         if lt < kt:
             d.rectangle([138, 576, 420, 626], fill=(60, 60, 70)); d.text((279, 601), "? ? ? ? ?", font=font(30), fill=WHITE, anchor="mm")
         else:
@@ -218,14 +217,14 @@ def scene_e2(i, lt, tt):
         banner(d, "PYRAMIDE DE PONZI", 170, RED, 38)
         fall = ease((lt - 2.6) / 1.2) if i == 5 else 0
         pts = {"KARIM": (360, 800), "VICTOR": (360, 570), "MAX": (360, 340)}
-        if i == 5: pts = {k: (x + (k == "MAX") * -60 * fall + (k == "KARIM") * 60 * fall, y + 120 * fall * (1 if k != "VICTOR" else 0.5)) for k, (x, y) in pts.items()}
+        if i == 5: pts = {k: (x + (k == "MAX") * -60 * fall + (k == "KARIM") * 60 * fall, y + 50 * fall * (1 if k != "VICTOR" else 0.5)) for k, (x, y) in pts.items()}
         arrow(d, (pts["KARIM"][0], pts["KARIM"][1] - 75), (pts["VICTOR"][0], pts["VICTOR"][1] + 80), GREEN)
         arrow(d, (pts["VICTOR"][0], pts["VICTOR"][1] - 75), (pts["MAX"][0], pts["MAX"][1] + 80), GREEN)
         d.text((420, (pts["KARIM"][1] + pts["VICTOR"][1]) / 2), "5 000 €", font=font(30), fill=GOLD)
         d.text((420, (pts["VICTOR"][1] + pts["MAX"][1]) / 2), "2 000 €", font=font(30), fill=GOLD)
         node(d, *pts["MAX"], "MAX", (224, 123, 57)); node(d, *pts["VICTOR"], "VICTOR", (40, 40, 48)); node(d, *pts["KARIM"], "KARIM", (124, 92, 200))
-        if i == 5 and lt > 2.6: big(d, "SANS NOUVEAUX CLIENTS", 930, WHITE, 40); big(d, "= EFFONDREMENT", 985, (255, 110, 110), 44)
-        if i == 4 and lt > 3.0: big(d, "Ses « intérêts » =", 930, WHITE, 40); big(d, "l'argent de Karim", 985, GOLD, 44)
+        if i == 5 and lt > 2.6: big(d, "SANS NOUVEAUX CLIENTS", 900, WHITE, 40); big(d, "= EFFONDREMENT", 952, (255, 110, 110), 44)
+        if i == 4 and lt > 3.0: big(d, "Ses « intérêts » =", 900, WHITE, 40); big(d, "l'argent de Karim", 952, GOLD, 44)
     elif i == 6:
         R.person(d, 360 + int(5 * math.sin(tt * 40)), 720, "max", talking("max", tt), tt, "phone"); R.table(d)
         badge(d, 360, 590, "Affiché : 12 000 €", (180, 200, 255), 26)
@@ -311,6 +310,288 @@ def scene_e3(i, lt, tt):
         badge(d, 360, 590, "− ??? €", (255, 110, 110), 28)
     return im, d, acc
 
+# ---------- scènes ajoutées en version 2 (nouvelles répliques) ----------
+def okey(key): return next(c for c in CLIPS if c.get("key") == key)
+
+def at(ws, frag, default=0.0):
+    """Début du premier mot qui contient frag (minutage resserré)."""
+    frag = frag.lower()
+    for w, a, b in ws:
+        if frag in w.lower(): return a
+    return default
+
+def pop_in(lt, a, dur=0.25): return ease((lt - a) / dur)
+
+def tick(d, x, y, s=1.0, col=RED):
+    d.line([(x - 18 * s, y), (x - 4 * s, y + 16 * s), (x + 22 * s, y - 18 * s)], fill=col, width=int(9 * s))
+
+def car(d, x, y):
+    d.rounded_rectangle([x - 110, y - 20, x + 110, y + 40], 24, fill=RED, outline=INK, width=4)
+    d.polygon([(x - 60, y - 20), (x - 30, y - 60), (x + 40, y - 60), (x + 70, y - 20)], fill=RED, outline=INK)
+    d.polygon([(x - 46, y - 24), (x - 24, y - 52), (x + 34, y - 52), (x + 56, y - 24)], fill=(180, 220, 250))
+    for wx in (x - 62, x + 62): d.ellipse([wx - 26, y + 14, wx + 26, y + 66], fill=INK); d.ellipse([wx - 10, y + 30, wx + 10, y + 50], fill=(200, 200, 200))
+
+def watch(d, x, y, r=46):
+    d.rectangle([x - 18, y - r - 34, x + 18, y + r + 34], fill=(120, 90, 30))
+    d.ellipse([x - r, y - r, x + r, y + r], fill=GOLD, outline=INK, width=4)
+    d.ellipse([x - r + 12, y - r + 12, x + r - 12, y + r - 12], fill=WHITE, outline=INK, width=2)
+    d.line([(x, y), (x, y - r + 20)], fill=INK, width=4); d.line([(x, y), (x + 18, y)], fill=INK, width=4)
+
+def bank(d, x, y, col=(90, 120, 170)):
+    d.polygon([(x - 90, y - 40), (x, y - 100), (x + 90, y - 40)], fill=col, outline=INK)
+    for cx in (x - 60, x - 20, x + 20, x + 60): d.rectangle([cx - 10, y - 36, cx + 10, y + 40], fill=WHITE, outline=INK, width=3)
+    d.rectangle([x - 96, y + 40, x + 96, y + 58], fill=col, outline=INK, width=3)
+
+def screen(d, box, title, amount, col, chart=False, lt=0):
+    x0, y0, x1, y1 = box
+    d.rounded_rectangle(box, 18, fill=(24, 28, 40), outline=INK, width=4)
+    d.text(((x0 + x1) / 2, y0 + 34), title, font=font(24), fill=(200, 200, 215), anchor="mm")
+    d.text(((x0 + x1) / 2, y0 + 96), amount, font=font(44), fill=col, anchor="mm", stroke_width=3, stroke_fill=INK)
+    if chart:
+        pts = [(x0 + 24 + k * (x1 - x0 - 48) / 7, y1 - 30 - (k ** 1.6) * 9 * min(1, lt / 1.5)) for k in range(8)]
+        d.line(pts, fill=GREEN, width=6)
+
+def pyramid(d, rows, lt, t0, step, y0=330, red_last=False, karim_at=None):
+    shown = 0
+    for r in range(rows):
+        if lt < t0 + r * step: break
+        n = 2 ** r; y = y0 + r * 130; sz = max(20, 60 - 9 * r); gap = min(150, 640 / n)
+        for j in range(n):
+            x = W / 2 + (j - (n - 1) / 2) * gap
+            s = pop_in(lt, t0 + r * step + j * 0.03, 0.2)
+            col = (224, 123, 57) if r == 0 else ((214, 40, 40) if red_last and r == rows - 1 else (90, 120, 170))
+            rr = sz * s
+            d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=col, outline=INK, width=3)
+        shown = r + 1
+        d.text((40, y), f"{n}", font=font(30), fill=GOLD, anchor="lm")
+    if karim_at is not None and lt >= karim_at:
+        y = y0 + (rows - 1) * 130; n = 2 ** (rows - 1); gap = min(150, 640 / n); x = W / 2 + ((n - 1) - (n - 1) / 2) * gap
+        k = ease((lt - karim_at) / 0.3)
+        d.ellipse([x - 40 - 10 * k, y - 40 - 10 * k, x + 40 + 10 * k, y + 40 + 10 * k], outline=GOLD, width=7)
+        badge(d, x - 80, y + 90, "KARIM", GOLD, 26)
+    return shown
+
+def NEW_e1(n, lt, tt, ws):
+    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "10 000 €"
+    if n == 1:      # accroche : un voleur sans arme
+        im = dim(R.ROOM.copy(), 0.25); d = ImageDraw.Draw(im)
+        R.person(d, 220, 760, "max", False, tt)
+        sil = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sil)
+        _victor(sd, 510, 760, False, tt)
+        a = int(255 * min(1, 0.25 + lt / 4))
+        sil = Image.merge("RGBA", (*[Image.new("L", (W, H), 15)] * 3, sil.split()[3].point(lambda v: min(v, a))))
+        im.paste(sil, (0, 0), sil); d = ImageDraw.Draw(im); R.table(d)
+        badge(d, 220, 640, "10 000 €")
+        if lt > at(ws, "phrase") - 0.1: big(d, "« ... »", 560, (255, 110, 110), 70)
+        if at(ws, "arme") <= lt < at(ws, "effraction"): badge(d, 360, 470, "SANS ARME", (255, 110, 110), 32)
+        elif at(ws, "effraction") <= lt < at(ws, "phrase") - 0.1: badge(d, 360, 470, "SANS EFFRACTION", (255, 110, 110), 32)
+    elif n == 2:    # Victor a l'air riche
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        victor(d, 360, 640, False, tt)
+        items = [("or", lambda: watch(d, 140, 380)), ("voiture", lambda: car(d, 560, 400)), ("photos", lambda: phone(d, 150, 830, 0.42, [("VACANCES", INK, 40), ("☀ ☀ ☀", (230, 150, 0), 60)]))]
+        for frag, fn in items:
+            if lt >= at(ws, frag): fn()
+        if lt >= at(ws, "riche"): banner(d, "IL A L'AIR RICHE", 190, (36, 52, 92), 34)
+        if lt >= at(ws, "exactement"): big(d, "= UNE MISE EN SCÈNE", 960, GOLD, 46)
+        badge(d, 360, 520, "??? €", (200, 200, 210))
+    elif n == 3:    # l'argent qui dort
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); R.table(d)
+        bank(d, 220, 400)
+        if lt >= at(ws, "dort"):
+            for k in range(3):
+                zz = (lt * 1.2 + k * 0.33) % 1
+                d.text((300 + 40 * zz + 20 * k, 330 - 120 * zz), "Z", font=font(int(30 + 20 * zz)), fill=WHITE, stroke_width=3, stroke_fill=INK)
+        if lt >= at(ws, "meurt"): big(d, "FAIRE PEUR = TECHNIQUE", 230, (255, 110, 110), 40)
+        badge(d, 500, 600, "??? €", (200, 200, 210)); badge(d, 220, 600, "10 000 €")
+    elif n == 4:    # Max s'emballe
+        R.person(d, 220, 720 - int(18 * abs(math.sin(tt * 9))), "max", talking("max", tt), tt); victor(d, 500, 720, False, tt); R.table(d)
+        for k in range(8):
+            ang = tt * 2 + k * 0.785; r = 150 + 20 * math.sin(tt * 5 + k)
+            d.text((220 + r * math.cos(ang), 560 + r * 0.5 * math.sin(ang)), "€", font=font(40), fill=GOLD, anchor="mm", stroke_width=3, stroke_fill=INK)
+        if lt >= at(ws, "mois"): big(d, "20 % / MOIS !", 300, GOLD, 70)
+        badge(d, 220, 600, "10 000 €")
+    elif n == 5:    # Léa : autorisé par qui ?
+        R.person(d, 220, 720, "max", False, tt); R.person(d, 500, 730, "lea", talking("lea", tt), tt); R.table(d)
+        s = 1 + 0.08 * math.sin(tt * 8)
+        if lt >= at(ws, "autoris"): big(d, "AUTORISÉ PAR QUI ?", 320, GOLD, int(52 * s))
+        d.text((560, 520), "?", font=font(90), fill=WHITE, stroke_width=6, stroke_fill=INK)
+        badge(d, 220, 600, "10 000 €")
+    elif n == 6:    # Victor esquive + urgence
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); R.table(d)
+        badge(d, 220, 600, "10 000 €")
+        a = at(ws, "trois")
+        if lt < a: big(d, "PAS D'AUTORISATION…", 320, (255, 110, 110), 44)
+        else:
+            pul = 1 + 0.1 * abs(math.sin(tt * 10))
+            big(d, "PLUS QUE 3 PLACES", 300, WHITE, int(52 * pul))
+            if lt >= at(ws, "soir"):
+                d.rounded_rectangle([170, 360, 550, 430], 20, fill=RED, outline=INK, width=4)
+                left = max(0, 59 - int((lt - at(ws, "soir")) * 9))
+                d.text((360, 395), f"CE SOIR · 00:{left:02d}", font=font(34), fill=WHITE, anchor="mm")
+    elif n == 7:    # les 3 signaux
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        banner(d, "LES 3 SIGNAUX D'ALARME", 180, RED, 36)
+        rows = [("gain", "GAIN ÉNORME"), ("garantie", "« GARANTI »"), ("urgence", "URGENCE")]
+        y = 320
+        for frag, txt in rows:
+            a = at(ws, frag); s = pop_in(lt, a)
+            if s > 0:
+                d.rounded_rectangle([90, y, 630, y + 100], 22, fill=(20, 20, 28), outline=GOLD, width=3)
+                d.text((140, y + 50), txt, font=font(int(38 * (0.7 + 0.3 * s))), fill=WHITE, anchor="lm")
+                d.rectangle([540, y + 22, 596, y + 78], outline=WHITE, width=4)
+                if lt > a + 0.25: tick(d, 568, y + 50, 1.1)
+            y += 130
+        if lt >= at(ws, "ensemble"): big(d, "LES 3 = ARNAQUE", 760, (255, 110, 110), 60)
+    elif n == 8:    # solde affiché vs vrai compte
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im); acc = "0 €"
+        screen(d, (40, 260, 340, 560), "PLATEFORME", "10 000 €", (120, 230, 140), True, lt)
+        if lt >= at(ws, "vrai"):
+            s = pop_in(lt, at(ws, "vrai"))
+            screen(d, (380, 260, 680, 560), "VRAI COMPTE", "0 €" if lt >= at(ws, "zéro") else "…", (255, 110, 110))
+        if lt >= at(ws, "zéro"):
+            big(d, "AFFICHÉ ≠ RÉEL", 700, GOLD, 64)
+            d.line([(60, 300), (320, 540)], fill=RED, width=8)
+    elif n == 9:    # il l'a dit à toute la famille
+        acc = "2 000 €"
+        R.person(d, 220, 720, "max", talking("max", tt), tt, "phone"); R.table(d)
+        for k, (nm, x, y) in enumerate((("COUSINE", 470, 300), ("VOISIN", 560, 430), ("KARIM", 470, 560))):
+            a = at(ws, "famille") + k * 0.25 if nm != "KARIM" else at(ws, "Karim")
+            if lt >= a:
+                s = pop_in(lt, a)
+                d.rounded_rectangle([x - 90, y - 34, x + 90, y + 34], 30, fill=WHITE if nm != "KARIM" else GOLD, outline=INK, width=4)
+                d.text((x, y), nm, font=font(int(28 * (0.6 + 0.4 * s))), fill=INK, anchor="mm")
+        badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24)
+    return im, d, acc
+
+def NEW_e2(n, lt, tt, ws):
+    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    if n == 1:      # accroche : le virement cache un secret
+        im = dim(R.ROOM.copy(), 0.4); d = ImageDraw.Draw(im)
+        card(d, (110, 460, 610, 1010), "RELEVÉ · VIREMENT REÇU", [("MONTANT", "+ 2 000 €", GREEN), ("LIBELLÉ", "« Intérêts du mois »", INK), ("ÉMETTEUR", "", INK)])
+        d.rectangle([138, 786, 420, 836], fill=(60, 60, 70)); d.text((279, 811), "? ? ? ? ?", font=font(30), fill=WHITE, anchor="mm")
+        if lt >= at(ws, "prénom"):
+            k = ease((lt - at(ws, "prénom")) / 0.3)
+            d.ellipse([124 - 30 * (1 - k), 776, 436 + 30 * (1 - k), 846], outline=RED, width=6)
+    elif n == 2:    # Max ne comprend pas
+        R.person(d, 220, 720, "max", talking("max", tt), tt); karim(d, 500, 720, False, tt); R.table(d)
+        for k in range(3):
+            y = 470 - 30 * abs(math.sin(tt * 4 + k))
+            d.text((140 + 60 * k, y), "?", font=font(70), fill=WHITE, stroke_width=5, stroke_fill=INK)
+        badge(d, 500, 600, "0 €", (255, 110, 110)); badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24)
+    elif n == 3:    # Léa comprend le circuit
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        R.person(d, 360, 820, "lea", talking("lea", tt), tt)
+        pts = [("KARIM", 130, 360, (124, 92, 200)), ("VICTOR", 360, 360, (40, 40, 48)), ("MAX", 590, 360, (224, 123, 57))]
+        a1, a2 = at(ws, "Victor"), at(ws, "payer")
+        for nm, x, y, c in pts: node(d, x, y, nm, c)
+        if lt >= a1:
+            p = ease((lt - a1) / 0.5); arrow(d, (200, 360), (200 + (290 - 200) * p, 360), GREEN, 8)
+        if lt >= a2:
+            p = ease((lt - a2) / 0.5); arrow(d, (430, 360), (430 + (520 - 430) * p, 360), GREEN, 8)
+            d.text((360, 470), "5 000 € → 2 000 €", font=font(36), fill=GOLD, anchor="mm", stroke_width=4, stroke_fill=INK)
+    elif n == 4:    # il faut toujours plus de clients
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        banner(d, "CLIENTS NÉCESSAIRES", 180, RED, 34)
+        t0 = at(ws, "besoin"); step = max(0.6, (at(ws, "Puis") + 0.4 - t0) / 4)
+        pyramid(d, 5, lt, t0, step)
+        if lt >= at(ws, "Puis"): big(d, "TOUJOURS PLUS…", 1000, GOLD, 50)
+    elif n == 5:    # les derniers arrivés perdent tout
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        pyramid(d, 5, lt + 99, 0, 0.1, red_last=lt >= at(ws, "derniers"), karim_at=at(ws, "Karim"))
+        if lt >= at(ws, "écroule"):
+            sh = int(8 * math.sin(tt * 50)) if lt < at(ws, "écroule") + 0.6 else 0
+            banner(d, "LES DERNIERS PERDENT TOUT", 180 + sh, RED, 32)
+    elif n == 6:    # Karim effondré
+        base = R.ROOM.copy(); bd = ImageDraw.Draw(base)
+        karim(bd, 360, 720, talking("karim", tt), tt); R.table(bd)
+        im = gray(base) if lt > 0.6 else base; d = ImageDraw.Draw(im)
+        badge(d, 360, 590, "− 5 000 €", (255, 110, 110), 32)
+        if lt >= at(ws, "économies"): big(d, "TOUTES SES ÉCONOMIES", 330, WHITE, 48)
+        ty = 700 + (lt * 120) % 60
+        d.ellipse([380, ty, 394, ty + 20], fill=(90, 160, 240))
+    elif n == 7:    # Max s'indigne
+        R.person(d, 360 + int(6 * math.sin(tt * 45)), 720, "max", talking("max", tt), tt, "phone"); R.table(d)
+        big(d, "1 500 € ?!", 320, (255, 110, 110), int(84 * (1 + 0.1 * abs(math.sin(tt * 9)))))
+        if lt >= at(ws, "propre"): big(d, "SON PROPRE ARGENT", 420, WHITE, 44)
+        badge(d, 360, 590, "Affiché : 12 000 €", (180, 200, 255), 26)
+    elif n == 8:    # Victor : payer des frais
+        im = dim(R.ROOM.copy(), 0.3); d = ImageDraw.Draw(im)
+        victor(d, 360, 720, talking("victor", tt), tt)
+        banner(d, "2e PIÈGE : LA PEUR", 170, RED, 34)
+        if lt >= at(ws, "frais"):
+            s = pop_in(lt, at(ws, "frais"))
+            d.rounded_rectangle([120, 300, 600, 300 + int(130 * s)], 18, fill=WHITE, outline=INK, width=4)
+            if s > 0.9: d.text((360, 335), "FRAIS DE DÉBLOCAGE", font=font(32), fill=INK, anchor="mm"); d.text((360, 390), "1 500 €", font=font(40), fill=RED, anchor="mm")
+        if lt >= at(ws, "Sinon"): big(d, "SINON TOUT EST PERDU", 500, (255, 110, 110), 44)
+    return im, d, acc
+
+def NEW_e3(n, lt, tt, ws):
+    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    if n == 1:      # accroche : un seul clic
+        im = dim(R.FINAL.copy(), 0.2); d = ImageDraw.Draw(im)
+        p = ease(lt / max(1.0, ws[-1][2])); cx, cy = 210 + int(170 * p), 860 - int(110 * p)
+        d.rounded_rectangle([420, 700, 640, 790], 22, fill=GREEN, outline=INK, width=4); d.text((530, 745), "PAYER", font=font(38), fill=WHITE, anchor="mm")
+        d.rounded_rectangle([cx - 70, cy - 44, cx + 70, cy + 44], 10, fill=(60, 110, 200), outline=INK, width=3); d.rectangle([cx - 46, cy - 16, cx - 12, cy + 8], fill=GOLD)
+        if lt >= at(ws, "Mille"): badge(d, 530, 640, "− 1 500 €", (255, 110, 110), 30)
+    elif n == 2:    # Max panique
+        R.person(d, 220 + int(5 * math.sin(tt * 50)), 720, "max", talking("max", tt), tt, "phone"); R.person(d, 470, 730, "lea", False, tt); R.table(d)
+        if lt >= at(ws, "perds"): big(d, "JE PERDS TOUT !", 320, (255, 110, 110), 58)
+        badge(d, 220, 600, "− 1 500 € ?", (255, 110, 110), 26)
+    elif n == 3:    # Léa : l'équation
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        R.person(d, 360, 860, "lea", talking("lea", tt), tt)
+        d.rounded_rectangle([60, 240, 660, 360], 20, fill=(20, 20, 28), outline=(255, 110, 110), width=4)
+        d.text((360, 275), "S'IL PAIE", font=font(28), fill=(255, 110, 110), anchor="mm")
+        d.text((360, 325), "− 8 000 €" + ("  − 1 500 €" if lt >= at(ws, "Plus") else ""), font=font(38), fill=WHITE, anchor="mm")
+        if lt >= at(ws, "Plus") + 0.5:
+            d.rounded_rectangle([60, 400, 660, 520], 20, fill=(20, 20, 28), outline=(120, 230, 140), width=4)
+            d.text((360, 435), "S'IL NE PAIE PAS", font=font(28), fill=(120, 230, 140), anchor="mm")
+            d.text((360, 485), "− 8 000 € (et c'est tout)", font=font(34), fill=WHITE, anchor="mm")
+    elif n == 4:    # Karim : deux ans d'économies
+        base = R.ROOM.copy(); bd = ImageDraw.Draw(base); karim(bd, 360, 720, talking("karim", tt), tt); R.table(bd)
+        im = gray(base); d = ImageDraw.Draw(im)
+        badge(d, 360, 590, "− 5 000 €", (255, 110, 110), 32)
+        if lt >= at(ws, "Deux"):
+            for k in range(24):
+                if lt >= at(ws, "Deux") + k * 0.04:
+                    x = 120 + (k % 8) * 62; y = 260 + (k // 8) * 62
+                    d.rectangle([x, y, x + 50, y + 50], fill=WHITE, outline=INK, width=3); tick(d, x + 25, y + 25, 0.6, RED)
+            big(d, "24 MOIS D'ÉCONOMIES", 480, WHITE, 44)
+    elif n == 5:    # ce n'est pas une question d'intelligence
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        banner(d, "PAS UNE QUESTION D'INTELLIGENCE", 180, (36, 52, 92), 28)
+        a1, a2 = at(ws, "envie"), at(ws, "peur")
+        if lt >= a1:
+            s = pop_in(lt, a1); d.rounded_rectangle([60, 300, 340, 620], 26, fill=(30, 90, 50), outline=INK, width=4)
+            arrow(d, (200, 560), (200, 560 - int(170 * s)), GOLD, 14); d.text((200, 590), "ENVIE", font=font(32), fill=WHITE, anchor="mm")
+        if lt >= a2:
+            s = pop_in(lt, a2); d.rounded_rectangle([380, 300, 660, 620], 26, fill=(110, 30, 30), outline=INK, width=4)
+            arrow(d, (520, 360), (520, 360 + int(170 * s)), WHITE, 14); d.text((520, 590), "PEUR", font=font(32), fill=WHITE, anchor="mm")
+        if lt >= a1: big(d, "gagner vite", 690, (120, 230, 140), 40)
+        if lt >= a2: big(d, "tout perdre", 750, (255, 110, 110), 40)
+    elif n == 6:    # regret de Max
+        im = dim(R.ROOM.copy(), 0.45); d = ImageDraw.Draw(im)
+        R.person(d, 360, 740, "max", talking("max", tt), tt)
+        if lt >= at(ws, "vérifié"): big(d, "VÉRIFIER AVANT", 330, GOLD, int(60 * (0.8 + 0.2 * pop_in(lt, at(ws, "vérifié")))))
+    elif n == 7:    # les victimes sont recontactées
+        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        banner(d, "ATTENTION", 170, RED, 40)
+        for k, x in enumerate((150, 360, 570)):
+            if lt >= 0.4 + k * 0.5:
+                phone(d, x, 520, 0.45, [("INCONNU", INK, 40)], ring=True, tt=tt + k * 0.3)
+        if lt >= at(ws, "savent"): big(d, "ILS VISENT LES VICTIMES", 830, GOLD, 42)
+    elif n == 8:    # Léa : raccroche !
+        R.person(d, 220, 720, "max", False, tt, "phone"); R.person(d, 520 - int(80 * ease(lt / 0.4)), 730, "lea", talking("lea", tt), tt); R.table(d)
+        big(d, "RACCROCHE !", 330, (255, 110, 110), int(70 * (1 + 0.1 * abs(math.sin(tt * 12)))))
+    return im, d, acc
+
+OLD = {"e1": scene_e1, "e2": scene_e2, "e3": scene_e3}[EP]
+NEW = {"e1": NEW_e1, "e2": NEW_e2, "e3": NEW_e3}[EP]
+def SCENE(i, lt, tt):
+    key = CLIPS[i]["key"]
+    if key.startswith("old"): return OLD(int(key[3:]), lt, tt)
+    return NEW(int(key[3:]), lt, tt, CLIPS[i]["words"])
+
 _person = R.person
 def _bob(talk, tt, x): return int((7 if talk else 4) * math.sin(tt * (10 if talk else 3) + x * 0.01))
 R.person = lambda d, x, y, kind, talk, tt, pose=None: _person(d, x, y + _bob(talk, tt, x), kind, talk, tt, pose)
@@ -318,7 +599,6 @@ _victor, _karim = victor, karim
 victor = lambda d, x, y, talk, tt: _victor(d, x, y + _bob(talk, tt, x), talk, tt)
 karim = lambda d, x, y, talk, tt: _karim(d, x, y + _bob(talk, tt, x), talk, tt)
 
-SCENE = {"e1": scene_e1, "e2": scene_e2, "e3": scene_e3}[EP]
 
 def groups(ws):
     out, cur = [], []
@@ -348,22 +628,37 @@ def caption(d, tt):
         d.text((x, 1080), wd, font=f, fill=GOLD if k == cur else WHITE, stroke_width=7, stroke_fill=INK, anchor="ls")
         x += d.textlength(wd, font=f) + sp
 
+RECAP = {"e1": ["Gain énorme + garantie + urgence", "= ARNAQUE", "Solde affiché ≠ argent réel"],
+         "e2": ["Ponzi : les « intérêts »", "= l'argent des nouveaux clients", "Les derniers arrivés perdent tout"],
+         "e3": ["Ne jamais payer pour « débloquer »", "Vérifier l'autorisation", "AVANT de verser"]}[EP]
+
 def end_card(tt):
     k = tt - (TOTAL - END)
     im = R.FINAL.copy(); d = ImageDraw.Draw(im)
     header(d, "2 000 €")
+    # 1) ce qu'il faut retenir (le sujet enseigné), 2) la question de suspense
+    s = ease(k / 0.4)
+    d.rounded_rectangle([50, 140, 670, 520], 26, fill=(20, 20, 28), outline=GOLD, width=4)
+    banner(d, "CE QU'IL FAUT RETENIR", 120, (36, 52, 92), 30)
+    for j, line in enumerate(RECAP):
+        if k >= 0.3 + j * 0.5:
+            sz = 34
+            while d.textlength(line, font=font(sz)) > 580: sz -= 2
+            d.text((W / 2, 250 + j * 85), line, font=font(int(sz * (0.8 + 0.2 * pop_in(k, 0.3 + j * 0.5)))), fill=GOLD if j == 1 else WHITE, anchor="mm")
     q = {"e1": ("QUI A PAYÉ", "TONTON MAX ?"), "e2": ("VA-T-IL", "PAYER ?"), "e3": ("VA-T-IL SE FAIRE AVOIR", "UNE 2e FOIS ?")}[EP]
-    big(d, q[0], 470, WHITE, 52); big(d, q[1], 545, GOLD, 60)
-    s = 1 + 0.06 * math.sin(k * 6)
-    f = font(int(40 * s)); w = d.textlength(NEXT, font=f)
-    d.rounded_rectangle([(W - w) / 2 - 30, 680, (W + w) / 2 + 30, 750], 34, fill=RED); d.text((W / 2, 715), NEXT, font=f, fill=WHITE, anchor="mm")
-    d.text((W / 2, 860), "MR SECK", font=font(46), fill=GOLD, anchor="mm")
-    d.text((W / 2, 910), "Abonne-toi pour la suite", font=font(26), fill=WHITE, anchor="mm")
+    if k >= 2.0:
+        p = 1 + 0.2 * (1 - ease((k - 2.0) / 0.25))
+        big(d, q[0], 610, WHITE, int(48 * p)); big(d, q[1], 680, GOLD, int(56 * p))
+    sc = 1 + 0.06 * math.sin(k * 6)
+    f = font(int(40 * sc)); w = d.textlength(NEXT, font=f)
+    d.rounded_rectangle([(W - w) / 2 - 30, 790, (W + w) / 2 + 30, 860], 34, fill=RED); d.text((W / 2, 825), NEXT, font=f, fill=WHITE, anchor="mm")
+    d.text((W / 2, 950), "MR SECK", font=font(46), fill=GOLD, anchor="mm")
+    d.text((W / 2, 1000), "Abonne-toi pour la suite", font=font(26), fill=WHITE, anchor="mm")
     d.text((W / 2, 1220), "Histoire fictive · Contenu éducatif, pas un conseil en investissement", font=font(17), fill=(200, 200, 210), anchor="mm")
     return im
 
-SHAKE = {"e1": {5, 6}, "e2": {1, 3, 7}, "e3": {1, 2}}[EP]
-HOOK = {"e1": ("10 000 € DE PRIME…", "ET UN INCONNU QUI PROMET 20 % PAR MOIS"),
+SHAKE = {"e1": {"old5", "old6", "new6", "new8"}, "e2": {"old1", "old3", "old7", "new5", "new7"}, "e3": {"old1", "old2", "new2", "new8"}}[EP]
+HOOK = {"e1": ("CE SOIR, ON VA LE VOLER", "SANS ARME. AVEC UNE PHRASE."),
         "e2": ("CE VIREMENT", "CACHE UN SECRET DE FAMILLE"),
         "e3": ("UN SEUL CLIC", "PEUT LUI COÛTER ENCORE PLUS")}[EP]
 
@@ -381,12 +676,12 @@ def frame(tt):
     if tt >= TOTAL - END: return end_card(tt)
     k = pos(tt); i, lt = ORDER[k], tt - STARTS[k]; dur = max(CLIPS[i]["dur"], 0.1)
     im, d, acc = SCENE(i, lt, tt)
-    if k == 0: im = dim(im, 0.35)
+    if k == 0: im = dim(im, 0.15)
     # caméra : zoom lent + petit coup de zoom au changement de plan
     z = 1.0 + 0.08 * min(1.0, lt / dur) + 0.07 * (1 - ease(lt / 0.3))
     if k == 0: z = 1.18 - 0.1 * ease(lt / dur)
     ox = oy = 0
-    if i in SHAKE and k > 0 and lt < 0.5:
+    if CLIPS[i]["key"] in SHAKE and k > 0 and lt < 0.5:
         amp = 14 * (1 - lt / 0.5); ox, oy = int(amp * math.sin(lt * 90)), int(amp * math.cos(lt * 70))
     cw, ch = W / z, H / z
     z = max(z, 1.04)
