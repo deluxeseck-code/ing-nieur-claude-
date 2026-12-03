@@ -80,6 +80,7 @@ def badge(d, x, y, txt, col=GOLD, size=28):
 def banner(d, txt, y=104, bg=RED, size=30):
     a = age(("bn", SHOT, txt)); size = int(size * (1 + 0.25 * (1 - ease(a / 0.18))))
     if a == 0 and mid_shot(): sfx("pop", key=("bn", SHOT, txt))
+    while font(size).getlength(txt) > W - 150 and size > 16: size -= 2
     f = font(size); w = d.textlength(txt, font=f)
     d.rectangle([(W - w) / 2 - 14, y, (W + w) / 2 + 14, y + size + 14], fill=bg)
     d.text((W / 2, y + (size + 14) / 2), txt, font=f, fill=WHITE, anchor="mm")
@@ -149,22 +150,22 @@ def dining(d, tt, who=("max", "lea"), pose_max=None, pose_lea=None, shake=0):
         elif k == "lea": R.person(d, x, y + 10, "lea", talking("lea", tt), tt, pose_lea)
         elif k == "victor": victor(d, x, y, talking("victor", tt), tt)
         elif k == "karim": karim(d, x, y, talking("karim", tt), tt)
-    R.table(d)
+    decor.table(d, NOW)
 
 def dim(im, k=0.45): return Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), k)
 def gray(im): return Image.merge("RGB", [im.convert("L")] * 3)
 
 # ---------- scènes : (image de base, fonction de dessin) par épisode et par plan ----------
 def scene_e1(i, lt, tt):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = None
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = None
     if i == 0:
         dining(d, tt, ("max", "lea")); badge(d, 220, 600, "10 000 €"); acc = "10 000 €"
     elif i == 1:
         x = 500 + int(260 * (1 - ease(lt / 0.8)))
-        R.person(d, 220, 720, "max", False, tt); victor(d, x, 720, False, tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); victor(d, x, 720, False, tt); decor.table(d, NOW)
         badge(d, 220, 600, "10 000 €"); badge(d, x, 600, "??? €", (200, 200, 210)); acc = "10 000 €"
     elif i == 2:
-        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); decor.table(d, NOW)
         badge(d, 220, 600, "10 000 €"); badge(d, 500, 600, "??? €", (200, 200, 210))
         if lt > 2.3: banner(d, "GARANTI", 300, RED, 40)
         acc = "10 000 €"
@@ -173,20 +174,20 @@ def scene_e1(i, lt, tt):
         if lt > 1.9: big(d, "≈ 790 % PAR AN", 330, GOLD, 60)
         acc = "10 000 €"
     elif i == 4:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "LE SAVAIS-TU ?", 200, (36, 52, 92), 40)
         big(d, "Rendement élevé", 380, WHITE, 50); big(d, "= risque élevé", 450, GOLD, 50)
         if lt > 3.0: big(d, "« Garanti » + « énorme »", 580, WHITE, 40); big(d, "= ALERTE", 645, (255, 110, 110), 52)
         acc = "10 000 €"
     elif i == 5:
-        R.person(d, 360, 720, "max", False, tt, "phone"); R.table(d)
+        R.person(d, 360, 720, "max", False, tt, "phone"); decor.table(d, NOW)
         v = 10000 * (1 - ease((lt - 1.2) / 1.2))
         badge(d, 360, 590, "Affiché : 10 000 €", (180, 200, 255), 26); acc = euro(v)
         if lt > 1.4: big(d, "− 10 000 €", 330, (255, 110, 110), 60)
     elif i == 6:
-        im = dim(R.ROOM.copy(), 0.25); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.25); d = ImageDraw.Draw(im)
         banner(d, "UN MOIS PLUS TARD", 150, (36, 52, 92), 34)
-        R.person(d, 360, 720, "max", False, tt, "phone"); R.table(d)
+        R.person(d, 360, 720, "max", False, tt, "phone"); decor.table(d, NOW)
         v = 2000 * ease((lt - 1.6) / 0.8); acc = euro(v)
         badge(d, 360, 590, "Affiché : 12 000 €", (180, 200, 255), 26)
         if lt > 1.6:
@@ -197,22 +198,22 @@ def scene_e1(i, lt, tt):
         dining(d, tt, ("max", "lea"), pose_max="fork", shake=int(4 * math.sin(tt * 30)) if lt < 1.0 else 0)
         badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24); acc = "2 000 €"
     elif i == 8:
-        im = dim(R.ROOM.copy()); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW)); d = ImageDraw.Draw(im)
         card(d, (110, 250, 610, 800), "RELEVÉ · VIREMENT REÇU", [("MONTANT", "+ 2 000 €", GREEN), ("LIBELLÉ", "« Intérêts du mois »", INK), ("ÉMETTEUR", "", INK)])
         d.rectangle([138, 576, 420, 626], fill=(60, 60, 70))  # nom caché
         d.text((279, 601), "? ? ? ? ?", font=font(30), fill=WHITE, anchor="mm")
         acc = "2 000 €"
     else:
-        im = dim(R.ROOM.copy(), 0.6); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.6); d = ImageDraw.Draw(im)
         R.person(d, 360, 700, "lea", False, tt); big(d, "QUI A PAYÉ", 330, WHITE, 60); big(d, "TONTON MAX ?", 400, GOLD, 60)
         acc = "2 000 €"
     return im, d, acc
 
 def scene_e2(i, lt, tt):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = "2 000 €"
     if i == 0:
         im = dim(im, 0.3); d = ImageDraw.Draw(im)
-        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, False, tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, False, tt); decor.table(d, NOW)
         banner(d, "PRÉCÉDEMMENT", 160, (60, 60, 70), 32)
         badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24); badge(d, 500, 600, "??? €", (200, 200, 210))
     elif i == 1:
@@ -225,16 +226,16 @@ def scene_e2(i, lt, tt):
             d.text((138, 576), "KARIM", font=font(40), fill=RED)
             r = ease((lt - kt) / 0.4); d.ellipse([124 - 20 * (1 - r), 570, 300 + 40 * (1 - r), 646], outline=RED, width=6)
     elif i == 2:
-        R.person(d, 220, 720, "max", False, tt); karim(d, 500, 720, talking("karim", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); karim(d, 500, 720, talking("karim", tt), tt); decor.table(d, NOW)
         badge(d, 500, 600, "5 000 €" if lt < 3.0 else "0 €", GOLD if lt < 3.0 else (255, 110, 110))
         badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24)
     elif i == 3:
-        base = R.ROOM.copy(); dd = ImageDraw.Draw(base)
-        R.person(dd, 220, 720, "max", False, 0); karim(dd, 500, 720, False, 0); R.table(dd)
+        base = decor.bg("room", NOW); dd = ImageDraw.Draw(base)
+        R.person(dd, 220, 720, "max", False, 0); karim(dd, 500, 720, False, 0); decor.table(dd, NOW)
         im = dim(gray(base), 0.2); d = ImageDraw.Draw(im)
         big(d, "STOP", 300, (255, 110, 110), 110)
     elif i in (4, 5):
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "PYRAMIDE DE PONZI", 170, RED, 38)
         fall = ease((lt - 2.6) / 1.2) if i == 5 else 0
         pts = {"KARIM": (360, 800), "VICTOR": (360, 570), "MAX": (360, 340)}
@@ -247,10 +248,10 @@ def scene_e2(i, lt, tt):
         if i == 5 and lt > 2.6: big(d, "SANS NOUVEAUX CLIENTS", 900, WHITE, 40); big(d, "= EFFONDREMENT", 952, (255, 110, 110), 44)
         if i == 4 and lt > 3.0: big(d, "Ses « intérêts » =", 900, WHITE, 40); big(d, "l'argent de Karim", 952, GOLD, 44)
     elif i == 6:
-        R.person(d, 360 + int(5 * math.sin(tt * 40)), 720, "max", talking("max", tt), tt, "phone"); R.table(d)
+        R.person(d, 360 + int(5 * math.sin(tt * 40)), 720, "max", talking("max", tt), tt, "phone"); decor.table(d, NOW)
         badge(d, 360, 590, "Affiché : 12 000 €", (180, 200, 255), 26)
     elif i == 7:
-        im = dim(R.FINAL.copy(), 0.1); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("final", NOW), 0.1); d = ImageDraw.Draw(im)
         R.person(d, 360, 760, "max", False, tt, "phone")
         s = ease(lt / 0.3)
         d.rounded_rectangle([110, 300, 610, 300 + int(150 * s)], 18, fill=WHITE, outline=INK, width=4)
@@ -258,7 +259,7 @@ def scene_e2(i, lt, tt):
             d.text((360, 340), "RETRAIT BLOQUÉ", font=font(36), fill=RED, anchor="mm")
             d.text((360, 395), "Frais de déblocage : 1 500 €", font=font(26), fill=INK, anchor="mm")
     else:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         d.rounded_rectangle([110, 300, 610, 450], 18, fill=WHITE, outline=INK, width=4)
         d.text((360, 340), "RETRAIT BLOQUÉ", font=font(36), fill=RED, anchor="mm")
         d.text((360, 395), "Payez 1 500 € sous 48 h", font=font(26), fill=INK, anchor="mm")
@@ -272,24 +273,24 @@ def scene_e2(i, lt, tt):
     return im, d, acc
 
 def scene_e3(i, lt, tt):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = "2 000 €"
     if i == 0:
-        im = dim(R.FINAL.copy(), 0.2); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("final", NOW), 0.2); d = ImageDraw.Draw(im)
         banner(d, "PRÉCÉDEMMENT", 160, (60, 60, 70), 32)
         d.rounded_rectangle([110, 300, 610, 450], 18, fill=WHITE, outline=INK, width=4)
         d.text((360, 340), "RETRAIT BLOQUÉ", font=font(36), fill=RED, anchor="mm")
         d.text((360, 395), "Frais de déblocage : 1 500 €", font=font(26), fill=INK, anchor="mm")
         R.person(d, 360, 760, "max", False, tt, "phone")
     elif i == 1:
-        R.person(d, 220, 720, "max", False, tt, "phone"); R.person(d, 500 - int(60 * ease(lt / 0.5)), 730, "lea", talking("lea", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt, "phone"); R.person(d, 500 - int(60 * ease(lt / 0.5)), 730, "lea", talking("lea", tt), tt); decor.table(d, NOW)
         big(d, "NON !", 330, (255, 110, 110), 90)
     elif i == 2:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         big(d, "STOP", 220, (255, 110, 110), 100)
         big(d, "NE JAMAIS PAYER", 380, WHITE, 52); big(d, "POUR « DÉBLOQUER »", 450, GOLD, 50)
         if lt > 3.6: big(d, "L'argent ne revient pas.", 560, WHITE, 38)
     elif i == 3:
-        im = R.BOARDBG.copy(); d = ImageDraw.Draw(im); f = font(34)
+        im = decor.bg("board", NOW); d = ImageDraw.Draw(im); f = font(34)
         lines = [(0.0, "LE BILAN", GOLD), (0.9, "Max a versé : 10 000 €", WHITE), (3.0, "Max a récupéré : 2 000 €", WHITE),
                  (5.0, "Perte : − 8 000 € (− 80 %)", (255, 140, 140)), (7.0, "Karim : − 5 000 €", (255, 140, 140))]
         y = 210
@@ -301,7 +302,7 @@ def scene_e3(i, lt, tt):
             d.rectangle([83, 603, 83 + int(554 * 0.2), 647], fill=(120, 200, 140))
             d.text((80, 662), "Il reste 20 % des 10 000 €", font=font(26), fill=WHITE)
     elif i == 4:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "QUE FAIRE ?", 170, (36, 52, 92), 40)
         items = [(1.0, "1. Ne plus rien verser"), (2.6, "2. Garder toutes les preuves"), (4.4, "3. Prévenir sa banque"), (5.8, "4. Porter plainte + signaler")]
         y = 320
@@ -311,22 +312,22 @@ def scene_e3(i, lt, tt):
                 d.text((100, y + 45), txt, font=font(34), fill=WHITE, anchor="lm")
             y += 120
     elif i == 5:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "LE SAVAIS-TU ?", 200, (36, 52, 92), 40)
         big(d, "AVANT de verser :", 380, WHITE, 46); big(d, "vérifie que l'intermédiaire", 450, WHITE, 38)
         big(d, "est AUTORISÉ", 515, GOLD, 52); big(d, "dans ton pays", 580, WHITE, 38)
     elif i == 6:
-        im = dim(R.ROOM.copy(), 0.35); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.35); d = ImageDraw.Draw(im)
         banner(d, "TROIS JOURS PLUS TARD", 150, (36, 52, 92), 32)
         R.person(d, 220, 740, "max", False, tt)
         phone(d, 500, 640, 0.75, [("Numéro inconnu", INK, 22), ("Appel entrant…", (90, 90, 100), 20)], ring=lt > 2.0, tt=tt)
     elif i == 7:
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         phone(d, 360, 560, 1.0, [("Appel en cours", (90, 90, 100), 22), ("« Cabinet de", INK, 30), ("récupération", INK, 30), ("de fonds »", INK, 30)])
         if lt > 3.0: big(d, "RÉCUPÉRATION DE FONDS ?", 900, GOLD, 40)
         if lt > 4.6: big(d, "« une petite avance »", 960, (255, 110, 110), 36)
     else:
-        im = dim(R.ROOM.copy(), 0.35); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.35); d = ImageDraw.Draw(im)
         R.person(d, 360, 720, "max", talking("max", tt), tt, "phone")
         badge(d, 360, 590, "− ??? €", (255, 110, 110), 28)
     return im, d, acc
@@ -393,21 +394,21 @@ def pyramid(d, rows, lt, t0, step, y0=330, red_last=False, karim_at=None):
     return shown
 
 def NEW_e1(n, lt, tt, ws):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "10 000 €"
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = "10 000 €"
     if n == 1:      # accroche : un voleur sans arme
-        im = dim(R.ROOM.copy(), 0.25); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.25); d = ImageDraw.Draw(im)
         R.person(d, 220, 760, "max", False, tt)
         sil = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sil)
         _victor(sd, 510, 760, False, tt)
         a = int(255 * min(1, 0.25 + lt / 4))
         sil = Image.merge("RGBA", (*[Image.new("L", (W, H), 15)] * 3, sil.split()[3].point(lambda v: min(v, a))))
-        im.paste(sil, (0, 0), sil); d = ImageDraw.Draw(im); R.table(d)
+        im.paste(sil, (0, 0), sil); d = ImageDraw.Draw(im); decor.table(d, NOW)
         badge(d, 220, 640, "10 000 €")
         if lt > at(ws, "phrase") - 0.1: big(d, "« ... »", 560, (255, 110, 110), 70)
         if at(ws, "arme") <= lt < at(ws, "effraction"): badge(d, 360, 470, "SANS ARME", (255, 110, 110), 32)
         elif at(ws, "effraction") <= lt < at(ws, "phrase") - 0.1: badge(d, 360, 470, "SANS EFFRACTION", (255, 110, 110), 32)
     elif n == 2:    # Victor a l'air riche
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         victor(d, 360, 640, False, tt)
         items = [("or", lambda: watch(d, 140, 380)), ("voiture", lambda: car(d, 560, 400)), ("photos", lambda: phone(d, 150, 830, 0.42, [("VACANCES", INK, 40), ("☀ ☀ ☀", (230, 150, 0), 60)]))]
         for frag, fn in items:
@@ -416,7 +417,7 @@ def NEW_e1(n, lt, tt, ws):
         if lt >= at(ws, "exactement"): big(d, "= UNE MISE EN SCÈNE", 960, GOLD, 46)
         badge(d, 360, 520, "??? €", (200, 200, 210))
     elif n == 3:    # l'argent qui dort
-        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); decor.table(d, NOW)
         bank(d, 220, 400)
         if lt >= at(ws, "dort"):
             for k in range(3):
@@ -425,20 +426,20 @@ def NEW_e1(n, lt, tt, ws):
         if lt >= at(ws, "meurt"): big(d, "FAIRE PEUR = TECHNIQUE", 230, (255, 110, 110), 40)
         badge(d, 500, 600, "??? €", (200, 200, 210)); badge(d, 220, 600, "10 000 €")
     elif n == 4:    # Max s'emballe
-        R.person(d, 220, 720 - int(18 * abs(math.sin(tt * 9))), "max", talking("max", tt), tt); victor(d, 500, 720, False, tt); R.table(d)
+        R.person(d, 220, 720 - int(18 * abs(math.sin(tt * 9))), "max", talking("max", tt), tt); victor(d, 500, 720, False, tt); decor.table(d, NOW)
         for k in range(8):
             ang = tt * 2 + k * 0.785; r = 150 + 20 * math.sin(tt * 5 + k)
             d.text((220 + r * math.cos(ang), 560 + r * 0.5 * math.sin(ang)), "€", font=font(40), fill=GOLD, anchor="mm", stroke_width=3, stroke_fill=INK)
         if lt >= at(ws, "mois"): big(d, "20 % / MOIS !", 300, GOLD, 70)
         badge(d, 220, 600, "10 000 €")
     elif n == 5:    # Léa : autorisé par qui ?
-        R.person(d, 220, 720, "max", False, tt); R.person(d, 500, 730, "lea", talking("lea", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); R.person(d, 500, 730, "lea", talking("lea", tt), tt); decor.table(d, NOW)
         s = 1 + 0.08 * math.sin(tt * 8)
         if lt >= at(ws, "autoris"): big(d, "AUTORISÉ PAR QUI ?", 320, GOLD, int(52 * s))
         d.text((560, 520), "?", font=font(90), fill=WHITE, stroke_width=6, stroke_fill=INK)
         badge(d, 220, 600, "10 000 €")
     elif n == 6:    # Victor esquive + urgence
-        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt); victor(d, 500, 720, talking("victor", tt), tt); decor.table(d, NOW)
         badge(d, 220, 600, "10 000 €")
         a = at(ws, "trois")
         if lt < a: big(d, "PAS D'AUTORISATION…", 320, (255, 110, 110), 44)
@@ -451,7 +452,7 @@ def NEW_e1(n, lt, tt, ws):
                 sfx("tick", key=("tick", left))
                 d.text((360, 395), f"CE SOIR · 00:{left:02d}", font=font(34), fill=WHITE, anchor="mm")
     elif n == 7:    # les 3 signaux
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "LES 3 SIGNAUX D'ALARME", 180, RED, 36)
         rows = [("gain", "GAIN ÉNORME"), ("garantie", "« GARANTI »"), ("urgence", "URGENCE")]
         y = 320
@@ -465,7 +466,7 @@ def NEW_e1(n, lt, tt, ws):
             y += 130
         if lt >= at(ws, "ensemble"): big(d, "LES 3 = ARNAQUE", 760, (255, 110, 110), 60)
     elif n == 8:    # solde affiché vs vrai compte
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im); acc = "0 €"
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im); acc = "0 €"
         screen(d, (40, 260, 340, 560), "PLATEFORME", "10 000 €", (120, 230, 140), True, lt)
         if lt >= at(ws, "vrai"):
             s = pop_in(lt, at(ws, "vrai"))
@@ -475,7 +476,7 @@ def NEW_e1(n, lt, tt, ws):
             d.line([(60, 300), (320, 540)], fill=RED, width=8)
     elif n == 9:    # il l'a dit à toute la famille
         acc = "2 000 €"
-        R.person(d, 220, 720, "max", talking("max", tt), tt, "phone"); R.table(d)
+        R.person(d, 220, 720, "max", talking("max", tt), tt, "phone"); decor.table(d, NOW)
         for k, (nm, x, y) in enumerate((("COUSINE", 470, 300), ("VOISIN", 560, 430), ("KARIM", 470, 560))):
             a = at(ws, "famille") + k * 0.25 if nm != "KARIM" else at(ws, "Karim")
             if lt >= a:
@@ -486,22 +487,22 @@ def NEW_e1(n, lt, tt, ws):
     return im, d, acc
 
 def NEW_e2(n, lt, tt, ws):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = "2 000 €"
     if n == 1:      # accroche : le virement cache un secret
-        im = dim(R.ROOM.copy(), 0.4); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.4); d = ImageDraw.Draw(im)
         card(d, (110, 460, 610, 1010), "RELEVÉ · VIREMENT REÇU", [("MONTANT", "+ 2 000 €", GREEN), ("LIBELLÉ", "« Intérêts du mois »", INK), ("ÉMETTEUR", "", INK)])
         d.rectangle([138, 786, 420, 836], fill=(60, 60, 70)); d.text((279, 811), "? ? ? ? ?", font=font(30), fill=WHITE, anchor="mm")
         if lt >= at(ws, "prénom"):
             k = ease((lt - at(ws, "prénom")) / 0.3)
             d.ellipse([124 - 30 * (1 - k), 776, 436 + 30 * (1 - k), 846], outline=RED, width=6)
     elif n == 2:    # Max ne comprend pas
-        R.person(d, 220, 720, "max", talking("max", tt), tt); karim(d, 500, 720, False, tt); R.table(d)
+        R.person(d, 220, 720, "max", talking("max", tt), tt); karim(d, 500, 720, False, tt); decor.table(d, NOW)
         for k in range(3):
             y = 470 - 30 * abs(math.sin(tt * 4 + k))
             d.text((140 + 60 * k, y), "?", font=font(70), fill=WHITE, stroke_width=5, stroke_fill=INK)
         badge(d, 500, 600, "0 €", (255, 110, 110)); badge(d, 220, 600, "Affiché : 12 000 €", (180, 200, 255), 24)
     elif n == 3:    # Léa comprend le circuit
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         R.person(d, 360, 820, "lea", talking("lea", tt), tt)
         pts = [("KARIM", 130, 360, (124, 92, 200)), ("VICTOR", 360, 360, (40, 40, 48)), ("MAX", 590, 360, (224, 123, 57))]
         a1, a2 = at(ws, "Victor"), at(ws, "payer")
@@ -512,32 +513,32 @@ def NEW_e2(n, lt, tt, ws):
             p = ease((lt - a2) / 0.5); arrow(d, (430, 360), (430 + (520 - 430) * p, 360), GREEN, 8)
             d.text((360, 470), "5 000 € → 2 000 €", font=font(36), fill=GOLD, anchor="mm", stroke_width=4, stroke_fill=INK)
     elif n == 4:    # il faut toujours plus de clients
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "CLIENTS NÉCESSAIRES", 180, RED, 34)
         t0 = at(ws, "besoin"); step = max(0.6, (at(ws, "Puis") + 0.4 - t0) / 4)
         pyramid(d, 5, lt, t0, step)
         if lt >= at(ws, "Puis"): big(d, "TOUJOURS PLUS…", 1000, GOLD, 50)
     elif n == 5:    # les derniers arrivés perdent tout
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         pyramid(d, 5, lt + 99, 0, 0.1, red_last=lt >= at(ws, "derniers"), karim_at=at(ws, "Karim"))
         if lt >= at(ws, "écroule"):
             sh = int(8 * math.sin(tt * 50)) if lt < at(ws, "écroule") + 0.6 else 0
             banner(d, "LES DERNIERS PERDENT TOUT", 180 + sh, RED, 32)
     elif n == 6:    # Karim effondré
-        base = R.ROOM.copy(); bd = ImageDraw.Draw(base)
-        karim(bd, 360, 720, talking("karim", tt), tt); R.table(bd)
+        base = decor.bg("room", NOW); bd = ImageDraw.Draw(base)
+        karim(bd, 360, 720, talking("karim", tt), tt); decor.table(bd, NOW)
         im = gray(base) if lt > 0.6 else base; d = ImageDraw.Draw(im)
         badge(d, 360, 590, "− 5 000 €", (255, 110, 110), 32)
         if lt >= at(ws, "économies"): big(d, "TOUTES SES ÉCONOMIES", 330, WHITE, 48)
         ty = 700 + (lt * 120) % 60
         d.ellipse([380, ty, 394, ty + 20], fill=(90, 160, 240))
     elif n == 7:    # Max s'indigne
-        R.person(d, 360 + int(6 * math.sin(tt * 45)), 720, "max", talking("max", tt), tt, "phone"); R.table(d)
+        R.person(d, 360 + int(6 * math.sin(tt * 45)), 720, "max", talking("max", tt), tt, "phone"); decor.table(d, NOW)
         big(d, "1 500 € ?!", 320, (255, 110, 110), int(84 * (1 + 0.1 * abs(math.sin(tt * 9)))))
         if lt >= at(ws, "propre"): big(d, "SON PROPRE ARGENT", 420, WHITE, 44)
         badge(d, 360, 590, "Affiché : 12 000 €", (180, 200, 255), 26)
     elif n == 8:    # Victor : payer des frais
-        im = dim(R.ROOM.copy(), 0.3); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.3); d = ImageDraw.Draw(im)
         victor(d, 360, 720, talking("victor", tt), tt)
         banner(d, "2e PIÈGE : LA PEUR", 170, RED, 34)
         if lt >= at(ws, "frais"):
@@ -548,19 +549,19 @@ def NEW_e2(n, lt, tt, ws):
     return im, d, acc
 
 def NEW_e3(n, lt, tt, ws):
-    im = R.ROOM.copy(); d = ImageDraw.Draw(im); acc = "2 000 €"
+    im = decor.bg("room", NOW); d = ImageDraw.Draw(im); acc = "2 000 €"
     if n == 1:      # accroche : un seul clic
-        im = dim(R.FINAL.copy(), 0.2); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("final", NOW), 0.2); d = ImageDraw.Draw(im)
         p = ease(lt / max(1.0, ws[-1][2])); cx, cy = 210 + int(170 * p), 860 - int(110 * p)
         d.rounded_rectangle([420, 700, 640, 790], 22, fill=GREEN, outline=INK, width=4); d.text((530, 745), "PAYER", font=font(38), fill=WHITE, anchor="mm")
         d.rounded_rectangle([cx - 70, cy - 44, cx + 70, cy + 44], 10, fill=(60, 110, 200), outline=INK, width=3); d.rectangle([cx - 46, cy - 16, cx - 12, cy + 8], fill=GOLD)
         if lt >= at(ws, "Mille"): badge(d, 530, 640, "− 1 500 €", (255, 110, 110), 30)
     elif n == 2:    # Max panique
-        R.person(d, 220 + int(5 * math.sin(tt * 50)), 720, "max", talking("max", tt), tt, "phone"); R.person(d, 470, 730, "lea", False, tt); R.table(d)
+        R.person(d, 220 + int(5 * math.sin(tt * 50)), 720, "max", talking("max", tt), tt, "phone"); R.person(d, 470, 730, "lea", False, tt); decor.table(d, NOW)
         if lt >= at(ws, "perds"): big(d, "JE PERDS TOUT !", 320, (255, 110, 110), 58)
         badge(d, 220, 600, "− 1 500 € ?", (255, 110, 110), 26)
     elif n == 3:    # Léa : l'équation
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         R.person(d, 360, 860, "lea", talking("lea", tt), tt)
         d.rounded_rectangle([60, 240, 660, 360], 20, fill=(20, 20, 28), outline=(255, 110, 110), width=4)
         d.text((360, 275), "S'IL PAIE", font=font(28), fill=(255, 110, 110), anchor="mm")
@@ -570,7 +571,7 @@ def NEW_e3(n, lt, tt, ws):
             d.text((360, 435), "S'IL NE PAIE PAS", font=font(28), fill=(120, 230, 140), anchor="mm")
             d.text((360, 485), "− 8 000 € (et c'est tout)", font=font(34), fill=WHITE, anchor="mm")
     elif n == 4:    # Karim : deux ans d'économies
-        base = R.ROOM.copy(); bd = ImageDraw.Draw(base); karim(bd, 360, 720, talking("karim", tt), tt); R.table(bd)
+        base = decor.bg("room", NOW); bd = ImageDraw.Draw(base); karim(bd, 360, 720, talking("karim", tt), tt); decor.table(bd, NOW)
         im = gray(base); d = ImageDraw.Draw(im)
         badge(d, 360, 590, "− 5 000 €", (255, 110, 110), 32)
         if lt >= at(ws, "Deux"):
@@ -580,7 +581,7 @@ def NEW_e3(n, lt, tt, ws):
                     d.rectangle([x, y, x + 50, y + 50], fill=WHITE, outline=INK, width=3); tick(d, x + 25, y + 25, 0.6, RED)
             big(d, "24 MOIS D'ÉCONOMIES", 480, WHITE, 44)
     elif n == 5:    # ce n'est pas une question d'intelligence
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "PAS UNE QUESTION D'INTELLIGENCE", 180, (36, 52, 92), 28)
         a1, a2 = at(ws, "envie"), at(ws, "peur")
         if lt >= a1:
@@ -592,18 +593,18 @@ def NEW_e3(n, lt, tt, ws):
         if lt >= a1: big(d, "gagner vite", 690, (120, 230, 140), 40)
         if lt >= a2: big(d, "tout perdre", 750, (255, 110, 110), 40)
     elif n == 6:    # regret de Max
-        im = dim(R.ROOM.copy(), 0.45); d = ImageDraw.Draw(im)
+        im = dim(decor.bg("room", NOW), 0.45); d = ImageDraw.Draw(im)
         R.person(d, 360, 740, "max", talking("max", tt), tt)
         if lt >= at(ws, "vérifié"): big(d, "VÉRIFIER AVANT", 330, GOLD, int(60 * (0.8 + 0.2 * pop_in(lt, at(ws, "vérifié")))))
     elif n == 7:    # les victimes sont recontactées
-        im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+        im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
         banner(d, "ATTENTION", 170, RED, 40)
         for k, x in enumerate((150, 360, 570)):
             if lt >= 0.4 + k * 0.5:
                 phone(d, x, 520, 0.45, [("INCONNU", INK, 40)], ring=True, tt=tt + k * 0.3)
         if lt >= at(ws, "savent"): big(d, "ILS VISENT LES VICTIMES", 830, GOLD, 42)
     elif n == 8:    # Léa : raccroche !
-        R.person(d, 220, 720, "max", False, tt, "phone"); R.person(d, 520 - int(80 * ease(lt / 0.4)), 730, "lea", talking("lea", tt), tt); R.table(d)
+        R.person(d, 220, 720, "max", False, tt, "phone"); R.person(d, 520 - int(80 * ease(lt / 0.4)), 730, "lea", talking("lea", tt), tt); decor.table(d, NOW)
         big(d, "RACCROCHE !", 330, (255, 110, 110), int(70 * (1 + 0.1 * abs(math.sin(tt * 12)))))
     return im, d, acc
 
@@ -615,7 +616,7 @@ def SCENE(i, lt, tt):
     return NEW(int(key[3:]), lt, tt, CLIPS[i]["words"])
 
 # ---------- personnages v2 (cast.py) : silhouettes distinctes, expressions, gestes ----------
-import cast
+import cast, decor
 CURKEY = [None]
 EMO = {
     "e1": {"new1": {"max": "neutral"}, "old2": {"max": "greedy"}, "new3": {"max": "neutral"}, "new4": {"max": "greedy"},
@@ -672,7 +673,7 @@ RECAP = {"e1": ["Gain énorme + garantie + urgence", "= ARNAQUE", "Solde affich�
 
 def end_card(tt):
     k = tt - (TOTAL - END)
-    im = R.FINAL.copy(); d = ImageDraw.Draw(im)
+    im = decor.bg("final", NOW); d = ImageDraw.Draw(im)
     header(d, "2 000 €")
     # 1) ce qu'il faut retenir (le sujet enseigné), 2) la question de suspense
     s = ease(k / 0.4)
