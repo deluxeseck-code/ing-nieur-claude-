@@ -12,7 +12,7 @@ const {chromium}=require('playwright');const fs=require('fs');const {spawn}=requ
  } else {
    const N=Math.ceil((+process.env.DUR||92.0)*fps);
    const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-c:v','png','-i','-','-c:v','libx264','-preset','medium','-crf','18','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
-   for(let i=0;i<N;i++){await p.evaluate(t=>render(t),i/fps);const buf=await el.screenshot({type:'png'});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(i%300==0)console.log('frame',i,'/',N);}
+   for(let i=Math.round((+process.env.START||0)*fps);i<N;i++){await p.evaluate(t=>render(t),i/fps);const buf=await el.screenshot({type:'png'});if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r));if(i%300==0)console.log('frame',i,'/',N);}
    ff.stdin.end();await new Promise(r=>ff.on('close',r));
  }
  await b.close();
