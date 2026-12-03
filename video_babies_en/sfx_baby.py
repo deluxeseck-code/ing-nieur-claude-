@@ -1,0 +1,60 @@
+import os, sys
+D=os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(D,'sfxlib.py')).read()); exec(open(os.path.join(D,'sfxextra.py')).read())
+out = np.zeros(int(SR * 133.8))
+def cry(d=1.2):
+    t=tt(d); f=420+120*np.sin(2*np.pi*2.5*t)+40*np.sin(2*np.pi*11*t)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*(0.5+0.5*np.abs(np.sin(2*np.pi*1.6*t)))*fade(np.ones(len(t)),.05,.2)*.35
+def hooves(a,b,vol=.3):
+    for x in np.arange(a,b,.28): add(x, lp(rng.standard_normal(1500),.25)*env_exp(1500/SR,50)*1.6, vol); add(x+.09, lp(rng.standard_normal(1200),.25)*env_exp(1200/SR,60)*1.2, vol*.8)
+def waves(a,b,vol=.15):
+    t=tt(b-a); n=lp(rng.standard_normal(len(t)),.06)*(0.5+0.5*np.sin(2*np.pi*.25*t))*2.5; add(a, fade(n,.4,.4), vol)
+def gull():
+    t=tt(.5); f=np.linspace(1800,1100,len(t))+200*np.sin(2*np.pi*14*t); return np.sin(2*np.pi*np.cumsum(f)/SR)*fade(np.ones(len(t)),.02,.15)*.3
+def alarm(a,n=3,vol=.3):
+    for i in range(n): add(a+i*.45, sweep(600,1200,.4)*fade(np.ones(int(round(SR*.4))),.01,.05)*.4, vol)
+def loading(a,b,vol=.2):
+    for x in np.arange(a,b,.12): add(x, beep(1200+((x-a)*400)%800,.04), vol)
+def tick(): return hp(rng.standard_normal(int(round(SR*.02))),.5)*env_exp(.02,200)*.8
+scenes=[2.6,5.5,7.9,13.1,15.8,23.4,31.6,35.4,39.7,43.0,49.9,59.1,63.8,77.6,84.4,92.6,96.1,105.5,113.7,124.8]
+for a in scenes: add(a-.12, whoosh(.3,.2), .3)
+add(0.0, whoosh(.4,.3), .4)
+for i,x in enumerate([0.05,0.2]): add(x, pop(500+i*150), .55)
+add(0.3, cry(2.2), .45)
+hooves(2.7, 5.4, .3); add(3.6, pop(), .45); add(4.4, ding(1568,.5), .3)
+add(5.7, stretch(1.0), .25); add(6.6, pop(), .45)
+waves(7.9, 13.1, .18); add(8.2, pop(900), .3)
+for x in np.arange(8.3, 11.5, .18): add(x, hp(rng.standard_normal(600),.4)*env_exp(600/SR,200), .25)
+add(10.3, pop(), .4); add(11.2, gull(), .4); add(11.8, gull(), .35)
+add(13.2, pop(400), .45); add(13.4, boing(.5), .25); add(14.6, whoosh(.3,.3), .3)
+for x in [15.9,16.7,17.8,19.0]: add(x, pop(700), .4); add(x+.2, buzzer(.2), .2)
+add(20.6, pop(), .4)
+for x in np.arange(20.7, 22.2, .5): add(x, tick(), .4)
+add(22.2, fall(500,150,.8), .3)
+add(25.3, thump(), .5); add(25.35, buzzer(.35), .25)
+add(26.9, pop(), .4); add(27.4, pop(500), .45); add(28.4, whoosh(.8,.25), .35); add(29.4, whoosh(1.0,.15), .35); add(29.5, boom(.8), .25)
+add(31.8, pop(), .35); add(32.2, pop(800), .35); add(33.9, pop(400), .5); add(34.0, boing(.4), .3); add(34.2, pop(1000), .3)
+add(35.5, pop(), .4)
+for i in range(4): add(35.8+i*.25, rise(300+i*80,600+i*150,.5), .2)
+add(37.8, boing(.45), .3)
+alarm(39.8, 4, .25); add(41.9, ding(1046,1.0), .3); add(42.0, twinkle(), .3)
+add(43.6, thump(), .4); add(45.5, pop(), .4); add(47.5, pop(), .4); add(47.7, rise(300,600,.8), .2)
+add(50.1, pop(500), .35); add(50.6, pop(700), .35); add(51.3, rise(300,1100,.7), .3); add(51.5, pop(), .4)
+for i,x in enumerate([53.6,54.6,55.5,56.6,57.7]): add(x, pop(600+i*120), .4)
+add(57.8, ding(1568,.6), .25)
+add(61.3, pop(), .4); add(61.6, boing(.5), .35)
+footsteps(63.9, 66.8, .3, .25); add(64.0, pop(), .4); add(66.5, pop(900), .35)
+for i in range(3): add(68.8+i*.8, pop(500+i*150), .4)
+add(72.4, stretch(2.0), .3); add(74.4, pop(), .45); add(75.5, pop(800), .35)
+add(77.7, thump(), .45); add(80.2, pop(), .4); add(81.2, pop(500), .45); add(81.25, boom(.6), .25); add(82.1, pop(), .4)
+add(84.4, pop(), .4); add(84.5, twinkle(), .25); add(85.0, thump(), .5); add(85.05, whoosh(.3,.4), .35)
+add(86.0, pop(), .35); add(86.8, rise(300,500,.8), .2); add(90.3, pop(), .35); add(90.6, rise(300,550,.8), .2)
+loading(92.8, 94.4, .18); add(94.6, pop(), .4)
+add(98.4, pop(), .4); add(99.2, rise(200,900,2.0), .25); add(101.2, beep(900,.15), .3); add(101.5, beep(900,.15), .3); add(103.8, pop(), .4); add(103.85, fall(600,200,.6), .25)
+add(105.6, pop(), .35); add(107.4, pop(1000), .45); add(107.5, ding(1318,.6), .3); add(111.2, rise(300,900,1.2), .25); add(111.4, pop(), .45)
+add(114.8, whoosh(.5,.3), .4); add(115.6, pop(), .45); add(115.7, twinkle(), .35)
+add(119.9, pop(), .4); add(122.3, pop(800), .4)
+for i in range(4): add(122.5+i*.3, squeak(2600+i*200,.1), .15)
+add(125.0, pop(), .4); add(128.0, ding(1046,1.2), .3); add(128.1, ding(1568,1.2), .25); add(129.4, pop(), .45); add(129.5, twinkle(), .35)
+add(131.8, whoosh(1.5,.1), .3)
+save(sys.argv[1])
