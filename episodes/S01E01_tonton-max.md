@@ -12,7 +12,7 @@
 | Niveau | N1 — Découverte |
 | Durée cible | 40 à 45 s |
 | Format | Vertical 9:16 (TikTok, Reels, Shorts, Facebook) |
-| Statut | SCRIPT VALIDÉ — VOIX PRODUITE — VISUELS ET MONTAGE À FAIRE |
+| Statut | VIDÉO MONTÉE (animatique 2D avec voix : videos/S01E01.mp4) — visuels définitifs par illustrateur à venir (D-001) |
 
 ---
 
