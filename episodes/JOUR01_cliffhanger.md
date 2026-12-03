@@ -11,7 +11,9 @@
 | Mention | Histoire fictive. Contenu éducatif, pas un conseil en investissement. |
 | Statut | VIDÉOS MONTÉES : videos/J01_e1.mp4, J01_e2.mp4, J01_e3.mp4 (voix ElevenLabs, 2 259 crédits) |
 
-## Brief communauté (D-005)
+## Brief communauté (D-005) — AVANT
+
+**Sujet exact :** les arnaques au placement miracle (pyramide de Ponzi) et le piège des « frais de déblocage ».
 
 **Message central :** on ne se fait pas arnaquer parce qu'on est bête, mais parce qu'on écoute ses émotions : l'envie de gagner vite, puis la peur de tout perdre.
 

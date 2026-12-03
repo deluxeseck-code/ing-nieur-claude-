@@ -38,7 +38,9 @@ Référence fournie par la direction le 03/12/2026 (vidéo d'un autre compte, 92
 - Voix : ElevenLabs uniquement (D-002). Narrateur unique = coût réduit.
 - Aperçu du style : `videos/format_cliffhanger_apercu.png` (images-tests dessinées par code).
 
-## Étape obligatoire avant chaque série : le brief communauté (D-005)
+## Étapes obligatoires avant et après chaque série (D-005)
+
+### Avant : le brief communauté
 
 Avant d'écrire ou de produire une série, MR SECK soumet à la direction un brief court :
 
@@ -48,3 +50,11 @@ Avant d'écrire ou de produire une série, MR SECK soumet à la direction un bri
 4. **Vérifications** : chiffres, sources, points sensibles.
 
 La série n'est écrite et produite qu'après validation du brief.
+
+### Après : le bilan d'enseignement
+
+Une fois la série montée, MR SECK remet à la direction :
+
+1. **Sujet(s) exact(s) enseigné(s)**, en une ligne chacun.
+2. **Épisode par épisode** : ce qui a été réellement dit à l'écran (leçon et minutage).
+3. **Écarts avec le brief** : ajouté, retiré, modifié, et pourquoi.
