@@ -51,3 +51,23 @@ Ce que la communauté saura après :
 ## Coût
 
 1237 caractères ≈ **1 600 crédits** (marge de 10 % : 1 800 au maximum).
+
+## Production
+
+Vidéo : `videos/X01_casino_MRSECK.mp4` (1 min 19, −15 LUFS). Voix : 1 393 crédits. Rendu : `production/render_X01.py`.
+
+## Bilan d'enseignement (D-005) — APRÈS
+
+**Sujet exact enseigné :** comment un casino (et une appli de paris) fait jouer plus longtemps, et pourquoi la maison gagne sur la durée.
+
+| Moment | Ce qui est enseigné à l'écran |
+|---|---|
+| Règle n° 1 | Pas d'horloge ni de fenêtre : on perd la notion du temps, et plus on reste, plus on joue (le compteur « TON TEMPS » devient « ??:?? »). |
+| Règle n° 2 | Le labyrinthe : le chemin vers les toilettes passe devant des dizaines de machines (compteur de machines croisées). |
+| Règle n° 3 | Les jetons font moins « mal » qu'un billet, mais c'est le même argent. |
+| Les maths | Roulette européenne : 37 cases, rouge = 18 gagnantes contre 19 perdantes. Avantage du casino : 1/37 ≈ 2,7 % de chaque mise. |
+| Simulation | 1 000 mises de 1 € sur le rouge (tirage simulé, graine fixe) : −52 € pour cette partie, moyenne attendue ≈ −27 €. |
+| Applis | Les mêmes astuces dans les applis de paris : pas d'heure, des pièces virtuelles, des notifications. |
+| Réflexes | Limite d'argent et de temps, jeton = vrais euros, sur la durée la maison gagne. |
+
+**Écarts avec le brief :** aucun. Prévention ajoutée sur le carton de fin.
