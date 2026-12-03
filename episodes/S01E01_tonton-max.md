@@ -1,0 +1,157 @@
+# MR SECK DANS LA SOCIÉTÉ — S01E01
+## « Le tonton qui pensait être revenu à zéro »
+
+| Fiche | |
+|---|---|
+| Identifiant | MRS-SOC-S01E01-A |
+| Saison | L'argent en famille |
+| Série | A — La scène piège |
+| Pilier principal | P1 — Psychologie et comportement financier (biais d'intuition sur les pourcentages) |
+| Pilier lié | P7 — Investissement (pertes et récupération) |
+| Style | S1 Erreurs et pièges + S5 Mythes et réalités |
+| Niveau | N1 — Découverte |
+| Durée cible | 40 à 45 s |
+| Format | Vertical 9:16 (TikTok, Reels, Shorts, Facebook) |
+| Statut | À AUDITER |
+
+---
+
+## 1. Script final (voix et dialogues)
+
+**[SCÈNE 1 — Dîner de famille]**
+
+TONTON MAX *(fier, fourchette levée)* :
+L'an dernier, mes actions ont perdu cinquante pour cent. Cette année, elles ont regagné cinquante pour cent. Bilan : je suis revenu à zéro. J'ai rien perdu !
+
+LÉA *(convaincue)* :
+Ah bah… c'est bien alors !
+
+**[GEL — bruit de disque rayé, tout se fige, MR SECK entre dans le cadre]**
+
+MR SECK :
+Stop. Vous avez vu le piège ? Vous avez trois secondes.
+
+**[Compte à rebours 3… 2… 1]**
+
+MR SECK :
+Prenons mille euros. Moins cinquante pour cent : il reste cinq cents. Plus cinquante pour cent de cinq cents : on ajoute deux cent cinquante. Total : sept cent cinquante euros. Tonton Max a perdu un quart de son argent… et il ne le sait pas.
+Pourquoi ? Parce que le deuxième pourcentage s'applique à une somme plus petite. Après une chute de cinquante pour cent, il faut gagner cent pour cent pour revenir au départ.
+
+**[REPRISE — même scène, rejouée]**
+
+TONTON MAX :
+Mes actions ont perdu cinquante pour cent, puis regagné cinquante pour cent.
+
+LÉA :
+Donc t'as perdu un quart, Tonton.
+
+TONTON MAX *(manque de s'étouffer)* :
+… Qui t'a appris ça ?
+
+LÉA *(montre son téléphone)* :
+Un dauphin.
+
+MR SECK *(face caméra)* :
+Une baisse et une hausse du même pourcentage ne s'annulent jamais. Identifie le tonton qui doit voir ça.
+
+---
+
+## 2. Storyboard (12 plans)
+
+| # | Durée | Plan | Action | Texte à l'écran |
+|---|---|---|---|---|
+| 1 | 0–3 s | Plan moyen, table de famille | Tonton Max lève sa fourchette, fier | « J'ai rien perdu ! » |
+| 2 | 3–5 s | Gros plan Léa | Elle hoche la tête | — |
+| 3 | 5–6 s | Plan large | Image figée, filtre gris, son de disque rayé | **STOP** |
+| 4 | 6–8 s | MR SECK entre dans le cadre figé | Il pointe Tonton Max | « Vous avez vu le piège ? » |
+| 5 | 8–11 s | Plein écran | Compte à rebours | **3 · 2 · 1** |
+| 6 | 11–15 s | Tableau blanc | Jauge 1 000 € → 500 € (barre rouge) | **1 000 € − 50 % = 500 €** |
+| 7 | 15–19 s | Tableau blanc | 500 € → 750 € (barre verte, plus courte) | **500 € + 50 % = 750 €** |
+| 8 | 19–23 s | MR SECK + jauge | Le quart manquant clignote | **−250 € (−25 %)** |
+| 9 | 23–29 s | Schéma | Deux flèches : −50 % et +100 % qui reviennent à 1 000 € | **Après −50 %, il faut +100 %** |
+| 10 | 29–34 s | Retour à table, couleurs normales | Reprise du dialogue | « Donc t'as perdu un quart, Tonton. » |
+| 11 | 34–38 s | Gros plan Tonton puis Léa | Il s'étouffe, elle montre le téléphone avec MR SECK à l'écran | « Un dauphin. » |
+| 12 | 38–43 s | MR SECK face caméra, fond blanc | Il réajuste sa cravate rouge | **−50 % puis +50 % ≠ 0** |
+
+---
+
+## 3. Prompts visuels (direction artistique MR SECK)
+
+**Style commun à ajouter à chaque prompt :**
+`3D cartoon, matte finish, flat shading, rounded shapes, clean outlines, soft opaque colors, diffuse lighting, plain white or light grey background, no text, no glossy, no metallic, no gold, vertical 9:16`
+
+1. **MR SECK, fiche de référence (à créer UNE fois et à réutiliser pour garder le même personnage)**
+   `Anthropomorphic blue dolphin character, standing upright, wearing a black suit, white shirt, red tie, black shoes, friendly confident professor expression, full body, front view, side view and three-quarter view on one character sheet`
+2. **Plan 1 — Dîner de famille**
+   `Cozy simple family dining table, a cheerful middle-aged uncle character raising a fork proudly, a young woman sitting next to him listening, simple plates of food, warm neutral home interior`
+3. **Plan 4 — Le gel**
+   `Same family dinner scene frozen and desaturated grey, the blue dolphin in black suit and red tie stepping into the frame in full color, pointing at the uncle`
+4. **Plans 6 à 9 — Tableau**
+   `Blue dolphin in black suit and red tie standing next to a clean white board showing a simple bar chart, one tall bar and one shorter bar, minimal`
+   *(Les chiffres seront ajoutés au montage, pas générés dans l'image.)*
+5. **Plan 12 — Conclusion**
+   `Blue dolphin in black suit and red tie facing camera, adjusting his tie with a small knowing smile, plain white background`
+
+---
+
+## 4. Distribution des voix
+
+| Rôle | Profil recherché | Proposition (à écouter en aperçu gratuit avant de valider) |
+|---|---|---|
+| MR SECK | Posé, crédible, élégant | « Hugo » (voix de caractère, rassurante, posée) |
+| Tonton Max | Jovial, sûr de lui, la cinquantaine | À choisir dans la bibliothèque (critères : français, homme, âge moyen, chaleureux) |
+| Léa | Jeune, vive, naturelle | À choisir dans la bibliothèque (critères : français, femme, jeune, naturelle) |
+
+---
+
+## 5. Textes de publication
+
+**TikTok**
+> Tonton Max pense qu'il n'a rien perdu… 😅 Tu as trouvé le piège avant MR SECK ?
+> #argent #financepersonnelle #investissement #educationfinanciere #mrseck #pourcentage
+
+**Instagram Reels**
+> −50 %, puis +50 % : retour à zéro ? Non. Et c'est l'un des pièges les plus courants quand on parle d'argent.
+> 💾 Enregistre pour ne plus jamais te faire avoir.
+> #educationfinanciere #argent #investir #financespersonnelles #mrseck
+
+**Facebook**
+> Au dernier repas de famille, Tonton Max était sûr d'être revenu à zéro… 🍽️
+> Combien lui reste-t-il réellement sur 1 000 € ? Répondez en commentaire avant de regarder la fin 👇
+
+**YouTube Shorts — titre**
+> Il perd 50 %, regagne 50 %… et il a perdu de l'argent ? 🐬 #Shorts
+
+**Mention en description (toutes plateformes)**
+> Contenu éducatif. Exemple chiffré à but pédagogique, pas un conseil en investissement.
+
+---
+
+## 6. Vérifications (contrôle qualité)
+
+| Point | Résultat |
+|---|---|
+| Calcul | 1 000 × 0,5 = 500 ; 500 × 1,5 = 750 → perte 250 € = 25 % ✅ |
+| Récupération | 500 × 2 = 1 000 → +100 % nécessaire ✅ |
+| Nature de l'info | Fait mathématique, valable dans tous les pays et toutes les devises ✅ |
+| Source inventée | Aucune (aucune statistique citée) ✅ |
+| Promesse financière | Aucune ✅ |
+| Fiction identifiée | Scène fictive évidente (personnages animés) ✅ |
+| Humour | Porte sur la situation, pas sur le spectateur ni sur un groupe ✅ |
+| Critère bloquant | Aucun détecté ✅ |
+
+### Audit (grille Prompt 00)
+
+| Critère | Note |
+|---|---|
+| Qualité générale | 21 / 25 |
+| Exactitude et rigueur | 20 / 20 |
+| Cohérence avec MR SECK | 14 / 15 |
+| Fonctionnalité et utilité | 13 / 15 |
+| Valeur pédagogique | 13 / 15 |
+| Reproductibilité | 9 / 10 |
+| **TOTAL** | **90 / 100 — EXCELLENT** |
+
+**Points faibles :** une seule notion par épisode (c'est voulu en N1). La scène de famille demande 3 voix, donc elle coûte plus cher qu'une simple voix off. Le personnage doit rester identique d'un plan à l'autre : il faut d'abord produire la fiche de référence.
+
+**Recommandation :** valider pour test de publication. Mesurer la rétention à 3 s (le hook) et le taux de commentaires (réponses au piège).
