@@ -1,0 +1,116 @@
+"""Effets sonores et musique de fond fabriqués par code (synthèse numpy).
+
+Aucun son généré par IA : chaque effet est une formule (sinus, bruit filtré, enveloppes).
+build_track(events, total) renvoie un tableau stéréo float32 à 44,1 kHz.
+"""
+import numpy as np
+
+SR = 44100
+rng = np.random.default_rng(7)
+
+def _t(d): return np.arange(int(d * SR)) / SR
+def _env(n, a=0.005, r=None):
+    e = np.ones(n); na = max(1, int(a * SR)); e[:na] = np.linspace(0, 1, na)
+    if r: nr = min(n, int(r * SR)); e[-nr:] *= np.linspace(1, 0, nr)
+    return e
+def _lp(x, k):  # passe-bas simple (moyenne glissante)
+    k = max(1, int(k)); return np.convolve(x, np.ones(k) / k, mode="same")
+def _sweep(f0, f1, d):
+    t = _t(d); f = np.geomspace(f0, f1, len(t)); return np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+def whoosh(d=0.32):
+    n = int(d * SR); x = rng.standard_normal(n)
+    lo, hi = _lp(x, 30), _lp(x, 6)
+    mix = np.linspace(0, 1, n) ** 1.5
+    y = (lo * (1 - mix) + hi * mix) * np.sin(np.linspace(0, np.pi, n)) ** 2
+    return 0.9 * y / (np.abs(y).max() + 1e-9)
+
+def pop():
+    d = 0.09; y = _sweep(900, 260, d) * np.exp(-_t(d) * 40)
+    return 0.7 * y
+
+def hit():   # coup sourd + claquement (texte d'alerte en rouge)
+    d = 0.45; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(120, 45, len(t))) / SR) * np.exp(-t * 9)
+    y[:600] += rng.standard_normal(600) * np.linspace(0.6, 0, 600)
+    return 0.95 * y
+
+def boom():
+    d = 0.9; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(80, 32, len(t))) / SR) * np.exp(-t * 4)
+    y += _lp(rng.standard_normal(len(t)), 40) * np.exp(-t * 7) * 0.8
+    return y / np.abs(y).max()
+
+def cash():  # « ka-ching » : clic + deux notes de clochette
+    d = 0.7; t = _t(d); y = np.zeros(len(t))
+    y[:400] = rng.standard_normal(400) * 0.5
+    s = int(0.06 * SR)
+    for f, a in ((1318.5, 0.5), (1760, 0.45), (2637, 0.2)):
+        y[s:] += a * np.sin(2 * np.pi * f * t[: len(t) - s]) * np.exp(-t[: len(t) - s] * 6)
+    return 0.8 * y / np.abs(y).max()
+
+def fall():  # sifflet descendant (argent qui part)
+    d = 0.8; y = _sweep(1400, 160, d) * _env(int(d * SR), 0.01, 0.2) * 0.45
+    return y
+
+def buzzer():
+    d = 0.42; t = _t(d); y = np.sign(np.sin(2 * np.pi * 150 * t)) * 0.3 + np.sign(np.sin(2 * np.pi * 151.5 * t)) * 0.3
+    return _lp(y, 8) * _env(len(t), 0.005, 0.05)
+
+def ring():
+    d = 1.0; t = _t(d)
+    y = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * (np.sin(2 * np.pi * 20 * t) > 0)
+    return 0.25 * y * _env(len(t), 0.01, 0.05)
+
+def tick():
+    d = 0.03; return rng.standard_normal(int(d * SR)) * np.exp(-_t(d) * 200) * 0.5
+
+def boing():  # ressort comique (gag)
+    d = 0.45; t = _t(d); f = 300 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 3)
+    return 0.35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 4)
+
+def sting():  # fin à suspense
+    d = 2.2; t = _t(d)
+    y = sum(np.sin(2 * np.pi * f * t) for f in (110, 116.5, 164.8, 233)) * np.exp(-t * 1.6) * 0.3
+    y += boom()[: len(t)] * 0.8 if len(boom()) >= len(t) else np.pad(boom(), (0, len(t) - len(boom())))
+    return y / np.abs(y).max()
+
+def riser(d=1.4):
+    n = int(d * SR); x = _lp(rng.standard_normal(n), 3) * np.linspace(0, 1, n) ** 2
+    return 0.5 * (x + 0.5 * _sweep(200, 1400, d) * np.linspace(0, 1, n) ** 2)
+
+SFX = {"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
+       "fall": (fall, 0.40), "buzzer": (buzzer, 0.30), "ring": (ring, 0.35), "tick": (tick, 0.25), "boing": (boing, 0.40),
+       "sting": (sting, 0.70), "riser": (riser, 0.30)}
+
+def music(total, bpm=104):
+    """Fond rythmé discret : grosse caisse, charleston, basse en mineur."""
+    n = int(total * SR); y = np.zeros(n); beat = 60 / bpm
+    kick = np.sin(2 * np.pi * np.cumsum(np.geomspace(110, 45, int(0.18 * SR))) / SR) * np.exp(-_t(0.18) * 22)
+    hat = np.diff(rng.standard_normal(int(0.04 * SR) + 1)) * np.exp(-_t(0.04) * 90) * 0.25
+    notes = [55.0, 43.65, 49.0, 41.2]  # La, Fa, Sol, Mi (graves)
+    k = 0
+    while k * beat < total:
+        s = int(k * beat * SR)
+        if s + len(kick) < n: y[s:s + len(kick)] += kick * 0.8
+        h = int((k + 0.5) * beat * SR)
+        if h + len(hat) < n: y[h:h + len(hat)] += hat
+        if k % 4 == 0:
+            f = notes[(k // 4) % 4]; d = 4 * beat; tt = _t(d); m = min(len(tt), n - s)
+            b = (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2 * f * tt)) * 0.22
+            pulse = 0.6 + 0.4 * np.abs(np.sin(np.pi * tt / beat))
+            y[s:s + m] += (b * pulse)[:m]
+        k += 1
+    return y
+
+def build_track(events, total, music_gain=0.16):
+    n = int((total + 3) * SR); y = np.zeros(n)
+    cache = {}
+    for name, t in events:
+        if name not in cache: f, g = SFX[name]; cache[name] = f() * g
+        s = cache[name]; i = max(0, int(t * SR)); m = min(len(s), n - i)
+        if m > 0: y[i:i + m] += s[:m]
+    y[: int(total * SR)] += music(total) * music_gain
+    y = y[: int(total * SR)]
+    y /= max(1.0, np.abs(y).max() / 0.9)
+    return np.stack([y, y], 1).astype(np.float32)

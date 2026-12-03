@@ -58,3 +58,11 @@ Une fois la série montée, MR SECK remet à la direction :
 1. **Sujet(s) exact(s) enseigné(s)**, en une ligne chacun.
 2. **Épisode par épisode** : ce qui a été réellement dit à l'écran (leçon et minutage).
 3. **Écarts avec le brief** : ajouté, retiré, modifié, et pourquoi.
+
+## Son et rythme (retour direction du 03/12/2026)
+
+- **Volume** : mixage final normalisé à −14 LUFS (niveau standard des réseaux sociaux).
+- **Effets sonores** fabriqués par code (`production/fx.py`, aucune IA) : souffle à chaque changement de plan, « pop » à chaque texte qui apparaît, coup sourd sur les alertes en rouge, « ka-ching » quand le compteur monte, sifflet quand il descend, sonnerie de téléphone, tic-tac du compte à rebours, « boing » sur les gags, ponctuation à suspense sur le carton de fin.
+- **Musique de fond** discrète et rythmée, fabriquée par code.
+- **Animation** : textes qui surgissent en rebondissant, transitions glissées, zoom « punch » sur les mots forts, lignes de vitesse sur les moments chocs, particules, léger mouvement de caméra.
+- **Humour malin** : un petit papier jaune avec une phrase drôle par moment clé. On se moque de Tonton Max ou de l'escroc, **jamais des victimes**.

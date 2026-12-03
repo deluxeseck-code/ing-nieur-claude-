@@ -31,6 +31,19 @@ TOTAL = t + END
 TITLE = {"e1": "ÉPISODE 1 · LE DÎNER", "e2": "ÉPISODE 2 · LE VIREMENT", "e3": "ÉPISODE 3 · LES FRAIS"}[EP]
 NEXT = {"e1": "SUITE À 12 H", "e2": "SUITE À 19 H", "e3": "SUITE DEMAIN"}[EP]
 
+# ---------- effets sonores : enregistrés pendant le rendu, synthétisés ensuite (fx.py) ----------
+NOW, SHOT, SHOT_T0 = 0.0, 0, 0.0
+EV, _EVK, SEEN = [], set(), {}
+def sfx(name, t=None, key=None):
+    if key is not None:
+        if key in _EVK: return
+        _EVK.add(key)
+    EV.append((name, NOW if t is None else t))
+def age(key):
+    if key not in SEEN: SEEN[key] = NOW
+    return NOW - SEEN[key]
+def mid_shot(): return SHOT == 0 or NOW - SHOT_T0 > 0.15
+
 def pos(tt):
     for k in range(len(ORDER) - 1, -1, -1):
         if tt >= STARTS[k]: return k
@@ -58,16 +71,23 @@ def header(d, amount_txt, col=GOLD):
     d.text((x0 + 18, 48), a, font=f, fill=WHITE); d.text((x0 + 18 + w1, 48), amount_txt, font=f, fill=col)
 
 def badge(d, x, y, txt, col=GOLD, size=28):
+    a = age(("bd", SHOT, txt)); size = int(size * (1 + 0.3 * (1 - ease(a / 0.18))))
+    if a == 0 and mid_shot(): sfx("pop", key=("bd", SHOT, txt))
     f = font(size); w = d.textlength(txt, font=f)
     d.rounded_rectangle([x - w / 2 - 16, y - 24, x + w / 2 + 16, y + 24], 24, fill=(20, 20, 28), outline=col, width=3)
     d.text((x, y), txt, font=f, fill=col, anchor="mm")
 
 def banner(d, txt, y=104, bg=RED, size=30):
+    a = age(("bn", SHOT, txt)); size = int(size * (1 + 0.25 * (1 - ease(a / 0.18))))
+    if a == 0 and mid_shot(): sfx("pop", key=("bn", SHOT, txt))
     f = font(size); w = d.textlength(txt, font=f)
     d.rectangle([(W - w) / 2 - 14, y, (W + w) / 2 + 14, y + size + 14], fill=bg)
     d.text((W / 2, y + (size + 14) / 2), txt, font=f, fill=WHITE, anchor="mm")
 
 def big(d, txt, y, col=WHITE, size=56):
+    a = age(("bg", SHOT, txt)); size = int(size * (1 + 0.4 * (1 - ease(a / 0.2))))
+    if a == 0 and mid_shot(): sfx("hit" if col in ((255, 110, 110), RED) else "pop", key=("bg", SHOT, txt))
+    while d.textlength(txt, font=font(size)) > W - 130 and size > 20: size -= 2
     d.text((W / 2, y), txt, font=font(size), fill=col, anchor="mm", stroke_width=7, stroke_fill=INK)
 
 def card(d, box, title, rows, head=(36, 52, 92)):
@@ -105,6 +125,7 @@ def phone(d, x, y, s=1.0, lines=(), ring=False, tt=0):
     for txt, col, sz in lines:
         d.text((x, yy), txt, font=font(S(sz)), fill=col, anchor="mm"); yy += S(sz) + S(22)
     if ring:
+        sfx("ring", key=("ring", SHOT, int(NOW)))
         k = int(tt * 6) % 2
         for r in (150, 185):
             d.arc([x - S(r), y - S(r) - S(40), x + S(r), y + S(r) - S(40)], 300 + k * 10, 360, fill=GOLD, width=5)
@@ -427,6 +448,7 @@ def NEW_e1(n, lt, tt, ws):
             if lt >= at(ws, "soir"):
                 d.rounded_rectangle([170, 360, 550, 430], 20, fill=RED, outline=INK, width=4)
                 left = max(0, 59 - int((lt - at(ws, "soir")) * 9))
+                sfx("tick", key=("tick", left))
                 d.text((360, 395), f"CE SOIR · 00:{left:02d}", font=font(34), fill=WHITE, anchor="mm")
     elif n == 7:    # les 3 signaux
         im = R.FINAL.copy(); d = ImageDraw.Draw(im)
@@ -672,55 +694,151 @@ def voice_tag(d, tt):
         x = x0 + 140 + j * 13
         d.rectangle([x, y0 + 22 - h, x + 7, y0 + 22 + h], fill=GOLD)
 
+GAGS = {
+    "e1": {"old0": ("Tonton Max a déjà choisi sa Ferrari.", 0.35),
+           "new2": ("Montre en or… louée à la journée ?", 0.55),
+           "new4": ("Dans sa tête, Max a déjà démissionné.", 0.35),
+           "new5": ("Léa 1 – Victor 0", 0.6),
+           "new6": ("« 3 places »… comme hier. Et avant-hier.", 0.5),
+           "old7": ("Spoiler : non.", 0.35),
+           "new9": ("Le groupe de la famille ne s'en remettra pas.", 0.4)},
+    "e2": {"new2": ("Karim, mécène de Tonton ? Pas vraiment.", 0.5),
+           "new4": ("Au 31e niveau : plus d'un milliard de clients.", 0.6),
+           "old6": ("Enfin une bonne idée, Tonton !", 0.4),
+           "new7": ("Payer pour récupérer son argent. Génial.", 0.5),
+           "new8": ("Victor : 0 diplôme, 100 % baratin.", 0.35)},
+    "e3": {"new2": ("Logique de Tonton : perdre plus pour perdre moins.", 0.35),
+           "new3": ("Léa, ministre des Finances de la famille.", 0.6),
+           "new6": ("Mieux vaut tard que… encore plus tard.", 0.4),
+           "old8": ("Tonton… NON !", 0.3)},
+}[EP]
+EMPH = {"euros", "mille", "cent", "cents", "zéro", "garanti", "garantie", "arnaque", "ponzi", "stop", "jamais",
+        "karim", "urgence", "tout", "victor", "frais", "bloqué", "perdu", "raccroche"}
+
+def note(im, txt, a):
+    """Petit papier jaune penché qui rebondit (le gag)."""
+    f = font(26); w = int(ImageDraw.Draw(im).textlength(txt, font=f)) + 44
+    n = Image.new("RGBA", (w, 64), (255, 236, 140, 255)); nd = ImageDraw.Draw(n)
+    nd.rectangle([0, 0, w - 1, 63], outline=INK, width=3); nd.text((w / 2, 32), txt, font=f, fill=INK, anchor="mm")
+    sc = 0.5 + 0.62 * ease(a / 0.18) - 0.12 * ease((a - 0.18) / 0.15)
+    n = n.resize((max(1, int(w * sc)), max(1, int(64 * sc)))).rotate(-3 + 2 * math.sin(a * 3), expand=True, resample=Image.BICUBIC)
+    im.paste(n, (int(W / 2 - n.width / 2), int(1150 - n.height / 2)), n)
+
+def focus_lines(im, tt, strength=1.0):
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); od = ImageDraw.Draw(ov)
+    for j in range(36):
+        ang = j * math.tau / 36 + 0.05 * math.sin(tt * 20 + j)
+        r0 = 470 + 60 * abs(math.sin(j * 1.7 + tt * 13))
+        cx, cy = W / 2, H / 2 - 60
+        od.line([(cx + r0 * math.cos(ang), cy + r0 * math.sin(ang) * 1.5), (cx + 900 * math.cos(ang), cy + 900 * math.sin(ang) * 1.5)],
+                fill=(255, 255, 255, int(110 * strength)), width=4)
+    im.paste(ov, (0, 0), ov)
+
+def particles(d, tt):
+    for j in range(16):
+        x = (j * 97 + 40 * math.sin(tt * 0.8 + j)) % W
+        y = H - ((tt * (30 + j * 3) + j * 151) % H)
+        r = 2 + j % 3
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 220, 130) if j % 2 else (200, 200, 230))
+
+LAST = {"acc": None, "k": -1}
+def money(txt):
+    try: return int("".join(ch for ch in txt if ch.isdigit()) or 0) * (-1 if "−" in txt else 1)
+    except Exception: return None
+
 def frame(tt):
-    if tt >= TOTAL - END: return end_card(tt)
-    k = pos(tt); i, lt = ORDER[k], tt - STARTS[k]; dur = max(CLIPS[i]["dur"], 0.1)
+    global NOW, SHOT, SHOT_T0
+    NOW = tt
+    if tt >= TOTAL - END:
+        SHOT, SHOT_T0 = -1, TOTAL - END
+        sfx("sting", TOTAL - END, key="sting")
+        im = end_card(tt); particles(ImageDraw.Draw(im), tt); return im
+    k = pos(tt); i, lt = ORDER[k], tt - STARTS[k]; dur = max(CLIPS[i]["dur"], 0.1); key = CLIPS[i]["key"]
+    SHOT, SHOT_T0 = k, STARTS[k]
+    if k == 0: sfx("boom", 0.0, key="hook")
+    else: sfx("whoosh", max(0, STARTS[k] - 0.12), key=("wh", k))
+    if key in SHAKE and k > 0: sfx("boom", STARTS[k] + 0.02, key=("shake", k))
     im, d, acc = SCENE(i, lt, tt)
+    # compteur : « ka-ching » quand il monte, sifflet quand il descend
+    if acc and LAST["acc"] and acc != LAST["acc"] and LAST["k"] == k:
+        a0, a1 = money(LAST["acc"]), money(acc)
+        if a0 is not None and a1 is not None:
+            sfx("cash" if a1 > a0 else "fall", key=("acc", k))
+    LAST["acc"], LAST["k"] = acc, k
     if k == 0: im = dim(im, 0.15)
-    # caméra : zoom lent + petit coup de zoom au changement de plan
-    z = 1.0 + 0.08 * min(1.0, lt / dur) + 0.07 * (1 - ease(lt / 0.3))
-    if k == 0: z = 1.18 - 0.1 * ease(lt / dur)
+    # caméra : zoom lent + coup de zoom au changement de plan + « punch » sur les mots forts
+    z = 1.0 + 0.10 * min(1.0, lt / dur) + 0.09 * (1 - ease(lt / 0.3))
+    for w, a, b in CLIPS[i]["words"]:
+        if w.lower().strip(".,:;?!…«» ") in EMPH and a <= lt < a + 0.3: z += 0.05 * (1 - ease((lt - a) / 0.3))
+    if k == 0: z = 1.2 - 0.12 * ease(lt / dur)
     ox = oy = 0
-    if CLIPS[i]["key"] in SHAKE and k > 0 and lt < 0.5:
-        amp = 14 * (1 - lt / 0.5); ox, oy = int(amp * math.sin(lt * 90)), int(amp * math.cos(lt * 70))
-    cw, ch = W / z, H / z
+    if key in SHAKE and k > 0 and lt < 0.6:
+        amp = 18 * (1 - lt / 0.6); ox, oy = int(amp * math.sin(lt * 90)), int(amp * math.cos(lt * 70))
     z = max(z, 1.04)
     cw, ch = W / z, H / z
-    cx = min(max(W / 2 + ox, cw / 2), W - cw / 2); cy = min(max(H / 2 - 40 + oy, ch / 2), H - ch / 2)
+    sway = 10 * math.sin(tt * 0.9)
+    cx = min(max(W / 2 + ox + sway, cw / 2), W - cw / 2); cy = min(max(H / 2 - 40 + oy, ch / 2), H - ch / 2)
     im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
-    if k > 0 and lt < 0.12:  # flash de transition
-        im = Image.blend(im, Image.new("RGB", (W, H), WHITE), 0.45 * (1 - lt / 0.12))
+    if k > 0 and lt < 0.16:  # transition : glissé rapide avec traits de vitesse
+        p = ease(lt / 0.16); off = int((1 - p) * W * 0.45)
+        base = Image.new("RGB", (W, H), (20, 20, 28)); base.paste(im, (off, 0)); im = base
+        bd = ImageDraw.Draw(im)
+        for j in range(10):
+            y = 80 + j * 120 + (j * 37) % 50
+            bd.line([(0, y), (off + 60, y)], fill=(255, 255, 255), width=3)
+    if (key in SHAKE and k > 0 and lt < 0.9) or k == 0:
+        focus_lines(im, tt, 1.0 if k == 0 else 1 - lt / 0.9)
     d = ImageDraw.Draw(im)
+    particles(d, tt)
     if k == 0:  # ouverture choc
-        pop = 1 + 0.25 * (1 - ease(lt / 0.25))
+        pop_ = 1 + 0.25 * (1 - ease(lt / 0.25))
         s0 = 54
         while d.textlength(HOOK[0], font=font(s0)) > W - 50: s0 -= 2
-        big(d, HOOK[0], 300, WHITE, int(s0 * pop))
+        big(d, HOOK[0], 300, WHITE, int(s0 * pop_))
         size = 40
         while d.textlength(HOOK[1], font=font(size)) > W - 50: size -= 2
-        big(d, HOOK[1], 370, GOLD, int(size * pop))
+        big(d, HOOK[1], 370, GOLD, int(size * pop_))
         if int(tt * 4) % 2 == 0: d.rectangle([6, 6, W - 7, H - 7], outline=RED, width=10)
     header(d, acc or "2 000 €", (255, 110, 110) if acc and acc.startswith("0") else GOLD)
     if k == 1 and lt < 2.5: banner(d, TITLE, 160, RED, 28)
     if k <= 1 and EP == "e1": d.text((W / 2, 1230), "Histoire fictive", font=font(20), fill=(220, 220, 230), anchor="mm")
     if talking("seck", tt): voice_tag(d, tt)
     caption(d, tt)
+    if key in GAGS:
+        txt, frac = GAGS[key]; a = lt - frac * dur
+        if a >= 0:
+            sfx("boing", key=("gag", k)); note(im, txt, a)
     return im
 
 def main():
     out = sys.argv[2]
-    files = [os.path.join(ADIR, CLIPS[i]["file"]) for i in ORDER]
-    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-"]
-    for f in files: cmd += ["-i", f]
-    n = len(files)
-    parts = [f"[{k + 1}:a]adelay={int(STARTS[k] * 1000)}|{int(STARTS[k] * 1000)}[a{k}]" for k in range(n)]
-    cmd += ["-filter_complex", ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,apad[a]",
-            "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20",
-            "-movflags", "+faststart", "-t", f"{TOTAL:.2f}", out]
+    tmp = out + ".video.mp4"
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for k in range(int(TOTAL * FPS)): p.stdin.write(frame(k / FPS).tobytes())
     p.stdin.close(); p.wait()
-    print(f"{out} — {TOTAL:.1f} s")
+    # piste d'effets sonores + musique
+    import fx, wave
+    import numpy as np
+    trk = fx.build_track(EV, TOTAL)
+    sfxwav = out + ".sfx.wav"
+    with wave.open(sfxwav, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR)
+        w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
+    files = [os.path.join(ADIR, CLIPS[i]["file"]) for i in ORDER]
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", tmp]
+    for f in files: cmd += ["-i", f]
+    cmd += ["-i", sfxwav]
+    n = len(files)
+    parts = [f"[{k + 1}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay={int(STARTS[k] * 1000)}|{int(STARTS[k] * 1000)}[a{k}]" for k in range(n)]
+    fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,apad[vo];"
+    fc += f"[{n + 1}:a]volume=0.8[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]"
+    cmd += ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart", "-t", f"{TOTAL:.2f}", out]
+    subprocess.run(cmd, check=True)
+    os.remove(tmp); os.remove(sfxwav)
+    print(f"{out} — {TOTAL:.1f} s — {len(EV)} effets sonores")
 
 if __name__ == "__main__":
     main()
