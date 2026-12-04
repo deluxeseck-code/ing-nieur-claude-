@@ -1,6 +1,6 @@
 # MR SECK — Personnage principal (en conception)
 
-**Statut :** pistes soumises à la direction. Aucune scène ni épisode avant validation de l'apparence définitive (D-009).
+**Statut :** piste B (SAMI) retenue le 04/12/2026 (D-010). Fiche v1 : `videos/SAMI_fiche_v1.png` (code : `production/sami.py`), en attente de validation de l'apparence définitive. Aucune scène ni épisode avant validation de l'apparence définitive (D-009).
 **Critères (D-008) :** divertir, faire s'attacher, transmettre. Le personnage doit être drôle, charismatique, expressif, attachant, et original (aucune copie d'un personnage existant, aucune image IA, D-001).
 **Planche :** `videos/PERSO_pistes_v1.png` (dessinée par code : `production/hero_concepts.py`).
 

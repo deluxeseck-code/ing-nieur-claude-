@@ -12,5 +12,6 @@
 | D-007 | 04/12/2026 | Nouvelle voix de MR SECK : **« Kev – Young, Dynamic and Bright »** (ElevenLabs, jGpnMdbhtKgQbVrYezOx), choisie par la direction parmi 5 candidates. Voix accélérée au montage, pauses coupées. Remplace « Hugo » (D-003) pour MR SECK. | Toutes les vidéos | VALIDÉ |
 | D-008 | 04/12/2026 | **Objectif ultime des personnages :** que le public vienne pour le **divertissement**, **s'attache aux personnages** et **reparte avec des connaissances**. Toute vidéo et tout personnage sont jugés sur ces trois critères. | Personnages, toutes les vidéos | VALIDÉ |
 | D-009 | 04/12/2026 | **Abandon du dauphin.** Le personnage principal sera un **humain original**, drôle, charismatique, expressif et attachant, avec **son propre nom** (MR SECK reste le nom du projet et de la marque). **Aucune scène ni épisode** avant validation de son apparence définitive. | Identité, toutes les vidéos | VALIDÉ |
+| D-010 | 04/12/2026 | Piste retenue pour le personnage principal : **B · SAMI, le prof décalé**. Fiche v1 (face/profil/dos, 8 expressions, 6 poses, palette) soumise ; apparence **définitive en attente de validation**. | Personnage principal | VALIDÉ (piste) |
 
 Toute modification d'une décision validée doit être soumise à la direction générale (Prompt 00) et documentée ici.
