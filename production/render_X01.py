@@ -130,10 +130,65 @@ elif PERSO == "sami":   # personnage principal SAMI (D-009, D-010)
     def seck(d, x, y, s, talk, tt, pose=None):
         s2 = s * 0.95; y2 = y + 310 * s - 400 * s2          # mêmes pieds, même taille que l'ancien personnage
         y2 += int(5 * s * math.sin(tt * (7 if talk else 3)))
-        _sami.draw(d, x, int(y2), s2, _EXPR.get(SHOT, "joie"), _POSE.get(pose, "neutre"), tt, talk=talk)
+        e, a = key_state(SHOT, NOW)
+        if a is not None and a < 0.35: y2 -= int(40 * s * math.sin(math.pi * a / 0.35))   # petit saut de réaction
+        if s >= 0.3: SAMI_POS[:] = [x, int(y2), s2]; SAMI_ON[0] = True
+        _sami.draw(d, x, int(y2), s2, e or _EXPR.get(SHOT, "joie"), _POSE.get(pose, "neutre"), tt, talk=talk and (a is None or a > 0.35))
 
 # ---------------- décors : fond gris épuré ----------------
 _GBG = None
+KEYS = {
+    0: [("horloge", "choc", "?", "pop"), ("fenêtre", "malice", "?", "pop")],
+    1: [("Suis", "joie", "★", "sparkle"), ("argent", "malice", "€", "coin")],
+    2: [("oublier", "malice", "?", "pop"), ("Impossible", "choc", "!", "hit"), ("joues", "malice", "€", "coin")],
+    3: [("labyrinthe", "choc", "?", "boing"), ("toilettes", "rire", "!", "pop"), ("machines", "malice", "€", "cash")],
+    4: [("jetons", "malice", "€", "coin"), ("mal", "peur", "!", "pop"), ("même", "choc", "!", "hit")],
+    6: [("secret", "malice", "★", "sparkle"), ("trente-sept", "reflexion", "?", "tick"), ("dix-neuf", "choc", "!", "hit")],
+    7: [("écart", "reflexion", "!", "pop"), ("virgule", "malice", "%", "cash"), ("temps.", "malice", "★", "sparkle")],
+    8: [("poche", "choc", "!", "hit"), ("notifications", "peur", "!", "ding")],
+    9: [("limite", "joie", "✓", "pop"), ("euros", "joie", "✓", "pop"), ("gagne", "malice", "★", "sparkle")],
+    10: [("pain", "reflexion", "?", "pop"), ("Abonne", "rire", "♥", "sparkle")],
+}
+KEYT = {k: [(STARTS[k] + at(k, f, -99), e, ic, sn) for f, e, ic, sn in v if at(k, f, -99) >= 0] for k, v in KEYS.items()}
+SAMI_POS = [360, 700, 0.6]; SAMI_ON = [False]
+CONFETTI = {2: 0.0, 3: 0.0, 4: 0.0, 9: 0.0, 10: None}
+def key_state(k, tt):
+    best = (None, None)
+    for t0, e, ic, sn in KEYT.get(k, []):
+        if tt >= t0: best = (e, tt - t0)
+    return best
+def key_fx(im, d, k, tt):
+    """Icône de réaction au-dessus de SAMI + son ; renvoie (zoom, secousse)."""
+    zoom, shake = 0.0, (0, 0)
+    for j, (t0, e, ic, sn) in enumerate(KEYT.get(k, [])):
+        a = tt - t0
+        if a < 0: continue
+        sfx(sn, t0, key=("kw", k, j))
+        if a < 0.25: zoom = max(zoom, 0.05 * (1 - a / 0.25))
+        if sn == "hit" and a < 0.3:
+            r = random.Random(int(tt * 100)); shake = (r.randint(-9, 9), r.randint(-9, 9))
+        if a < 1.0 and SAMI_ON[0]:
+            x, y, sc = SAMI_POS; side = 1 if x + int(120 * sc / 0.6) < W - 70 else -1; bx = x + side * int(120 * sc / 0.6); by = y - int(150 * sc / 0.6) - int(60 * a)
+            if sc < 0.4: side = -1 if x > W / 2 else 1; bx = x + side * 80; by = y - 20 - int(30 * a)
+            pop = (1 + 0.6 * math.sin(math.pi * min(1, a / 0.2))) if a < 0.2 else 1.0
+            r_ = int(40 * pop * max(0.5, sc / 0.6))
+            col = RED if ic in ("!",) else (GREEN if ic in ("✓", "€", "%") else DGOLD)
+            d.ellipse([bx - r_, by - r_, bx + r_, by + r_], fill=WHITE, outline=col, width=5)
+            d.polygon([(bx - r_ * 0.4, by + r_ * 0.8), (bx - r_ * 0.9, by + r_ * 1.4), (bx, by + r_ * 0.95)], fill=WHITE, outline=col)
+            d.text((bx, by), ic, font=font(int(r_ * 1.2)), fill=col, anchor="mm")
+            for q in range(3):   # traits d'impact
+                ang = -2.4 + q * 0.5; rr0, rr1 = r_ + 10, r_ + 10 + 22 * (1 - a)
+                d.line([(bx + rr0 * math.cos(ang), by + rr0 * math.sin(ang)), (bx + rr1 * math.cos(ang), by + rr1 * math.sin(ang))], fill=col, width=4)
+    return zoom, shake
+def confetti(d, a):
+    if not 0 <= a < 1.6: return
+    rnd = random.Random(12)
+    for j in range(40):
+        x0 = rnd.uniform(0, W); vy = rnd.uniform(500, 900); vx = rnd.uniform(-120, 120); rot = rnd.uniform(0, 6)
+        x = x0 + vx * a; y = -30 + vy * a - 200 * math.sin(min(1, a * 3)) * rnd.uniform(0, 1)
+        col = [RED, GREEN, DGOLD, (40, 100, 200)][j % 4]; w_ = 8 + 6 * abs(math.sin(rot + a * 8))
+        d.rectangle([x - w_, y - 5, x + w_, y + 5], fill=col)
+
 def gray_bg(tt=0):
     global _GBG
     if _GBG is None:
@@ -143,6 +198,10 @@ def gray_bg(tt=0):
         a *= (1.06 - 0.16 * np.clip(r, 0, 1))[:, :, None]
         _GBG = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
     im = _GBG.copy(); d = ImageDraw.Draw(im)
+    for j, (ox, sp) in enumerate(((120, 0.35), (600, -0.3))):   # projecteurs de salle
+        a0 = math.pi / 2 + 0.45 * math.sin(tt * sp + j)
+        L = 1500; w = 0.13
+        d.polygon([(ox, -40), (ox + L * math.cos(a0 - w), -40 + L * math.sin(a0 - w)), (ox + L * math.cos(a0 + w), -40 + L * math.sin(a0 + w))], fill=(222, 224, 230))
     rnd = random.Random(21)
     for j in range(14):
         x0, sp, ph, kind = rnd.uniform(0, W), rnd.uniform(25, 60), rnd.uniform(0, 99), j % 4
@@ -547,11 +606,15 @@ def frame(tt):
     if k == 0: sfx("boom", 0.0, key="hook")
     else: sfx("whoosh", max(0, STARTS[k] - 0.12), key=("wh", k))
     if k == 5: sfx("riser", STARTS[5], key="riser")
+    SAMI_ON[0] = False
     im = scene(k, lt, tt)
+    if not SAMI_ON[0] and k in (6, 7, 8):   # SAMI reste à l'écran, en coin, pour commenter
+        role, tk = speaking(tt); seck(ImageDraw.Draw(im), 110 if k == 7 else 640, 890, 0.32, tk and role == "seck", tt, "point")
+    kz, (shx, shy) = key_fx(im, ImageDraw.Draw(im), k, tt)
     dur = CLIPS[k]["dur"] + HOLD.get(k, 0)
-    z = 1.0 + 0.06 * min(1.0, lt / dur) + 0.08 * (1 - ease(lt / 0.3))
+    z = 1.0 + 0.06 * min(1.0, lt / dur) + 0.08 * (1 - ease(lt / 0.3)) + kz
     z = max(z, 1.03); cw, ch = W / z, H / z
-    cx = min(max(W / 2 + 8 * math.sin(tt * 0.9), cw / 2), W - cw / 2); cy = min(max(H / 2 - 40, ch / 2), H - ch / 2)
+    cx = min(max(W / 2 + 8 * math.sin(tt * 0.9) + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 - 40 + shy, ch / 2), H - ch / 2)
     im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
     if k > 0 and lt < 0.16:
         p = ease(lt / 0.16); off = int((1 - p) * W * 0.45)
@@ -563,6 +626,11 @@ def frame(tt):
     if money != LAST["money"]: sfx("fall"); LAST["money"] = money
     if speaking(tt)[0] == "seck" and k not in (0,):
         pass
+    if k in CONFETTI and (k != 10 or lt >= at(10, "Abonne")):
+        a0 = 0 if k != 10 else at(10, "Abonne"); confetti(d, lt - a0)
+        sfx("cash" if k == 9 else "sparkle", STARTS[k] + a0 + 0.05, key=("conf", k))
+    if k > 0 and lt < 0.1:   # flash au changement de plan
+        fl = Image.new("RGB", (W, H), (255, 255, 255)); im.paste(Image.blend(im, fl, 0.5 * (1 - lt / 0.1))); d = ImageDraw.Draw(im)
     caption(d, k, lt)
     if k in GAGS:
         txt, frac = GAGS[k]; a = lt - frac * dur
