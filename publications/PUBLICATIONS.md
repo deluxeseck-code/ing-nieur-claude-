@@ -59,3 +59,24 @@ Tu avais déjà remarqué qu'il n'y a pas d'horloge dans un casino ? 🤔
 - **Même vidéo sur toutes les plateformes**, avec la même couverture. Sur YouTube, ajouter le titre ; ailleurs, la légende.
 - **Ne pas modifier les mentions** (dépendance, simulation, « renseigne-toi »). Elles font partie de la crédibilité de MR SECK.
 - **Prochaine vidéo annoncée dans la vidéo casino :** « pourquoi le pain est tout au fond du supermarché ». À produire pour tenir la promesse.
+
+---
+
+## Vidéo n° 3 — Les business ennuyeux qui rapportent… vraiment ?
+
+- **Fichier :** `videos/X03_business_ennuyeux_SAMI.mp4` (67,7 s, 9:16)
+
+**Description complète :**
+Le business le plus rentable de ta rue… c'est peut-être le plus ennuyeux 😴💰
+Toilettes mobiles, gouttières, débarras : des problèmes qui reviennent tout le temps, et souvent peu de concurrence.
+Mais voilà ce que personne ne dit : ce que tu factures, ce n'est PAS ce que tu gagnes 🚚⛽📄
+Et chaque métier a ses règles. Fais un calcul honnête avant de te lancer.
+👇 Quel business ennuyeux je calcule la prochaine fois ?
+
+Contenu éducatif, pas un conseil en investissement. Aucun revenu n'est garanti.
+
+#business #entrepreneur #argent #educationfinanciere #mrseck #expliqueparsami #idéebusiness #lesaviezvous
+
+**Version courte TikTok :**
+Le business le plus rentable… c'est peut-être le plus ennuyeux 😴 Mais facturé ≠ gagné ! 👇 Quel business je calcule ensuite ?
+#business #argent #mrseck #expliqueparsami #entrepreneur

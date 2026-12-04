@@ -163,6 +163,17 @@ def plop():   # bulle de réaction
 SFX.update({"honk": (honk, 0.35), "carpass": (carpass, 0.22), "chirp": (chirp, 0.18), "step": (step, 0.35), "jingle": (jingle, 0.3),
             "slide_up": (slide_up, 0.35), "slide_down": (slide_down, 0.35), "wind": (wind, 0.35), "plop": (plop, 0.35)})
 
+def fly():   # mouche qui bourdonne
+    d = 1.4; t = _t(d); f = 210 + 25 * np.sin(2 * np.pi * 3 * t)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.5 + 0.5 * np.sin(2 * np.pi * 11 * t))
+    return _lp(x, 4) * np.sin(np.linspace(0, np.pi, len(t))) * 0.5
+
+def yawn():   # bâillement (glissando grave)
+    d = 0.9; t = _t(d); f = np.interp(t, [0, 0.3, 0.9], [180, 260, 120])
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.linspace(0, np.pi, len(t))) * 0.5 * (1 + 0.3 * np.sin(2 * np.pi * 6 * t))
+
+SFX.update({"fly": (fly, 0.22), "yawn": (yawn, 0.35)})
+
 def street_ambience(total, seed=5):
     """Ambiance de rue douce : rumeur lointaine de la ville."""
     r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR

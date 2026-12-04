@@ -38,3 +38,31 @@
 
 ### Coût voix (ElevenLabs, D-002)
 11 répliques, 1 177 caractères → **≈ 1 180 crédits** (la dernière fois, 1 crédit par caractère). Génération **seulement après « valide »**.
+
+---
+
+### Production (04/12/2026)
+- Brief validé (« Validé »). Voix : 11 répliques Kev, **1 177 crédits** réellement dépensés.
+- Vidéo : `videos/X03_business_ennuyeux_SAMI.mp4` (67,7 s, −13 LUFS, 155 effets sonores). Rendu : `production/render_X05.py`, voix : `production/audio_X05/`.
+- Animations : rue qui défile, neige, guirlande, voitures, oiseaux, SAMI qui s'étire, saute et s'écrase à l'atterrissage, effets d'émotion.
+- Gags :
+  - SAMI s'ennuie, avec des « Z » et un bâillement ;
+  - une foule de clones avec pancartes RESTO / T-SHIRT ;
+  - mouches et odeurs autour des toilettes ;
+  - feuilles qui tombent ;
+  - pièces qui sautent de la ferraille ;
+  - projecteur sur « ce que personne ne te dit » ;
+  - billet FACTURÉ grignoté jusqu'à un petit billet GAGNÉ ;
+  - casque de chantier ;
+  - danse finale.
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu dans le brief | Enseigné | Écart |
+|---|---|---|
+| Idées à la mode = beaucoup de concurrence | Oui (plan 2) | — |
+| 3 besoins récurrents : toilettes mobiles, gouttières, débarras | Oui (plans 4-6) | — |
+| Gouttières ≈ 10 à 20 €/m, source affichée | Oui | — |
+| Facturé ≠ gagné (charges) | Oui (plan 8) | — |
+| Règles : déclaration en préfecture > 0,5 t (France), sécurité en hauteur | Oui (plan 9) | — |
+| Règle de SAMI en 3 points | Oui (plan 10) | — |
+| Aucun revenu promis | Respecté (+ « Aucun revenu n'est garanti » en fin) | — |
