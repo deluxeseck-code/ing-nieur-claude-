@@ -1,5 +1,5 @@
 # MR SECK · « Expliqué par SAMI » — Le casino
-## Script de storytelling audiovisuel à haute rétention (v1, à valider)
+## Script de storytelling audiovisuel à haute rétention (v1 validée et produite le 04/12/2026)
 
 **Personnage :** SAMI, le prof décalé (D-010). **Format :** vidéo complète unique, verticale 9:16, ≈ 75 s (D-006).
 **Sujet exact enseigné (brief, D-005) :** comment un casino est conçu pour te faire jouer plus longtemps (pas d'horloge, labyrinthe, jetons), et pourquoi les maths de la roulette font gagner la maison sur la durée (1 case sur 37 ≈ 2,7 % par mise).
@@ -36,7 +36,7 @@
 | **0:38 – 0:41** RELANCE | Écran noir 0,3 s. Projecteur sur la roulette. Le croupier (voix seule). | **CROUPIER :** « Faites vos jeux… Rien ne va plus ! » | RIEN NE VA PLUS ! | Montée (riser), roulette qui tourne, cliquetis. |
 | **0:41 – 0:47** LE VRAI SECRET | La bille tombe sur le **zéro vert**. SAMI pointe la roulette, air malin. Panneaux GAGNÉ : 18 / PERDU : 19. | « Et le vrai secret, ce sont **les maths**. Roulette européenne : trente-sept cases. Sur le rouge, tu gagnes dix-huit fois… tu perds **dix-neuf** fois. » | 37 CASES · GAGNÉ 18 / PERDU 19 | Coup sec sur « dix-neuf », secousse de l'image. |
 | **0:47 – 0:52** BOUCLE FERMÉE | Zoom sur la case verte du zéro, qui s'illumine. Balance : « TOI » monte, « CASINO » descend. | « La voilà, **la case** promise : le zéro. Une seule case d'écart, c'est l'avantage du casino : environ **deux virgule sept pour cent** de chaque mise. » | LE ZÉRO EST POUR LE CASINO · 1 CASE SUR 37 ≈ 2,7 % | « Ka-ching ». TON ARGENT : 80 → 70 €. |
-| **0:52 – 0:58** RETOURNEMENT | Graphique d'une partie simulée de 1 000 mises : la courbe monte parfois… puis finit en bas. Étiquette « SIMULATION ». | « Tu gagneras parfois, bien sûr. Mais sur mille mises, la ligne descend toujours. Le casino n'a pas besoin de chance… **il a le temps**. » | SIMULATION · RÉSULTAT : −52 € (moyenne ≈ −27 €) | Musique qui s'assombrit, sting final sur « le temps ». TON ARGENT : 64 €. |
+| **0:52 – 0:58** RETOURNEMENT | Graphique d'une partie simulée de 1 000 mises : la courbe monte parfois… puis finit en bas. Étiquette « SIMULATION ». | « Tu gagneras parfois, bien sûr. Mais plus tu joues, plus la ligne tire vers le bas. Le casino n'a pas besoin de chance… **il a le temps**. » | SIMULATION · RÉSULTAT : −52 € (moyenne ≈ −27 €) | Musique qui s'assombrit, sting final sur « le temps ». TON ARGENT : 64 €. |
 | **0:58 – 1:04** ÉLARGISSEMENT | Un téléphone : appli de paris, notifications qui tombent (BONUS x2 ! · REVIENS JOUER !). SAMI, choqué, recule. | « Et ces trois règles… sont maintenant **dans ta poche** : les applis de paris. Pas d'horloge, des pièces virtuelles, des notifications. » | LE CASINO DANS TA POCHE | Trois « ding » de notification, de plus en plus rapides. |
 | **1:04 – 1:10** LES RÉFLEXES | SAMI ouvre son carnet rouge, coche 3 cases (✓ verts). Sa mèche-antenne se dresse. | « Mes trois réflexes : fixe une **limite** d'argent et de temps. Traduis chaque jeton en **vrais euros**. Et souviens-toi : sur la durée, **la maison gagne**. » | 1. LIMITE D'ARGENT + DE TEMPS · 2. JETON = VRAIS EUROS · 3. SUR LA DURÉE, LA MAISON GAGNE | « Pop » à chaque coche, confettis au troisième. |
 | **1:10 – 1:15** FIN EN BOUCLE + APPEL | SAMI salue. Teaser : une baguette de pain tout au fond d'un rayon. Bouton ABONNE-TOI qui pulse. | « Maintenant tu sais pourquoi il n'y a **jamais d'horloge**. Prochaine fois : pourquoi le pain est **tout au fond** du supermarché. Abonne-toi ! » | PROCHAINE VIDÉO : LE PAIN · ABONNE-TOI | Clic sur le bouton, petit rire de SAMI, sting de fin. |
@@ -50,3 +50,25 @@
 - **Réactions de SAMI :** une expression par mot-clé (choc, malice, réflexion, peur, fou rire), bulle d'icône (?, !, €, ★, ✓, ♥).
 - **Ce qui change par rapport à la vidéo actuelle :** accroche raccourcie et plus brutale, boucle ouverte « la seule case » (payée à 0:47), phrase de retournement sur la simulation, phrase de fin qui renvoie au début.
 - **Production :** visuels déjà dessinés en code (aucune IA, D-001). Seules les **voix** des répliques modifiées sont à réenregistrer (ElevenLabs, D-002) : coût annoncé et validé **avant** toute génération.
+
+---
+
+### Production (04/12/2026)
+
+- Vidéo : `videos/X01_casino_SAMI_retention.mp4` (90 s, −13 LUFS, 294 effets sonores). Rendu : `production/render_X02.py`, voix : `production/audio_X02/`.
+- Voix : SAMI = Kev (D-011), 11 répliques générées (**1 373 crédits**) ; réplique « Mes trois réflexes… » et croupier réutilisées (0 crédit).
+- Correction de rigueur faite avant l'enregistrement : « sur mille mises, la ligne descend **toujours** » était faux (sur 1 000 mises, on finit gagnant environ 1 fois sur 5). Remplacé par « plus tu joues, plus la ligne tire vers le bas » (vrai en espérance).
+
+### Bilan d'enseignement — APRÈS (D-005)
+
+| Prévu dans le brief | Enseigné dans la vidéo | Écart |
+|---|---|---|
+| Pas d'horloge ni de fenêtre pour faire oublier l'heure | Oui (règle 1) | — |
+| Labyrinthe de machines | Oui (règle 2) | — |
+| Jetons : on dépense plus facilement qu'avec des billets | Oui (règle 3) | — |
+| Roulette : 37 cases, 18 contre 19 sur le rouge | Oui | — |
+| Avantage du casino ≈ 2,7 % par mise (le zéro) | Oui, avec la boucle « la seule case » | — |
+| Sur la durée, la maison gagne (simulation étiquetée) | Oui | Formulation corrigée (voir ci-dessus) |
+| Les mêmes ressorts dans les applis de paris | Oui | — |
+| 3 réflexes : limite argent + temps, jeton = vrais euros, la maison gagne | Oui | — |
+| Mention dépendance + « simulation illustrative » | Oui (carte de fin) | — |
