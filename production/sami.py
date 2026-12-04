@@ -243,7 +243,7 @@ POSES = {   # (main gauche écran, main droite écran, main ouverte G, main ouve
 }
 
 
-def body(d, x, y, s, pose="neutre", tt=0.0, view="face"):
+def body(d, x, y, s, pose="neutre", tt=0.0, view="face", walk=None):
     S = lambda v: int(v * s); lw = max(2, S(5))
     top = y + S(110)
     d.ellipse([x - S(84), y + S(392), x + S(84), y + S(416)], fill=(186, 188, 196))
@@ -251,12 +251,15 @@ def body(d, x, y, s, pose="neutre", tt=0.0, view="face"):
     legs = (-1, 1) if view != "profil" else (0,)
     for side in legs:
         lx = x + side * S(26)
-        d.rounded_rectangle([lx - S(22), top + S(150), lx + S(22), y + S(362)], S(10), fill=PANTS, outline=INK, width=lw)
-        d.rectangle([lx - S(18), y + S(360), lx + S(18), y + S(380)], fill=SOCK, outline=INK, width=max(1, S(3)))
-        d.line([(lx - S(16), y + S(370)), (lx + S(16), y + S(370))], fill=RED, width=max(1, S(3)))
+        lift = 0
+        if walk is not None:   # marche : jambes qui alternent
+            sw = math.sin(walk * math.tau) * side; lx += int(S(18) * sw); lift = int(S(14) * max(0, sw))
+        d.rounded_rectangle([lx - S(22), top + S(150), lx + S(22), y + S(362) - lift], S(10), fill=PANTS, outline=INK, width=lw)
+        d.rectangle([lx - S(18), y + S(360) - lift, lx + S(18), y + S(380) - lift], fill=SOCK, outline=INK, width=max(1, S(3)))
+        d.line([(lx - S(16), y + S(370) - lift), (lx + S(16), y + S(370) - lift)], fill=RED, width=max(1, S(3)))
         dx = (-S(16) if view == "profil" else side * S(8))
-        d.rounded_rectangle([lx - S(32) + dx, y + S(374), lx + S(32) + dx, y + S(402)], S(12), fill=SHOE, outline=INK, width=lw)
-        d.line([(lx - S(26) + dx, y + S(392)), (lx + S(26) + dx, y + S(392))], fill=RED, width=max(1, S(4)))
+        d.rounded_rectangle([lx - S(32) + dx, y + S(374) - lift, lx + S(32) + dx, y + S(402) - lift], S(12), fill=SHOE, outline=INK, width=lw)
+        d.line([(lx - S(26) + dx, y + S(392) - lift), (lx + S(26) + dx, y + S(392) - lift)], fill=RED, width=max(1, S(4)))
     P = POSES[pose]
     arm_pts = []
     if view == "face":
@@ -306,8 +309,8 @@ def body(d, x, y, s, pose="neutre", tt=0.0, view="face"):
     elif view == "face" and pose in ("neutre", "explique", "idee", "salut"): _notebook(d, S, x + S(108), top + S(156))
 
 
-def draw(d, x, y, s, expr="joie", pose="neutre", tt=0.0, talk=False, view="face"):
-    body(d, x, y, s, pose, tt, view)
+def draw(d, x, y, s, expr="joie", pose="neutre", tt=0.0, talk=False, view="face", walk=None):
+    body(d, x, y, s, pose, tt, view, walk)
     if view == "face": head(d, x, y, s, expr, tt, talk, idea=(pose == "idee"))
     elif view == "profil": head_profile(d, x, y, s, tt)
     else: head_back(d, x, y, s)

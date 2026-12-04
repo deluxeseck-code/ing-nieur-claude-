@@ -72,3 +72,10 @@
 | Les mêmes ressorts dans les applis de paris | Oui | — |
 | 3 réflexes : limite argent + temps, jeton = vrais euros, la maison gagne | Oui | — |
 | Mention dépendance + « simulation illustrative » | Oui (carte de fin) | — |
+
+### Version « rue qui défile » (04/12/2026)
+
+- Vidéo : `videos/X01_casino_SAMI_rue.mp4` (82,8 s, −13 LUFS, 311 effets sonores). Rendu : `production/render_X03.py`, mêmes voix que `audio_X02` (**0 crédit**).
+- Mise en scène reprise de la vidéo de référence envoyée par l'utilisateur : SAMI marche sur un trottoir, la rue défile entre les plans, étiquettes autocollantes dans le ciel sur les mots-clés, sous-titres en majuscules sur la route (mots-clés en rouge), bruits de pas.
+- On reprend seulement la mécanique : pas le personnage, le nom, le logo ni le ciel jaune de la référence (ciel bleu ici).
+- Contenu enseigné identique à la version haute rétention (bilan ci-dessus inchangé).
