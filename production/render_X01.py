@@ -119,9 +119,18 @@ def seck(d, x, y, s, talk, tt, pose=None):
     else:
         d.arc([x - S(104), y - S(12), x - S(24), y + S(30)], 20, 150, fill=INK, width=max(2, S(4)))
 
-if os.environ.get("SECK") == "humain":   # MR SECK version humaine (fiche direction 04/12/2026)
+PERSO = os.environ.get("SECK", "sami")
+if PERSO == "humain":   # essai humain du 04/12/2026 (abandonné)
     import seck_human
     seck = seck_human.draw
+elif PERSO == "sami":   # personnage principal SAMI (D-009, D-010)
+    import sami as _sami
+    _POSE = {"point": "explique", "up": "idee", "wave": "salut", None: "neutre"}
+    _EXPR = {0: "malice", 2: "malice", 3: "reflexion", 4: "malice", 6: "reflexion", 7: "malice", 8: "choc", 9: "joie", 10: "rire"}
+    def seck(d, x, y, s, talk, tt, pose=None):
+        s2 = s * 0.95; y2 = y + 310 * s - 400 * s2          # mêmes pieds, même taille que l'ancien personnage
+        y2 += int(5 * s * math.sin(tt * (7 if talk else 3)))
+        _sami.draw(d, x, int(y2), s2, _EXPR.get(SHOT, "joie"), _POSE.get(pose, "neutre"), tt, talk=talk)
 
 # ---------------- décors : fond gris épuré ----------------
 _GBG = None
@@ -501,7 +510,7 @@ def end_card(tt):
         if k >= 0.2 + j * 0.35:
             d.text((360, 230 + j * 80), ln, font=font(32), fill=GOLD if j >= 2 else WHITE, anchor="mm")
     seck(d, 360, 760, 0.55, False, tt, "wave")
-    d.text((360, 1120), "MR SECK", font=font(50), fill=GOLD, anchor="mm", stroke_width=5, stroke_fill=INK)
+    d.text((360, 1120), "SAMI · MR SECK", font=font(46), fill=GOLD, anchor="mm", stroke_width=5, stroke_fill=INK)
     d.text((360, 1175), "Les jeux d'argent peuvent créer une dépendance.", font=font(20), fill=(220, 220, 230), anchor="mm")
     d.text((360, 1210), "Contenu éducatif. Simulation illustrative.", font=font(18), fill=(200, 200, 210), anchor="mm")
     return im
