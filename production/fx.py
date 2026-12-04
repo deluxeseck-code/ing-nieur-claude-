@@ -117,6 +117,59 @@ SFX = {"shatter": (shatter, 0.45), "stamp": (stamp, 0.6), "coin": (coin, 0.35), 
        "fall": (fall, 0.40), "buzzer": (buzzer, 0.30), "ring": (ring, 0.35), "tick": (tick, 0.25), "boing": (boing, 0.40),
        "sting": (sting, 0.70), "riser": (riser, 0.30), "sparkle": (lambda: sum(np.sin(2*np.pi*f*_t(0.4))*np.exp(-_t(0.4)*9)*np.exp(-((_t(0.4)-o)**2)*900) for f,o in ((2637,0.02),(3136,0.08),(3951,0.14))), 0.25)}
 
+def honk():   # klaxon de petite voiture, deux notes
+    d = 0.32; t = _t(d); y = np.zeros(len(t))
+    for a, b, f in ((0, 0.13, 392), (0.17, 0.32, 330)):
+        m = (t >= a) & (t < b); y[m] = np.sign(np.sin(2 * np.pi * f * t[m])) * 0.5 + np.sin(2 * np.pi * 2 * f * t[m]) * 0.3
+    return _lp(y, 3) * 0.7
+
+def carpass():   # voiture qui passe (souffle qui monte et descend)
+    d = 1.2; n = int(d * SR); x = _lp(rng.standard_normal(n), 10)
+    env = np.exp(-((np.linspace(-1, 1, n)) ** 2) * 6)
+    return 0.8 * x / np.abs(x).max() * env + 0.25 * _sweep(140, 90, d) * env
+
+def chirp():   # oiseau
+    y = np.zeros(int(0.45 * SR))
+    for k in range(3):
+        d = 0.07; seg = _sweep(3200, 4600, d) * np.sin(np.linspace(0, np.pi, int(d * SR))); a = int(k * 0.13 * SR)
+        y[a:a + len(seg)] += seg
+    return y * 0.5
+
+def step():   # pas feutré
+    d = 0.08; t = _t(d)
+    return (np.sin(2 * np.pi * 90 * t) * 0.7 + _lp(rng.standard_normal(len(t)), 6) * 0.5) * np.exp(-t * 60)
+
+def jingle():   # grelots de fête
+    d = 0.7; y = np.zeros(int(d * SR))
+    for k in range(7):
+        a = int(k * 0.08 * SR); dd = 0.25; t = _t(dd)
+        seg = sum(np.sin(2 * np.pi * f * t) for f in (2960, 3730, 4400)) * np.exp(-t * 25) * 0.25
+        y[a:a + len(seg)] += seg[: len(y) - a]
+    return y
+
+def slide_up():   # sifflet à coulisse (saut comique)
+    d = 0.35; return _sweep(500, 1500, d) * np.sin(np.linspace(0, np.pi, int(d * SR))) * 0.6
+
+def slide_down():
+    d = 0.45; return _sweep(1400, 350, d) * np.sin(np.linspace(0, np.pi, int(d * SR))) * 0.6
+
+def wind():   # vent du désert (gag du buisson qui roule)
+    d = 2.2; n = int(d * SR); x = _lp(rng.standard_normal(n), 40)
+    return x / np.abs(x).max() * np.sin(np.linspace(0, np.pi, n)) * 0.9
+
+def plop():   # bulle de réaction
+    d = 0.12; return _sweep(300, 900, d) * np.exp(-_t(d) * 25)
+
+SFX.update({"honk": (honk, 0.35), "carpass": (carpass, 0.22), "chirp": (chirp, 0.18), "step": (step, 0.35), "jingle": (jingle, 0.3),
+            "slide_up": (slide_up, 0.35), "slide_down": (slide_down, 0.35), "wind": (wind, 0.35), "plop": (plop, 0.35)})
+
+def street_ambience(total, seed=5):
+    """Ambiance de rue douce : rumeur lointaine de la ville."""
+    r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR
+    x = _lp(r.standard_normal(n), 50) - _lp(r.standard_normal(n), 200)
+    x *= 0.7 + 0.3 * np.sin(2 * np.pi * 0.09 * t)
+    return 0.5 * x / (np.abs(x).max() + 1e-9)
+
 def music(total, bpm=104):
     """Fond rythmé discret : grosse caisse, charleston, basse en mineur."""
     n = int(total * SR); y = np.zeros(n); beat = 60 / bpm
@@ -171,6 +224,7 @@ def melody(total, bpm):
         k += 1
     return y
 
+AMB = 'casino'
 def build_track(events, total, music_gain=0.16, bpm=104, ambience_gain=0.0, melody_gain=0.0):
     n = int((total + 3) * SR); y = np.zeros(n)
     cache = {}
@@ -179,7 +233,7 @@ def build_track(events, total, music_gain=0.16, bpm=104, ambience_gain=0.0, melo
         s = cache[name]; i = max(0, int(t * SR)); m = min(len(s), n - i)
         if m > 0: y[i:i + m] += s[:m]
     y[: int(total * SR)] += music(total, bpm) * music_gain
-    if ambience_gain: y[: int(total * SR)] += ambience(total) * ambience_gain
+    if ambience_gain: y[: int(total * SR)] += (street_ambience(total) if AMB == 'rue' else ambience(total)) * ambience_gain
     if melody_gain: y[: int(total * SR)] += melody(total, bpm) * melody_gain
     y = y[: int(total * SR)]
     y /= max(1.0, np.abs(y).max() / 0.9)

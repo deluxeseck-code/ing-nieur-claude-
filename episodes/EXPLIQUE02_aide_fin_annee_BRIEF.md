@@ -53,3 +53,27 @@
 | Aide facultative : règles propres à chaque commune, date limite, pas automatique | Oui (plans 6-7) | — |
 | 3 gestes : appeler, poser la question, respecter la date limite | Oui (plans 8-10) | — |
 | Aucun montant de ville non vérifié | Respecté | — |
+
+### Version 2 — plus d'animation et de sons (04/12/2026, 0 crédit)
+Demande : personnage « original, drôle, charismatique, expressif, attachant, international, pour tout le monde », plus d'animations et d'effets sonores.
+- **SAMI :**
+  - il change de geste quand il parle ;
+  - il saute, s'étire et s'écrase à l'atterrissage ;
+  - des effets apparaissent selon son émotion : étoiles, notes de musique, traits de choc, goutte de sueur, fumée de colère, bulles de réflexion ;
+  - une étiquette « SAMI » le présente au début ;
+  - il fait une petite danse sur « abonne-toi ».
+- **Gags :**
+  - il saute pour attraper le cadeau et le rate (sifflet à coulisse) ;
+  - un petit nuage de pluie au-dessus de sa tête, chassé par « Attends ! » ;
+  - une peau de banane sur « le piège » ;
+  - un buisson qui roule avec un bruit de vent devant la boîte aux lettres vide ;
+  - le téléphone qui sonne.
+- **Rue :**
+  - neige ;
+  - guirlande lumineuse ;
+  - voitures et bus qui passent, avec klaxon ;
+  - oiseaux ;
+  - traits de vitesse pendant le défilement ;
+  - poussière sous les pas ;
+  - étiquettes qui ondulent.
+- **Sons ajoutés :** pas, voitures, klaxon, oiseaux, grelots, sifflets à coulisse, vent, bulles, ambiance de rue. Au total : 159 effets sonores, −13 LUFS.

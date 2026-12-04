@@ -104,21 +104,175 @@ def bubbles(d, k, lt, sx, sy):
             d.text((bx, by), ic, font=font(int(r_ * 1.15)), fill=col, anchor="mm")
     return zoom, shake
 
-def sami(d, tt, k, lt, talk, pose):
+def sami(im, d, tt, k, lt, talk, pose):
+    """SAMI vivant : gestes quand il parle, sauts, écrasement/étirement, gags."""
     e, a = key_state(k, lt) if k >= 0 else (None, None)
     wk = walking(tt); s = 0.5
     y = GROUND - 400 * s
-    if wk: y -= abs(int(6 * math.sin(tt * 2 * math.pi * 1.6)))
-    elif a is not None and a < 0.35: y -= int(36 * s * math.sin(math.pi * a / 0.35))
+    sqx, sqy = 1.0, 1.0 + 0.012 * math.sin(tt * 3)          # respiration
+    if wk:
+        ph = (tt * 1.6 * 2) % 1; y -= int(8 * math.sin(math.pi * ph)); sqy += 0.03 * math.sin(math.pi * ph)
+    elif a is not None and a < 0.5:
+        if a < 0.35: y -= int(40 * math.sin(math.pi * a / 0.35)); sqy += 0.10 * math.sin(math.pi * a / 0.35)
+        else: q = math.sin(math.pi * (a - 0.35) / 0.15); sqy -= 0.12 * q; sqx += 0.10 * q     # atterrissage écrasé
     else: y += int(3 * math.sin(tt * (7 if talk else 3)))
     jump = 0
     if k == 0:   # gag : il saute pour attraper le cadeau… raté
         aj = lt - (at(0, "mais") - 0.1)
-        if 0 <= aj < 0.6: jump = int(120 * math.sin(math.pi * aj / 0.6)); sfx("boing", STARTS[0] + at(0, "mais") - 0.1, key="jump")
-    d.ellipse([SAMI_X - 60, GROUND - 8, SAMI_X + 60, GROUND + 8], fill=(160, 160, 156))
-    S_.draw(d, SAMI_X, int(y) - jump, s, e or EXPR.get(k, "joie"), "neutre" if wk else ("panique" if jump else pose), tt,
+        if 0 <= aj < 0.6:
+            jump = int(130 * math.sin(math.pi * aj / 0.6)); sqy += 0.12 * math.sin(math.pi * aj / 0.6)
+            sfx("slide_up", STARTS[0] + at(0, "mais") - 0.1, key="jump"); sfx("slide_down", STARTS[0] + at(0, "mais") + 0.25, key="jump2")
+    if k == 5:   # gag : la peau de banane du « piège »
+        ab = lt - at(5, "piège")
+        if 0.25 <= ab < 0.95:
+            q = (ab - 0.25) / 0.7; jump = int(110 * math.sin(math.pi * q)); sfx("slide_up", STARTS[5] + at(5, "piège") + 0.25, key="banane")
+            if q > 0.85: sfx("boing", STARTS[5] + at(5, "piège") + 0.85, key="banane2")
+    if k == 10:  # petite danse de fin
+        ad = lt - at(10, "abonne")
+        if ad >= 0: jump = int(30 * abs(math.sin(ad * 7))); sqy += 0.05 * math.sin(ad * 14)
+    # gestes : il change de pose quand il parle (pas pendant la marche)
+    if wk: pz = "neutre"
+    elif jump: pz = "panique" if k in (0, 5) else ["salut", "idee", "hanches"][int(tt * 4) % 3]
+    elif talk and pose in ("neutre", "explique"): pz = [pose, "explique", "hanches", "explique"][int(lt / 1.1) % 4]
+    else: pz = pose
+    d.ellipse([SAMI_X - int(60 * sqx * (1 - jump / 300)), GROUND - 8, SAMI_X + int(60 * sqx * (1 - jump / 300)), GROUND + 8], fill=(160, 160, 156))
+    LW, LH = 420, 560; lay = Image.new("RGBA", (LW, LH), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    S_.draw(ld, LW // 2, LH - 30 - int(400 * s), s, e or EXPR.get(k, "joie"), pz, tt,
             talk=talk and (a is None or a > 0.35), walk=(tt * 1.6) if wk else None)
+    if abs(sqx - 1) > 0.004 or abs(sqy - 1) > 0.004:
+        lay = lay.resize((int(LW * sqx), int(LH * sqy)), Image.BILINEAR)
+    feet_y = int(y + 400 * s) - jump
+    im.paste(lay, (SAMI_X - lay.width // 2, feet_y - lay.height + int(30 * sqy)), lay)
+    hy = int(feet_y - 235 * sqy)
+    emote(d, k, lt, tt, e or EXPR.get(k, "joie"), SAMI_X, hy, a)
     return SAMI_X, int(y) - jump
+
+def emote(d, k, lt, tt, e, x, hy, a):
+    """Petits effets autour de la tête selon l'émotion."""
+    if e in ("joie", "rire", "malice") and a is not None and a < 1.2:
+        for j in range(4):
+            ang = tt * 3 + j * math.tau / 4; px, py = x + 70 * math.cos(ang), hy - 20 + 22 * math.sin(ang)
+            q = 7 + 3 * math.sin(tt * 9 + j)
+            d.line([(px - q, py), (px + q, py)], fill=GOLD, width=3); d.line([(px, py - q), (px, py + q)], fill=GOLD, width=3)
+    if e == "rire" and a is not None and a < 1.5:
+        for j in range(2):
+            py = hy - 60 - ((tt * 60 + j * 40) % 80); px = x + 60 + 10 * math.sin(tt * 5 + j)
+            d.text((px, py), "♪", font=font(30), fill=(120, 60, 200), anchor="mm", stroke_width=2, stroke_fill=WHITE)
+    if e == "choc" and a is not None and a < 0.6:
+        for j in range(8):
+            ang = j * math.tau / 8; r0 = 60 + 30 * a; r1 = r0 + 18
+            d.line([(x + r0 * math.cos(ang), hy + r0 * math.sin(ang)), (x + r1 * math.cos(ang), hy + r1 * math.sin(ang))], fill=INK, width=4)
+    if e in ("peur", "triste"):
+        py = hy - 10 + (tt * 90) % 50
+        d.polygon([(x + 50, py - 14), (x + 42, py + 2), (x + 58, py + 2)], fill=(120, 190, 250), outline=INK)
+        d.ellipse([x + 42, py - 4, x + 58, py + 10], fill=(120, 190, 250), outline=INK, width=2)
+    if e == "colere":
+        for j in range(2):
+            q = (tt * 2 + j * 0.5) % 1; px = x + (-40 if j else 40); py = hy - 50 - 50 * q; r = 10 + 14 * q
+            d.ellipse([px - r, py - r, px + r, py + r], fill=(235, 235, 240), outline=(150, 150, 160), width=2)
+    if e == "reflexion":
+        for j in range(3):
+            d.ellipse([x + 50 + j * 16 - 4, hy - 60 - j * 14 - 4, x + 50 + j * 16 + 4, hy - 60 - j * 14 + 4], fill=WHITE, outline=INK)
+    if k == 2:   # gag : le petit nuage de pluie au-dessus de sa tête, chassé par « Attends »
+        a0, a1 = at(2, "rien"), at(2, "Attends")
+        if a0 <= lt:
+            off = 0 if lt < a1 else int(900 * (lt - a1) ** 2 + 300 * (lt - a1))
+            if off < 800:
+                if lt >= a1: sfx("whoosh", STARTS[2] + a1, key="nuage")
+                cx, cy = x + off, hy - 130
+                for dx, dy, r in ((-30, 0, 26), (0, -12, 32), (30, 0, 26)): d.ellipse([cx + dx - r, cy + dy - r, cx + dx + r, cy + dy + r], fill=(120, 124, 140), outline=INK, width=2)
+                if lt < a1:
+                    for j in range(6):
+                        rx = cx - 40 + j * 16; ry = cy + 30 + (tt * 300 + j * 23) % 70
+                        d.line([(rx, ry), (rx - 3, ry + 10)], fill=(90, 150, 230), width=3)
+
+# ---------------- animations de rue ----------------
+CARS = [(t0, (t0 * 7.3) % 1) for t0 in [2.0 + 5.3 * i + (i % 3) * 0.9 for i in range(12)]]
+CAR_COLS = [(230, 70, 60), (60, 140, 220), (250, 200, 50), (90, 190, 110), (240, 140, 60), (170, 90, 200)]
+def car(d, x, y, col, kind):
+    if kind == 1:   # petit bus
+        d.rounded_rectangle([x - 110, y - 80, x + 110, y], 14, fill=col, outline=INK, width=4)
+        for j in range(4): d.rectangle([x - 95 + j * 48, y - 66, x - 60 + j * 48, y - 40], fill=(190, 225, 245), outline=INK, width=2)
+        wh = (x - 70, x + 70)
+    else:
+        d.rounded_rectangle([x - 80, y - 40, x + 80, y], 12, fill=col, outline=INK, width=4)
+        d.polygon([(x - 50, y - 40), (x - 30, y - 74), (x + 34, y - 74), (x + 56, y - 40)], fill=col, outline=INK)
+        d.polygon([(x - 38, y - 42), (x - 24, y - 66), (x + 2, y - 66), (x + 2, y - 42)], fill=(190, 225, 245), outline=INK)
+        d.polygon([(x + 8, y - 42), (x + 8, y - 66), (x + 28, y - 66), (x + 44, y - 42)], fill=(190, 225, 245), outline=INK)
+        d.ellipse([x - 86, y - 30, x - 72, y - 18], fill=(255, 240, 160), outline=INK, width=2)
+        wh = (x - 48, x + 48)
+    for wx in wh:
+        d.ellipse([wx - 18, y - 16, wx + 18, y + 20], fill=INK); d.ellipse([wx - 7, y - 5, wx + 7, y + 9], fill=(200, 200, 205))
+
+def street_life(d, tt):
+    for i, (t0, r) in enumerate(CARS):
+        a = tt - t0
+        if 0 <= a < 2.2:
+            x = W + 140 - 650 * a; kind = 1 if i % 4 == 2 else 0
+            sfx("carpass", t0 + 0.3, key=("car", i))
+            if i % 3 == 1: sfx("honk", t0 + 0.9, key=("honk", i))
+            car(d, x, 1110, CAR_COLS[i % len(CAR_COLS)], kind)
+            for j in range(3): d.line([(x + 95 + j * 6, 1080 + j * 10), (x + 140 + j * 12, 1080 + j * 10)], fill=(200, 200, 205), width=3)
+    for i in range(7):   # oiseaux
+        t0 = 4 + 8.5 * i; a = tt - t0
+        if 0 <= a < 4:
+            sfx("chirp", t0 + 0.5, key=("bird", i))
+            for j in range(2):
+                bx = -40 + 220 * a + j * 50; by = 130 + 40 * (i % 3) + 15 * math.sin(a * 3 + j) + j * 20
+                w_ = 16 * (0.4 + 0.6 * abs(math.sin(tt * 9 + j)))
+                d.line([(bx - 16, by - w_ + 8), (bx, by), (bx + 16, by - w_ + 8)], fill=INK, width=3)
+
+def garland(d, tt):
+    pts = [(x, 96 + 40 * math.sin(math.pi * x / W)) for x in range(-20, W + 21, 20)]
+    d.line(pts, fill=(40, 90, 50), width=3)
+    for j, (x, y) in enumerate(pts[1:-1:2]):
+        on = (j + int(tt * 5)) % 3
+        c = [(255, 80, 70), (255, 214, 90), (90, 200, 120)][on]
+        d.ellipse([x - 7, y, x + 7, y + 16], fill=c, outline=INK)
+
+def snow(d, tt):
+    rnd = random.Random(77)
+    for j in range(46):
+        x0 = rnd.uniform(0, W); sp = rnd.uniform(40, 90); ph = rnd.uniform(0, 99); r = rnd.choice((3, 4, 5))
+        y = (rnd.uniform(0, H) + sp * tt) % (H + 20) - 10; x = x0 + 18 * math.sin(tt * 0.9 + ph)
+        if y < GROUND or y > 1180: d.ellipse([x - r, y - r, x + r, y + r], fill=WHITE)
+
+def speed_lines(d, tt):
+    k = pos(tt); lt = tt - STARTS[k]
+    if k == 0 or lt >= SCROLL or tt >= TOTAL - END: return
+    v = math.sin(math.pi * lt / SCROLL)
+    rnd = random.Random(k)
+    for j in range(9):
+        y = rnd.uniform(160, GROUND - 40); L = 80 + 160 * v; x = (rnd.uniform(0, W) - 1400 * lt) % (W + 200) - 100
+        d.line([(x, y), (x + L, y)], fill=(255, 255, 255), width=4)
+
+def dust(d, tt):
+    if not walking(tt): return
+    st = int(tt * 3.2); a = tt - st / 3.2
+    if a < 0.3:
+        side = -1 if st % 2 else 1
+        for j in range(3):
+            r = 6 + 20 * a; px = SAMI_X + side * 20 - 25 * a * (j + 1); py = GROUND - 4 - 8 * j * a
+            d.ellipse([px - r, py - r * 0.6, px + r, py + r * 0.6], fill=(225, 225, 220), outline=(180, 180, 175))
+
+def tumbleweed(d, k, lt, tt):
+    if k != 6: return
+    a = lt - 0.3
+    if 0 <= a < 3.0:
+        sfx("wind", STARTS[6] + 0.3, key="vent")
+        x = W + 60 - 330 * a; y = GROUND - 30 - abs(int(40 * math.sin(a * 5))); r = 30
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(170, 130, 70), width=4)
+        for j in range(5):
+            ang = -a * 6 + j * 1.25
+            d.arc([x - r * 0.7, y - r * 0.7, x + r * 0.7, y + r * 0.7], math.degrees(ang), math.degrees(ang) + 120, fill=(150, 110, 60), width=3)
+
+def banana(d, k, lt):
+    if k != 5: return
+    a = lt - at(5, "piège")
+    if 0 <= a < 2.5:
+        x = SAMI_X + max(0, 500 - 1000 * a) + (0 if a < 0.95 else 600 * (a - 0.95)); y = GROUND - 6
+        d.chord([x - 26, y - 22, x + 26, y + 14], 180, 360, fill=(250, 220, 60), outline=INK, width=3)
+        d.line([(x - 4, y - 18), (x - 16, y - 30)], fill=(250, 220, 60), width=6)
 
 # ---------------- étiquettes ----------------
 sticker = B.sticker
@@ -128,7 +282,7 @@ def stk(im, k, lt, frag, txt, cx, cy, style="white", size=34, rot=-3, snd="pop",
     a0 += delay
     if lt >= a0:
         sfx(snd, STARTS[k] + a0, key=("stk", k, txt))
-        sticker(im, txt, cx, cy, lt - a0, style, size, rot)
+        sticker(im, txt, cx, cy, lt - a0, style, size, rot + 1.6 * math.sin(STARTS[k] * 0 + NOW * 2.4 + (hash(txt) % 7)))
 
 # ---------------- dessins ----------------
 def gift(d, x, y, s=1.0, col=RED):
@@ -266,14 +420,14 @@ def sky_items(k, im, d, dx, lt, tt):
     c = lambda x: x + dx
     if k == 0:
         calendar(d, c(500), 260, s=1.25 + 0.1 * (1 - ease(lt / 0.3)))
-        stk(im, 0, lt, "prime", "PRIME DE NOËL", c(250), 420, "red", 40, -4, "sparkle")
+        stk(im, 0, lt, "prime", "PRIME DE NOËL", c(220), 175, "red", 40, -4, "sparkle")
         # le cadeau passe au-dessus de SAMI et s'envole
         a = lt - at(0, "prime")
         if a >= 0:
             gx = 640 - 200 * min(1, a / 0.8) if lt < at(0, "mais") else 440 - 50 + 600 * (lt - at(0, "mais"))
             gy = 560 + 20 * math.sin(tt * 6) - (0 if lt < at(0, "mais") else 500 * (lt - at(0, "mais")))
             if gx < W + 100 and gy > -100: gift(d, c(gx), gy, 0.6)
-        stk(im, 0, lt, "peut-être", "… MAIS PAS POUR TOI ?", c(380), 520, "ink", 36, 3, "hit")
+        stk(im, 0, lt, "peut-être", "… MAIS PAS POUR TOI ?", c(450), 445, "ink", 36, 3, "hit")
     elif k == 1:
         stk(im, 1, lt, "RSA", "RSA", c(150), 200, "navy", 40, -6, "pop")
         stk(im, 1, lt, "l'ASS", "ASS", c(320), 180, "navy", 40, 4, "pop")
@@ -377,6 +531,7 @@ def end_card(im, d, tt):
     for j, (txt, st) in enumerate(items):
         if k > 0.9 + j * 0.4: sfx("pop", TOTAL - END + 0.9 + j * 0.4, key=("end", j))
         sticker(im, txt, 360 + dx, 300 + j * 125, k - 0.9 - j * 0.4, st, 26, (-1) ** j * 2)
+    sfx("jingle", TOTAL - END + 0.1, key="jingle_end")
     sticker(im, "SAMI · MR SECK", 470, 690, k - 2.2, "red", 40, -3)
     d.text((360, 1120), "Contenu éducatif. Vérifie tes droits auprès de", font=font(22), fill=(230, 230, 236), anchor="mm")
     d.text((360, 1154), "ta CAF / MSA et de ta mairie.", font=font(22), fill=(230, 230, 236), anchor="mm")
@@ -388,18 +543,26 @@ def frame(tt):
     endc = tt >= TOTAL - END
     k = NS - 1 if endc else pos(tt); lt = tt - STARTS[k]
     if endc: sfx("sting", TOTAL - END, key="sting")
-    elif k == 0: sfx("boom", 0.0, key="hook")
+    elif k == 0: sfx("boom", 0.0, key="hook"); sfx("jingle", 0.15, key="jingle0")
     else: sfx("swoosh", STARTS[k], key=("wh", k))
     if walking(tt):
-        step = int(tt * 3.2); sfx("click", step / 3.2, key=("pas", step))
+        step = int(tt * 3.2); sfx("step", step / 3.2, key=("pas", step))
+    garland(d, tt); speed_lines(d, tt)
     for j in (k - 1, k):
         if 0 <= j < NS: prop(j, d, PX + WEND[j] - wo, tt - STARTS[j], tt)
+    if not endc: tumbleweed(d, k, lt, tt); banana(d, k, lt)
+    if k == 7 and not endc and lt >= at(7, "appelle"): sfx("ring", STARTS[7] + at(7, "appelle"), key="ring")
+    if k == 3 and not endc: sfx("jingle", STARTS[3] + at(3, "mairies"), key="jingle3")
+    dust(d, tt)
     talk = (not endc) and speaking(tt)
-    sx, sy = sami(d, tt, -1 if endc else k, lt, talk, "salut" if endc else POSE.get(k, "neutre"))
+    sx, sy = sami(im, d, tt, -1 if endc else k, lt, talk, "salut" if endc else POSE.get(k, "neutre"))
     if not endc:
         for j in (k - 1, k):
             if 0 <= j < NS: sky_items(j, im, d, WEND[j] - wo, tt - STARTS[j], tt)
     else: end_card(im, d, tt)
+    if k == 0 and lt < 1.8 and not endc:   # étiquette du prénom
+        sfx("plop", 0.2, key="nametag"); sticker(im, "SAMI", SAMI_X + 115, GROUND - 330, lt - 0.2, "gold", 30, -6)
+    street_life(d, tt); snow(d, tt)
     kz, (shx, shy) = bubbles(d, k, lt, sx, sy) if not endc else (0.0, (0, 0))
     if not endc:
         if k in CONFETTI:
@@ -407,7 +570,7 @@ def frame(tt):
             if lt >= a0: sfx("sparkle", STARTS[k] + a0 + 0.05, key=("conf", k))
         if k in GAGS:
             txt, frac = GAGS[k]; a = lt - frac * dur(k)
-            if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1160)
+            if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1225)
         caption(d, k, lt)
     z = 1.0 + kz + 0.006 * max(0.0, 1 - ((tt * 100 / 60) % 1) * 4)
     if z > 1.001 or shx or shy:
@@ -422,7 +585,8 @@ def main():
                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
-    trk = fx.build_track(EV, TOTAL, music_gain=0.13, bpm=100, ambience_gain=0.0, melody_gain=0.6); sfxwav = out + ".sfx.wav"
+    fx.AMB = 'rue'
+    trk = fx.build_track(EV, TOTAL, music_gain=0.13, bpm=100, ambience_gain=0.08, melody_gain=0.6); sfxwav = out + ".sfx.wav"
     with wave.open(sfxwav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR); w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
     files = [os.path.join(ADIR, c["file"]) for c in CLIPS]
