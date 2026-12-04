@@ -79,7 +79,41 @@ def riser(d=1.4):
     n = int(d * SR); x = _lp(rng.standard_normal(n), 3) * np.linspace(0, 1, n) ** 2
     return 0.5 * (x + 0.5 * _sweep(200, 1400, d) * np.linspace(0, 1, n) ** 2)
 
-SFX = {"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
+def shatter():  # verre / horloge qui éclate
+    d = 0.7; t = _t(d); y = np.zeros(len(t))
+    for _ in range(40):
+        st = int(rng.uniform(0, 0.35) * SR); f = rng.uniform(2500, 7000); n = int(0.08 * SR)
+        seg = np.sin(2 * np.pi * f * _t(0.08)) * np.exp(-_t(0.08) * 60) * rng.uniform(0.2, 0.6)
+        y[st:st + n] += seg[: len(y) - st]
+    y[:2000] += rng.standard_normal(2000) * np.linspace(0.8, 0, 2000)
+    return y / np.abs(y).max()
+
+def stamp():  # coup de tampon
+    d = 0.25; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(180, 60, len(t))) / SR) * np.exp(-t * 25)
+    y[:500] += rng.standard_normal(500) * np.linspace(1, 0, 500)
+    return y / np.abs(y).max()
+
+def coin():  # pièce / jeton qui tinte
+    d = 0.35; t = _t(d)
+    return (np.sin(2 * np.pi * 2093 * t) * 0.6 + np.sin(2 * np.pi * 3136 * t) * 0.4) * np.exp(-t * 14)
+
+def ding():  # notification
+    d = 0.5; t = _t(d)
+    return (np.sin(2 * np.pi * 1568 * t) + 0.5 * np.sin(2 * np.pi * 2349 * t)) * np.exp(-t * 7) * 0.6
+
+def type_():  # touche de machine à écrire
+    d = 0.04; return _lp(rng.standard_normal(int(d * SR)), 2) * np.exp(-_t(d) * 120)
+
+def swoosh_up():
+    d = 0.22; n = int(d * SR); x = _lp(rng.standard_normal(n), 4) * np.sin(np.linspace(0, np.pi, n))
+    return 0.6 * x / np.abs(x).max() + 0.25 * _sweep(400, 1600, d) * np.sin(np.linspace(0, np.pi, n))
+
+def click():
+    d = 0.05; return rng.standard_normal(int(d * SR)) * np.exp(-_t(d) * 150)
+
+SFX = {"shatter": (shatter, 0.45), "stamp": (stamp, 0.6), "coin": (coin, 0.35), "ding": (ding, 0.4),
+       "type": (type_, 0.35), "swoosh": (swoosh_up, 0.3), "click": (click, 0.5),"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
        "fall": (fall, 0.40), "buzzer": (buzzer, 0.30), "ring": (ring, 0.35), "tick": (tick, 0.25), "boing": (boing, 0.40),
        "sting": (sting, 0.70), "riser": (riser, 0.30)}
 

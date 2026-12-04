@@ -13,6 +13,7 @@ import tighten, fx, decor
 
 W, H, FPS, font = 720, 1280, 30, R.font
 INK, GOLD, RED, GREEN, WHITE = (24, 24, 32), (255, 209, 102), (214, 40, 40), (40, 160, 90), (255, 255, 255)
+GRAY, DGOLD = (214, 216, 222), (222, 140, 0)
 SOFTRED, BLUE, BELLY = (255, 110, 110), (59, 130, 196), (168, 212, 240)
 HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "audio_X01")
 
@@ -55,7 +56,9 @@ def big(d, txt, y, col=WHITE, size=56, sound=True):
     a = age(("bg", SHOT, txt)); size = int(size * (1 + 0.4 * (1 - ease(a / 0.2))))
     if a == 0 and sound and NOW - SHOT_T0 > 0.15: sfx("hit" if col in (SOFTRED, RED) else "pop", key=("bg", SHOT, txt))
     while d.textlength(txt, font=font(size)) > W - 120 and size > 18: size -= 2
-    d.text((W / 2, y), txt, font=font(size), fill=col, anchor="mm", stroke_width=7, stroke_fill=INK)
+    col = {WHITE: INK, GOLD: DGOLD, SOFTRED: RED, (120, 230, 140): GREEN}.get(col, col)
+    if a < 0.25: sfx("swoosh", key=("sw", SHOT, txt))
+    d.text((W / 2, y), txt, font=font(size), fill=col, anchor="mm", stroke_width=4, stroke_fill=WHITE)
 
 def banner(d, txt, y, bg=RED, size=32):
     a = age(("bn", SHOT, txt)); size = int(size * (1 + 0.25 * (1 - ease(a / 0.18))))
@@ -76,6 +79,7 @@ def note(im, txt, a, y=1150):
 # ---------------- MR SECK : dauphin bleu, costume noir, cravate rouge ----------------
 def seck(d, x, y, s, talk, tt, pose=None):
     S = lambda v: int(v * s)
+    shadow(d, x, y + S(310), S(110))
     bob = int(5 * math.sin(tt * (9 if talk else 3)))
     y += bob
     d.rounded_rectangle([x - S(80), y + S(40), x + S(80), y + S(300)], S(36), fill=(28, 28, 32), outline=INK, width=max(2, S(4)))
@@ -109,24 +113,26 @@ def seck(d, x, y, s, talk, tt, pose=None):
     else:
         d.arc([x - S(104), y - S(12), x - S(24), y + S(30)], 20, 150, fill=INK, width=max(2, S(4)))
 
-# ---------------- décors ----------------
+# ---------------- décors : fond gris épuré ----------------
+_GBG = None
+def gray_bg(tt=0):
+    global _GBG
+    if _GBG is None:
+        a = np.zeros((H, W, 3), np.float32) + np.array(GRAY, np.float32)
+        yy, xx = np.mgrid[0:H, 0:W]
+        r = np.sqrt(((xx - W / 2) / (W * 0.9)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
+        a *= (1.06 - 0.16 * np.clip(r, 0, 1))[:, :, None]
+        _GBG = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    return _GBG.copy()
+
+def shadow(d, x, y, w):
+    d.ellipse([x - w, y - w * 0.16, x + w, y + w * 0.16], fill=(186, 188, 196))
+
 def casino_bg(tt):
-    im = Image.new("RGB", (W, H), (40, 12, 30)); d = ImageDraw.Draw(im)
-    for y in range(0, 820):
-        k = y / 820; d.line([(0, y), (W, y)], fill=(int(60 - 20 * k), int(14 + 6 * k), int(44 + 10 * k)))
-    for x in range(0, W, 60): d.line([(x, 0), (x, 820)], fill=(70, 20, 52), width=2)
-    # guirlande de lumières qui défilent
-    for k in range(0, W // 30 + 1):
-        on = (k + int(tt * 8)) % 3 == 0
-        d.ellipse([k * 30 + 6, 22, k * 30 + 20, 36], fill=GOLD if on else (120, 90, 40))
-    # moquette rouge à motifs
-    d.rectangle([0, 820, W, H], fill=(150, 26, 40))
-    for y in range(840, H, 70):
-        for x in range((y // 70 % 2) * 45, W, 90):
-            d.polygon([(x, y - 14), (x + 14, y), (x, y + 14), (x - 14, y)], outline=(220, 160, 70), width=2)
-    # rangée de machines à sous au fond
+    im = gray_bg(tt); d = ImageDraw.Draw(im)
+    d.line([(0, 860), (W, 860)], fill=(170, 172, 180), width=4)
     for k, x in enumerate(range(20, W, 140)):
-        machine(d, x + 60, 700, 0.7, tt + k * 0.37)
+        shadow(d, x + 60, 812, 70); machine(d, x + 60, 700, 0.7, tt + k * 0.37)
     return im
 
 def machine(d, x, y, s, tt, spin=False):
@@ -160,6 +166,22 @@ def window_icon(d, x, y, w, sun=True):
     if sun: d.ellipse([x + 4, y - w + 22, x + 34, y - w + 52], fill=(255, 210, 60))
     else: d.ellipse([x + 4, y - w + 22, x + 30, y - w + 48], fill=(250, 245, 210))
     d.line([(x, y - w + 12), (x, y + w - 12)], fill=(150, 98, 64), width=6); d.line([(x - w + 12, y), (x + w - 12, y)], fill=(150, 98, 64), width=6)
+
+def shards(d, x, y, a):
+    rnd = random.Random(9)
+    for j in range(16):
+        ang = rnd.uniform(0, math.tau); sp = rnd.uniform(250, 600); rot = rnd.uniform(-8, 8)
+        px = x + math.cos(ang) * sp * a; py = y + math.sin(ang) * sp * a + 900 * a * a
+        s_ = rnd.uniform(14, 30)
+        pts = [(px + s_ * math.cos(rot * a + k * 2.1), py + s_ * math.sin(rot * a + k * 2.1)) for k in range(3)]
+        d.polygon(pts, fill=(250, 246, 235), outline=INK)
+
+def chips_rain(d, a, n=14):
+    rnd = random.Random(4)
+    for j in range(n):
+        x = rnd.uniform(40, W - 40); y0 = rnd.uniform(-400, 0); sp = rnd.uniform(500, 900)
+        y = min(980, y0 + sp * a); col = [RED, (40, 90, 200), GREEN, (30, 30, 34)][j % 4]
+        chip(d, x, y, 24, col)
 
 def stamp_x(d, x, y, r, k):
     r = r * (1.6 - 0.6 * ease(k))
@@ -221,22 +243,25 @@ def counters(d, tt, k, lt):
     if k >= 7: money = 64
     if k >= 9: money = 64
     for x0, lab, val, col in ((30, "TON TEMPS", tm, (150, 210, 255)), (370, "TON ARGENT", f"{money} €", GOLD if money >= 100 else SOFTRED)):
-        d.rounded_rectangle([x0, 40, x0 + 320, 100], 22, fill=(20, 20, 28), outline=col, width=3)
-        d.text((x0 + 20, 70), lab, font=font(20), fill=(200, 200, 215), anchor="lm")
+        col = {GOLD: DGOLD, SOFTRED: RED, (150, 210, 255): (40, 100, 200)}.get(col, col)
+        d.rounded_rectangle([x0, 40, x0 + 320, 100], 22, fill=WHITE, outline=INK, width=3)
+        d.text((x0 + 20, 70), lab, font=font(20), fill=(110, 110, 125), anchor="lm")
         d.text((x0 + 300, 70), val, font=font(30), fill=col, anchor="rm")
     return money
 
 GAGS = {3: ("Spoiler : les toilettes sont toujours au fond.", 0.55), 4: ("Le jeton : le déguisement préféré de ton argent.", 0.75),
         5: ("Le zéro : le meilleur ami du casino.", 0.55), 7: ("Le casino ne dort jamais. Ses maths non plus.", 0.6)}
-HOOK_COL = {"horloge": SOFTRED, "fenêtre": SOFTRED, "casino": GOLD}
+HOOK_COL = {"horloge": RED, "fenêtre": RED, "casino": GREEN}
 
 def scene(k, lt, tt):
     """Renvoie l'image du plan k (avant caméra et habillage)."""
     talk = speaking(tt) == ("seck", True)
     ws = CLIPS[k]["words"]
     if k == 0:   # accroche : la question s'écrit mot par mot
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         shown = [w for w, a, b in ws if lt >= a - 0.05]
+        for j, (w, a, b) in enumerate(ws):
+            if lt >= a - 0.05: sfx("type", STARTS[0] + a - 0.05, key=("ty", j))
         lines, cur = [], ""
         for w in shown:
             if len(cur + " " + w) > 18: lines.append(cur); cur = w
@@ -247,19 +272,21 @@ def scene(k, lt, tt):
             parts = ln.split(" "); f = font(50); tw = sum(d.textlength(p + " ", font=f) for p in parts); x = (W - tw) / 2
             for p in parts:
                 key = p.lower().strip("?…,")
-                col = HOOK_COL.get(key, WHITE)
-                d.text((x, y), p, font=f, fill=col, anchor="lm", stroke_width=6, stroke_fill=INK); x += d.textlength(p + " ", font=f)
+                col = HOOK_COL.get(key, INK)
+                d.text((x, y), p, font=f, fill=col, anchor="lm"); x += d.textlength(p + " ", font=f)
             y += 66
         if lt >= at(0, "horloge"):
-            clock_icon(d, 200, 600, 90, tt, 6)
-            if lt >= at(0, "ni"): stamp_x(d, 200, 600, 70, (lt - at(0, "ni")) / 0.2); sfx("hit", key="x1")
+            a_ni = at(0, "ni")
+            if lt < a_ni: clock_icon(d, 200, 600, int(90 * (1 + 0.3 * (1 - ease((lt - at(0, "horloge")) / 0.2)))), tt, 6)
+            else:
+                sfx("shatter", key="x1"); shards(d, 200, 600, lt - a_ni)
         if lt >= at(0, "fenêtre"):
             window_icon(d, 520, 600, 90)
-            if lt >= at(0, "fenêtre") + 0.5: stamp_x(d, 520, 600, 70, (lt - at(0, "fenêtre") - 0.5) / 0.2); sfx("hit", key="x2")
+            if lt >= at(0, "fenêtre") + 0.5: stamp_x(d, 520, 600, 70, (lt - at(0, "fenêtre") - 0.5) / 0.2); sfx("stamp", key="x2")
         seck(d, 360, 900, 0.8, talk, tt, "up")
         return im
     if k == 1:   # entrée du casino
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         d.rectangle([110, 330, 610, 820], fill=(240, 220, 180), outline=INK, width=5)
         for x in range(150, 600, 70): d.rectangle([x, 380, x + 30, 820], fill=(225, 200, 160))
         d.polygon([(80, 340), (360, 200), (640, 340)], fill=RED, outline=INK)
@@ -287,11 +314,11 @@ def scene(k, lt, tt):
         seck(d, 560, 760, 0.55, talk, tt, "point" if lt > a_jour else None)
         return im
     if k == 3:   # règle 2 : le labyrinthe (vu de haut)
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         banner(d, "RÈGLE N° 2 : LE LABYRINTHE", 130, RED, 32)
-        d.rectangle([60, 220, 660, 900], fill=(150, 26, 40), outline=GOLD, width=6)
+        d.rectangle([60, 220, 660, 900], fill=(246, 238, 216), outline=INK, width=6)
         walls = [(60, 330, 520, 330), (200, 450, 660, 450), (60, 570, 520, 570), (200, 690, 660, 690), (60, 810, 520, 810)]
-        for x0, y0, x1, y1 in walls: d.line([(x0, y0), (x1, y1)], fill=GOLD, width=8)
+        for x0, y0, x1, y1 in walls: d.line([(x0, y0), (x1, y1)], fill=INK, width=8)
         rnd = random.Random(1)
         for row in range(5):
             for c in range(7):
@@ -305,14 +332,14 @@ def scene(k, lt, tt):
             if acc + l <= p: pts.append(path[i + 1]); acc += l
             else:
                 f_ = (p - acc) / l; pts.append((path[i][0] + f_ * (path[i + 1][0] - path[i][0]), path[i][1] + f_ * (path[i + 1][1] - path[i][1]))); break
-        d.line(pts, fill=WHITE, width=8, joint="curve")
+        d.line(pts, fill=RED, width=6, joint="curve")
         hx, hy = pts[-1]; seck(d, hx, hy - 30, 0.18, False, tt)
         d.rounded_rectangle([560, 236, 650, 300], 10, fill=(90, 160, 240), outline=INK, width=3); d.text((605, 268), "WC", font=font(30), fill=WHITE, anchor="mm")
         n_mach = int(36 * p / tot)
         big(d, f"MACHINES CROISÉES : {n_mach}", 945, GOLD, 40, sound=False)
         return im
     if k == 4:   # règle 3 : les jetons
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         banner(d, "RÈGLE N° 3 : LES JETONS", 130, RED, 32)
         a_b, a_j, a_m = at(4, "billet"), at(4, "jeton"), at(4, "même")
         if lt >= a_b:
@@ -321,6 +348,8 @@ def scene(k, lt, tt):
             d.rectangle([90, 500, 290, 540], outline=WHITE, width=3); d.rectangle([93, 503, 93 + int(194 * 0.95 * pain), 537], fill=SOFTRED)
             d.text((190, 570), "« AÏE »", font=font(32), fill=SOFTRED, anchor="mm", stroke_width=4, stroke_fill=INK)
         if lt >= a_j:
+            chips_rain(d, lt - a_j)
+            for j in range(4): sfx("coin", STARTS[4] + a_j + 0.25 * j, key=("coin", j))
             chip(d, 530, 380, 70 + 4 * math.sin(tt * 8))
             pain = ease((lt - a_j) / 0.6)
             d.rectangle([430, 500, 630, 540], outline=WHITE, width=3); d.rectangle([433, 503, 433 + int(194 * 0.2 * pain), 537], fill=(120, 230, 140))
@@ -343,7 +372,7 @@ def scene(k, lt, tt):
         if int(lt * 30 * (0.2 + speed)) != int((lt - 1 / 30) * 30 * (0.2 + speed)): sfx("tick")
         return im
     if k == 6:   # les maths : 37 cases, 18 contre 19
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         a37, aR, aP = at(6, "trente"), at(6, "rouge"), at(6, "perds")
         hl = "red" if aR <= lt < aP else ("zero" if lt >= aP else None)
         roulette(d, 360, 430, 200, 0, None, hl)
@@ -355,7 +384,7 @@ def scene(k, lt, tt):
             big(d, "LE ZÉRO EST POUR LE CASINO", 900, GOLD, 40)
         return im
     if k == 7:   # 2,7 % + simulation
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         a_t = at(7, "temps") - 1.6
         if lt < a_t:
             big(d, "1 CASE SUR 37", 260, WHITE, 56)
@@ -368,7 +397,7 @@ def scene(k, lt, tt):
             for px, py, lab in ((lx, ly, "TOI"), (rx, ry, "CASINO")):
                 d.line([(px, py), (px - 60, py + 90)], fill=GOLD, width=3); d.line([(px, py), (px + 60, py + 90)], fill=GOLD, width=3)
                 d.chord([px - 80, py + 60, px + 80, py + 130], 0, 180, fill=(120, 74, 44), outline=INK, width=3)
-                d.text((px, py + 160), lab, font=font(30), fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=INK)
+                d.text((px, py + 160), lab, font=font(30), fill=INK, anchor="mm")
         else:   # simulation : 1 000 mises de 1 €
             banner(d, "SIMULATION : 1 000 MISES DE 1 € SUR LE ROUGE", 150, (36, 52, 92), 26)
             x0, x1, y0, y1 = 70, 650, 280, 860
@@ -379,16 +408,16 @@ def scene(k, lt, tt):
             p = ease((lt - a_t) / 2.6); n = max(2, int(1000 * p))
             d.line([(x0 + j / 1000 * (x1 - x0), Y(SIM[j])) for j in range(0, n + 1, 4)], fill=SOFTRED, width=4)
             d.line([(x0, Y(0)), (x0 + n / 1000 * (x1 - x0), Y(-n / 37))], fill=GOLD, width=3)
-            d.text((x0, y1 + 16), "— Toi (une partie simulée)", font=font(24), fill=SOFTRED)
-            d.text((x0, y1 + 48), "— Moyenne attendue : −1/37 par mise", font=font(24), fill=GOLD)
+            d.text((x0, y1 + 16), "— Toi (une partie simulée)", font=font(24), fill=RED)
+            d.text((x0, y1 + 48), "— Moyenne attendue : −1/37 par mise", font=font(24), fill=DGOLD)
             if p > 0.98:
                 big(d, f"RÉSULTAT : {SIM_END:+d} €  (moyenne ≈ −27 €)".replace("-", "−"), 230, WHITE, 32)
         return im
     if k == 8:   # le casino dans ta poche
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         phone(d, 360, 520, 1.0)
         machine(d, 360, 520, 0.9, tt, spin=True)
-        d.text((360, 290), "PAS D'HEURE", font=font(24), fill=(150, 150, 170), anchor="mm")
+        d.text((360, 290), "PAS D'HEURE", font=font(24), fill=(200, 200, 215), anchor="mm")
         if lt >= at(8, "pièces"):
             for j in range(5):
                 cx = 230 + j * 65; cy = 720 - int(20 * abs(math.sin(tt * 5 + j)))
@@ -397,7 +426,7 @@ def scene(k, lt, tt):
             for j, txt in enumerate(("BONUS x2 !", "REVIENS JOUER !", "DERNIÈRE CHANCE !")):
                 a0 = at(8, "notifications") + j * 0.35
                 if lt >= a0:
-                    sfx("pop", key=("notif", j))
+                    sfx("ding", key=("notif", j))
                     y = 260 + j * 90; s = ease((lt - a0) / 0.2)
                     d.rounded_rectangle([90, y, 90 + int(540 * s), y + 70], 18, fill=WHITE, outline=INK, width=3)
                     if s > 0.9:
@@ -406,24 +435,24 @@ def scene(k, lt, tt):
         big(d, "LE CASINO DANS TA POCHE", 960, GOLD, 42)
         return im
     if k == 9:   # 3 réflexes
-        im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+        im = gray_bg(tt); d = ImageDraw.Draw(im)
         banner(d, "MES 3 RÉFLEXES", 140, (36, 52, 92), 36)
         items = [(at(9, "limite"), "LIMITE D'ARGENT + DE TEMPS"), (at(9, "Traduis"), "JETON = VRAIS EUROS"), (at(9, "souviens"), "SUR LA DURÉE, LA MAISON GAGNE")]
         y = 250
         for a, txt in items:
             if lt >= a:
                 s = ease((lt - a) / 0.25); sfx("pop", key=("it", txt))
-                d.rounded_rectangle([50, y, 50 + int(620 * s), y + 100], 22, fill=(20, 20, 28), outline=GOLD, width=3)
+                d.rounded_rectangle([50, y, 50 + int(620 * s), y + 100], 22, fill=WHITE, outline=INK, width=3)
                 if s > 0.9:
                     f = font(30)
                     while f.getlength(txt) > 500: f = font(f.size - 2)
-                    d.text((150, y + 50), txt, font=f, fill=WHITE, anchor="lm")
-                    d.line([(80, y + 50), (96, y + 66), (124, y + 34)], fill=(120, 230, 140), width=8)
+                    d.text((150, y + 50), txt, font=f, fill=INK, anchor="lm")
+                    d.line([(80, y + 50), (96, y + 66), (124, y + 34)], fill=GREEN, width=8)
             y += 130
         seck(d, 520, 820, 0.5, talk, tt, "point")
         return im
     # k == 10 : prochaine vidéo
-    im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+    im = gray_bg(tt); d = ImageDraw.Draw(im)
     banner(d, "PROCHAINE VIDÉO", 150, RED, 34)
     for j in range(5):  # rayon de supermarché en perspective
         d.polygon([(60 + j * 20, 300 + j * 40), (300, 520), (300, 560), (60 + j * 20, 380 + j * 40)], fill=(200 - j * 20, 200 - j * 20, 220 - j * 20))
@@ -431,6 +460,7 @@ def scene(k, lt, tt):
     d.ellipse([320, 500, 400, 540], fill=(220, 160, 80), outline=INK, width=3)
     big(d, "POURQUOI LE PAIN", 680, WHITE, 46); big(d, "EST TOUT AU FOND ?", 740, GOLD, 46)
     if lt >= at(10, "Abonne"):
+        sfx("click", STARTS[10] + at(10, "Abonne") + 0.4, key="sub")
         s = 1 + 0.1 * math.sin(tt * 10)
         d.rounded_rectangle([210, 820, 510, 900], 40, fill=RED, outline=INK, width=4)
         d.text((360, 860), "ABONNE-TOI", font=font(int(36 * s)), fill=WHITE, anchor="mm")
@@ -439,7 +469,7 @@ def scene(k, lt, tt):
 
 def end_card(tt):
     k = tt - (TOTAL - END)
-    im = decor.bg("final", tt); d = ImageDraw.Draw(im)
+    im = gray_bg(tt); d = ImageDraw.Draw(im)
     d.rounded_rectangle([50, 150, 670, 560], 26, fill=(20, 20, 28), outline=GOLD, width=4)
     d.rectangle([180, 130, 540, 180], fill=(36, 52, 92)); d.text((360, 155), "CE QU'IL FAUT RETENIR", font=font(28), fill=WHITE, anchor="mm")
     lines = ["Pas d'horloge, labyrinthe, jetons :", "tout est fait pour te faire rester.", "Roulette : 1 case sur 37 ≈ 2,7 %", "pour le casino, à chaque mise."]
@@ -512,15 +542,15 @@ def main():
                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
-    trk = fx.build_track(EV, TOTAL); sfxwav = out + ".sfx.wav"
+    trk = fx.build_track(EV, TOTAL, music_gain=0.12); sfxwav = out + ".sfx.wav"
     with wave.open(sfxwav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR); w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
     files = [os.path.join(ADIR, c["file"]) for c in CLIPS]
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", tmp] + sum((["-i", f] for f in files), []) + ["-i", sfxwav]
     n = len(files)
     parts = [f"[{k + 1}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay={int(STARTS[k] * 1000)}|{int(STARTS[k] * 1000)}[a{k}]" for k in range(n)]
-    fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,apad[vo];"
-    fc += f"[{n + 1}:a]volume=0.8[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]"
+    fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=4,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=180:t=q:w=1:g=2,apad[vo];"
+    fc += f"[{n + 1}:a]volume=0.55[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-13:TP=-1.2:LRA=9,aresample=44100[a]"
     subprocess.run(cmd + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                           "-movflags", "+faststart", "-t", f"{TOTAL:.2f}", out], check=True)
     os.remove(tmp); os.remove(sfxwav)
