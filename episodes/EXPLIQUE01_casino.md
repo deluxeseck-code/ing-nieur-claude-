@@ -20,7 +20,7 @@ Ce que la communauté saura après :
 - Décor de casino dessiné (tapis rouge, machines qui clignotent, roulette qui tourne), plan du labyrinthe vu de haut.
 - **Simulation annoncée** : 1 000 mises de 1 € sur le rouge, la courbe du joueur contre celle du casino.
 - Prolongement vers le téléphone (applis de paris), 3 réflexes, mention prévention.
-- Effets sonores et musique faits par code, voix ElevenLabs (MR SECK = Hugo, croupier = Antoine).
+- Effets sonores et musique faits par code, voix ElevenLabs (MR SECK = Kev (D-007), croupier = Antoine).
 
 ## Script
 

@@ -17,7 +17,7 @@ GRAY, DGOLD = (214, 216, 222), (222, 140, 0)
 SOFTRED, BLUE, BELLY = (255, 110, 110), (59, 130, 196), (168, 212, 240)
 HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "audio_X01")
 
-tighten.MAXP, tighten.TEMPO = 0.05, 1.18
+tighten.MAXP, tighten.TEMPO = 0.06, 1.08
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
 GAP, END = 0.0, 5.0
 HOLD = {5: 1.6, 7: 1.1, 8: 1.0}          # roulette qui tourne, simulation
