@@ -80,3 +80,31 @@ Contenu éducatif, pas un conseil en investissement. Aucun revenu n'est garanti.
 **Version courte TikTok :**
 Le business le plus rentable… c'est peut-être le plus ennuyeux 😴 Mais facturé ≠ gagné ! 👇 Quel business je calcule ensuite ?
 #business #argent #mrseck #expliqueparsami #entrepreneur
+
+---
+
+## Vidéo n° 4 — Pourquoi le petit dernier est devenu le plus riche
+
+- **Fichier :** `videos/X04_petit_dernier_SAMI.mp4` (65,5 s, 9:16)
+- **Sujet intemporel et international.**
+
+**Titre (YouTube Shorts) :**
+Pourquoi le petit dernier est devenu le plus riche 👀💰
+
+**Description complète :**
+Trois frères et sœurs, même maison. Vingt ans plus tard, c'est celui dont personne n'attendait rien qui a le plus d'argent 👀
+Son secret ? Pas le talent : zéro dette, commencer petit, réinvestir… et laisser le TEMPS travailler ⏳
+Exemple : 100 € par mois à 5 % par an pendant 30 ans ≈ 83 000 €, pour 36 000 € versés 📈
+Mais attention : c'est une histoire inventée. Pour un qui réussit, beaucoup échouent.
+👇 Tu étais l'aîné, la cadette ou le petit dernier ?
+
+Histoire inventée. Exemple illustratif (5 %/an supposé, avant impôts et frais). Contenu éducatif, pas un conseil en investissement. Aucun rendement n'est garanti.
+
+#argent #epargne #interetscomposes #educationfinanciere #mrseck #expliqueparsami #famille #motivation #finance
+
+**Version courte TikTok :**
+Personne ne croyait au petit dernier 👀 Son secret : pas le talent… le temps ⏳ (histoire inventée, rien n'est garanti) 👇 Tu es l'aîné ou le petit dernier ?
+#argent #epargne #mrseck #expliqueparsami #interetscomposes
+
+**Commentaire épinglé :**
+Dans ta famille, tu es l'aîné, le cadet ou le petit dernier ? 👇

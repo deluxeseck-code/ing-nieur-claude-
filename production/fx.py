@@ -174,6 +174,23 @@ def yawn():   # bâillement (glissando grave)
 
 SFX.update({"fly": (fly, 0.22), "yawn": (yawn, 0.35)})
 
+def laugh():   # petits rires « ha-ha-ha » (voyelle synthétique, trois syllabes qui descendent)
+    out = []
+    for j, f0 in enumerate((260, 240, 220, 205)):
+        d = 0.13; t = _t(d)
+        src = np.sign(np.sin(2 * np.pi * f0 * t)) * 0.5 + 0.5 * np.sin(2 * np.pi * f0 * 2 * t)
+        y = _lp(src, 6) * np.sin(np.linspace(0, np.pi, len(t))) ** 0.7
+        y += 0.15 * rng.standard_normal(len(t)) * np.exp(-t * 40)
+        out += [y, np.zeros(int(0.05 * SR))]
+    y = np.concatenate(out); return 0.55 * y / (np.abs(y).max() + 1e-9)
+
+def tictac():   # horloge : tic (aigu) + tac (grave)
+    a = np.sin(2 * np.pi * 2400 * _t(0.03)) * np.exp(-_t(0.03) * 160)
+    b = np.sin(2 * np.pi * 1500 * _t(0.03)) * np.exp(-_t(0.03) * 160)
+    return 0.6 * np.concatenate([a, np.zeros(int(0.47 * SR)), b, np.zeros(int(0.1 * SR))])
+
+SFX.update({"laugh": (laugh, 0.3), "tictac": (tictac, 0.3)})
+
 def street_ambience(total, seed=5):
     """Ambiance de rue douce : rumeur lointaine de la ville."""
     r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR

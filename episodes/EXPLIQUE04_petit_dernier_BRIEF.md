@@ -42,3 +42,40 @@ L'aîné, la cadette et le petit dernier, dessinés en mini-silhouettes colorée
 
 ### Coût voix (ElevenLabs, D-002)
 11 répliques, 1 045 caractères → **≈ 1 045 crédits**. Génération **seulement après « valide »**.
+
+---
+
+### Production (04/12/2026)
+- Brief validé (« Validé »). Voix : 11 répliques Kev, **1 045 crédits** réellement dépensés.
+- Vidéo : `videos/X04_petit_dernier_SAMI.mp4` (65,5 s, −13 LUFS, 184 effets sonores). Rendu : `production/render_X06.py`, voix : `production/audio_X06/`.
+- Personnages de l'histoire dessinés par code : l'aîné (bleu), la cadette (violette), le petit dernier (orange), la famille.
+- Décors :
+  - maison familiale avec fumée de cheminée ;
+  - podium « 1 » sous un projecteur, avec des fans BRAVO ;
+  - immeuble BUREAU et panneau VOIE SÛRE ;
+  - compteur ATTENTES : 0 et ballon LIBERTÉ qui s'envole ;
+  - repas de famille, avec ordinateur et basket « À VENDRE » ;
+  - petit stand où les cartons s'empilent ;
+  - foule qui rit ;
+  - sablier ;
+  - graphique total / versé ;
+  - foule de silhouettes où une seule est éclairée ;
+  - plante ÉPARGNE qui pousse et donne des pièces.
+- Gags :
+  - pile de pièces qui fait grandir le petit dernier ;
+  - rires « HAHA / MDR / LOL » ;
+  - un carton qui tombe sur « il se trompe » ;
+  - nuage de pluie au-dessus de SAMI pendant la phase ridicule ;
+  - projecteur sur « le vrai secret » ;
+  - « LE TALENT » barré en rouge ;
+  - danse finale.
+- Sons ajoutés (synthèse numpy) : rires « ha-ha-ha », tic-tac d'horloge.
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu dans le brief | Enseigné | Écart |
+|---|---|---|
+| Les attentes poussent vers la voie sûre ; n'avoir rien à prouver = liberté | Oui (plans 2-4) | Note ajoutée : « La sécurité, c'est aussi un choix. » (pas de jugement sur l'aîné) |
+| Méthode : 0 dette, commencer petit, tester, se tromper, réinvestir | Oui (plan 6) | — |
+| La phase ridicule | Oui (plan 7) | — |
+| Intérêts composés : 100 €/mois, 5 %/an, 30 ans ≈ 83 226 € pour 36 000 € versés | Oui (plans 8-9), graphique calculé par la formule | La voix dit « environ quatre-vingt-trois mille », le graphique affiche 83 226 € |
+| Histoire inventée, biais du survivant, aucun rendement garanti | Oui (plans 1 et 10 + carte de fin) | — |
