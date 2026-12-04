@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 production/audio_J01/_tight/
 production/audio_X01/_tight/
+production/audio_X02/_tight/

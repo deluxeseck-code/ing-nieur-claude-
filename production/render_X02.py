@@ -18,10 +18,10 @@ GRAY, DGOLD = (214, 216, 222), (222, 140, 0)
 SOFTRED, BLUE, BELLY = (255, 110, 110), (59, 130, 196), (168, 212, 240)
 HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "audio_X02")
 
-tighten.MAXP, tighten.TEMPO = 0.10, 1.04
+tighten.MAXP, tighten.TEMPO = 0.08, 1.09
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
-GAP, END = 0.15, 5.5
-HOLD = {6: 2.2, 9: 2.0, 10: 1.0}          # roulette qui tourne, simulation
+GAP, END = 0.10, 5.0
+HOLD = {6: 1.8, 9: 1.4, 10: 0.6}          # roulette qui tourne, simulation
 STARTS, t = [], 0.0
 for i, c in enumerate(CLIPS):
     STARTS.append(t); t += c["dur"] + GAP + HOLD.get(i, 0)
@@ -525,7 +525,7 @@ def scene_old(k, lt, tt):
             lo, hi = min(min(SIM), -40), max(max(SIM), 20)
             Y = lambda v: y1 - (v - lo) / (hi - lo) * (y1 - y0)
             d.line([(x0, Y(0)), (x1, Y(0))], fill=(120, 120, 140), width=2)
-            p = ease((lt - a_t) / 6.0); n = max(2, int(1000 * p))
+            p = ease((lt - a_t) / 5.0); n = max(2, int(1000 * p))
             d.line([(x0 + j / 1000 * (x1 - x0), Y(SIM[j])) for j in range(0, n + 1, 4)], fill=SOFTRED, width=4)
             d.line([(x0, Y(0)), (x0 + n / 1000 * (x1 - x0), Y(-n / 37))], fill=GOLD, width=3)
             d.text((x0, y1 + 16), "— Toi (une partie simulée)", font=font(24), fill=RED)
@@ -624,7 +624,7 @@ def caption(d, k, lt):
     for j, w, f in zip(g, words, fonts):
         d.text((x, 1080), w, font=f, fill=GOLD if j == cur else WHITE, stroke_width=7, stroke_fill=INK, anchor="ls"); x += d.textlength(w, font=f) + sp
 
-LAST = {"money": 100}
+LAST = {"money": 100}; DROPS = []
 def frame(tt):
     global NOW, SHOT, SHOT_T0
     NOW = tt
@@ -640,7 +640,7 @@ def frame(tt):
         role, tk = speaking(tt); seck(ImageDraw.Draw(im), 110 if k == 8 else 640, 800 if k == 10 else 890, 0.32, tk and role == "seck", tt, "point")
     kz, (shx, shy) = key_fx(im, ImageDraw.Draw(im), k, tt)
     dur = CLIPS[k]["dur"] + HOLD.get(k, 0)
-    z = 1.0 + 0.06 * min(1.0, lt / dur) + 0.08 * (1 - ease(lt / 0.3)) + kz
+    z = 1.0 + 0.06 * min(1.0, lt / dur) + 0.08 * (1 - ease(lt / 0.3)) + kz + 0.008 * max(0.0, 1 - ((tt * 100 / 60) % 1) * 4)
     z = max(z, 1.03); cw, ch = W / z, H / z
     cx = min(max(W / 2 + 8 * math.sin(tt * 0.9) + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 - 40 + shy, ch / 2), H - ch / 2)
     im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
@@ -651,7 +651,28 @@ def frame(tt):
         for j in range(10): bd.line([(0, 80 + j * 120), (off + 60, 80 + j * 120)], fill=WHITE, width=3)
     d = ImageDraw.Draw(im)
     money = counters(d, tt, k, lt)
-    if money != LAST["money"]: sfx("fall"); LAST["money"] = money
+    if money != LAST["money"]:
+        sfx("fall"); LAST["money"] = money; DROPS.append(tt)
+        for j in range(5): sfx("coin", tt + 0.08 * j)
+    for t0 in DROPS:
+        a = tt - t0
+        if 0 <= a < 1.2:
+            rnd = random.Random(int(t0 * 10))
+            for j in range(9):
+                vx, vy = rnd.uniform(-260, 120), rnd.uniform(-420, -150)
+                cx, cy = 600 + vx * a, 75 + vy * a + 900 * a * a
+                r_ = 14 * (1 - a / 1.6)
+                d.ellipse([cx - r_, cy - r_, cx + r_, cy + r_], fill=GOLD, outline=INK, width=2)
+                d.text((cx, cy), "€", font=font(int(r_ * 1.3) + 1), fill=INK, anchor="mm")
+    # guirlande d'ampoules de casino sur les bords + étoiles scintillantes
+    for j in range(22):
+        for x_ in (10, W - 10):
+            y_ = 130 + j * 50; on = (j + int(tt * 8) + (x_ > 100)) % 3 == 0
+            d.ellipse([x_ - 6, y_ - 6, x_ + 6, y_ + 6], fill=(255, 214, 90) if on else (200, 196, 180), outline=INK)
+    rs = random.Random(int(tt * 4))
+    for j in range(4):
+        sx, sy = rs.uniform(40, W - 40), rs.uniform(140, 1000); ph = (tt * 4) % 1; q = 10 * math.sin(math.pi * ph)
+        d.line([(sx - q, sy), (sx + q, sy)], fill=WHITE, width=3); d.line([(sx, sy - q), (sx, sy + q)], fill=WHITE, width=3)
     if speaking(tt)[0] == "seck" and k not in (0,):
         pass
     if k in CONFETTI and (k != 12 or lt >= at(12, "Abonne")):
@@ -678,8 +699,8 @@ def main():
     cmd = ["ffmpeg", "-y", "-v", "error", "-i", tmp] + sum((["-i", f] for f in files), []) + ["-i", sfxwav]
     n = len(files)
     parts = [f"[{k + 1}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay={int(STARTS[k] * 1000)}|{int(STARTS[k] * 1000)}[a{k}]" for k in range(n)]
-    fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=4,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=180:t=q:w=1:g=2,apad[vo];"
-    fc += f"[{n + 1}:a]volume=0.55[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-13:TP=-1.2:LRA=9,aresample=44100[a]"
+    fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,highpass=f=80,acompressor=threshold=-24dB:ratio=3.5:attack=4:release=80:makeup=5,equalizer=f=3000:t=q:w=1.2:g=4,equalizer=f=200:t=q:w=1:g=2,equalizer=f=7500:t=q:w=1.5:g=-2,apad[vo];"
+    fc += f"[{n + 1}:a]volume=0.45[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-13:TP=-1.2:LRA=9,aresample=44100[a]"
     subprocess.run(cmd + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                           "-movflags", "+faststart", "-t", f"{TOTAL:.2f}", out], check=True)
     os.remove(tmp); os.remove(sfxwav)
