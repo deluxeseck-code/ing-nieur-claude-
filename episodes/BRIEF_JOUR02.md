@@ -1,5 +1,8 @@
 # MR SECK — LE COMPTEUR · JOUR 2 · BRIEF COMMUNAUTÉ (à valider)
 
+> **À adapter (D-006)** : ce sujet sera traité en **une seule vidéo complète**, plus en 3 épisodes.
+
+
 **Série :** « Le cabinet de récupération » (suite directe du Jour 1 : Tonton Max a décroché au faux cabinet).
 **Statut :** brief soumis à la direction. Rien n'est écrit ni produit avant validation (D-005).
 

@@ -1,5 +1,8 @@
 # MR SECK — Format quotidien « LE COMPTEUR » (feuilleton à suspense)
 
+> **ABANDONNÉ le 04/12/2026 (D-006)** : plus d'épisodes ni de 3 vidéos par jour. Une seule vidéo complète par sujet.
+
+
 Référence fournie par la direction le 03/12/2026 (vidéo d'un autre compte, 92 s). On en reprend **la mécanique**, jamais les personnages, le nom ni les visuels.
 
 ## Ce qu'on reprend de la référence
