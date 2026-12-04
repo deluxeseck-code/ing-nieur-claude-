@@ -35,3 +35,21 @@
 
 ### Coût voix (ElevenLabs, D-002)
 11 répliques, 1 011 caractères → **≈ 1 110 crédits** (≈ 1,1 crédit par caractère). Génération **seulement après « valide »**.
+
+---
+
+### Production (04/12/2026)
+- Brief validé par l'utilisateur (« Validé »). Voix : 11 répliques Kev, **1 011 crédits** réellement dépensés.
+- Vidéo : `videos/X02_aide_fin_annee_SAMI.mp4` (61 s, −13 LUFS, 127 effets sonores). Rendu : `production/render_X04.py`, voix : `production/audio_X04/`.
+- Style « rue qui défile ». Décors originaux : calendrier, distributeur, banc, mairie, stand de cadeaux, panneau de règlement, maison et boîte aux lettres vide, cabine téléphonique, guichet CCAS, boîte de dépôt, sapin.
+- Gags : SAMI saute pour attraper le cadeau et le rate ; notes « Spoiler : l'histoire ne s'arrête pas là. » et « Le facteur n'apporte pas les aides. »
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu dans le brief | Enseigné dans la vidéo | Écart |
+|---|---|---|
+| Prime de Noël : 15/12, automatique, RSA/ASS/AER, 152,45 € (personne seule) | Oui (plans 1-2) | La voix dit « cent cinquante-deux euros », l'étiquette affiche 152,45 € |
+| Pas éligible ≠ rien : aide de la mairie via le CCAS | Oui (plans 3-4) | — |
+| Argent, bon d'achat ou colis | Oui (plan 5) | — |
+| Aide facultative : règles propres à chaque commune, date limite, pas automatique | Oui (plans 6-7) | — |
+| 3 gestes : appeler, poser la question, respecter la date limite | Oui (plans 8-10) | — |
+| Aucun montant de ville non vérifié | Respecté | — |
