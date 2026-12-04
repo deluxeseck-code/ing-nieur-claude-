@@ -108,3 +108,31 @@ Personne ne croyait au petit dernier 👀 Son secret : pas le talent… le temps
 
 **Commentaire épinglé :**
 Dans ta famille, tu es l'aîné, le cadet ou le petit dernier ? 👇
+
+---
+
+## Vidéo n° 5 — Ton entourage règle ce qui te paraît possible
+
+- **Fichier :** `videos/X05_entourage_SAMI.mp4` (64,6 s, 9:16)
+- **Sujet intemporel et international.**
+
+**Titre (YouTube Shorts) :**
+Ton salaire de rêve dépend… de tes amis ? 👀
+
+**Description complète :**
+Si tout le monde autour de toi gagne pareil, ce chiffre devient ta limite. Pas parce que tu ne peux pas : parce que tu n'imagines pas plus 🧠
+Le jour où un ami réussit, tout change… sans que tes capacités aient bougé.
+Une étude publiée dans Nature (21 milliards d'amitiés Facebook, États-Unis) l'a mesuré 📊
+Mais attention : c'est un lien, pas une recette. Et un entourage riche peut aussi te faire trop dépenser 💸
+👇 Qui, autour de toi, t'a fait voir plus grand ?
+
+Étude : Chetty et al., Nature 2022. Contenu éducatif, pas un conseil en investissement.
+
+#argent #mindset #educationfinanciere #mrseck #expliqueparsami #entourage #reussite #finance
+
+**Version courte TikTok :**
+Ton salaire de rêve dépend peut-être de tes amis 👀 (étude Nature, 21 milliards d'amitiés) 👇 Qui t'a fait voir plus grand ?
+#argent #mindset #mrseck #expliqueparsami #entourage
+
+**Commentaire épinglé :**
+Qui, dans ton entourage, t'a fait voir plus grand ? Tague-le 👇

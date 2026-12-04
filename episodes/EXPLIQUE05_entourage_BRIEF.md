@@ -51,3 +51,34 @@
 
 ### Coût voix (ElevenLabs, D-002)
 11 répliques, 1 062 caractères → **≈ 1 062 crédits**. Génération **seulement après « valide »**.
+
+---
+
+### Production (04/12/2026)
+- Brief validé (« valide »). Voix : 11 répliques Kev, **1 062 crédits** réellement dépensés.
+- Vidéo : `videos/X05_entourage_SAMI.mp4` (64,6 s, −13 LUFS, 155 effets sonores). Rendu : `production/render_X07.py`, voix : `production/audio_X07/`.
+- Décors et animations :
+  - bulle de rêve « SALAIRE DE RÊVE ? » ;
+  - bande de 4 amis qui arrive en marchant ;
+  - jauges POSSIBLE toutes au même niveau, avec un plafond de verre qui tombe ;
+  - boutique « CHEZ MON POTE » qui sort de terre, avec clients et clochette ;
+  - ampoules qui s'allument une par une pendant que les jauges montent ;
+  - AVANT / APRÈS : mêmes capacités, possible plus haut ;
+  - revue « Nature 2022 » (dessin générique) et réseau d'amitiés qui se tisse ;
+  - barres de revenu à +20 % ;
+  - ami qui dépense (RESTO CHIC, NOUVEAU TÉL, VACANCES) pendant que le portefeuille de SAMI se vide ;
+  - téléphone avec deux cartes : EXPLIQUE ✓ et FRIME ✗ (voiture « LOUÉE 1 H ») ;
+  - cercle qui s'agrandit autour de SAMI ;
+  - panneau MON NORMAL.
+- Gags : plafond de verre au-dessus de SAMI, ampoule au-dessus de SAMI, buzzer sur « friment ». Notes : « Suivre le train de vie des autres coûte cher. » et « La voiture est louée. La frime aussi. »
+- La source reste lisible sur la carte de fin (texte remonté sous les voitures qui passent).
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu dans le brief | Enseigné | Écart |
+|---|---|---|
+| Le « possible » se cale sur l'entourage | Oui (plans 1-2) | — |
+| Un proche réussit, le possible change, pas les capacités | Oui (plans 3-5) | — |
+| Étude Chetty et al., Nature 2022 : 21 milliards d'amitiés, ≈ +20 % (estimation) | Oui (plans 6-7), source à l'écran et sur la carte de fin | — |
+| Limites : lien ≠ recette ; piège des dépenses | Oui (plan 8) | — |
+| Suivre ceux qui expliquent ; élargir son cercle ; parler d'argent | Oui (plans 9-10) | — |
+| Aucun montant non sourcé | Respecté | — |
