@@ -66,3 +66,8 @@
 | Règles : déclaration en préfecture > 0,5 t (France), sécurité en hauteur | Oui (plan 9) | — |
 | Règle de SAMI en 3 points | Oui (plan 10) | — |
 | Aucun revenu promis | Respecté (+ « Aucun revenu n'est garanti » en fin) | — |
+
+### Version rétention (04/12/2026, 0 crédit, décision D-012)
+- Accroche visible dès la 1re image : « LE PLUS ENNUYEUX… LE PLUS RENTABLE ? ». Zoom choc avec secousse, pluie de pièces et impact sonore (boom, coup, caisse, sifflet).
+- Carte résumé de fin supprimée : la vidéo se termine sur « abonne-toi », avec les mentions en bas du dernier plan.
+- Barre de progression et petit punch de zoom à chaque plan. Nouvelle durée : 63,6 s.

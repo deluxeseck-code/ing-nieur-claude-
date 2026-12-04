@@ -79,3 +79,8 @@ L'aîné, la cadette et le petit dernier, dessinés en mini-silhouettes colorée
 | La phase ridicule | Oui (plan 7) | — |
 | Intérêts composés : 100 €/mois, 5 %/an, 30 ans ≈ 83 226 € pour 36 000 € versés | Oui (plans 8-9), graphique calculé par la formule | La voix dit « environ quatre-vingt-trois mille », le graphique affiche 83 226 € |
 | Histoire inventée, biais du survivant, aucun rendement garanti | Oui (plans 1 et 10 + carte de fin) | — |
+
+### Version rétention (04/12/2026, 0 crédit, décision D-012)
+- Accroche visible dès la 1re image : « LE PETIT DERNIER, LE PLUS RICHE ?! ». Zoom choc avec secousse, pluie de pièces et impact sonore (boom, coup, caisse, sifflet).
+- Carte résumé de fin supprimée : la vidéo se termine sur « abonne-toi », avec les mentions en bas du dernier plan.
+- Barre de progression et petit punch de zoom à chaque plan. Nouvelle durée : 61,4 s.

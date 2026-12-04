@@ -79,3 +79,8 @@
 - Mise en scène reprise de la vidéo de référence envoyée par l'utilisateur : SAMI marche sur un trottoir, la rue défile entre les plans, étiquettes autocollantes dans le ciel sur les mots-clés, sous-titres en majuscules sur la route (mots-clés en rouge), bruits de pas.
 - On reprend seulement la mécanique : pas le personnage, le nom, le logo ni le ciel jaune de la référence (ciel bleu ici).
 - Contenu enseigné identique à la version haute rétention (bilan ci-dessus inchangé).
+
+### Version rétention (04/12/2026, 0 crédit, décision D-012)
+- Accroche visible dès la 1re image : « POURQUOI JAMAIS D'HORLOGE ? ». Zoom choc avec secousse, pluie de pièces et impact sonore (boom, coup, caisse, sifflet).
+- Carte résumé de fin supprimée : la vidéo se termine sur « abonne-toi », avec les mentions en bas du dernier plan.
+- Barre de progression et petit punch de zoom à chaque plan. Nouvelle durée : 79,2 s.

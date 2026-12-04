@@ -19,6 +19,7 @@ W, H, FPS, font = X.W, X.H, X.FPS, X.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = X.INK, X.GOLD, X.RED, X.GREEN, X.WHITE, X.DGOLD
 CLIPS, STARTS, TOTAL, END, HOLD = X.CLIPS, X.STARTS, X.TOTAL, X.END, X.HOLD
 at, sfx = X.at, X.sfx
+END = 1.4; TOTAL = X.TOTAL - X.END + END; X.END, X.TOTAL = END, TOTAL   # pas de carte résumé (D-012)
 SKY_T, SKY_B = (120, 200, 245), (200, 236, 252)
 GROUND, CURB, ROAD, DASH = 790, 812, (52, 56, 66), (235, 235, 225)
 SAMI_X, PX = 200, 500                 # SAMI à gauche, accessoire du plan à droite
@@ -36,11 +37,9 @@ def woff(tt):
         lt = tt - STARTS[j]
         if j > 0: tot += 720 * ease(lt / SCROLL)
         if j == 4: tot += WALK_SPEED * max(0.0, min(lt, dur(4) - 0.4) - SCROLL)
-    if tt >= TOTAL - END: tot += 720 * ease((tt - TOTAL + END) / SCROLL)
     return tot
 WEND = [woff(STARTS[k] + SCROLL - 1e-4) if k else 0.0 for k in range(NS)]
 def walking(tt):
-    if tt >= TOTAL - END: return tt - (TOTAL - END) < SCROLL
     k = X.pos(tt); lt = tt - STARTS[k]
     return (k > 0 and lt < SCROLL) or (k == 4 and lt < dur(4) - 0.4)
 
@@ -293,7 +292,7 @@ def sky_items(k, im, d, dx, lt, tt):
     c = lambda x: x + dx
     if k == 0:
         stk(im, 0, lt, "casino", "CASINO", c(470), 300, "red", 40, -4, "pop")
-        stk(im, 0, lt, "jamais", "JAMAIS D'HORLOGE ?", c(360), 420, "ink", 44, 3, "hit")
+        sticker(im, "POURQUOI JAMAIS\nD'HORLOGE ?", c(370), 430, lt + 0.35, "red", 40, -3)   # accroche dès la 1re image (D-012)
     elif k == 1:
         X.roulette(d, c(520), 330, 110, tt * 40, None)
         if lt >= at(1, "case"):
@@ -437,15 +436,20 @@ def end_card(im, d, tt, wo):
 
 # ---------------- image ----------------
 LAST = {"money": 100}; DROPS = []
+def _hcoin(d, x, y, r, tt):
+    w = abs(math.cos(tt * 4)) * r
+    d.ellipse([x - w, y - r, x + w, y + r], fill=(255, 200, 40), outline=INK, width=3)
+    if w > r * 0.4: d.text((x, y), "€", font=font(int(r * 1.1)), fill=(150, 90, 0), anchor="mm")
+
 def frame(tt):
     X.NOW = tt
     wo = woff(tt)
     im = street(tt, wo); d = ImageDraw.Draw(im)
-    endc = tt >= TOTAL - END
+    endc = False   # plus de carte résumé : fin sur « abonne-toi » (D-012)
     k = NS - 1 if endc else X.pos(tt); lt = tt - STARTS[k]
     X.SHOT, X.SHOT_T0 = (-1, TOTAL - END) if endc else (k, STARTS[k])
     if endc: sfx("sting", TOTAL - END, key="sting")
-    elif k == 0: sfx("boom", 0.0, key="hook")
+    elif k == 0: sfx("boom", 0.0, key="hook"); sfx("hit", 0.0, key="hook2"); sfx("cash", 0.08, key="hook3"); sfx("slide_up", 0.18, key="hook4")
     else: sfx("swoosh", STARTS[k], key=("wh", k))
     if not endc and k == 6: sfx("riser", STARTS[6], key="riser")
     if walking(tt):   # bruits de pas
@@ -485,14 +489,28 @@ def frame(tt):
             txt, frac = X.GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1160)
         caption(d, k, lt)
-    else:
-        pass
+    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions + signature sur le dernier plan (D-012)
+        sfx("sting", TOTAL - END, key="sting")
+        sticker(im, "SAMI · MR SECK", 500, 715, tt - (TOTAL - END) + 0.2, "red", 34, -3)
+        d.text((360, 1190), "Les jeux d'argent peuvent créer une dépendance.", font=font(21), fill=(230, 230, 236), anchor="mm")
+        d.text((360, 1224), 'Contenu éducatif. Simulation illustrative.', font=font(21), fill=(230, 230, 236), anchor="mm")
+    # HOOK VISUEL (D-012) : zoom choc + secousse dès la 1re image, pluie de pièces
+    if tt < 0.5:
+        kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))
+        r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-10, 10), r_.randint(-10, 10)
+    if tt < 1.6:
+        for j in range(9):
+            q = tt / 1.6; cx_ = 60 + j * 78 + 20 * math.sin(j * 3); cy_ = 40 + 50 * (j % 4) + (700 + 90 * (j % 3)) * q
+            _hcoin(d, cx_, cy_, 16, tt * 3 + j)
+    if k > 0 and lt < 0.25: kz = max(kz, 0.03 * (1 - lt / 0.25))   # petit « punch » à chaque nouveau plan
     # petite caméra : zoom sur les mots-clés et secousse
     z = 1.0 + kz + 0.006 * max(0.0, 1 - ((tt * 100 / 60) % 1) * 4)
     if z > 1.001 or shx or shy:
         cw, ch = W / z, H / z
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    d = ImageDraw.Draw(im)   # barre de progression (rétention, D-012)
+    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=GOLD)
     return im
 
 def main():

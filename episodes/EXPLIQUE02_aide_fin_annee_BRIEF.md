@@ -77,3 +77,8 @@ Demande : personnage « original, drôle, charismatique, expressif, attachant, i
   - poussière sous les pas ;
   - étiquettes qui ondulent.
 - **Sons ajoutés :** pas, voitures, klaxon, oiseaux, grelots, sifflets à coulisse, vent, bulles, ambiance de rue. Au total : 159 effets sonores, −13 LUFS.
+
+### Version rétention (04/12/2026, 0 crédit, décision D-012)
+- Accroche visible dès la 1re image : « PRIME DE NOËL : PAS POUR TOI ? ». Zoom choc avec secousse, pluie de pièces et impact sonore (boom, coup, caisse, sifflet).
+- Carte résumé de fin supprimée : la vidéo se termine sur « abonne-toi », avec les mentions en bas du dernier plan.
+- Barre de progression et petit punch de zoom à chaque plan. Nouvelle durée : 56,9 s.
