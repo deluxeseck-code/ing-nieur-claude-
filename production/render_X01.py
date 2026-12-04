@@ -119,6 +119,10 @@ def seck(d, x, y, s, talk, tt, pose=None):
     else:
         d.arc([x - S(104), y - S(12), x - S(24), y + S(30)], 20, 150, fill=INK, width=max(2, S(4)))
 
+if os.environ.get("SECK") == "humain":   # MR SECK version humaine (fiche direction 04/12/2026)
+    import seck_human
+    seck = seck_human.draw
+
 # ---------------- décors : fond gris épuré ----------------
 _GBG = None
 def gray_bg(tt=0):
