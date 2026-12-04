@@ -1,0 +1,46 @@
+import os, sys
+D=os.path.dirname(os.path.abspath(__file__))
+exec(open(os.path.join(D,'sfxlib.py')).read()); exec(open(os.path.join(D,'sfxextra.py')).read())
+out = np.zeros(int(SR * 91.6))
+def hiss(d=.8): return hp(rng.standard_normal(int(round(SR*d))),.5)*fade(np.ones(int(round(SR*d))),.05,.3)*.5
+def moo(d=1.0): t=tt(d); f=110+30*np.sin(np.pi*t/d); saw=(np.cumsum(f)/SR%1)*2-1; return lp(saw,.12)*fade(np.ones(len(t)),.1,.3)*.9
+def hooves(a,b,step=.18,vol=.35):
+    for x in np.arange(a,b,step): add(x, lp(rng.standard_normal(1500),.25)*env_exp(1500/SR,50)*1.6, vol)
+def flick(): return hp(rng.standard_normal(int(round(SR*.05))),.5)*env_exp(.05,60)*.5
+def drip(): return sweep(1400,600,.06)*env_exp(.06,50)*.5
+def tick(): return hp(rng.standard_normal(int(round(SR*.02))),.5)*env_exp(.02,200)*.8
+scenes=[4.1,8.9,12.6,17.9,25.9,29.4,39.1,49.7,59.9,71.8,79.0,84.3]
+for a in scenes: add(a-.12, whoosh(.3,.2), .3)
+add(0.0, whoosh(.4,.3), .4)
+for i,x in enumerate([0.05,0.2,0.35]): add(x, pop(450+i*150), .5)
+add(0.7, chomp(), .6); add(1.0, moo(.8), .45); hooves(1.4, 3.8, .16, .3)
+for x in np.arange(4.3, 8.8, .6): add(x, plop()*.4, .2)
+add(4.7, pop(500), .5); add(4.75, thump(), .35); add(7.4, pop(), .4)
+add(9.8, pop(), .4); add(10.9, pop(800), .35)
+for x in np.arange(11.0, 12.5, .5): add(x, tick(), .4)
+add(12.8, whoosh(.3,.4), .5); add(13.9, chomp(), .7); add(13.95, boom(.6), .35); add(14.1, moo(.9), .45)
+hooves(15.6, 17.4, .14, .35); add(16.4, pop(), .4)
+add(17.9, boing(.4), .35); add(19.5, pop(), .4); add(21.3, pop(500), .45); add(21.6, ding(1200,.4), .25)
+add(23.2, whoosh(.25,.4), .3); add(23.3, snip() if 'snip' in dir() else hp(rng.standard_normal(2000),.5)*env_exp(2000/SR,80), .3); add(24.3, boing(.4), .3)
+add(26.0, thump(), .5); add(26.05, buzzer(.3), .2); add(27.9, pop(), .4)
+add(29.6, pop(), .45); add(29.7, rise(300,700,.6), .2)
+for x in np.arange(32.0, 35.9, .45): add(x, drip(), .45)
+add(32.0, pop(), .4); add(36.0, pop(), .45)
+for x in np.arange(36.2, 37.2, .25): add(x, drip(), .4)
+add(37.6, fall(700,150,1.2), .3)
+add(41.2, boom(.8), .35); add(41.25, pop(300), .45)
+add(42.5, squelch(.8), .5); add(43.5, squelch(.6), .4)
+for i in range(3): add(45.8+i*.1, pop(500+i*100), .3)
+add(46.9, pop(), .4)
+for x in np.arange(48.1, 49.6, .2): add(x, tick(), .3)
+for x in np.arange(49.7, 59.8, .5): add(x, footsteps(x,x+.01,.3,.25) or np.zeros(1), 0)
+for x in np.arange(52.6, 59.6, .7): add(x, flick(), .45)
+add(54.8, pop(), .45); add(54.9, ding(880,.5), .2); add(56.4, whoosh(1.0,.08), .3); add(57.4, pop(), .4)
+add(60.0, boing(.45), .35); add(61.4, pop(), .4); add(61.6, ding(2093,.4), .2); add(63.1, fall(600,200,.6), .3)
+add(64.1, buzzer(.35), .25); add(67.3, pop(), .4); add(69.7, pop(800), .4); add(69.8, ding(1318,.4), .25)
+add(73.9, thump(), .6); add(74.0, boom(.8), .35); add(74.1, moo(.8)*.6, .35)
+for i in range(4): add(74.8+i*.4, hiss(.6), .35)
+add(76.9, pop(), .45)
+add(79.7, pop(400), .5); add(79.8, chomp(), .5); add(80.2, chomp(), .5); add(81.1, pop(), .4); add(83.1, pop(700), .4); add(83.2, chomp(), .4)
+add(85.0, pop(), .4); add(87.2, pop(), .45); add(87.6, ding(1046,1.0), .3); add(87.7, twinkle(), .3); add(89.6, whoosh(1.4,.1), .3)
+save(sys.argv[1])
