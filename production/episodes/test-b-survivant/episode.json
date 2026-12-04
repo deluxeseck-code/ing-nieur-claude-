@@ -1,0 +1,933 @@
+{
+ "id": "test-b-survivant",
+ "titre": "Pourquoi confond-on chance et compétence ?",
+ "statut": "TEST",
+ "pilier": "P1 → P7",
+ "dimensions": {
+  "editorial": "Expériences et simulations",
+  "narratif": "Démonstratif",
+  "format": "Expérience de pensée",
+  "accroche": "Surprise"
+ },
+ "mots": "mots.json",
+ "voix": "voix.mp3",
+ "queue": 1.2,
+ "couts": {
+  "credits_voix": 1067
+ },
+ "scenes": [
+  {
+   "ancre": "imagine mille",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     6.5,
+     13
+    ],
+    "a": [
+     0,
+     4.2,
+     9.5
+    ],
+    "cible": [
+     0,
+     1.2,
+     -1
+    ]
+   },
+   "elements": [
+    {
+     "type": "foule",
+     "n": 22,
+     "centre": [
+      0,
+      -4
+     ],
+     "rayon": 6.5,
+     "regarde": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "foule",
+     "n": 16,
+     "centre": [
+      0,
+      -4
+     ],
+     "rayon": 4.8,
+     "regarde": [
+      0,
+      6
+     ]
+    },
+    {
+     "type": "texte3d",
+     "texte": "1 024",
+     "couleur": "or",
+     "taille": 1.1,
+     "pos": [
+      0,
+      3.6,
+      -1.5
+     ],
+     "t": "mot:vingt-quatre"
+    },
+    {
+     "type": "label",
+     "texte": "joueurs",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      0,
+      2.6,
+      -1.5
+     ],
+     "t": "mot:personnes"
+    },
+    {
+     "type": "pieces",
+     "n": 6,
+     "de": [
+      -1.5,
+      0.6,
+      1
+     ],
+     "a": [
+      1.5,
+      0.6,
+      1
+     ],
+     "arc": 1.6,
+     "duree": 0.8,
+     "ecart": 0.25,
+     "t": "mot:pile"
+    }
+   ]
+  },
+  {
+   "ancre": "a chaque tour",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     1,
+     -3
+    ],
+    "rayon": 10,
+    "hauteur": 4.5,
+    "a0": 70,
+    "a1": 95
+   },
+   "elements": [
+    {
+     "type": "foule",
+     "n": 22,
+     "centre": [
+      0,
+      -4
+     ],
+     "rayon": 6.5,
+     "regarde": [
+      0,
+      6
+     ],
+     "disparait": "mot:perd"
+    },
+    {
+     "type": "foule",
+     "n": 16,
+     "centre": [
+      0,
+      -4
+     ],
+     "rayon": 4.8,
+     "regarde": [
+      0,
+      6
+     ],
+     "disparait": "mot:sort"
+    },
+    {
+     "type": "label",
+     "texte": "÷ 2 à chaque tour",
+     "couleur": "rouge",
+     "taille": 0.55,
+     "pos": [
+      0,
+      4.2,
+      -1
+     ],
+     "t": "mot:moitie"
+    },
+    {
+     "type": "texte3d",
+     "texte": "512",
+     "couleur": "or",
+     "taille": 1.0,
+     "pos": [
+      0,
+      2.6,
+      -1
+     ],
+     "t": "mot:jeu"
+    }
+   ]
+  },
+  {
+   "ancre": "apres dix tours",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     4.5,
+     11
+    ],
+    "a": [
+     0,
+     2.6,
+     6.5
+    ],
+    "cible": [
+     0,
+     1.4,
+     -1
+    ]
+   },
+   "elements": [
+    {
+     "type": "foule",
+     "n": 8,
+     "centre": [
+      0,
+      -3
+     ],
+     "rayon": 3.2,
+     "regarde": [
+      0,
+      6
+     ],
+     "disparait": "mot:reste"
+    },
+    {
+     "type": "label",
+     "texte": "256 · 128 · 64 · 32 …",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      0,
+      4.4,
+      -1
+     ],
+     "t": 0.1,
+     "disparait": "mot:seule"
+    },
+    {
+     "type": "foule",
+     "n": 1,
+     "centre": [
+      0,
+      -1
+     ],
+     "rayon": 0.01,
+     "regarde": [
+      0,
+      6
+     ],
+     "t": "mot:seule"
+    },
+    {
+     "type": "halo",
+     "couleur": "or",
+     "taille": 2.6,
+     "pos": [
+      0,
+      1.2,
+      -1.3
+     ],
+     "t": "mot:seule"
+    },
+    {
+     "type": "lueur_sol",
+     "couleur": "or",
+     "taille": 2.4,
+     "pos": [
+      0,
+      0.02,
+      -1
+     ]
+    },
+    {
+     "type": "texte3d",
+     "texte": "1",
+     "couleur": "or",
+     "taille": 1.1,
+     "pos": [
+      0,
+      3.4,
+      -1.2
+     ],
+     "t": "mot:personne"
+    }
+   ]
+  },
+  {
+   "ancre": "elle a gagne",
+   "decor": "damier",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     1.6,
+     0
+    ],
+    "rayon": 7,
+    "hauteur": 1.2,
+    "a0": 105,
+    "a1": 80
+   },
+   "elements": [
+    {
+     "type": "piedestal",
+     "couleur": "or",
+     "pos": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "type": "foule",
+     "n": 1,
+     "centre": [
+      0,
+      0
+     ],
+     "rayon": 0.01,
+     "regarde": [
+      0,
+      6
+     ],
+     "pos": [
+      0,
+      1.0,
+      0
+     ],
+     "echelle": 1.6
+    },
+    {
+     "type": "prix",
+     "titre": "Victoires",
+     "valeur": "10 / 10",
+     "couleur": "or",
+     "pos": [
+      0,
+      4.1,
+      0
+     ],
+     "t": "mot:dix"
+    },
+    {
+     "type": "pieces",
+     "n": 10,
+     "de": [
+      -2.5,
+      0.5,
+      1
+     ],
+     "a": [
+      -0.4,
+      2.2,
+      0.4
+     ],
+     "arc": 1.2,
+     "duree": 0.6,
+     "ecart": 0.1,
+     "t": "mot:gagne"
+    }
+   ]
+  },
+  {
+   "ancre": "toi tu la regardes",
+   "decor": "damier",
+   "camera": {
+    "type": "suivi",
+    "element": "toi",
+    "decalage": [
+     2.8,
+     2.0,
+     6.8
+    ],
+    "cible_decalage": [
+     -0.8,
+     1.4,
+     -1
+    ]
+   },
+   "elements": [
+    {
+     "id": "toi",
+     "type": "toi",
+     "pos": [
+      1.8,
+      0,
+      2.2
+     ],
+     "rot": -30
+    },
+    {
+     "type": "piedestal",
+     "couleur": "or",
+     "pos": [
+      -1.2,
+      0,
+      -0.5
+     ]
+    },
+    {
+     "type": "foule",
+     "n": 1,
+     "centre": [
+      0,
+      0
+     ],
+     "rayon": 0.01,
+     "regarde": [
+      6,
+      6
+     ],
+     "pos": [
+      -1.2,
+      1.0,
+      -0.5
+     ],
+     "echelle": 1.6
+    },
+    {
+     "type": "label",
+     "texte": "Quel talent !",
+     "couleur": "or",
+     "taille": 0.55,
+     "pos": [
+      1.8,
+      3.2,
+      2.2
+     ],
+     "t": "mot:talent"
+    },
+    {
+     "type": "label",
+     "texte": "Une méthode ?",
+     "couleur": "blanc",
+     "taille": 0.5,
+     "pos": [
+      1.6,
+      2.6,
+      2.2
+     ],
+     "t": "mot:methode"
+    }
+   ]
+  },
+  {
+   "ancre": "mister seck lui sait",
+   "decor": [
+    "grille",
+    "separation"
+   ],
+   "camera": {
+    "type": "fixe",
+    "pos": [
+     0.4,
+     2.5,
+     8.5
+    ],
+    "cible": [
+     0.2,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "explain",
+     "regard": 15,
+     "pos": [
+      -1.7,
+      0,
+      1.0
+     ],
+     "gestes": [
+      {
+       "t": "mot:exister",
+       "geste": "point"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.7,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "equation",
+     "texte": "2¹⁰ = 1 024",
+     "couleur": "or",
+     "pos": [
+      1.3,
+      3.4,
+      0
+     ],
+     "t": "mot:gagnant"
+    },
+    {
+     "type": "label",
+     "texte": "Un gagnant devait exister",
+     "couleur": "vert",
+     "taille": 0.4,
+     "pos": [
+      1.2,
+      2.2,
+      0
+     ],
+     "t": "mot:exister"
+    }
+   ]
+  },
+  {
+   "ancre": "avec mille vingt quatre joueurs",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     1.5,
+     3.2,
+     9.5
+    ],
+    "a": [
+     0,
+     3.0,
+     7.6
+    ],
+    "cible": [
+     0,
+     2.6,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "graphique",
+     "titre": "JOUEURS RESTANTS",
+     "series": [
+      {
+       "couleur": "or",
+       "points": [
+        1,
+        0.5,
+        0.25,
+        0.13,
+        0.06,
+        0.03,
+        0.02,
+        0.01
+       ],
+       "label": "1 024 → 1"
+      }
+     ],
+     "taille": 3.2,
+     "pos": [
+      0,
+      3.4,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:joueurs",
+     "t_anim1": "mot:parfait"
+    },
+    {
+     "type": "label",
+     "texte": "Toujours un gagnant parfait",
+     "couleur": "or",
+     "taille": 0.42,
+     "pos": [
+      0,
+      5.7,
+      0
+     ],
+     "t": "mot:parfait"
+    },
+    {
+     "type": "label",
+     "texte": "Compétence : zéro",
+     "couleur": "rouge",
+     "taille": 0.5,
+     "pos": [
+      0,
+      1.1,
+      0.5
+     ],
+     "t": "mot:competence"
+    }
+   ]
+  },
+  {
+   "ancre": "c est le biais du survivant",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     1.4,
+     -2
+    ],
+    "rayon": 9.5,
+    "hauteur": 3.5,
+    "a0": 95,
+    "a1": 70
+   },
+   "elements": [
+    {
+     "type": "texte3d",
+     "texte": "SURVIVANT",
+     "couleur": "or",
+     "taille": 0.62,
+     "pos": [
+      0,
+      4.4,
+      -2.5
+     ],
+     "t": 0.2
+    },
+    {
+     "type": "foule",
+     "n": 1,
+     "centre": [
+      0,
+      -1
+     ],
+     "rayon": 0.01,
+     "regarde": [
+      0,
+      6
+     ],
+     "echelle": 1.5
+    },
+    {
+     "type": "halo",
+     "couleur": "or",
+     "taille": 2.4,
+     "pos": [
+      0,
+      1.3,
+      -1.3
+     ]
+    },
+    {
+     "type": "foule",
+     "n": 22,
+     "centre": [
+      0,
+      -2.5
+     ],
+     "rayon": 4.2,
+     "regarde": [
+      0,
+      6
+     ],
+     "t": "mot:echoue-0.6",
+     "transparence": {
+      "t0": "mot:oublie",
+      "t1": "mot:strategie",
+      "valeur": 0.15
+     }
+    },
+    {
+     "type": "label",
+     "texte": "Ceux qui ont échoué",
+     "couleur": "rouge",
+     "taille": 0.45,
+     "pos": [
+      2.0,
+      2.4,
+      -0.5
+     ],
+     "t": "mot:echoue"
+    }
+   ]
+  },
+  {
+   "ancre": "en finance",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     -2,
+     3.2,
+     12
+    ],
+    "a": [
+     0,
+     3.4,
+     9
+    ],
+    "cible": [
+     0,
+     3,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "immeuble",
+     "largeur": 2,
+     "hauteur": 5,
+     "pos": [
+      -4.2,
+      0,
+      -6
+     ]
+    },
+    {
+     "type": "immeuble",
+     "largeur": 1.6,
+     "hauteur": 6.5,
+     "pos": [
+      4.2,
+      0,
+      -6.5
+     ]
+    },
+    {
+     "type": "source",
+     "titre": "RAPPORT SPIVA",
+     "sous_titre": "S&P DOW JONES · FIN 2024",
+     "pos": [
+      0,
+      3.8,
+      2
+     ],
+     "t": "mot:rapport",
+     "taille": 1.0
+    },
+    {
+     "type": "label",
+     "texte": "Fonds américains",
+     "couleur": "bleu",
+     "taille": 0.45,
+     "pos": [
+      0,
+      2.5,
+      2
+     ],
+     "t": "mot:indices"
+    }
+   ]
+  },
+  {
+   "ancre": "sur les quinze annees",
+   "decor": [
+    "grille",
+    "separation"
+   ],
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     3,
+     0
+    ],
+    "rayon": 6.5,
+    "hauteur": 0.8,
+    "a0": 82,
+    "a1": 98
+   },
+   "elements": [
+    {
+     "type": "calendrier",
+     "de": 2010,
+     "a": 2024,
+     "taille": 1.6,
+     "pos": [
+      -1.3,
+      5.0,
+      0
+     ],
+     "t": 0,
+     "t_anim0": "mot:quinze",
+     "t_anim1": "mot:vingt-quatre"
+    },
+    {
+     "type": "liste",
+     "style": "croix",
+     "items": [
+      "Grandes entreprises",
+      "Moyennes entreprises",
+      "Petites entreprises",
+      "Aucune catégorie"
+     ],
+     "taille": 2.3,
+     "pos": [
+      0.3,
+      2.6,
+      0.5
+     ],
+     "t": "mot:aucune-0.3",
+     "coches": [
+      "mot:aucune",
+      "mot:categorie",
+      "mot:fonds",
+      "mot:americains"
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Majorité battue par l'indice",
+     "couleur": "rouge",
+     "taille": 0.36,
+     "pos": [
+      0.6,
+      0.7,
+      0.8
+     ],
+     "t": "mot:reference"
+    }
+   ]
+  },
+  {
+   "ancre": "alors avant de suivre",
+   "decor": "grille",
+   "camera": {
+    "type": "orbite",
+    "centre": [
+     0,
+     2,
+     0
+    ],
+    "rayon": 8.5,
+    "hauteur": 1.2,
+    "a0": 100,
+    "a1": 84
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "think",
+     "regard": 20,
+     "pos": [
+      -1.8,
+      0,
+      1.0
+     ],
+     "gestes": [
+      {
+       "t": "mot:questions",
+       "geste": "explain"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3,
+     "pos": [
+      -1.8,
+      1.8,
+      0.4
+     ]
+    },
+    {
+     "type": "liste",
+     "items": [
+      "Combien ont essayé ?",
+      "Combien ont perdu ?"
+     ],
+     "taille": 1.6,
+     "pos": [
+      1.1,
+      3.3,
+      0
+     ],
+     "t": "mot:questions",
+     "coches": [
+      "mot:essaye",
+      "mot:perdu"
+     ]
+    }
+   ]
+  },
+  {
+   "ancre": "parce que comme le dit",
+   "decor": "grille",
+   "camera": {
+    "type": "dolly",
+    "de": [
+     0,
+     2.6,
+     8.5
+    ],
+    "a": [
+     0,
+     2.4,
+     6.6
+    ],
+    "cible": [
+     0,
+     2.0,
+     0
+    ]
+   },
+   "elements": [
+    {
+     "type": "mrseck",
+     "geste": "present",
+     "regard": 0,
+     "pos": [
+      0,
+      0,
+      1.2
+     ],
+     "gestes": [
+      {
+       "t": "fin-1.6",
+       "geste": "wave"
+      }
+     ]
+    },
+    {
+     "type": "halo",
+     "couleur": "bleu",
+     "taille": 3.2,
+     "pos": [
+      0,
+      1.8,
+      0.6
+     ]
+    },
+    {
+     "type": "label",
+     "texte": "Résultat ≠ compétence",
+     "couleur": "or",
+     "taille": 0.55,
+     "pos": [
+      0,
+      4.6,
+      0
+     ],
+     "t": "mot:resultat"
+    }
+   ]
+  }
+ ]
+}

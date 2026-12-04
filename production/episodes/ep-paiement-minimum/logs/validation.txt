@@ -1,0 +1,2 @@
+Validation ep-paiement-minimum : 18 scènes, 66.2 s
+→ OK pour le rendu

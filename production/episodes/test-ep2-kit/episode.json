@@ -1,0 +1,1080 @@
+{
+  "id": "test-ep2-kit",
+  "titre": "Pourquoi perdre 100 $ fait-il plus mal que gagner 100 $ ?",
+  "statut": "TEST",
+  "pilier": "P1",
+  "dimensions": {
+    "editorial": "Erreurs et pièges financiers",
+    "narratif": "Psychologique",
+    "format": "Histoire racontée",
+    "accroche": "Question"
+  },
+  "mots": "mots.json",
+  "voix": "voix.mp3",
+  "queue": 2.6,
+  "fin": {
+    "action": "<b>LA MÉTHODE DE MISTER SECK</b><br>Avant ta prochaine décision, écris :<br><span>ce que tu risques de perdre</span><br>et <span>ce que tu perds en ne faisant rien</span>"
+  },
+  "scenes": [
+    {
+      "ancre": "pourquoi perdre",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0,
+          2.5,
+          8
+        ],
+        "a": [
+          0,
+          2.6,
+          6.2
+        ],
+        "cible": [
+          0,
+          2.1,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "billet",
+          "couleur": "vert",
+          "pos": [
+            -1.3,
+            2.2,
+            0
+          ],
+          "t": 0.1,
+          "tourne": 1.2
+        },
+        {
+          "type": "billet",
+          "couleur": "rouge",
+          "pos": [
+            1.3,
+            2.2,
+            0
+          ],
+          "t": 0.9,
+          "tourne": -1.2
+        },
+        {
+          "type": "label",
+          "texte": "Gagner 100 $",
+          "couleur": "vert",
+          "pos": [
+            -1.25,
+            3.2,
+            0
+          ],
+          "t": 0.3,
+          "taille": 0.36
+        },
+        {
+          "type": "label",
+          "texte": "Perdre 100 $",
+          "couleur": "rouge",
+          "pos": [
+            1.25,
+            3.7,
+            0
+          ],
+          "t": 1.1,
+          "taille": 0.36
+        },
+        {
+          "type": "texte3d",
+          "texte": "?",
+          "pos": [
+            0,
+            0.6,
+            0
+          ],
+          "t": "mot:mal"
+        }
+      ],
+      "fictif": true
+    },
+    {
+      "ancre": "toi tu trouves",
+      "decor": "route",
+      "camera": {
+        "type": "suivi",
+        "element": "toi",
+        "decalage": [
+          2.5,
+          1.9,
+          7.2
+        ],
+        "cible_decalage": [
+          0.8,
+          1.2,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "id": "toi",
+          "type": "toi",
+          "pos": [
+            -3,
+            0,
+            0.6
+          ],
+          "marche": {
+            "de": [
+              -3,
+              0.6
+            ],
+            "a": [
+              1.6,
+              0.6
+            ]
+          }
+        },
+        {
+          "type": "billet",
+          "couleur": "vert",
+          "pos": [
+            3.2,
+            0.05,
+            1.2
+          ],
+          "t": 0
+        },
+        {
+          "type": "lueur_sol",
+          "couleur": "vert",
+          "taille": 2,
+          "pos": [
+            3.2,
+            0.02,
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "ancre": "dans la rue",
+      "decor": "route",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          2.6,
+          1.3,
+          0.8
+        ],
+        "rayon": 6.5,
+        "hauteur": 0.9,
+        "a0": 104,
+        "a1": 81
+      },
+      "elements": [
+        {
+          "type": "toi",
+          "pos": [
+            2.2,
+            0,
+            0.6
+          ],
+          "rot": 30
+        },
+        {
+          "type": "billet",
+          "couleur": "vert",
+          "pos": [
+            3.3,
+            0.05,
+            1.3
+          ],
+          "mouvement": {
+            "de": [
+              3.3,
+              0.05,
+              1.3
+            ],
+            "a": [
+              2.75,
+              1.35,
+              1.05
+            ],
+            "t0": 0.3,
+            "t1": 0.6
+          }
+        },
+        {
+          "type": "label",
+          "texte": "+100 $",
+          "couleur": "vert",
+          "taille": 0.6,
+          "pos": [
+            3.0,
+            3.4,
+            1.0
+          ],
+          "t": 0.35
+        }
+      ],
+      "fictif": true
+    },
+    {
+      "ancre": "tu es content",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0.4,
+          2.2,
+          9
+        ],
+        "a": [
+          0.4,
+          2.3,
+          7.4
+        ],
+        "cible": [
+          0.4,
+          1.8,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "toi",
+          "salue": true,
+          "pos": [
+            -0.8,
+            0,
+            0.8
+          ]
+        },
+        {
+          "type": "jauge",
+          "titre": "Humeur",
+          "pos": [
+            1.9,
+            2.4,
+            0.2
+          ],
+          "t": 0.2,
+          "v0": 0.5,
+          "v1": 0.82,
+          "texte": "+1"
+        },
+        {
+          "type": "label",
+          "texte": "Content",
+          "couleur": "vert",
+          "pos": [
+            -0.8,
+            3.1,
+            0.8
+          ],
+          "t": 0.3
+        }
+      ]
+    },
+    {
+      "ancre": "le lendemain",
+      "decor": "route",
+      "camera": {
+        "type": "suivi",
+        "element": "toi",
+        "decalage": [
+          1.8,
+          2.2,
+          8.2
+        ],
+        "cible_decalage": [
+          -0.3,
+          1.8,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "calendrier",
+          "texte": "J + 1",
+          "taille": 1.6,
+          "pos": [
+            -2.2,
+            4.4,
+            -1
+          ],
+          "t": 0
+        },
+        {
+          "id": "toi",
+          "type": "toi",
+          "pos": [
+            -1.5,
+            0,
+            0.6
+          ],
+          "marche": {
+            "de": [
+              -1.5,
+              0.6
+            ],
+            "a": [
+              1.5,
+              0.6
+            ]
+          }
+        },
+        {
+          "type": "billet",
+          "couleur": "rouge",
+          "pos": [
+            0,
+            1,
+            0.6
+          ],
+          "t": "mot:perds",
+          "mouvement": {
+            "de": [
+              0,
+              1.0,
+              0.6
+            ],
+            "a": [
+              -2.5,
+              3.2,
+              2.0
+            ],
+            "t0": "mot:perds",
+            "t1": "fin"
+          },
+          "tourne": 3
+        },
+        {
+          "type": "label",
+          "texte": "-100 $",
+          "couleur": "rouge",
+          "taille": 0.6,
+          "pos": [
+            -1.2,
+            3.8,
+            0.8
+          ],
+          "t": "mot:perds+0.3"
+        }
+      ],
+      "fictif": true
+    },
+    {
+      "ancre": "meme somme",
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          2.6,
+          0
+        ],
+        "rayon": 8,
+        "hauteur": 0.6,
+        "a0": 78,
+        "a1": 102
+      },
+      "elements": [
+        {
+          "type": "prix",
+          "titre": "Gain",
+          "valeur": "+100 $",
+          "couleur": "vert",
+          "taille": 1.0,
+          "pos": [
+            -1.7,
+            2.6,
+            0
+          ],
+          "t": 0
+        },
+        {
+          "type": "prix",
+          "titre": "Perte",
+          "valeur": "-100 $",
+          "couleur": "rouge",
+          "taille": 1.0,
+          "pos": [
+            1.7,
+            2.6,
+            0
+          ],
+          "t": 0.15
+        },
+        {
+          "type": "texte3d",
+          "texte": "=",
+          "taille": 0.9,
+          "pos": [
+            0,
+            2.2,
+            0
+          ],
+          "t": 0.3
+        },
+        {
+          "type": "label",
+          "texte": "Même somme",
+          "couleur": "blanc",
+          "pos": [
+            0,
+            4.0,
+            0
+          ],
+          "t": 0.2
+        }
+      ],
+      "fictif": true
+    },
+    {
+      "ancre": "pourtant tu es",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0.4,
+          2.3,
+          7.6
+        ],
+        "a": [
+          0.2,
+          2.1,
+          6.4
+        ],
+        "cible_de": [
+          0.2,
+          1.9,
+          0
+        ],
+        "cible_a": [
+          0,
+          1.8,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "toi",
+          "pos": [
+            -0.8,
+            0,
+            0.8
+          ]
+        },
+        {
+          "type": "jauge",
+          "titre": "Humeur",
+          "pos": [
+            1.6,
+            2.4,
+            0.2
+          ],
+          "t": 0.1,
+          "v0": 0.6,
+          "v1": 0.08,
+          "texte": "-2"
+        },
+        {
+          "type": "label",
+          "texte": "Contrarié",
+          "couleur": "rouge",
+          "pos": [
+            -0.8,
+            3.1,
+            0.8
+          ],
+          "t": "mot:contrarie"
+        },
+        {
+          "type": "pluie",
+          "pos": [
+            -0.8,
+            0,
+            0.8
+          ],
+          "t": "mot:contrarie"
+        }
+      ]
+    },
+    {
+      "ancre": "mister seck lui connait",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0,
+          2.6,
+          10
+        ],
+        "a": [
+          0,
+          2.8,
+          8
+        ],
+        "cible": [
+          0,
+          2.2,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "mrseck",
+          "geste": "think",
+          "regard": -20,
+          "pos": [
+            -1.4,
+            0,
+            1.0
+          ]
+        },
+        {
+          "type": "texte3d",
+          "texte": "!",
+          "couleur": "or",
+          "taille": 2.2,
+          "pos": [
+            1.2,
+            1.0,
+            -0.5
+          ],
+          "t": 0.2,
+          "tourne": 0.6
+        }
+      ]
+    },
+    {
+      "ancre": "il s appelle",
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          2.4,
+          0
+        ],
+        "rayon": 9,
+        "hauteur": 0.8,
+        "a0": 104,
+        "a1": 81
+      },
+      "elements": [
+        {
+          "type": "mrseck",
+          "geste": "present",
+          "regard": 20,
+          "pos": [
+            -1.8,
+            0,
+            1.0
+          ]
+        },
+        {
+          "type": "label",
+          "texte": "Aversion aux pertes",
+          "couleur": "rouge",
+          "taille": 0.7,
+          "pos": [
+            0.6,
+            3.6,
+            0
+          ],
+          "t": "mot:aversion"
+        },
+        {
+          "type": "anneau",
+          "couleur": "rouge",
+          "pos": [
+            0.6,
+            3.6,
+            -0.3
+          ],
+          "t": "mot:aversion",
+          "tourne_z": 0.8
+        }
+      ]
+    },
+    {
+      "ancre": "les psychologues",
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          3.8,
+          0
+        ],
+        "rayon": 9.5,
+        "hauteur": 0.6,
+        "a0": 73,
+        "a1": 104
+      },
+      "elements": [
+        {
+          "type": "source",
+          "titre": "KAHNEMAN & TVERSKY",
+          "sous_titre": "RECHERCHES · 1979",
+          "pos": [
+            0,
+            6.3,
+            0
+          ],
+          "t": 0.1
+        },
+        {
+          "type": "balance",
+          "gauche": {
+            "couleur": "vert",
+            "blocs": 1
+          },
+          "droite": {
+            "couleur": "rouge",
+            "blocs": 3
+          },
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "t": 0,
+          "inclinaisons": [
+            {
+              "t": "mot:en moyenne",
+              "v": -11
+            }
+          ]
+        },
+        {
+          "type": "prix",
+          "titre": "Poids d'une perte",
+          "valeur": "× 1,5 à × 2",
+          "couleur": "rouge",
+          "taille": 0.95,
+          "pos": [
+            0,
+            5.0,
+            0.4
+          ],
+          "t": "mot:environ"
+        },
+        {
+          "type": "label",
+          "texte": "En moyenne · selon les études",
+          "couleur": "blanc",
+          "taille": 0.32,
+          "pos": [
+            0,
+            4.2,
+            0.4
+          ],
+          "t": "mot:selon"
+        }
+      ]
+    },
+    {
+      "ancre": "une hypothese",
+      "decor": "damier",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          1.5,
+          2.6,
+          9.5
+        ],
+        "a": [
+          0.5,
+          2.2,
+          7.5
+        ],
+        "cible": [
+          0,
+          1.6,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "feu",
+          "pos": [
+            0.6,
+            0,
+            0.5
+          ],
+          "t": 0.1
+        },
+        {
+          "type": "grotte",
+          "pos": [
+            -1.6,
+            0,
+            -2.5
+          ],
+          "t": 0.2
+        },
+        {
+          "type": "label",
+          "texte": "Hypothèse",
+          "couleur": "or",
+          "taille": 0.55,
+          "pos": [
+            0,
+            4.2,
+            0
+          ],
+          "t": 0.15
+        },
+        {
+          "type": "label",
+          "texte": "Perdre = danger",
+          "couleur": "rouge",
+          "taille": 0.4,
+          "pos": [
+            0.6,
+            2.4,
+            0.5
+          ],
+          "t": "mot:perdre"
+        }
+      ]
+    },
+    {
+      "ancre": "le probleme c est",
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          1.8,
+          0.4
+        ],
+        "rayon": 9.5,
+        "hauteur": 1.2,
+        "a0": 79,
+        "a1": 101
+      },
+      "elements": [
+        {
+          "type": "toi",
+          "pos": [
+            -1.7,
+            0,
+            1.2
+          ]
+        },
+        {
+          "type": "coffre",
+          "pos": [
+            1.2,
+            0,
+            -0.2
+          ],
+          "t": 0.2
+        },
+        {
+          "type": "label",
+          "texte": "Peur de perdre",
+          "couleur": "rouge",
+          "pos": [
+            -1.7,
+            3.1,
+            1.2
+          ],
+          "t": "mot:peur"
+        },
+        {
+          "type": "label",
+          "texte": "Investir ?",
+          "couleur": "vert",
+          "pos": [
+            1.2,
+            3.4,
+            -0.2
+          ],
+          "t": "mot:investir"
+        }
+      ]
+    },
+    {
+      "ancre": "et laisser ton argent",
+      "fictif": true,
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          2,
+          0
+        ],
+        "rayon": 10,
+        "hauteur": 1.2,
+        "a0": 104,
+        "a1": 81
+      },
+      "elements": [
+        {
+          "type": "liasse",
+          "couleur": "vert",
+          "n": 8,
+          "pos": [
+            -1.6,
+            0,
+            0.4
+          ],
+          "t": 0
+        },
+        {
+          "type": "label",
+          "texte": "Zzz",
+          "couleur": "blanc",
+          "taille": 0.4,
+          "pos": [
+            -1.6,
+            2.4,
+            0.4
+          ],
+          "t": 0.3
+        },
+        {
+          "type": "graphique",
+          "titre": "EXEMPLE : INFLATION 3 %/AN",
+          "series": [
+            {
+              "couleur": "rouge",
+              "points": [
+                0.9,
+                0.83,
+                0.77,
+                0.71,
+                0.66,
+                0.61
+              ],
+              "label": "POUVOIR D'ACHAT"
+            }
+          ],
+          "taille": 2.6,
+          "pos": [
+            1.6,
+            3.3,
+            -0.4
+          ],
+          "t": "mot:inflation-0.3",
+          "t_anim0": "mot:inflation"
+        }
+      ]
+    },
+    {
+      "ancre": "ce meme reflexe",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0,
+          3,
+          9
+        ],
+        "a": [
+          0.3,
+          3.1,
+          7.6
+        ],
+        "cible_de": [
+          0,
+          2.8,
+          0
+        ],
+        "cible_a": [
+          0.2,
+          2.8,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "graphique",
+          "titre": "PLACEMENT PERDANT",
+          "series": [
+            {
+              "couleur": "rouge",
+              "points": [
+                0.8,
+                0.7,
+                0.62,
+                0.5,
+                0.42,
+                0.3
+              ],
+              "label": "PLACEMENT"
+            }
+          ],
+          "taille": 2.4,
+          "pos": [
+            0,
+            3.4,
+            0
+          ],
+          "t": 0,
+          "t_anim1": "mot:prochain"
+        },
+        {
+          "type": "mrseck",
+          "geste": "point",
+          "regard": -17,
+          "pos": [
+            2.1,
+            0,
+            1.4
+          ],
+          "t": "mot:mister-0.3"
+        },
+        {
+          "type": "label",
+          "texte": "Prochain épisode",
+          "couleur": "bleu",
+          "pos": [
+            0,
+            1.4,
+            0.8
+          ],
+          "t": "mot:prochain"
+        }
+      ]
+    },
+    {
+      "ancre": "mister seck lui a une",
+      "decor": "grille",
+      "camera": {
+        "type": "orbite",
+        "centre": [
+          0,
+          2.4,
+          0.3
+        ],
+        "rayon": 10,
+        "hauteur": 1,
+        "a0": 76,
+        "a1": 99
+      },
+      "elements": [
+        {
+          "type": "mrseck",
+          "geste": "explain",
+          "regard": 20,
+          "pos": [
+            -1.9,
+            0,
+            1.0
+          ],
+          "gestes": [
+            {
+              "t": "mot:reellement-0.5",
+              "geste": "point"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "texte": "La méthode",
+          "couleur": "vert",
+          "pos": [
+            0.9,
+            4.6,
+            0
+          ],
+          "t": 0.4
+        },
+        {
+          "type": "liste",
+          "items": [
+            "Ce que je risque de perdre",
+            "Ce que je perds si je ne fais rien"
+          ],
+          "taille": 1.6,
+          "pos": [
+            0.9,
+            3.2,
+            0
+          ],
+          "t": 0.8,
+          "coches": [
+            "mot:reellement",
+            "mot:ne faisant rien"
+          ]
+        }
+      ]
+    },
+    {
+      "ancre": "parce que comme le dit",
+      "decor": "grille",
+      "camera": {
+        "type": "dolly",
+        "de": [
+          0,
+          2.4,
+          9
+        ],
+        "a": [
+          0,
+          2.2,
+          6.8
+        ],
+        "cible_de": [
+          0,
+          2.2,
+          0
+        ],
+        "cible_a": [
+          0,
+          2.1,
+          0
+        ]
+      },
+      "elements": [
+        {
+          "type": "mrseck",
+          "geste": "present",
+          "regard": 6,
+          "pos": [
+            0,
+            0,
+            1.2
+          ],
+          "gestes": [
+            {
+              "t": "fin-2.4",
+              "geste": "wave"
+            }
+          ]
+        },
+        {
+          "type": "label",
+          "texte": "Éviter toute perte",
+          "couleur": "rouge",
+          "taille": 0.46,
+          "pos": [
+            0,
+            4.5,
+            0
+          ],
+          "t": "mot:eviter"
+        },
+        {
+          "type": "label",
+          "texte": "= parfois renoncer à tout gain",
+          "couleur": "vert",
+          "taille": 0.36,
+          "pos": [
+            0,
+            3.85,
+            0
+          ],
+          "t": "mot:parfois"
+        }
+      ]
+    }
+  ]
+}

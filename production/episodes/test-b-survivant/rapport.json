@@ -1,0 +1,12 @@
+{
+  "episode": "test-b-survivant",
+  "date": "2026-11-29T04:13:03",
+  "fichier": "/home/user/ing-nieur-claude-/sorties/mr-seck-test-b-survivant.mp4",
+  "duree_s": 60.0,
+  "taille_octets": 34515015,
+  "lufs": -12.0,
+  "lufs_conforme": "oui",
+  "temps_rendu_s": 261,
+  "temps_total_s": 273,
+  "credits_voix": "1067"
+}

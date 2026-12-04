@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Revenus et patrimoine</title>
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 800; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 700; src: url('/node_modules/@fontsource/montserrat/files/montserrat-latin-700-normal.woff2') format('woff2'); }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; }
+  #stage canvas { display: block; }
+  #cap { position: absolute; left: 50%; top: 71%; transform: translate(-50%,-50%); white-space: nowrap;
+    font: 800 64px 'Montserrat', sans-serif; color: #fff; letter-spacing: 0.5px;
+    text-shadow: 0 4px 14px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,1), 0 0 24px rgba(0,0,0,0.7); opacity: 0; }
+  #brand { position: absolute; left: 22px; top: 22px; font: 800 22px 'Montserrat'; letter-spacing: 4px; color: #fff; padding: 7px 14px; border: 3px solid #4aa3ff; border-radius: 24px; background: rgba(5,10,24,0.6); box-shadow: 0 0 14px rgba(74,163,255,0.7); }
+  #disc { position: absolute; right: 22px; top: 28px; font: 700 17px 'Montserrat'; color: rgba(255,255,255,0.75); letter-spacing: 1px; opacity: 0; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; mix-blend-mode: screen; }
+  #fade { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage"><div id="disc">Montants : exemples fictifs</div><div id="cap"></div><div id="flash"></div><div id="fade"></div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

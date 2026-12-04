@@ -1,0 +1,9 @@
+[15:54:07] 1/6 Voix déjà traitée : voix.mp3
+[15:54:07] 2/6 Validation pré-rendu
+Validation ep-inflation : 17 scènes, 76.64 s
+→ OK pour le rendu
+[15:54:08] 3/6 Rendu (76.64 s, 30 i/s)
+[15:58:50] 4/6 Effets sonores et mixage
+sfx : 57 événements, 76.6 s
+[15:59:06] 5/6 Contrôles
+[15:59:13] 6/6 Terminé : /home/user/ing-nieur-claude-/sorties/mr-seck-ep-inflation.mp4 — 76.640000s, -12.3 LUFS (conforme : oui), rendu 282s, total 306s

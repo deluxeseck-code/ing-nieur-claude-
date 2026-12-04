@@ -1,0 +1,2 @@
+Validation test-b-survivant : 12 scènes, 59.99 s
+→ OK pour le rendu
