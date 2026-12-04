@@ -82,3 +82,10 @@
 | Limites : lien ≠ recette ; piège des dépenses | Oui (plan 8) | — |
 | Suivre ceux qui expliquent ; élargir son cercle ; parler d'argent | Oui (plans 9-10) | — |
 | Aucun montant non sourcé | Respecté | — |
+
+### Version 2 — rétention (04/12/2026, 0 crédit, décision D-012)
+- **Hook visuel :** le sticker « TES AMIS = TON SALAIRE ? » est visible dès la 1re image. S'y ajoutent un zoom choc avec secousse sur 0,5 s et une pluie de pièces pendant 1,6 s.
+- **Hook sonore :** boom, coup, caisse enregistreuse et sifflet qui monte, dans les 0,2 premières secondes.
+- **Fin :** la carte résumé « Ce qu'il faut retenir » (5,5 s) est supprimée. La vidéo se termine sur « abonne-toi », avec la signature SAMI · MR SECK et les mentions (source, contenu éducatif) en bas.
+- Barre de progression dorée en haut et petit punch de zoom à chaque nouveau plan.
+- Nouvelle durée : 60,5 s (au lieu de 64,6 s).

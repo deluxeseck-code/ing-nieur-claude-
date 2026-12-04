@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "au
 tighten.MAXP, tighten.TEMPO = 0.08, 1.09
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
 for _c in CLIPS: _c["words"] = [w for w in _c["words"] if w[0].strip(".,:;?!…«» ")]   # pas de « : » ni « ? » seuls
-GAP, END = 0.12, 5.5
+GAP, END = 0.12, 1.4   # pas de carte résumé à la fin (rétention, décision D-012)
 HOLD = {0: 0.3, 1: 0.3, 2: 0.3, 4: 0.4, 5: 0.3, 6: 0.6, 7: 0.3, 9: 0.3, 10: 0.8}
 STARTS, t = [], 0.0
 for c in CLIPS: STARTS.append(t); t += c["dur"] + GAP + HOLD.get(len(STARTS) - 1, 0)
@@ -57,11 +57,9 @@ def woff(tt):
     for j in range(1, NS):
         if tt < STARTS[j]: break
         tot += 720 * ease((tt - STARTS[j]) / SCROLL)
-    if tt >= TOTAL - END: tot += 720 * ease((tt - TOTAL + END) / SCROLL)
     return tot
 WEND = [woff(STARTS[k] + SCROLL - 1e-4) if k else 0.0 for k in range(NS)]
 def walking(tt):
-    if tt >= TOTAL - END: return tt - (TOTAL - END) < SCROLL
     k = pos(tt); return k > 0 and tt - STARTS[k] < SCROLL
 
 # ---------------- mots-clés : expression de SAMI, bulle, son ----------------
@@ -515,7 +513,7 @@ def sky_items(k, im, d, dx, lt, tt):
             for ox, oy, r in ((-60, 30, 60), (0, -10, 70), (60, 30, 56)): d.ellipse([bx + ox - r + 3, by + oy - r + 3, bx + ox + r - 3, by + oy + r - 3], fill=WHITE)
             d.text((bx, by + 6), "SALAIRE\nDE RÊVE ?", font=font(30), fill=NAVY, anchor="mm", align="center")
             for j, (ox, oy) in enumerate(((-150, 120), (-175, 165), (-190, 200))): d.ellipse([bx + ox - 12 + j * 4, by + oy - 12 + j * 4, bx + ox + 12 - j * 4, by + oy + 12 - j * 4], fill=WHITE, outline=INK, width=2)
-        stk(im, 0, lt, "amis", "… ÇA DÉPEND DE TES AMIS ?", c(380), 440, "ink", 30, -3, "boing")
+        sticker(im, "TES AMIS = TON SALAIRE ?", c(370), 405, lt + 0.35, "red", 40, -3)   # accroche visible dès la 1re image
     elif k == 1:
         stk(im, 1, lt, "pareil", "TOUT LE MONDE GAGNE PAREIL", c(360), 170, "white", 28, -3)
         stk(im, 1, lt, "limite", "= MA LIMITE ?", c(300), 270, "red", 40, 3, "hit")
@@ -617,10 +615,11 @@ def frame(tt):
     global NOW
     NOW = tt; wo = woff(tt)
     im = B.street(tt, wo); d = ImageDraw.Draw(im)
-    endc = tt >= TOTAL - END
+    endc = False   # plus de carte de fin : la vidéo se termine sur « abonne-toi »
     k = NS - 1 if endc else pos(tt); lt = tt - STARTS[k]
     if endc: sfx("sting", TOTAL - END, key="sting")
-    elif k == 0: sfx("boom", 0.0, key="hook")
+    elif k == 0:   # HOOK SONORE : impact + caisse + sifflet qui monte
+        sfx("boom", 0.0, key="hook"); sfx("hit", 0.0, key="hook2"); sfx("cash", 0.08, key="hook3"); sfx("slide_up", 0.18, key="hook4")
     else: sfx("swoosh", STARTS[k], key=("wh", k))
     if walking(tt):
         step = int(tt * 3.2); sfx("step", step / 3.2, key=("pas", step))
@@ -637,7 +636,7 @@ def frame(tt):
             if 0 <= j < NS: sky_items(j, im, d, WEND[j] - wo, tt - STARTS[j], tt)
     else: end_card(im, d, tt)
     if k == 0 and lt < 1.8 and not endc:   # étiquette du prénom
-        sfx("plop", 0.2, key="nametag"); sticker(im, "SAMI", SAMI_X + 115, GROUND - 330, lt - 0.2, "gold", 30, -6)
+        sfx("plop", 0.2, key="nametag"); sticker(im, "SAMI", SAMI_X + 130, GROUND - 230, lt - 0.2, "gold", 28, -6)
     street_life(d, tt); snow(d, tt)
     kz, (shx, shy) = bubbles(d, k, lt, sx, sy) if not endc else (0.0, (0, 0))
     if not endc:
@@ -648,11 +647,27 @@ def frame(tt):
             txt, frac = GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1225)
         caption(d, k, lt)
+    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions + signature sur le dernier plan
+        sfx("sting", TOTAL - END, key="sting")
+        sticker(im, "SAMI · MR SECK", 500, 715, tt - (TOTAL - END) + 0.2, "red", 34, -3)
+        d.text((360, 1190), "Étude : Chetty et al., Nature 2022 (États-Unis).", font=font(21), fill=(230, 230, 236), anchor="mm")
+        d.text((360, 1224), "Contenu éducatif, pas un conseil en investissement.", font=font(21), fill=(230, 230, 236), anchor="mm")
+    # HOOK VISUEL : zoom choc + secousse dès la 1re image, pluie de pièces
+    if tt < 0.5:
+        kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))
+        r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-10, 10), r_.randint(-10, 10)
+    if tt < 1.6:
+        for j in range(9):
+            q = tt / 1.6; cx_ = 60 + j * 78 + 20 * math.sin(j * 3); cy_ = 40 + 50 * (j % 4) + (700 + 90 * (j % 3)) * q
+            coin(d, cx_, cy_, 16, tt * 3 + j)
+    if k > 0 and lt < 0.25: kz = max(kz, 0.03 * (1 - lt / 0.25))   # petit « punch » à chaque nouveau plan
     z = 1.0 + kz + 0.006 * max(0.0, 1 - ((tt * 100 / 60) % 1) * 4)
     if z > 1.001 or shx or shy:
         cw, ch = W / z, H / z
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    d = ImageDraw.Draw(im)   # barre de progression (rétention), au-dessus du zoom
+    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=GOLD)
     return im
 
 def main():

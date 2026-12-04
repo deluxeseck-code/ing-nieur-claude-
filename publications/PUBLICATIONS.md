@@ -113,7 +113,7 @@ Dans ta famille, tu es l'aîné, le cadet ou le petit dernier ? 👇
 
 ## Vidéo n° 5 — Ton entourage règle ce qui te paraît possible
 
-- **Fichier :** `videos/X05_entourage_SAMI.mp4` (64,6 s, 9:16)
+- **Fichier :** `videos/X05_entourage_SAMI.mp4` (60,5 s, 9:16)
 - **Sujet intemporel et international.**
 
 **Titre (YouTube Shorts) :**
