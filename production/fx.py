@@ -113,7 +113,7 @@ def click():
     d = 0.05; return rng.standard_normal(int(d * SR)) * np.exp(-_t(d) * 150)
 
 SFX = {"shatter": (shatter, 0.45), "stamp": (stamp, 0.6), "coin": (coin, 0.35), "ding": (ding, 0.4),
-       "type": (type_, 0.35), "swoosh": (swoosh_up, 0.3), "click": (click, 0.5),"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
+       "type": (type_, 0.35), "swoosh": (swoosh_up, 0.2), "click": (click, 0.5),"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
        "fall": (fall, 0.40), "buzzer": (buzzer, 0.30), "ring": (ring, 0.35), "tick": (tick, 0.25), "boing": (boing, 0.40),
        "sting": (sting, 0.70), "riser": (riser, 0.30)}
 
@@ -137,14 +137,14 @@ def music(total, bpm=104):
         k += 1
     return y
 
-def build_track(events, total, music_gain=0.16):
+def build_track(events, total, music_gain=0.16, bpm=104):
     n = int((total + 3) * SR); y = np.zeros(n)
     cache = {}
     for name, t in events:
         if name not in cache: f, g = SFX[name]; cache[name] = f() * g
         s = cache[name]; i = max(0, int(t * SR)); m = min(len(s), n - i)
         if m > 0: y[i:i + m] += s[:m]
-    y[: int(total * SR)] += music(total) * music_gain
+    y[: int(total * SR)] += music(total, bpm) * music_gain
     y = y[: int(total * SR)]
     y /= max(1.0, np.abs(y).max() / 0.9)
     return np.stack([y, y], 1).astype(np.float32)

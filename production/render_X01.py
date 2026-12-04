@@ -17,10 +17,10 @@ GRAY, DGOLD = (214, 216, 222), (222, 140, 0)
 SOFTRED, BLUE, BELLY = (255, 110, 110), (59, 130, 196), (168, 212, 240)
 HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "audio_X01")
 
-tighten.MAXP, tighten.TEMPO = 0.06, 1.08
+tighten.MAXP, tighten.TEMPO = 0.12, 1.0
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
-GAP, END = 0.0, 5.0
-HOLD = {5: 1.6, 7: 1.1, 8: 1.0}          # roulette qui tourne, simulation
+GAP, END = 0.18, 5.5
+HOLD = {5: 2.2, 7: 1.5, 8: 1.2}          # roulette qui tourne, simulation
 STARTS, t = [], 0.0
 for i, c in enumerate(CLIPS):
     STARTS.append(t); t += c["dur"] + GAP + HOLD.get(i, 0)
@@ -53,7 +53,7 @@ def age(key):
 
 # ---------------- textes ----------------
 def big(d, txt, y, col=WHITE, size=56, sound=True):
-    a = age(("bg", SHOT, txt)); size = int(size * (1 + 0.4 * (1 - ease(a / 0.2))))
+    a = age(("bg", SHOT, txt)); size = int(size * (1 + 0.2 * (1 - ease(a / 0.3))))
     if a == 0 and sound and NOW - SHOT_T0 > 0.15: sfx("hit" if col in (SOFTRED, RED) else "pop", key=("bg", SHOT, txt))
     while d.textlength(txt, font=font(size)) > W - 120 and size > 18: size -= 2
     col = {WHITE: INK, GOLD: DGOLD, SOFTRED: RED, (120, 230, 140): GREEN}.get(col, col)
@@ -80,16 +80,16 @@ def note(im, txt, a, y=1150):
 def seck(d, x, y, s, talk, tt, pose=None):
     S = lambda v: int(v * s)
     shadow(d, x, y + S(310), S(110))
-    bob = int(5 * math.sin(tt * (9 if talk else 3)))
+    bob = int(4 * math.sin(tt * (5 if talk else 2.5)))
     y += bob
     d.rounded_rectangle([x - S(80), y + S(40), x + S(80), y + S(300)], S(36), fill=(28, 28, 32), outline=INK, width=max(2, S(4)))
     d.polygon([(x - S(34), y + S(44)), (x + S(34), y + S(44)), (x, y + S(150))], fill=(250, 250, 250))
     d.polygon([(x - S(12), y + S(60)), (x + S(12), y + S(60)), (x + S(16), y + S(150)), (x, y + S(170)), (x - S(16), y + S(150))], fill=RED, outline=INK)
     # bras (nageoires dans des manches)
-    g = math.sin(tt * 6) if talk else 0
+    g = math.sin(tt * 4) if talk else 0
     if pose == "point":   hand = (x - S(210), y + S(20))
     elif pose == "up":    hand = (x - S(150), y - S(90))
-    elif pose == "wave":  hand = (x - S(170), y - S(40) + int(S(30) * math.sin(tt * 12)))
+    elif pose == "wave":  hand = (x - S(170), y - S(40) + int(S(30) * math.sin(tt * 7)))
     else:                 hand = (x - S(150), y + S(130) - int(S(60) * g))
     for hx, hy, sx in ((hand[0], hand[1], x - S(70)), (x + S(120), y + S(250), x + S(70))):
         d.line([(sx, y + S(90)), (hx, hy)], fill=INK, width=max(4, S(38)))
@@ -108,7 +108,7 @@ def seck(d, x, y, s, talk, tt, pose=None):
         d.ellipse([x - S(20), y - S(48), x - S(14), y - S(42)], fill=WHITE)
     d.line([(x - S(40), y - S(74)), (x - S(4), y - S(80))], fill=INK, width=max(2, S(5)))  # sourcil malicieux
     if talk:
-        o = S(10 + 12 * abs(math.sin(tt * 17)))
+        o = S(10 + 12 * abs(math.sin(tt * 13)))
         d.chord([x - S(104), y + S(4), x - S(30), y + S(20) + o], 0, 180, fill=(120, 30, 40), outline=INK, width=max(1, S(3)))
     else:
         d.arc([x - S(104), y - S(12), x - S(24), y + S(30)], 20, 150, fill=INK, width=max(2, S(4)))
@@ -260,8 +260,6 @@ def scene(k, lt, tt):
     if k == 0:   # accroche : la question s'écrit mot par mot
         im = gray_bg(tt); d = ImageDraw.Draw(im)
         shown = [w for w, a, b in ws if lt >= a - 0.05]
-        for j, (w, a, b) in enumerate(ws):
-            if lt >= a - 0.05: sfx("type", STARTS[0] + a - 0.05, key=("ty", j))
         lines, cur = [], ""
         for w in shown:
             if len(cur + " " + w) > 18: lines.append(cur); cur = w
@@ -461,7 +459,7 @@ def scene(k, lt, tt):
     big(d, "POURQUOI LE PAIN", 680, WHITE, 46); big(d, "EST TOUT AU FOND ?", 740, GOLD, 46)
     if lt >= at(10, "Abonne"):
         sfx("click", STARTS[10] + at(10, "Abonne") + 0.4, key="sub")
-        s = 1 + 0.1 * math.sin(tt * 10)
+        s = 1 + 0.06 * math.sin(tt * 5)
         d.rounded_rectangle([210, 820, 510, 900], 40, fill=RED, outline=INK, width=4)
         d.text((360, 860), "ABONNE-TOI", font=font(int(36 * s)), fill=WHITE, anchor="mm")
     seck(d, 600, 900, 0.4, talk, tt, "wave")
@@ -542,7 +540,7 @@ def main():
                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
-    trk = fx.build_track(EV, TOTAL, music_gain=0.12); sfxwav = out + ".sfx.wav"
+    trk = fx.build_track(EV, TOTAL, music_gain=0.10, bpm=90); sfxwav = out + ".sfx.wav"
     with wave.open(sfxwav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR); w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
     files = [os.path.join(ADIR, c["file"]) for c in CLIPS]
