@@ -10,5 +10,6 @@
 | D-006 | 04/12/2026 | **Abandon du format en épisodes** (« Le compteur », 3 vidéos par jour). Chaque sujet devient **une seule vidéo complète**, dans le style « Expliqué par MR SECK » : fond gris épuré, une idée = une image qui apparaît sur le mot, dauphin MR SECK à l'image, voix rapide sans pauses, effets sonores, volume fort. La durée minimale de 1 min 15 s ne s'applique plus. On conserve le brief avant (sujet exact à valider) et le bilan d'enseignement après. | Toutes les vidéos | VALIDÉ |
 
 | D-007 | 04/12/2026 | Nouvelle voix de MR SECK : **« Kev – Young, Dynamic and Bright »** (ElevenLabs, jGpnMdbhtKgQbVrYezOx), choisie par la direction parmi 5 candidates. Voix accélérée au montage, pauses coupées. Remplace « Hugo » (D-003) pour MR SECK. | Toutes les vidéos | VALIDÉ |
+| D-008 | 04/12/2026 | **Objectif ultime des personnages :** que le public vienne pour le **divertissement**, **s'attache aux personnages** et **reparte avec des connaissances**. Toute vidéo et tout personnage sont jugés sur ces trois critères. | Personnages, toutes les vidéos | VALIDÉ |
 
 Toute modification d'une décision validée doit être soumise à la direction générale (Prompt 00) et documentée ici.
