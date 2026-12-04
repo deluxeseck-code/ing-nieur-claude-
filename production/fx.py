@@ -113,9 +113,9 @@ def click():
     d = 0.05; return rng.standard_normal(int(d * SR)) * np.exp(-_t(d) * 150)
 
 SFX = {"shatter": (shatter, 0.45), "stamp": (stamp, 0.6), "coin": (coin, 0.35), "ding": (ding, 0.4),
-       "type": (type_, 0.35), "swoosh": (swoosh_up, 0.2), "click": (click, 0.5),"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
+       "type": (type_, 0.25), "swoosh": (swoosh_up, 0.28), "click": (click, 0.5),"whoosh": (whoosh, 0.30), "pop": (pop, 0.32), "hit": (hit, 0.55), "boom": (boom, 0.75), "cash": (cash, 0.45),
        "fall": (fall, 0.40), "buzzer": (buzzer, 0.30), "ring": (ring, 0.35), "tick": (tick, 0.25), "boing": (boing, 0.40),
-       "sting": (sting, 0.70), "riser": (riser, 0.30)}
+       "sting": (sting, 0.70), "riser": (riser, 0.30), "sparkle": (lambda: sum(np.sin(2*np.pi*f*_t(0.4))*np.exp(-_t(0.4)*9)*np.exp(-((_t(0.4)-o)**2)*900) for f,o in ((2637,0.02),(3136,0.08),(3951,0.14))), 0.25)}
 
 def music(total, bpm=104):
     """Fond rythmé discret : grosse caisse, charleston, basse en mineur."""
@@ -137,7 +137,41 @@ def music(total, bpm=104):
         k += 1
     return y
 
-def build_track(events, total, music_gain=0.16, bpm=104):
+def ambience(total, seed=11):
+    """Ambiance de salle de casino : brouhaha lointain, machines qui jinglent, jetons qui tintent."""
+    r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR
+    crowd = _lp(r.standard_normal(n), 18) - _lp(r.standard_normal(n), 60)
+    crowd *= 0.6 + 0.4 * np.sin(2 * np.pi * 0.13 * t) * np.sin(2 * np.pi * 0.07 * t + 1)
+    y = 0.5 * crowd / (np.abs(crowd).max() + 1e-9)
+    k = r.uniform(0.5, 2.0)
+    while k < total - 1:
+        i = int(k * SR)
+        if r.random() < 0.55:   # jingle de machine : 3-4 notes montantes
+            base = r.choice([784, 880, 988, 1047])
+            for j, m in enumerate([1, 1.25, 1.5, 2][: r.integers(3, 5)]):
+                d = 0.12; tt = _t(d); seg = np.sin(2 * np.pi * base * m * tt) * np.exp(-tt * 18) * 0.18
+                a = i + int(j * 0.09 * SR); y[a:a + len(seg)] += seg[: max(0, n - a)]
+        else:                   # jetons qui tintent
+            for j in range(r.integers(2, 5)):
+                d = 0.15; tt = _t(d); seg = np.sin(2 * np.pi * r.uniform(2400, 3600) * tt) * np.exp(-tt * 30) * 0.12
+                a = i + int(j * r.uniform(0.04, 0.09) * SR); y[a:a + len(seg)] += seg[: max(0, n - a)]
+        k += r.uniform(1.5, 3.5)
+    return y
+
+def melody(total, bpm):
+    """Petite mélodie pincée (pentatonique) par-dessus la rythmique."""
+    n = int(total * SR); y = np.zeros(n); e = 30 / bpm
+    notes = [440, 523.3, 587.3, 659.3, 784, 659.3, 587.3, 523.3, 440, 392, 440, 523.3, 659.3, 587.3, 523.3, 392]
+    k = 0
+    while k * e < total:
+        if k % 16 not in (7, 15):
+            f = notes[k % 16]; d = 0.22; tt = _t(d)
+            seg = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 14) * 0.12
+            a = int(k * e * SR); y[a:a + len(seg)] += seg[: max(0, n - a)]
+        k += 1
+    return y
+
+def build_track(events, total, music_gain=0.16, bpm=104, ambience_gain=0.0, melody_gain=0.0):
     n = int((total + 3) * SR); y = np.zeros(n)
     cache = {}
     for name, t in events:
@@ -145,6 +179,8 @@ def build_track(events, total, music_gain=0.16, bpm=104):
         s = cache[name]; i = max(0, int(t * SR)); m = min(len(s), n - i)
         if m > 0: y[i:i + m] += s[:m]
     y[: int(total * SR)] += music(total, bpm) * music_gain
+    if ambience_gain: y[: int(total * SR)] += ambience(total) * ambience_gain
+    if melody_gain: y[: int(total * SR)] += melody(total, bpm) * melody_gain
     y = y[: int(total * SR)]
     y /= max(1.0, np.abs(y).max() / 0.9)
     return np.stack([y, y], 1).astype(np.float32)

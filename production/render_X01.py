@@ -17,9 +17,9 @@ GRAY, DGOLD = (214, 216, 222), (222, 140, 0)
 SOFTRED, BLUE, BELLY = (255, 110, 110), (59, 130, 196), (168, 212, 240)
 HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "audio_X01")
 
-tighten.MAXP, tighten.TEMPO = 0.12, 1.0
+tighten.MAXP, tighten.TEMPO = 0.10, 1.04
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
-GAP, END = 0.18, 5.5
+GAP, END = 0.15, 5.5
 HOLD = {5: 2.2, 7: 1.5, 8: 1.2}          # roulette qui tourne, simulation
 STARTS, t = [], 0.0
 for i, c in enumerate(CLIPS):
@@ -58,6 +58,12 @@ def big(d, txt, y, col=WHITE, size=56, sound=True):
     while d.textlength(txt, font=font(size)) > W - 120 and size > 18: size -= 2
     col = {WHITE: INK, GOLD: DGOLD, SOFTRED: RED, (120, 230, 140): GREEN}.get(col, col)
     if a < 0.25: sfx("swoosh", key=("sw", SHOT, txt))
+    if 0.05 < a < 0.6:
+        sfx("sparkle", key=("sp", SHOT, txt)); rnd = random.Random(hash(txt) & 9999); tw = d.textlength(txt, font=font(size))
+        for j in range(10):
+            ang = rnd.uniform(0, math.tau); r0 = tw / 2 * rnd.uniform(0.6, 1.1); q = (1 - a / 0.6) * rnd.uniform(6, 14)
+            px = W / 2 + math.cos(ang) * (r0 + 120 * a); py = y + math.sin(ang) * (40 + 90 * a)
+            d.line([(px - q, py), (px + q, py)], fill=DGOLD, width=3); d.line([(px, py - q), (px, py + q)], fill=DGOLD, width=3)
     d.text((W / 2, y), txt, font=font(size), fill=col, anchor="mm", stroke_width=4, stroke_fill=WHITE)
 
 def banner(d, txt, y, bg=RED, size=32):
@@ -80,7 +86,7 @@ def note(im, txt, a, y=1150):
 def seck(d, x, y, s, talk, tt, pose=None):
     S = lambda v: int(v * s)
     shadow(d, x, y + S(310), S(110))
-    bob = int(4 * math.sin(tt * (5 if talk else 2.5)))
+    bob = int(6 * math.sin(tt * (7 if talk else 3)))
     y += bob
     d.rounded_rectangle([x - S(80), y + S(40), x + S(80), y + S(300)], S(36), fill=(28, 28, 32), outline=INK, width=max(2, S(4)))
     d.polygon([(x - S(34), y + S(44)), (x + S(34), y + S(44)), (x, y + S(150))], fill=(250, 250, 250))
@@ -123,7 +129,21 @@ def gray_bg(tt=0):
         r = np.sqrt(((xx - W / 2) / (W * 0.9)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
         a *= (1.06 - 0.16 * np.clip(r, 0, 1))[:, :, None]
         _GBG = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
-    return _GBG.copy()
+    im = _GBG.copy(); d = ImageDraw.Draw(im)
+    rnd = random.Random(21)
+    for j in range(14):
+        x0, sp, ph, kind = rnd.uniform(0, W), rnd.uniform(25, 60), rnd.uniform(0, 99), j % 4
+        y = (rnd.uniform(0, H) - sp * tt) % (H + 120) - 60; x = x0 + 30 * math.sin(tt * 0.6 + ph)
+        c = (198, 200, 208); r = 18 + j % 3 * 8
+        if kind == 0: d.text((x, y), "€", font=font(int(r * 2.2)), fill=c, anchor="mm")
+        elif kind == 1: d.ellipse([x - r, y - r, x + r, y + r], outline=c, width=5); d.ellipse([x - r / 2, y - r / 2, x + r / 2, y + r / 2], outline=c, width=3)
+        elif kind == 2:
+            a_ = tt * 0.8 + ph; pts = [(x + r * math.cos(a_ + q * math.pi / 2), y + r * 1.3 * math.sin(a_ + q * math.pi / 2)) for q in range(4)]
+            d.polygon(pts, outline=c, width=4)
+        else:
+            q = r * (0.6 + 0.4 * abs(math.sin(tt * 2 + ph)))
+            d.line([(x - q, y), (x + q, y)], fill=c, width=4); d.line([(x, y - q), (x, y + q)], fill=c, width=4)
+    return im
 
 def shadow(d, x, y, w):
     d.ellipse([x - w, y - w * 0.16, x + w, y + w * 0.16], fill=(186, 188, 196))
@@ -260,6 +280,8 @@ def scene(k, lt, tt):
     if k == 0:   # accroche : la question s'écrit mot par mot
         im = gray_bg(tt); d = ImageDraw.Draw(im)
         shown = [w for w, a, b in ws if lt >= a - 0.05]
+        for j, (w, a, b) in enumerate(ws):
+            if lt >= a - 0.05: sfx("type", STARTS[0] + a - 0.05, key=("ty", j))
         lines, cur = [], ""
         for w in shown:
             if len(cur + " " + w) > 18: lines.append(cur); cur = w
@@ -540,7 +562,7 @@ def main():
                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
-    trk = fx.build_track(EV, TOTAL, music_gain=0.10, bpm=90); sfxwav = out + ".sfx.wav"
+    trk = fx.build_track(EV, TOTAL, music_gain=0.13, bpm=100, ambience_gain=0.16, melody_gain=0.55); sfxwav = out + ".sfx.wav"
     with wave.open(sfxwav, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR); w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
     files = [os.path.join(ADIR, c["file"]) for c in CLIPS]
