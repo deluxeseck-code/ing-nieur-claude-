@@ -669,6 +669,7 @@ def subtitle(d, tt):
 
 # ---------------- HUD REC ----------------
 def hud(d, tt, place):
+    return   # plus aucun HUD en haut à gauche (demande du 05/12/2026)
     if int(tt * 2) % 2 == 0: d.ellipse([36, 48, 56, 68], fill=RECRED)
     d.text((66, 58), "REC · 3 HABITUDES · PARTIE 1", font=font(20), fill=WHITE, anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
     if place: d.text((38, 94), place, font=font(20, 600), fill=(225, 225, 235), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))

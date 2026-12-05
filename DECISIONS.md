@@ -35,3 +35,4 @@ Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui re
   - impact sonore 0,45 s avant la voix : drop grave saturé, glitch, bip REC, slam du texte, caisse ;
   - sons ajoutés dans fx.py : bassdrop, glitch, scratch, recbeep, slam.
 - 05/12/2026 : format REC, chrono et onde audio retirés du HUD (demande de l'utilisateur). On garde « ● REC · sujet » et le lieu.
+- 05/12/2026 : format REC, HUD entièrement retiré (plus de « REC · sujet » ni de lieu en haut à gauche).
