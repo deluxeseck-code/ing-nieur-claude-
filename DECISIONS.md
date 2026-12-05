@@ -27,3 +27,4 @@ Demande : « sois plus original avec tes couleurs, choix de combinaison parfaite
 - accents : corail #FF5A5F (tampons, cadeau, bouton), menthe #20B296 (validé, aides), or #FFC83C (mots-clés des sous-titres, barre de progression) ;
 - écran de fin en dégradé indigo → prune.
 Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui ressortent sur un fond sombre (lisibilité mobile).
+- 05/12/2026 : à la demande de l'utilisateur, la barre de progression en haut de l'image est retirée (complète D-012).

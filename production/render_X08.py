@@ -716,7 +716,7 @@ def end_screen(tt):
     d.text((360, 1180), "Contenu éducatif. Les règles changent selon la commune :", font=font(17), fill=(200, 206, 222), anchor="mm")
     d.text((360, 1208), "renseigne-toi auprès de ta mairie ou de ton CCAS, et de ta CAF / MSA.", font=font(17), fill=(200, 206, 222), anchor="mm")
     sfx("sting", TOTAL - END, key="sting"); sfx("whoosh", TOTAL - END, key="end_wh")
-    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=YEL8)
+    pass   # barre de progression retirée (demande du 05/12/2026)
     return im
 
 def end_card(im, d, tt):
@@ -791,7 +791,7 @@ def frame(tt):
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
     d = ImageDraw.Draw(im)   # barre de progression (rétention), au-dessus du zoom
-    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=YEL8)
+    pass   # barre de progression retirée (demande du 05/12/2026)
     return im
 
 def main():
