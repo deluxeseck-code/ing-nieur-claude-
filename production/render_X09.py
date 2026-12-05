@@ -671,12 +671,7 @@ def subtitle(d, tt):
 def hud(d, tt, place):
     if int(tt * 2) % 2 == 0: d.ellipse([36, 48, 56, 68], fill=RECRED)
     d.text((66, 58), "REC · 3 HABITUDES · PARTIE 1", font=font(20), fill=WHITE, anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
-    s = int(tt); d.text((36, 108), f"{s // 60:02d}:{s % 60:02d}", font=font(56), fill=RECRED, anchor="lm", stroke_width=2, stroke_fill=(30, 0, 0))
-    talk = speaking(tt)
-    for j in range(12):
-        hgt = (6 + 20 * abs(math.sin(tt * 9 + j * 1.7)) * abs(math.sin(tt * 4.3 + j))) if talk else 4
-        x = 218 + j * 10; d.rounded_rectangle([x, 108 - hgt, x + 5, 108 + hgt], 2, fill=RECRED)
-    if place: d.text((38, 160), place, font=font(20, 600), fill=(225, 225, 235), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
+    if place: d.text((38, 94), place, font=font(20, 600), fill=(225, 225, 235), anchor="lm", stroke_width=2, stroke_fill=(0, 0, 0))
 
 # ---------------- image ----------------
 def frame(tt):
