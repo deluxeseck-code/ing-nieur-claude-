@@ -183,6 +183,39 @@ def bokeh(im, tt, cols, n=14, seed=1, ymax=820):
         x = (x0 + sp * tt) % (W + 100) - 50; y = y0 + 10 * math.sin(tt * 0.6 + j)
         s = bokeh_sprite(rr, cols[j % len(cols)]); im.paste(s, (int(x - rr * 2), int(y - rr * 2)), s)
 
+# ---- outils d'accroche (hook) : glitch RGB, explosion de pièces, texte qui s'écrase ----
+def glitch(im, amt, seed=0):
+    a = np.asarray(im).copy(); r = random.Random(seed); s_ = int(amt)
+    if s_:
+        a[:, s_:, 0] = a[:, :-s_, 0].copy(); a[:, :-s_, 2] = a[:, s_:, 2].copy()
+        for _ in range(int(amt / 2) + 2):
+            y = r.randrange(0, H - 40); h_ = r.randint(8, 46); off = r.randint(-int(amt * 3), int(amt * 3))
+            a[y:y + h_] = np.roll(a[y:y + h_], off, axis=1)
+    return Image.fromarray(a)
+def coin_burst(d, lt, cx=360, cy=430, n=26, seed=2):
+    if lt < 0 or lt > 1.6: return
+    r = random.Random(seed)
+    for j in range(n):
+        ang = r.uniform(0, 2 * math.pi); v = r.uniform(420, 900)
+        x = cx + math.cos(ang) * v * lt; y = cy + math.sin(ang) * v * lt + 700 * lt * lt
+        rr = r.randint(12, 24) * (1 - lt / 2)
+        if -40 < x < W + 40 and y < H: coin(d, x, y, rr)
+def slam_text(im, txt, cx, cy, a, size=96, col=LIME, rot=-3):
+    """Texte géant qui s'écrase (grand et transparent → taille normale)."""
+    if a < 0: return
+    f = font(size); tw = f.getlength(txt)
+    lay = Image.new("RGBA", (int(tw + 60), int(size * 1.5)), (0, 0, 0, 0)); q = ImageDraw.Draw(lay)
+    q.text((lay.width / 2 + 6, lay.height / 2 + 8), txt, font=f, fill=(0, 0, 0, 200), anchor="mm")
+    q.text((lay.width / 2, lay.height / 2), txt, font=f, fill=col + (255,), anchor="mm", stroke_width=6, stroke_fill=(10, 8, 16, 255))
+    sc = 2.4 - 1.4 * ease(a / 0.12) if a < 0.12 else 1.0 + 0.06 * math.sin(min(1, (a - 0.12) / 0.15) * math.pi)
+    lay = lay.rotate(rot, expand=True, resample=Image.BICUBIC)
+    lay = lay.resize((max(1, int(lay.width * sc)), max(1, int(lay.height * sc))), Image.BILINEAR)
+    if a < 0.12: lay.putalpha(lay.getchannel("A").point(lambda v: int(v * (0.3 + 0.7 * a / 0.12))))
+    im.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
+def red_flash(im, k):
+    if k <= 0: return im
+    lay = Image.new("RGB", (W, H), RECRED); return Image.blend(im, lay, min(0.45, k))
+
 # grain + vignettage (précalculés)
 _yy, _xx = np.mgrid[0:H, 0:W]
 VIG = (1 - 0.55 * np.clip(((_xx - W / 2) / (W * 0.75)) ** 2 + ((_yy - H / 2) / (H * 0.68)) ** 2, 0, 1) ** 1.3)[..., None].astype(np.float32)

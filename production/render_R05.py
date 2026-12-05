@@ -24,7 +24,8 @@ CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
 for _c in CLIPS: _c["words"] = [w for w in _c["words"] if w[0].strip(".,:;?!…«» ")]
 GAP, END = 0.15, 0.8
 HOLD = {0: 0.2, 1: 0.2, 4: 0.3, 5: 0.2, 6: 0.4, 9: 0.2}
-STARTS, t = [], 0.0
+LEAD = 0.45   # l'impact du hook tombe avant la première syllabe
+STARTS, t = [], LEAD
 for k, c in enumerate(CLIPS): STARTS.append(t); t += c["dur"] + GAP + HOLD.get(k, 0)
 TOTAL = t - GAP + END; NS = len(CLIPS)
 
@@ -55,7 +56,7 @@ PLAN_DEF = [(0, None, 1, "hook", ""), (0, "amis", 1, "turn", ""),
             (10, None, 1, "normal", "À TOI")]
 PLANS = []
 for k, frag, nth, sc, hud_ in PLAN_DEF:
-    s = STARTS[k] + (at(k, frag, nth) - 0.05 if frag else 0.0)
+    s = (STARTS[k] + (at(k, frag, nth) - 0.05 if frag else 0.0)) if (frag or k) else 0.0
     PLANS.append([max(0.0, s), sc, hud_, k])
 for j in range(len(PLANS)): PLANS[j].append(PLANS[j + 1][0] if j + 1 < len(PLANS) else TOTAL)
 def plan_at(tt):
@@ -89,13 +90,19 @@ def shopfront(d, x, base, lit):
 
 def scene(name, im, lt, dur, tt, s0):
     d = ImageDraw.Draw(im)
-    if name == "hook":
-        im.paste((4, 4, 8), [0, 0, W, H])
-        if lt > 0.12:
-            bokeh(im, tt, [VIOLET, AMBER, (255, 120, 170)], 10, 7)
-            neon_card(im, "€ ?", 360, 470, lt - 0.12, "TON SALAIRE DE RÊVE", VIOLET, 420, 300)
-        if lt < 0.12: ImageDraw.Draw(im).rectangle([0, 0, W, H], fill=WHITE)
-        sfx("boom", s0); sfx("hit", s0 + 0.02); sfx("ding", s0 + 0.12); sfx("riser", s0 + 0.3)
+    if name == "hook":   # HOOK VISUEL : plein dès la 1re image (miniature), texte qui s'écrase, pièces qui explosent
+        im.paste(bg("bar")); dim = Image.new("RGB", (W, H), (0, 0, 0)); im.paste(Image.blend(im, dim, 0.35))
+        bokeh(im, tt, [VIOLET, (255, 90, 140), AMBER], 12, 7, 700); d = ImageDraw.Draw(im)
+        for j, (col, hair, hc) in enumerate(FRIENDS):
+            x = 120 + j * 160
+            hx, hy, r = person(d, x, FLOOR + 40, 300, col, "wide", "o", 0, hair, hc)
+            tag(im, "1 800 €", x, hy - r - 46, lt - 0.55 - j * 0.09, GOLD, INK, 24, (-1) ** j * 5)
+            if lt >= 0.55 + j * 0.09: sfx("cash" if j == 3 else "pop", s0 + 0.55 + j * 0.09)
+        d = ImageDraw.Draw(im); E.coin_burst(d, lt, 360, 420)
+        E.slam_text(im, "TES AMIS", 360, 300, lt + 0.09, 104, LIME, -4)
+        E.slam_text(im, "= TON SALAIRE ?", 360, 425, lt - 0.32, 60, WHITE, -2)
+        sfx("bassdrop", 0.0); sfx("glitch", 0.0); sfx("recbeep", 0.02); sfx("slam", 0.32); sfx("glitch", 0.32, key="g2")
+        sfx("whoosh", 0.25); sfx("riser", max(0.0, s0 + 1.2))
     elif name == "turn":
         im.paste(bg("night")); bokeh(im, tt, [VIOLET, AMBER], 12, 3); d = ImageDraw.Draw(im)
         for j, (col, hair, hc) in enumerate(FRIENDS):
@@ -303,7 +310,7 @@ def hud(d, tt, place):
 
 def frame(tt):
     j = plan_at(tt); s0, name, place, k, e = PLANS[j]; lt = tt - s0; dur = e - s0
-    E_ = E; E_.NOW, E_.LT = tt, lt
+    E_ = E; E_.NOW, E_.LT = tt, lt; E_.POP = name != "hook"
     im = Image.new("RGB", (W, H), (0, 0, 0))
     im = scene(name, im, lt, dur, tt, s0)
     if j > 0: sfx("click", s0, key=("cut", j))
@@ -313,11 +320,17 @@ def frame(tt):
     shx = 5 * math.sin(tt * 1.1) + 3 * math.sin(tt * 2.7 + 1); shy = 4 * math.sin(tt * 1.6 + 2) + 2 * math.sin(tt * 3.3)
     if dur > 3.2 and lt > dur / 2:   # plan long : recadrage serré au milieu (effet de coupe)
         m = lt - dur / 2; z += 0.10 + 0.06 * max(0.0, 1 - m / 0.2); shy -= 60; sfx("click", s0 + dur / 2, key=("recut", s0))
-    if tt < 0.5:
-        z += 0.15 * (1 - ease(tt / 0.5)); r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-12, 12), r_.randint(-12, 12)
+    if tt < 0.6:
+        z += 0.16 * (1 - ease(tt / 0.6)); r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-18, 18), r_.randint(-18, 18)
+    if 0.32 < tt < 0.5:
+        r_ = random.Random(int(tt * 100) + 1); shx += r_.randint(-14, 14); shy += r_.randint(-14, 14)
     cw, ch = W / z, H / z
     cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
     im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
+    if name == "hook":
+        if lt < 0.2: im = E.glitch(im, 7 * (1 - lt / 0.2) + 2, int(tt * 30))
+        elif 0.32 < lt < 0.46: im = E.glitch(im, 10, int(tt * 30) + 7)
+        im = E.red_flash(im, 0.15 * max(0.0, 1 - lt / 0.12) + 0.3 * max(0.0, 1 - abs(lt - 0.36) / 0.08))
     im = E.finish(im, tt); d = ImageDraw.Draw(im)
     hud(d, tt, place); subtitle(d, tt)
     return im

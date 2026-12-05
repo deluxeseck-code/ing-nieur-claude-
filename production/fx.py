@@ -191,6 +191,36 @@ def tictac():   # horloge : tic (aigu) + tac (grave)
 
 SFX.update({"laugh": (laugh, 0.3), "tictac": (tictac, 0.3)})
 
+# ---- sons d'accroche (hook) : impact grave, glitch, scratch de disque, bip REC ----
+def bassdrop():   # impact grave qui descend + souffle (le « drop » d'ouverture)
+    d = 1.3; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(150, 28, len(t))) / SR) * np.exp(-t * 2.6)
+    y = np.tanh(y * 2.4)                                              # saturation : plus de punch
+    y[:1500] += rng.standard_normal(1500) * np.linspace(0.9, 0, 1500)  # claque d'attaque
+    y += _lp(rng.standard_normal(len(t)), 12) * 0.25 * np.exp(-t * 5)
+    return 0.95 * y / (np.abs(y).max() + 1e-9)
+def glitch():   # rafales numériques hachées
+    d = 0.32; n = int(d * SR); y = np.zeros(n); r = np.random.default_rng(11)
+    for j in range(7):
+        a = r.integers(0, n - 2000); m = r.integers(600, 2000); f = r.uniform(300, 2400)
+        seg = np.sign(np.sin(2 * np.pi * f * _t(m / SR))) * 0.6 + r.standard_normal(m) * 0.4
+        y[a:a + m] += seg[: len(y[a:a + m])] * r.uniform(0.5, 1)
+    y = np.round(y * 6) / 6                                           # « bitcrush »
+    return 0.7 * y / (np.abs(y).max() + 1e-9)
+def scratch():   # scratch de disque (aller-retour)
+    d = 0.36; t = _t(d); f = 300 + 900 * np.abs(np.sin(2 * np.pi * 2.8 * t))
+    y = (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + _lp(rng.standard_normal(len(t)), 3) * 0.5) * np.sin(np.linspace(0, np.pi, len(t)))
+    return 0.75 * y / (np.abs(y).max() + 1e-9)
+def recbeep():   # bip caméra REC
+    t = _t(0.16); y = np.sin(2 * np.pi * 1760 * t) * _env(len(t), 0.002, 0.03)
+    return 0.5 * y
+def slam():   # texte qui s'écrase : coup + petit souffle
+    d = 0.3; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(220, 60, len(t))) / SR) * np.exp(-t * 16)
+    y[:800] += rng.standard_normal(800) * np.linspace(0.8, 0, 800)
+    return 0.9 * y / (np.abs(y).max() + 1e-9)
+SFX.update({"bassdrop": (bassdrop, 0.95), "glitch": (glitch, 0.45), "scratch": (scratch, 0.45), "recbeep": (recbeep, 0.35), "slam": (slam, 0.6)})
+
 def street_ambience(total, seed=5):
     """Ambiance de rue douce : rumeur lointaine de la ville."""
     r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR
