@@ -201,19 +201,22 @@ Laquelle tu as déjà ? N°3, N°2 ou N°1 ? 👇 (La 4ᵉ arrive en partie 2.)
 
 ---
 
-## Vidéo n° 7 — Crains le regret, pas l'échec (format REC)
+## Vidéo n° 7 — Crains le regret, pas l'échec (format REC, v2)
 
 - **Fichier conseillé :** `videos/X07_regret_echec_REC_v2.mp4` (72,9 s, 9:16, format REC, script v2 à haute rétention D-015). Anciennes versions : `videos/X07_regret_echec_REC.mp4` (script v1), `videos/X07_regret_echec_LUMIERE.mp4` (« Lumière noire », 1080p).
 - **Sujet intemporel.**
 
 **Titre (YouTube Shorts) :**
-Tu as peur d'échouer ? Mauvaise peur 👀
+Ce qui va te coûter le plus cher, ce n'est pas l'échec 👀
 
 **Légende :**
-Karim a un bon job… et une idée qui le travaille depuis des années 💡
-L'échec lui dit « reste ». Le regret lui dit « vas-y ».
-Des chercheurs de Cornell l'ont observé : avec les années, ce qui pèse le plus, c'est ce qu'on n'a jamais tenté ⏳
-Mais pas question de sauter dans le vide : il garde son salaire, teste le soir et fixe ce qu'il accepte de perdre.
+Karim a un bon job, un bon salaire… et une idée qu'il repousse depuis des années 💡
+Deux peurs se battent dans sa tête. L'échec lui dit « reste ». Le regret lui dit « vas-y ».
+Des chercheurs de Cornell l'ont observé : avec les années, ce qui fait le plus mal, c'est ce qu'on n'a jamais tenté ⏳
+Regarde jusqu'à la fin : l'exercice qui l'a fait bouger, sans sauter dans le vide.
+
+📩 Envoie-la à quelqu'un qui repousse son projet depuis trop longtemps.
+💬 C'est quoi, ton « et si » ?
 
 Histoire inventée. Contenu éducatif, pas un conseil financier. Étude : Gilovich & Medvec, Psychological Review, 1995.
 
@@ -221,8 +224,8 @@ Histoire inventée. Contenu éducatif, pas un conseil financier. Étude : Gilovi
 #argent #mindset #business #entrepreneur #regret #educationfinanciere #mrseck #expliqueparsami
 
 **Version courte TikTok :**
-Tu as peur d'échouer ? Mauvaise peur 👀 Le regret coûte plus cher… (et on ne saute pas dans le vide) 👇 C'est quoi, ton « et si » ?
-#argent #mindset #mrseck #expliqueparsami #entrepreneur
+Le plus cher dans ta vie, ce n'est pas l'échec 👀 L'exercice est à la fin 👇 Envoie ça à quelqu'un qui repousse son projet. C'est quoi, ton « et si » ?
+#argent #mindset #entrepreneur #regret #mrseck #expliqueparsami
 
 **Commentaire épinglé :**
-C'est quoi, ton « et si » ? 👇
+C'est quoi, ton « et si » ? Celui que tu repousses depuis trop longtemps 👇
