@@ -229,3 +229,32 @@ Le plus cher dans ta vie, ce n'est pas l'échec 👀 L'exercice est à la fin �
 
 **Commentaire épinglé :**
 C'est quoi, ton « et si » ? Celui que tu repousses depuis trop longtemps 👇
+
+## Vidéo n° 8 — Amende majorée : le recours que tu ne connais pas (format REC)
+
+- **Fichier :** `videos/X08_amende_majoree_REC.mp4` (72,9 s, 9:16, format REC, script à haute rétention D-015).
+- **Sujet intemporel.**
+
+**Titre (YouTube Shorts) :**
+375 € d'amende et 0 € sur ton compte ? Ce recours existe 📩
+
+**Légende :**
+Inès range son amende de 135 € dans un tiroir… et elle devient 375 € 😬
+Ce qu'elle ne sait pas : un article de loi existe pour son cas.
+Si tu ne contestes pas l'infraction mais que tu as de vraies difficultés pour payer, tu peux écrire au comptable public : délais, ou remise gracieuse partielle ou totale ✉️
+La lettre est à la fin de la vidéo.
+
+📩 Envoie-la à quelqu'un qui a une amende au fond d'un tiroir.
+💬 Tu connaissais ce recours ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique. Source : article 530-4 du Code de procédure pénale.
+
+**Hashtags :**
+#argent #amende #budget #droits #educationfinanciere #astuce #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+375 € d'amende et rien sur ton compte ? Il existe un recours prévu par la loi 📩 La lettre est à la fin 👇 Tu connaissais ?
+#amende #argent #budget #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Tu connaissais ce recours ? Envoie la vidéo à celui qui a une amende qui traîne 👇

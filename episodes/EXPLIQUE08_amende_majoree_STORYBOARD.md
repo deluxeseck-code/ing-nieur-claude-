@@ -1,6 +1,6 @@
 # EXPLIQUÉ PAR SAMI n° 8 — « Amende majorée : le recours que tu ne connais pas » (brief, 05/12/2026)
 
-**Statut :** brief soumis, en attente de validation (script + 1333 crédits ElevenLabs).
+**Statut :** validé le 05/12/2026 (1 333 crédits), produit.
 
 ## Origine
 Vidéo de référence envoyée par l'utilisateur (TikTok, fond bleu nuit, personnage 3D, formulaires).
@@ -50,3 +50,15 @@ Inès (histoire inventée), racontée par SAMI. Voix Kev (ElevenLabs, D-002). Fo
 - « ATTENTION » : « C'EST LE COMPTABLE QUI DÉCIDE », « PLUS DE CONTESTATION APRÈS UNE REMISE ».
 - Fin : envoie ça / commentaire / abonne-toi, retour au « 375 € » du hook.
 Pas de HUD, pas de barre de progression, pas d'écran de fin, pas de mentions à l'image (elles vont dans la légende).
+
+## Production (05/12/2026)
+- Voix : 10 clips Kev eleven_v4 (119 + 114 + 82 + 116 + 175 + 113 + 173 + 85 + 161 + 195 = 1 333 crédits) → production/audio_X12/.
+- Rendu : production/render_R08.py (moteur rec_base) → videos/X08_amende_majoree_REC.mp4 (72,9 s, 25 plans, 127 effets sonores, −13,1 LUFS).
+- Aucune mention à l'image (consigne de l'utilisateur depuis la vidéo 7) : elles sont dans la légende.
+
+## Bilan
+- Hook visuel et sonore dès la 1re image : « 375 € D'AMENDE » qui s'écrase, téléphone « SOLDE 0 € », voile rouge qui pulse, drop + glitch + battement de cœur.
+- Boucle ouverte tenue : l'enveloppe « ? » de la promesse devient la lettre écrite ligne par ligne (n° de l'avis, date, montant, phrase type).
+- Sujet enseigné : la demande de délais ou de remise gracieuse d'une amende forfaitaire majorée au comptable public (art. 530-4 CPP),
+  ses conditions (ne pas contester, vraies difficultés), ses limites (décision du comptable, plus de contestation après une remise).
+- Seuls chiffres : les montants légaux 135 € et 375 €. Pas de HUD, pas de barre de progression, pas d'écran de fin.
