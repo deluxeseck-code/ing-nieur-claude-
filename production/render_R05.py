@@ -101,9 +101,8 @@ def scene(name, im, lt, dur, tt, s0):
         for j, (col, hair, hc) in enumerate(FRIENDS):
             x = 120 + j * 160; tn = lt > 0.25 + j * 0.08
             if tn: sfx("pop", s0 + 0.25 + j * 0.08)
-            person(d, x, FLOOR, 300, col, "wide" if tn else "line", "o" if tn else "flat", 0, hair, hc)
-            if not tn:
-                r = 300 * 0.25; hy = FLOOR - 300 * 0.58 - r * 0.72; d.ellipse([x - r, hy - r, x + r, hy + r], fill=hc)
+            hx_, hy_, r_ = person(d, x, FLOOR, 300, col, "wide" if tn else "line", "o" if tn else "flat", 0, hair, hc)
+            if not tn: d.ellipse([hx_ - r_, hy_ - r_, hx_ + r_, hy_ + r_], fill=hc)
         tag(im, "TES AMIS = TON SALAIRE ?", 360, 300, lt - 0.5, LIME, INK, 32, -3); sfx("whoosh", s0 + 0.5)
     elif name in ("cafe", "ceiling", "think"):
         im.paste(bg("cafe")); bokeh(im, tt, [AMBER, (255, 220, 150)], 10, 5, 600); d = ImageDraw.Draw(im)
@@ -280,10 +279,10 @@ def subtitle(d, tt):
         g = next(g for g in E.groups(ws) if cur in g); words = [ws[j][0].strip(".,:;…!?«» ").upper() for j in g]
         size = 66
         while d.textlength(" ".join(words), font=font(size)) > W - 70: size -= 2
-        fn = font(size); sp = size * 0.32
+        fn = font(size); sp = size * 0.4
         tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
         for j, w in zip(g, words):
-            pop = 1 + 0.12 * (1 - ease((lt - ws[j][1]) / 0.12)) if j == cur else 1.0
+            pop = 1 + 0.08 * (1 - ease((lt - ws[j][1]) / 0.12)) if j == cur else 1.0
             col = LIME if w.lower().strip("…") in KEYW else WHITE
             if lt < ws[j][1] - 0.02: col = tuple(int(v * 0.6) for v in col)
             f = font(size * pop); cx = x + d.textlength(w, font=fn) / 2
@@ -304,11 +303,16 @@ def hud(d, tt, place):
 
 def frame(tt):
     j = plan_at(tt); s0, name, place, k, e = PLANS[j]; lt = tt - s0; dur = e - s0
+    E_ = E; E_.NOW, E_.LT = tt, lt
     im = Image.new("RGB", (W, H), (0, 0, 0))
     im = scene(name, im, lt, dur, tt, s0)
     if j > 0: sfx("click", s0, key=("cut", j))
-    z = 1.0 + 0.035 * lt / max(1.0, dur) + 0.06 * max(0.0, 1 - lt / 0.2)
-    shx = shy = 0
+    E_.NOW, E_.LT = tt, lt
+    # caméra « à l'épaule » (REC) + push-in lent + punch à chaque coupe
+    z = 1.04 + 0.035 * lt / max(1.0, dur) + 0.06 * max(0.0, 1 - lt / 0.2)
+    shx = 5 * math.sin(tt * 1.1) + 3 * math.sin(tt * 2.7 + 1); shy = 4 * math.sin(tt * 1.6 + 2) + 2 * math.sin(tt * 3.3)
+    if dur > 3.2 and lt > dur / 2:   # plan long : recadrage serré au milieu (effet de coupe)
+        m = lt - dur / 2; z += 0.10 + 0.06 * max(0.0, 1 - m / 0.2); shy -= 60; sfx("click", s0 + dur / 2, key=("recut", s0))
     if tt < 0.5:
         z += 0.15 * (1 - ease(tt / 0.5)); r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-12, 12), r_.randint(-12, 12)
     cw, ch = W / z, H / z

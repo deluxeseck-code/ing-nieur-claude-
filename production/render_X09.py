@@ -96,6 +96,7 @@ def glow_layer(draw_fn, blur=18, size=(W, H)):
     g = lay.filter(ImageFilter.GaussianBlur(blur)); g.alpha_composite(lay); return g
 
 FLOOR = 870
+NOW, LT, POP = 0.0, 9.0, True   # temps global, temps dans le plan (mis à jour par frame)
 def _cafe():
     im = vgrad([(46, 24, 30), (96, 52, 36), (60, 34, 30)]); d = ImageDraw.Draw(im)
     d.rectangle([0, FLOOR, W, H], fill=(52, 30, 26))
@@ -195,7 +196,18 @@ def person(d, x, feet, h=300, col="blue", eyes="dot", mouth="smile", look=0.0, h
            glasses=False, sweat=False, tilt=0.0, bob=0.0, dark=False):
     """Grosse tête ronde blanc cassé, corps capsule uni, joues roses."""
     c = BODY.get(col, col) if isinstance(col, str) else col
-    bw = h * 0.40; btop = feet - h * 0.58 + bob
+    # animation : apparition en « pop » à chaque coupe, respiration, balancement, clignement des yeux
+    ph = (x * 0.013 + h * 0.007) % 6.283
+    if POP and LT < 0.6:
+        dl = 0.03 + (x / W) * 0.18
+        sc = back((LT - dl) / 0.3) if LT < dl + 0.3 else 1.0
+        if sc <= 0.03: return x, feet - h * 0.7, h * 0.25
+        h *= sc
+    br = math.sin(NOW * 2.4 + ph)
+    bob += -h * 0.012 * br + 2.5 * math.sin(NOW * 1.7 + ph * 2)
+    tilt += 3.5 * math.sin(NOW * 1.3 + ph)
+    if eyes in ("dot", "wide", "happy") and (NOW + ph) % 3.4 < 0.13: eyes = "line"
+    bw = h * 0.40 * (1 + 0.03 * br); btop = feet - h * 0.58 + bob
     if hair == "long":   # cheveux longs derrière la tête
         r = h * 0.25; hy = btop - r * 0.72 + tilt
         d.rounded_rectangle([x - r * 1.08, hy - r * 0.6, x + r * 1.08, hy + r * 1.35], int(r * 0.6), fill=hair_col)
@@ -271,6 +283,9 @@ def neon_card(im, txt, cx, cy, a, sub=None, col=VIOLET, w=420, h=260):
         _NEON[k] = lay
     lay = _NEON[k]; sc = back(a / 0.35) if a < 0.35 else 1.0
     flick = 1.0 if a > 0.5 or int(a * 30) % 3 else 0.55
+    phs = (NOW + cx * 0.01) % 4.5
+    if 2.0 < phs < 2.07 or 2.13 < phs < 2.2: flick = 0.6          # petit grésillement néon de temps en temps
+    if a >= 0.35: sc = 1.0 + 0.015 * math.sin(NOW * 3 + cx * 0.02)
     s = lay.resize((max(1, int(lay.width * sc)), max(1, int(lay.height * sc))), Image.BILINEAR)
     if flick < 1: s.putalpha(s.getchannel("A").point(lambda v: int(v * flick)))
     im.paste(s, (int(cx - s.width / 2), int(cy - s.height / 2)), s)
@@ -288,6 +303,7 @@ def tag(im, txt, cx, cy, a, bgc=WHITE, fg=INK, size=26, rot=0, arrow_to=None):
     q.rounded_rectangle([10, 10, 10 + pw, 10 + ph], int(ph / 2.4), fill=bgc + (255,))
     q.text((10 + pw / 2, 10 + ph / 2 + 1), txt, font=f, fill=fg + (255,), anchor="mm")
     sc = back(a / 0.25) if a < 0.25 else 1.0
+    if a >= 0.25: cy += 4 * math.sin(NOW * 2.2 + cx * 0.05); rot += 1.5 * math.sin(NOW * 1.7 + cx * 0.03)   # étiquette qui flotte
     lay = lay.rotate(rot, expand=True, resample=Image.BICUBIC)
     lay = lay.resize((max(1, int(lay.width * sc)), max(1, int(lay.height * sc))), Image.BILINEAR)
     im.paste(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)), lay)
@@ -374,10 +390,8 @@ def scene(name, im, lt, dur, tt, s0):
         for j, (x, col, hair) in enumerate(((180, "red", "short"), (360, "blue", "tuft"), (540, "green", "long"))):
             turned = lt > 0.25 + j * 0.08
             if turned: sfx("pop", s0 + 0.25 + j * 0.08)
-            person(d, x, FLOOR, 330, col, "wide" if turned else "line", "o" if turned else "flat", 0, hair, (60, 40, 30) if j != 2 else (120, 70, 40))
-            if not turned:   # vue de dos : on cache le visage
-                r = 330 * 0.25; hy = FLOOR - 330 * 0.58 - r * 0.72
-                d.ellipse([x - r, hy - r, x + r, hy + r], fill=(60, 40, 30) if j != 2 else (120, 70, 40))
+            hx_, hy_, r_ = person(d, x, FLOOR, 330, col, "wide" if turned else "line", "o" if turned else "flat", 0, hair, (60, 40, 30) if j != 2 else (120, 70, 40))
+            if not turned: d.ellipse([hx_ - r_, hy_ - r_, hx_ + r_, hy_ + r_], fill=(60, 40, 30) if j != 2 else (120, 70, 40))
         sfx("whoosh", s0)
     elif name in ("cafe", "bill"):
         im.paste(bg("cafe")); bokeh(im, tt, [AMBER, (255, 220, 150)], 10, 5, 600); d = ImageDraw.Draw(im)
@@ -608,10 +622,10 @@ def subtitle(d, tt):
         g = next(g for g in groups(ws) if cur in g); words = [ws[j][0].strip(".,:;…!?«» ").upper() for j in g]
         size = 66
         while d.textlength(" ".join(words), font=font(size)) > W - 70: size -= 2
-        fn = font(size); sp = size * 0.32
+        fn = font(size); sp = size * 0.4
         tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
         for j, w in zip(g, words):
-            pop = 1 + 0.12 * (1 - ease((lt - ws[j][1]) / 0.12)) if j == cur else 1.0
+            pop = 1 + 0.08 * (1 - ease((lt - ws[j][1]) / 0.12)) if j == cur else 1.0
             col = LIME if w.lower().strip("…") in KEYW else WHITE
             if lt < ws[j][1] - 0.02: col = tuple(int(v * 0.6) for v in col)   # mot pas encore dit, un peu éteint
             f = font(size * pop); cx = x + d.textlength(w, font=fn) / 2
@@ -634,12 +648,17 @@ def hud(d, tt, place):
 # ---------------- image ----------------
 def frame(tt):
     j = plan_at(tt); s0, name, place, k, e = PLANS[j]; lt = tt - s0; dur = e - s0
+    E_ = sys.modules[__name__]; E_.NOW, E_.LT = tt, lt
     im = Image.new("RGB", (W, H), (0, 0, 0))
     im = scene(name, im, lt, dur, tt, s0)
     if j > 0 and name not in ("hook",): sfx("click", s0, key=("cut", j))
     # caméra : léger push-in continu + punch à chaque coupe, choc au hook
-    z = 1.0 + 0.035 * lt / max(1.0, dur) + 0.06 * max(0.0, 1 - lt / 0.2)
-    shx = shy = 0
+    E_.NOW, E_.LT = tt, lt
+    # caméra « à l'épaule » (REC) + push-in lent + punch à chaque coupe
+    z = 1.04 + 0.035 * lt / max(1.0, dur) + 0.06 * max(0.0, 1 - lt / 0.2)
+    shx = 5 * math.sin(tt * 1.1) + 3 * math.sin(tt * 2.7 + 1); shy = 4 * math.sin(tt * 1.6 + 2) + 2 * math.sin(tt * 3.3)
+    if dur > 3.2 and lt > dur / 2:   # plan long : recadrage serré au milieu (effet de coupe)
+        m = lt - dur / 2; z += 0.10 + 0.06 * max(0.0, 1 - m / 0.2); shy -= 60; sfx("click", s0 + dur / 2, key=("recut", s0))
     if tt < 0.5:
         z += 0.15 * (1 - ease(tt / 0.5)); r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-12, 12), r_.randint(-12, 12)
     if name == "reveal" and 0.05 < lt < 0.35:
