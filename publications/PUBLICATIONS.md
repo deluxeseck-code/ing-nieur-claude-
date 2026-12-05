@@ -163,3 +163,30 @@ Ta mairie a peut-être un cadeau de Noël pour toi 🎁 (et elle ne viendra pas 
 
 **Commentaire épinglé :**
 Ta commune donne une aide de fin d'année ? Argent, bon d'achat ou colis ? Dis-le 👇 (ça aidera les autres)
+
+---
+
+## Vidéo n° 6 — 3 habitudes d'argent que les gens remarquent direct (partie 1)
+
+- **Fichier :** `videos/X06_3_habitudes_SAMI.mp4` (63,4 s, 9:16)
+- **Sujet intemporel et international.** ⚠️ Promet une partie 2 : à publier ensuite.
+
+**Titre (YouTube Shorts) :**
+3 habitudes d'argent que tout le monde remarque 👀 (partie 1)
+
+**Description complète :**
+Au café, au bar… quand l'addition arrive, tout le monde voit qui est à l'aise 💳
+N°3 : parler d'argent sans gêne. N°2 : savoir dire non. Et le N°1… il ne panique jamais quand une grosse dépense tombe 🎯
+Une épargne de précaution, ça se construit : 10 € par semaine, c'est déjà 520 € en un an 🐷
+Et il y en a une 4ᵉ… que presque personne n'ose faire. Partie 2 bientôt 👀
+
+Contenu éducatif, pas un conseil financier.
+
+#argent #epargne #habitudes #mrseck #expliqueparsami #educationfinanciere #budget #finance
+
+**Version courte TikTok :**
+3 habitudes d'argent que les gens remarquent direct 👀 La n°1 va te surprendre. Partie 2 bientôt.
+#argent #epargne #mrseck #expliqueparsami #habitudes
+
+**Commentaire épinglé :**
+Laquelle tu as déjà ? N°3, N°2 ou N°1 ? 👇 (La 4ᵉ arrive en partie 2.)

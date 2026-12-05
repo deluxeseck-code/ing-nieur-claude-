@@ -1,5 +1,5 @@
 # MR SECK · « Expliqué par SAMI » n° 6 — 3 habitudes d'argent que les gens remarquent direct
-## Brief + storyboard AVANT (D-005) — 05/12/2026 — en attente de validation
+## Brief + storyboard AVANT (D-005) — 05/12/2026 — validé (« Validé »)
 
 **Origine :** vidéo de référence (format « REC · 3 coupes · partie 1 »). On garde le **format** : compte à rebours n° 3 → n° 1, preuve sociale, révélation sous projecteur, test, teaser partie 2. Sujet choisi par l'utilisateur : la **version argent** (« Version argent (Recommandé) »). Texte, personnages, visuels et sons **originaux**.
 
@@ -87,3 +87,27 @@ Légende sous-titre : **[mot]** = mot en vert citron #C6F432.
 ### Coût voix (ElevenLabs, D-002 / D-013)
 12 répliques, **989 caractères → ≈ 989 crédits** (1 crédit par caractère avec eleven_v4). Sous la limite de 2 000. Crédits restants sur le compte : environ 71 500.
 **Génération seulement après ta validation (« valide »).**
+
+---
+
+### Production (05/12/2026)
+- Voix : 12 répliques Kev (eleven_v4), **989 crédits** réellement dépensés (validé, sous la limite de 2 000 de D-013).
+- Vidéo : `videos/X06_3_habitudes_SAMI.mp4` (63,4 s, 24 plans, −13 LUFS, 127 effets sonores). Rendu : `production/render_X09.py`, voix : `production/audio_X09/`.
+- Nouveau moteur « REC » :
+  - personnages capsule (tête ronde blanc cassé, joues roses, yeux en points, en traits, ronds ou en cœurs) ;
+  - décors café, bar, galerie, scène à rideaux, mur de briques ;
+  - bokeh, grain, vignettage ;
+  - HUD REC avec chrono rouge et onde audio ;
+  - sous-titres Montserrat ExtraBold au milieu, mots-clés en vert citron ;
+  - cartes néon N°3 / N°2 / N°1, étiquette jaune NATUREL, projecteur et confettis, grille de 9 avec croix rouges, compteur 520 €, personnage mystère.
+- Ton posé : respirations gardées (pas d'accélération de la voix).
+- Fin sur « PARTIE 2 · ABONNE-TOI », sans écran de fin ni logo TikTok.
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu | Enseigné | Écart |
+|---|---|---|
+| N° 3 : parler d'argent sans gêne (prix, addition partagée, rembourser) | Oui (plans 7-10) | — |
+| N° 2 : savoir dire non, sans excuse | Oui (plans 11-13) | — |
+| N° 1 : épargne de précaution, 3 à 6 mois de dépenses (conseil courant) | Oui (plans 14-18), mention « à adapter » | — |
+| Ça se construit : 10 €/semaine = 520 €/an | Oui (plans 19-21), calcul affiché, « sans intérêts » | — |
+| Teaser partie 2 | Oui (plans 22-23) | **Partie 2 à produire** (proposition : oser négocier son salaire) |
