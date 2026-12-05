@@ -63,3 +63,20 @@ Pas de HUD, pas de barre de progression, pas d'écran de fin.
   voile rouge qui pulse sur la peur, horloge qui se fêle sur « trop tard », calculatrice qui clignote, chercheurs qui apparaissent,
   confettis et cœurs sur « abonne-toi ».
 - Toujours : pas de HUD, pas de barre de progression, pas d'écran de fin, mentions à la fin. Aucun chiffre inventé.
+
+## Proposition v2 du script selon D-015 (en attente de validation)
+Audit du script actuel : bon hook (contradiction), mais pas de boucle ouverte, pas de relance « pourquoi ? », pas de déclencheur de partage, fin qui ne renvoie pas au début.
+Changements : promesse de l'exercice dès 5 s, « Mais il ne le fait jamais » + « Pourquoi ? » (relance), phrases raccourcies, partage ciblé, dernière phrase qui reboucle sur la première.
+Clips 8 et 9 inchangés (voix actuelle réutilisée). À regénérer : 9 clips, environ 1 138 crédits.
+
+0. Ce qui va te coûter le plus cher dans ta vie, ce n'est pas un échec. C'est autre chose. Et à la fin, je te donne l'exercice qui a fait bouger Karim.
+1. Karim. Bon job, bon salaire. Et depuis des années, la même idée : lancer son propre business. Mais il ne le fait jamais.
+2. Pourquoi ? Parce que deux peurs se battent dans sa tête. L'échec lui dit : reste. Le regret lui dit : vas-y.
+3. L'échec, il le voit en gros plan. Plus de salaire, des économies qui fondent, les gens qui rigolent.
+4. Le regret, lui, est invisible. Aujourd'hui, il ne coûte rien. Mais la facture arrive plus tard.
+5. Et ça, des chercheurs de l'université Cornell l'ont observé. Sur le moment, on regrette surtout ce qu'on a fait. Mais avec les années, ce qui fait le plus mal, c'est ce qu'on n'a jamais tenté.
+6. Un échec, tu en tires une leçon. Un regret, tu ne peux plus le corriger.
+7. Alors voilà l'exercice. Karim s'imagine à soixante ans. Même bureau, même chaise. Et une seule question : et si ?
+8. Cette image lui fait plus peur que le risque. Mais attention : il ne saute pas dans le vide.  *(inchangé)*
+9. Il garde son salaire. Il teste le soir et le week-end. Et il fixe la somme qu'il accepte de perdre. Pas un euro de plus.  *(inchangé)*
+10. Envoie ça à quelqu'un qui repousse son projet depuis trop longtemps. Et toi, c'est quoi ton « et si » ? Dis-le en commentaire, et abonne-toi. Parce que le plus cher, ce n'est jamais l'échec.

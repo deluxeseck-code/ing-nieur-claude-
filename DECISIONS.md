@@ -49,3 +49,9 @@ Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui re
   - On reprend le FORMAT seulement : fond noir avec trame de points, pictogrammes blancs lumineux (halo / bloom), étiquette blanche en haut, ligne de sol en pointillés, compteurs, nappe sonore sombre et petits « tic » à chaque apparition. Dessins, textes et script restent les nôtres.
   - Hook conservé (D-012) : image pleine dès la 1re image, compteur qui défile, ombre géante, texte qui s'écrase ; impact grave + battement de cœur + compteur sonore.
   - Rendu natif 1080 × 1920. Script : production/render_L07.py. Sons ajoutés dans fx.py : cine_hit, ui_tick, shimmer, counter, heartbeat, piano, dark_music.
+
+## D-015 — Viralité et script à haute rétention (05/12/2026)
+Demande de l'utilisateur : « Ne cherche pas seulement l'originalité, cherche aussi la viralité et un script de storytelling audiovisuel à haute rétention. »
+Chaque script suit la méthode `episodes/METHODE_RETENTION.md` : hook 0–3 s, boucle ouverte avant 8 s, personnage + conflit, relances toutes les 8 à 12 s,
+révélation sourcée, récompense concrète, fin en boucle avec partage + commentaire + abonne-toi. La grille de contrôle est remplie dans chaque brief.
+S'applique à toutes les vidéos à venir. Les règles de fond (aucune source ni aucun chiffre inventés, D-001, D-002, D-013, brief/bilan) restent en vigueur. VALIDÉ.
