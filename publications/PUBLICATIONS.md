@@ -203,7 +203,7 @@ Laquelle tu as déjà ? N°3, N°2 ou N°1 ? 👇 (La 4ᵉ arrive en partie 2.)
 
 ## Vidéo n° 7 — Crains le regret, pas l'échec (format REC)
 
-- **Fichier :** `videos/X07_regret_echec_REC.mp4` (≈ 67 s, 9:16)
+- **Fichier conseillé :** `videos/X07_regret_echec_LUMIERE.mp4` (67,4 s, 9:16, 1080p, style « Lumière noire »). Autre version : `videos/X07_regret_echec_REC.mp4` (format REC).
 - **Sujet intemporel.**
 
 **Titre (YouTube Shorts) :**
