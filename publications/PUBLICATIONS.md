@@ -25,6 +25,10 @@ Contenu éducatif. Les règles changent selon la commune : renseigne-toi auprès
 **Hashtags :**
 #primedenoel #CCAS #aidesociale #argent #budget #educationfinanciere #mrseck #expliqueparsami #noel2026 #astuce
 
+**Version courte TikTok :**
+Pas au RSA ? Ta mairie a peut-être une aide de fin d'année pour toi 🎁 Mais il faut la demander avant la date limite ⏰ 👇 Ta ville en a une ?
+#aidesociale #ccas #argent #mrseck #expliqueparsami
+
 **Commentaire épinglé :**
 Ta mairie a-t-elle une aide de fin d'année ? Dis-le en commentaire avec le nom de ta ville 👇 (ça aidera les autres !)
 
@@ -48,6 +52,10 @@ Les jeux d'argent peuvent créer une dépendance. Contenu éducatif. Simulation 
 
 **Hashtags :**
 #casino #roulette #argent #psychologie #educationfinanciere #mrseck #expliqueparsami #lesaviezvous #maths #budget
+
+**Version courte TikTok :**
+Pourquoi un casino n'a jamais d'horloge ? 🎰 Et la seule case qui le fait gagner à chaque fois : le zéro 👀 (jeux d'argent : risque de dépendance)
+#casino #roulette #argent #mrseck #expliqueparsami
 
 **Commentaire épinglé :**
 Tu avais déjà remarqué qu'il n'y a pas d'horloge dans un casino ? 🤔
