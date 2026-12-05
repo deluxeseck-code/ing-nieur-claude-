@@ -36,3 +36,8 @@ Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui re
   - sons ajoutés dans fx.py : bassdrop, glitch, scratch, recbeep, slam.
 - 05/12/2026 : format REC, chrono et onde audio retirés du HUD (demande de l'utilisateur). On garde « ● REC · sujet » et le lieu.
 - 05/12/2026 : format REC, HUD entièrement retiré (plus de « REC · sujet » ni de lieu en haut à gauche).
+- 05/12/2026 : test REC de la vidéo 5 validé. Les vidéos 1 à 4 sont refaites au format REC avec leurs voix d'origine (0 crédit) :
+  - moteur commun : production/rec_base.py (minutage, plans, sous-titres, caméra, hook, mixage) ;
+  - accessoires dessinés par code : production/rec_props.py ;
+  - scripts : render_R01.py (casino), render_R02.py (aide de fin d'année), render_R03.py (business ennuyeux), render_R04.py (petit dernier) ;
+  - chaque vidéo a son propre hook visuel et sonore dès la 1re image. Pas de HUD, pas de barre de progression, pas d'écran de fin : fin sur l'appel à l'action, mentions en bas.
