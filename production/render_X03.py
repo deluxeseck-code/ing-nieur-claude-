@@ -20,7 +20,7 @@ W, H, FPS, font = X.W, X.H, X.FPS, X.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = X.INK, X.GOLD, X.RED, X.GREEN, X.WHITE, X.DGOLD
 CLIPS, STARTS, TOTAL, END, HOLD = X.CLIPS, X.STARTS, X.TOTAL, X.END, X.HOLD
 at, sfx = X.at, X.sfx
-END = 2.4; TOTAL = X.TOTAL - X.END + END; X.END, X.TOTAL = END, TOTAL   # pas de carte résumé (D-012)
+END = 1.4; TOTAL = X.TOTAL - X.END + END; X.END, X.TOTAL = END, TOTAL   # pas de carte résumé (D-012)
 SKY_T, SKY_B = (120, 200, 245), (200, 236, 252)
 GROUND, CURB, ROAD, DASH = 790, 812, (52, 56, 66), (235, 235, 225)
 SAMI_X, PX = 200, 500                 # SAMI à gauche, accessoire du plan à droite
@@ -436,7 +436,6 @@ MENTIONS = ["Les jeux d'argent peuvent créer une dépendance.", 'Contenu éduca
 def frame(tt):
     X.NOW = tt
     wo = woff(tt)
-    if tt >= TOTAL - END: return ST.end_screen(tt, TOTAL, END, MENTIONS, sfx)   # D-014
     im = street(tt, wo); d = ImageDraw.Draw(im)
     endc = False   # plus de carte résumé : fin sur « abonne-toi » (D-012)
     k = NS - 1 if endc else X.pos(tt); lt = tt - STARTS[k]
@@ -482,6 +481,9 @@ def frame(tt):
             txt, frac = X.GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1160)
         caption(d, k, lt)
+    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions sur le dernier plan : la vidéo finit sur l'appel à l'action
+        for j_, m_ in enumerate(MENTIONS):
+            d.text((360, 1190 + 34 * j_), m_, font=ST.font(20), fill=(230, 230, 236), anchor="mm", stroke_width=2, stroke_fill=(20, 20, 26))
     # HOOK VISUEL (D-012) : zoom choc + secousse dès la 1re image, pluie de pièces
     if tt < 0.5:
         kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))

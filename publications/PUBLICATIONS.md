@@ -6,7 +6,7 @@ Prêt à copier-coller pour TikTok, Instagram Reels, YouTube Shorts et Facebook.
 
 ## Vidéo n° 2 — L'aide de fin d'année de la mairie ⏰ à publier EN PREMIER
 
-- **Fichier :** `videos/X02_aide_fin_annee_SAMI.mp4` (57,9 s, 9:16)
+- **Fichier :** `videos/X02_aide_fin_annee_SAMI.mp4` (56,9 s, 9:16)
 - **Couverture :** `publications/couverture_X02_aide_fin_annee.png`
 - **Urgence :** la prime de Noël est versée à partir du **15 décembre 2026**, et les inscriptions en mairie ont souvent une date limite. Publier **le plus tôt possible**, idéalement avant le 10 décembre.
 
@@ -32,7 +32,7 @@ Ta mairie a-t-elle une aide de fin d'année ? Dis-le en commentaire avec le nom 
 
 ## Vidéo n° 1 — Pourquoi un casino n'a jamais d'horloge
 
-- **Fichier conseillé :** `videos/X01_casino_SAMI_rue.mp4` (80,2 s, même style que la vidéo n° 2). Autre version : `videos/X01_casino_SAMI_retention.mp4` (fond gris).
+- **Fichier conseillé :** `videos/X01_casino_SAMI_rue.mp4` (79,2 s, même style que la vidéo n° 2). Autre version : `videos/X01_casino_SAMI_retention.mp4` (fond gris).
 - **Couverture :** `publications/couverture_X01_casino.png`
 - **Sujet intemporel :** peut être publié quand tu veux. Il parle aussi au public international (roulette européenne, pas de règle propre à un pays).
 
@@ -64,7 +64,7 @@ Tu avais déjà remarqué qu'il n'y a pas d'horloge dans un casino ? 🤔
 
 ## Vidéo n° 3 — Les business ennuyeux qui rapportent… vraiment ?
 
-- **Fichier :** `videos/X03_business_ennuyeux_SAMI.mp4` (64,6 s, 9:16)
+- **Fichier :** `videos/X03_business_ennuyeux_SAMI.mp4` (63,6 s, 9:16)
 
 **Description complète :**
 Le business le plus rentable de ta rue… c'est peut-être le plus ennuyeux 😴💰
@@ -85,7 +85,7 @@ Le business le plus rentable… c'est peut-être le plus ennuyeux 😴 Mais fact
 
 ## Vidéo n° 4 — Pourquoi le petit dernier est devenu le plus riche
 
-- **Fichier :** `videos/X04_petit_dernier_SAMI.mp4` (62,4 s, 9:16)
+- **Fichier :** `videos/X04_petit_dernier_SAMI.mp4` (61,4 s, 9:16)
 - **Sujet intemporel et international.**
 
 **Titre (YouTube Shorts) :**
@@ -113,7 +113,7 @@ Dans ta famille, tu es l'aîné, le cadet ou le petit dernier ? 👇
 
 ## Vidéo n° 5 — Ton entourage règle ce qui te paraît possible
 
-- **Fichier :** `videos/X05_entourage_SAMI.mp4` (61,5 s, 9:16)
+- **Fichier :** `videos/X05_entourage_SAMI.mp4` (60,5 s, 9:16)
 - **Sujet intemporel et international.**
 
 **Titre (YouTube Shorts) :**

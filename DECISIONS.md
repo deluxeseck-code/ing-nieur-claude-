@@ -29,3 +29,4 @@ Demande : « sois plus original avec tes couleurs, choix de combinaison parfaite
 Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui ressortent sur un fond sombre (lisibilité mobile).
 - 05/12/2026 : à la demande de l'utilisateur, la barre de progression en haut de l'image est retirée (complète D-012).
 - 05/12/2026 : D-014 appliquée aux vidéos 1 à 5 (0 crédit, voix existantes) : palette « crépuscule d'hiver », SAMI en costume, sous-titres Anton avec mots-clés en or, étiquettes corail / menthe / or, écran de fin MR SECK « Envoie ça → » (2,4 s) avec les mentions, sans barre de progression. Style commun : production/style_mrseck.py.
+- 05/12/2026 : écran de fin supprimé, à la demande de l'utilisateur (« après le CTA c'est la fin, fini »). Chaque vidéo se termine sur l'appel à l'action (« abonne-toi » / « envoie ça »), avec les mentions en bas du dernier plan. La fonction end_screen reste dans style_mrseck.py mais n'est plus appelée.

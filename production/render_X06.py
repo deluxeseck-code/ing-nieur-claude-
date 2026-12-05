@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "au
 tighten.MAXP, tighten.TEMPO = 0.08, 1.09
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
 for _c in CLIPS: _c["words"] = [w for w in _c["words"] if w[0].strip(".,:;?!…«» ")]   # pas de « : » ni « ? » seuls
-GAP, END = 0.12, 2.4   # fin = écran MR SECK « Envoie ça » (D-014)
+GAP, END = 0.12, 1.4   # pas d'écran de fin : la vidéo finit sur l'appel à l'action
 HOLD = {0: 0.4, 1: 0.2, 3: 0.2, 4: 0.5, 6: 0.4, 7: 0.5, 8: 0.6, 9: 0.3, 10: 0.6}
 STARTS, t = [], 0.0
 for c in CLIPS: STARTS.append(t); t += c["dur"] + GAP + HOLD.get(len(STARTS) - 1, 0)
@@ -637,7 +637,6 @@ MENTIONS = ['Histoire inventée. 5 %/an supposé, avant impôts et frais.', 'Con
 def frame(tt):
     global NOW
     NOW = tt; wo = woff(tt)
-    if tt >= TOTAL - END: return ST.end_screen(tt, TOTAL, END, MENTIONS, sfx)   # D-014
     im = B.street(tt, wo); d = ImageDraw.Draw(im)
     endc = False   # plus de carte résumé : fin sur « abonne-toi » (D-012)
     k = NS - 1 if endc else pos(tt); lt = tt - STARTS[k]
@@ -670,6 +669,9 @@ def frame(tt):
             txt, frac = GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1225)
         caption(d, k, lt)
+    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions sur le dernier plan : la vidéo finit sur l'appel à l'action
+        for j_, m_ in enumerate(MENTIONS):
+            d.text((360, 1190 + 34 * j_), m_, font=ST.font(20), fill=(230, 230, 236), anchor="mm", stroke_width=2, stroke_fill=(20, 20, 26))
     # HOOK VISUEL (D-012) : zoom choc + secousse dès la 1re image, pluie de pièces
     if tt < 0.5:
         kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))
