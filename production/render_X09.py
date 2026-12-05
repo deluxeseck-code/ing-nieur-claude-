@@ -260,11 +260,13 @@ def neon_card(im, txt, cx, cy, a, sub=None, col=VIOLET, w=420, h=260):
         q.rounded_rectangle([60, 60, 60 + w, 60 + h], 34, fill=(20, 12, 40, 235))
         gl = Image.new("RGBA", lay.size, (0, 0, 0, 0)); g = ImageDraw.Draw(gl)
         g.rounded_rectangle([60, 60, 60 + w, 60 + h], 34, outline=col + (255,), width=10)
-        g.text((60 + w / 2, 60 + h * (0.42 if sub else 0.5)), txt, font=font(int(h * 0.42)), fill=col + (255,), anchor="mm")
+        fs = int(h * 0.42)
+        while font(fs).getlength(txt) > w - 50: fs -= 2
+        g.text((60 + w / 2, 60 + h * (0.42 if sub else 0.5)), txt, font=font(fs), fill=col + (255,), anchor="mm")
         glow = gl.filter(ImageFilter.GaussianBlur(14)); lay.alpha_composite(glow); lay.alpha_composite(glow)
         q2 = ImageDraw.Draw(lay)
         q2.rounded_rectangle([60, 60, 60 + w, 60 + h], 34, outline=(235, 210, 255, 255), width=4)
-        q2.text((60 + w / 2, 60 + h * (0.42 if sub else 0.5)), txt, font=font(int(h * 0.42)), fill=(250, 240, 255, 255), anchor="mm")
+        q2.text((60 + w / 2, 60 + h * (0.42 if sub else 0.5)), txt, font=font(fs), fill=(250, 240, 255, 255), anchor="mm")
         if sub: q2.text((60 + w / 2, 60 + h * 0.8), sub, font=font(int(h * 0.11)), fill=WHITE + (255,), anchor="mm")
         _NEON[k] = lay
     lay = _NEON[k]; sc = back(a / 0.35) if a < 0.35 else 1.0
@@ -606,7 +608,7 @@ def subtitle(d, tt):
         g = next(g for g in groups(ws) if cur in g); words = [ws[j][0].strip(".,:;…!?«» ").upper() for j in g]
         size = 66
         while d.textlength(" ".join(words), font=font(size)) > W - 70: size -= 2
-        fn = font(size); sp = d.textlength(" ", font=fn) * 1.35
+        fn = font(size); sp = size * 0.32
         tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
         for j, w in zip(g, words):
             pop = 1 + 0.12 * (1 - ease((lt - ws[j][1]) / 0.12)) if j == cur else 1.0
