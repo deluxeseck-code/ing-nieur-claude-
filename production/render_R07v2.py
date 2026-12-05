@@ -390,10 +390,7 @@ def scene(V, name, im, lt, dur, tt, s0):
             a = tt - T(10, "jamais", 1)
             E.slam_text(im, "JAMAIS L'ÉCHEC", 360, 330, a, 66, WHITE, -2); s("stamp", T(10, "jamais", 1)); s("cine_hit", T(10, "jamais", 1))
             s("riser", s0)
-        if name in ("final", "loop"):
-            d = ImageDraw.Draw(im)
-            d.text((360, 1160), "Histoire inventée. Contenu éducatif, pas un conseil financier.", font=font(18, 600), fill=(220, 220, 235), anchor="mm")
-            d.text((360, 1188), "Étude : Gilovich & Medvec, Psychological Review, 1995.", font=font(18, 600), fill=(220, 220, 235), anchor="mm")
+        # mentions retirées de l'image à la demande de l'utilisateur (05/12/2026) ; elles restent dans la légende
     return im
 
 V = RB.Video("audio_X11", PLAN_DEF, KEYW, scene, hold=HOLD, bpm=86)

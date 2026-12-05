@@ -55,3 +55,5 @@ Demande de l'utilisateur : « Ne cherche pas seulement l'originalité, cherche a
 Chaque script suit la méthode `episodes/METHODE_RETENTION.md` : hook 0–3 s, boucle ouverte avant 8 s, personnage + conflit, relances toutes les 8 à 12 s,
 révélation sourcée, récompense concrète, fin en boucle avec partage + commentaire + abonne-toi. La grille de contrôle est remplie dans chaque brief.
 S'applique à toutes les vidéos à venir. Les règles de fond (aucune source ni aucun chiffre inventés, D-001, D-002, D-013, brief/bilan) restent en vigueur. VALIDÉ.
+
+- 05/12/2026 : à la demande de l'utilisateur, les mentions (« Histoire inventée. Contenu éducatif… », source) sont retirées de l'image de la vidéo 7 v2. Elles restent dans la légende de publication.
