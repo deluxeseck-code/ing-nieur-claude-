@@ -53,3 +53,13 @@ Pas de HUD, pas de barre de progression, pas d'écran de fin.
 - Hook visuel et sonore dès la 1re image : « PEUR D'ÉCHOUER ? », « ÉCHEC » barré, « REGRET » qui s'écrase, glitch + drop.
 - Une seule source, citée à l'écran et en mention. Les graphiques de l'étude sont des schémas sans chiffres.
 - Fin sur « abonne-toi », sans écran de fin.
+
+## Version REC améliorée (05/12/2026, demande « format REC » → « Améliorer la version REC »)
+- Même voix (0 crédit). 27 plans au lieu de 23 (4 plans longs coupés en deux), 174 effets sonores, −13,2 LUFS.
+- Hook en deux temps : « PEUR D'ÉCHOUER ? » s'écrase dès la 1re image (feuilles qui volent, Karim qui tremble, écran qui clignote),
+  « ÉCHEC » tamponné puis rayé en rouge (scratch), « REGRET » explose en vert avec rayons et pièces (impact cinématique + glitch + slam).
+  Son : drop, glitch, bip REC, battement de cœur, tampon, montée.
+- Chaque plan : entrées décalées avec un son par élément (pop, tic, ding, cash, tampon), personnages animés,
+  voile rouge qui pulse sur la peur, horloge qui se fêle sur « trop tard », calculatrice qui clignote, chercheurs qui apparaissent,
+  confettis et cœurs sur « abonne-toi ».
+- Toujours : pas de HUD, pas de barre de progression, pas d'écran de fin, mentions à la fin. Aucun chiffre inventé.
