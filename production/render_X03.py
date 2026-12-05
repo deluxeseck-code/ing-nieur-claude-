@@ -15,6 +15,7 @@ import render_X02 as X
 import sami as S_
 import fx
 import style_mrseck as ST   # style MR SECK commun (D-014)
+import hires as HR
 
 W, H, FPS, font = X.W, X.H, X.FPS, X.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = X.INK, X.GOLD, X.RED, X.GREEN, X.WHITE, X.DGOLD
@@ -49,9 +50,9 @@ _SKY = None
 def sky():
     global _SKY
     if _SKY is None:
-        g = np.linspace(0, 1, GROUND)[:, None, None]
+        g = np.linspace(0, 1, HR.P(GROUND))[:, None, None]
         a = np.array(SKY_T, np.float32) * (1 - g) + np.array(SKY_B, np.float32) * g
-        im = Image.new("RGB", (W, H), ROAD); im.paste(Image.fromarray(np.repeat(a, W, 1).astype(np.uint8)), (0, 0))
+        im = Image.new("RGB", (W, H), ROAD); im.paste(Image.fromarray(np.repeat(a, HR.P(W), 1).astype(np.uint8)), (0, 0))
         _SKY = im
     return _SKY.copy()
 
@@ -133,8 +134,8 @@ def sticker(im, txt, cx, cy, a, style="white", size=34, rot=-3):
     if a < 0: return
     sc = 0.2 + 0.95 * ease(a / 0.16) - 0.15 * ease((a - 0.16) / 0.12) if a < 0.28 else 1.0
     s = sticker_img(txt, style, size)
-    s = s.resize((max(1, int(s.width * sc)), max(1, int(s.height * sc))), Image.BICUBIC).rotate(rot, expand=True, resample=Image.BICUBIC)
-    im.paste(s, (int(cx - s.width / 2), int(cy - s.height / 2)), s)
+    s = s.resize((max(1, int(HR.lw(s) * sc)), max(1, int(HR.lh(s) * sc))), Image.BICUBIC).rotate(rot, expand=True, resample=Image.BICUBIC)
+    im.paste(s, (int(cx - HR.lw(s) / 2), int(cy - HR.lh(s) / 2)), s)
 
 def stk(im, k, lt, frag, txt, cx, cy, style="white", size=34, rot=-3, snd="pop", delay=0.0, until=None):
     a0 = at(k, frag, -99) if isinstance(frag, str) else frag
@@ -503,8 +504,8 @@ def frame(tt):
 
 def main():
     out = sys.argv[1]; tmp = out + ".video.mp4"
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{HR.P(W)}x{HR.P(H)}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
     EV = X.EV

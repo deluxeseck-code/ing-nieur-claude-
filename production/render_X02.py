@@ -9,6 +9,7 @@ import json, math, os, random, subprocess, sys, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+import hires as HR   # rendu natif 1080p (style Crépuscule)
 import render_S01E01 as R
 import tighten, fx, decor
 
@@ -81,7 +82,7 @@ def note(im, txt, a, y=1150):
     nd.rectangle([0, 0, w - 1, 63], outline=INK, width=3); nd.text((w / 2, 32), txt, font=f, fill=INK, anchor="mm")
     sc = 0.5 + 0.62 * ease(a / 0.18) - 0.12 * ease((a - 0.18) / 0.15)
     n = n.resize((max(1, int(w * sc)), max(1, int(64 * sc)))).rotate(-3 + 2 * math.sin(a * 3), expand=True, resample=Image.BICUBIC)
-    im.paste(n, (int(W / 2 - n.width / 2), int(y - n.height / 2)), n)
+    im.paste(n, (int(W / 2 - HR.lw(n) / 2), int(y - HR.lh(n) / 2)), n)
 
 # ---------------- MR SECK : dauphin bleu, costume noir, cravate rouge ----------------
 def seck(d, x, y, s, talk, tt, pose=None):
@@ -195,8 +196,8 @@ def confetti(d, a):
 def gray_bg(tt=0):
     global _GBG
     if _GBG is None:
-        a = np.zeros((H, W, 3), np.float32) + np.array(GRAY, np.float32)
-        yy, xx = np.mgrid[0:H, 0:W]
+        a = np.zeros((HR.P(H), HR.P(W), 3), np.float32) + np.array(GRAY, np.float32)
+        yy, xx = np.mgrid[0:HR.P(H), 0:HR.P(W)] / HR.S
         r = np.sqrt(((xx - W / 2) / (W * 0.9)) ** 2 + ((yy - H * 0.45) / (H * 0.7)) ** 2)
         a *= (1.06 - 0.16 * np.clip(r, 0, 1))[:, :, None]
         _GBG = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
@@ -688,7 +689,7 @@ def frame(tt):
 
 def main():
     out = sys.argv[1]; tmp = out + ".video.mp4"
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{HR.P(W)}x{HR.P(H)}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()

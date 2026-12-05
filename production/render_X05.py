@@ -14,6 +14,7 @@ import render_X02 as X          # petits accessoires (billet, jetons, note, conf
 import sami as S_
 import tighten, fx
 import style_mrseck as ST   # style MR SECK commun (D-014)
+import hires as HR
 
 W, H, FPS, font = B.W, B.H, B.FPS, B.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = B.INK, B.GOLD, B.RED, B.GREEN, B.WHITE, B.DGOLD
@@ -132,7 +133,7 @@ def sami(im, d, tt, k, lt, talk, pose):
     if abs(sqx - 1) > 0.004 or abs(sqy - 1) > 0.004:
         lay = lay.resize((int(LW * sqx), int(LH * sqy)), Image.BILINEAR)
     feet_y = int(y + 400 * s) - jump
-    im.paste(lay, (SAMI_X - lay.width // 2, feet_y - lay.height + int(30 * sqy)), lay)
+    im.paste(lay, (SAMI_X - int(HR.lw(lay) // 2), feet_y - int(HR.lh(lay)) + int(30 * sqy)), lay)
     hy = int(feet_y - 235 * sqy)
     emote(d, k, lt, tt, e or EXPR.get(k, "joie"), SAMI_X, hy, a)
     return SAMI_X, int(y) - jump
@@ -556,8 +557,8 @@ def frame(tt):
 
 def main():
     out = sys.argv[1]; tmp = out + ".video.mp4"
-    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
+    p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{HR.P(W)}x{HR.P(H)}", "-r", str(FPS), "-i", "-",
+                          "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-t", f"{TOTAL:.2f}", tmp], stdin=subprocess.PIPE)
     for f in range(int(TOTAL * FPS)): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); p.wait()
     fx.AMB = 'rue'

@@ -41,3 +41,7 @@ Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui re
   - accessoires dessinés par code : production/rec_props.py ;
   - scripts : render_R01.py (casino), render_R02.py (aide de fin d'année), render_R03.py (business ennuyeux), render_R04.py (petit dernier) ;
   - chaque vidéo a son propre hook visuel et sonore dès la 1re image. Pas de HUD, pas de barre de progression, pas d'écran de fin : fin sur l'appel à l'action, mentions en bas.
+- 05/12/2026 : noms des deux styles : « Crépuscule » (D-014, SAMI dans la rue au coucher du soleil) et « REC » (nuit, personnages capsule, néons).
+- 05/12/2026 : style Crépuscule rendu en vrai 1080 × 1920 (validé par l'utilisateur ; 8K écartée : non diffusée par TikTok / Reels / Shorts, fichiers trop lourds pour GitHub).
+  - production/hires.py : le code des scènes reste en coordonnées 720 × 1280, mais chaque tracé, texte et police est redessiné nativement à l'échelle 1,5 (pas d'agrandissement d'image).
+  - échelle réglable par MRSECK_SCALE (1 = ancien rendu 720p) ; encodage crf 20, débit max 8 Mb/s.
