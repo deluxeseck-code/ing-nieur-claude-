@@ -142,3 +142,20 @@ Les minutages sont estimés après le resserrage habituel des pauses. Ils seront
 
 ### Coût voix (ElevenLabs, D-002)
 13 répliques, 1 080 caractères → **≈ 1 080 crédits**. Génération **seulement après « valide »**.
+
+---
+
+### Production (05/12/2026)
+- Voix : 13 répliques Kev (eleven_v4), **1 082 crédits** réellement dépensés (validé, sous la limite de 2 000 de D-013).
+- Vidéo : `videos/X02b_prime_noel_mairie_SAMI.mp4` (59,6 s, −13 LUFS, 147 effets sonores). Rendu : `production/render_X08.py`, voix : `production/audio_X08/`.
+- Style : palette « crépuscule d'hiver » (D-014), SAMI en costume, sous-titres Anton (mots-clés en or), tampons, pastilles 1 à 4. Pas de barre de progression. Pas d'écran de fin : la vidéo s'arrête sur « Envoie ça ! », avec les mentions en bas.
+
+### Bilan d'enseignement — APRÈS (D-005)
+| Prévu | Enseigné | Écart |
+|---|---|---|
+| Prime de Noël de l'État : automatique vers le 15 décembre, RSA / ASS / AER, 152,45 € pour une personne seule | Oui (plans 2-3), montant affiché | — |
+| Aides de fin d'année des mairies via le CCAS : argent, bon d'achat ou colis, selon la commune | Oui (plans 4-6) | — |
+| Qui / Où / Comment / Date limite | Oui (plans 7-10), pastilles 1 à 4 | — |
+| Phrase à dire au téléphone | Oui (plan 11) | — |
+| Les deux aides peuvent s'additionner selon la commune | Oui (plan 12) | — |
+| Appel à l'action | « Envoie ça à quelqu'un qui croit n'avoir droit à rien » | Fin sur le CTA |

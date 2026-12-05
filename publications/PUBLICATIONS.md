@@ -136,3 +136,30 @@ Ton salaire de rêve dépend peut-être de tes amis 👀 (étude Nature, 21 mill
 
 **Commentaire épinglé :**
 Qui, dans ton entourage, t'a fait voir plus grand ? Tague-le 👇
+
+---
+
+## Vidéo n° 2 bis — Prime de Noël et aide de fin d'année de ta mairie (CCAS)
+
+- **Fichier :** `videos/X02b_prime_noel_mairie_SAMI.mp4` (59,6 s, 9:16)
+- **Sujet saisonnier (décembre), France.**
+
+**Titre (YouTube Shorts) :**
+Ta mairie a peut-être un cadeau de Noël pour toi 🎁
+
+**Description complète :**
+La prime de Noël de l'État est versée automatiquement vers le 15 décembre aux personnes au RSA, à l'ASS ou à l'AER : 152,45 € pour une personne seule, un peu plus avec des enfants 💶
+Mais beaucoup ne savent pas que certaines mairies ont AUSSI leur aide de fin d'année, via le CCAS : argent, bon d'achat ou colis 🏛️
+Qui ? Où ? Comment ? Date limite ? SAMI t'explique en 4 points. Et la phrase exacte à dire au téléphone ☎️
+👇 Ta commune propose une aide de fin d'année ? Dis-le en commentaire.
+
+Contenu éducatif. Les règles changent selon la commune : renseigne-toi auprès de ta mairie ou de ton CCAS, et de ta CAF / MSA.
+
+#primedenoel #ccas #aide #argent #mrseck #expliqueparsami #educationfinanciere #mairie
+
+**Version courte TikTok :**
+Ta mairie a peut-être un cadeau de Noël pour toi 🎁 (et elle ne viendra pas te le donner) 👇
+#primedenoel #ccas #argent #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Ta commune donne une aide de fin d'année ? Argent, bon d'achat ou colis ? Dis-le 👇 (ça aidera les autres)
