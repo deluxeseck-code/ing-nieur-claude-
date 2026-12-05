@@ -35,6 +35,14 @@ INK = PAL["Encre (contours)"]; SKIN = PAL["Peau"]; SKIN_D = PAL["Peau ombre"]; H
 JK = PAL["Veste vert canard"]; JK_D = PAL["Veste ombre"]; WHITE = PAL["Chemise"]; RED = PAL["Nœud / carnet rouge"]
 PANTS = PAL["Pantalon"]; SOCK = PAL["Chaussettes jaunes"]; SHOE = PAL["Baskets"]
 MOUTH, TONGUE, BLUSH = (120, 34, 44), (222, 92, 100), (246, 170, 150)
+OUTFIT = "prof"
+def set_outfit(name):
+    """« prof » : veste vert canard + nœud papillon (tenue par défaut).
+    « costume » : costume bleu marine, chemise blanche, cravate rouge."""
+    global OUTFIT, JK, JK_D, PANTS
+    OUTFIT = name
+    if name == "costume": JK, JK_D, PANTS = (36, 52, 92), (24, 36, 66), (36, 44, 72)
+    else: JK, JK_D, PANTS = PAL["Veste vert canard"], PAL["Veste ombre"], PAL["Pantalon"]
 
 
 # ======================= TÊTE =======================
@@ -285,11 +293,14 @@ def body(d, x, y, s, pose="neutre", tt=0.0, view="face", walk=None):
             d.line([(x + side * S(24), top + S(6)), (x + side * S(42), top + S(60)), (x + side * S(16), top + S(84))], fill=JK_D, width=max(2, S(5)))
         d.rectangle([x + S(30), top + S(50), x + S(56), top + S(56)], fill=JK_D)               # poche
         d.line([(x + S(36), top + S(36)), (x + S(36), top + S(54))], fill=(246, 190, 40), width=max(2, S(5)))  # stylo jaune
-        # nœud papillon rouge
-        d.polygon([(x, top + S(14)), (x - S(28), top + S(0)), (x - S(28), top + S(30))], fill=RED, outline=INK)
-        d.polygon([(x, top + S(14)), (x + S(28), top + S(0)), (x + S(28), top + S(30))], fill=RED, outline=INK)
-        d.ellipse([x - S(8), top + S(6), x + S(8), top + S(22)], fill=RED, outline=INK)
-        for k in range(3): d.ellipse([x - S(3), top + S(50 + k * 34), x + S(3), top + S(56 + k * 34)], fill=INK)
+        if OUTFIT == "costume":   # cravate rouge
+            d.polygon([(x - S(10), top + S(4)), (x + S(10), top + S(4)), (x + S(6), top + S(20)), (x - S(6), top + S(20))], fill=RED, outline=INK)
+            d.polygon([(x - S(6), top + S(20)), (x + S(6), top + S(20)), (x + S(14), top + S(118)), (x, top + S(134)), (x - S(14), top + S(118))], fill=RED, outline=INK)
+        else:   # nœud papillon rouge
+            d.polygon([(x, top + S(14)), (x - S(28), top + S(0)), (x - S(28), top + S(30))], fill=RED, outline=INK)
+            d.polygon([(x, top + S(14)), (x + S(28), top + S(0)), (x + S(28), top + S(30))], fill=RED, outline=INK)
+            d.ellipse([x - S(8), top + S(6), x + S(8), top + S(22)], fill=RED, outline=INK)
+            for k in range(3): d.ellipse([x - S(3), top + S(50 + k * 34), x + S(3), top + S(56 + k * 34)], fill=INK)
     elif view == "profil":
         d.polygon([(x - S(46), top + S(10)), (x - S(20), top + S(6)), (x - S(30), top + S(170)), (x - S(46), top + S(170))], fill=WHITE)
         d.rounded_rectangle([x - S(30), top, x + S(w), top + S(170)], S(26), fill=JK, outline=INK, width=lw)
