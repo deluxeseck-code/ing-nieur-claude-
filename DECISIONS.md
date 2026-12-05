@@ -45,3 +45,7 @@ Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui re
 - 05/12/2026 : style Crépuscule rendu en vrai 1080 × 1920 (validé par l'utilisateur ; 8K écartée : non diffusée par TikTok / Reels / Shorts, fichiers trop lourds pour GitHub).
   - production/hires.py : le code des scènes reste en coordonnées 720 × 1280, mais chaque tracé, texte et police est redessiné nativement à l'échelle 1,5 (pas d'agrandissement d'image).
   - échelle réglable par MRSECK_SCALE (1 = ancien rendu 720p) ; encodage crf 20, débit max 8 Mb/s.
+- 05/12/2026 : nouveau style « Lumière noire » (demande : respecter le hook, les animations, l'ambiance et les effets de la vidéo de référence).
+  - On reprend le FORMAT seulement : fond noir avec trame de points, pictogrammes blancs lumineux (halo / bloom), étiquette blanche en haut, ligne de sol en pointillés, compteurs, nappe sonore sombre et petits « tic » à chaque apparition. Dessins, textes et script restent les nôtres.
+  - Hook conservé (D-012) : image pleine dès la 1re image, compteur qui défile, ombre géante, texte qui s'écrase ; impact grave + battement de cœur + compteur sonore.
+  - Rendu natif 1080 × 1920. Script : production/render_L07.py. Sons ajoutés dans fx.py : cine_hit, ui_tick, shimmer, counter, heartbeat, piano, dark_music.

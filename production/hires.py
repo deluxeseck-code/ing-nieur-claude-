@@ -19,9 +19,18 @@ if S != 1.0 and not getattr(Image, "_mrseck_hires", False):
     Image._mrseck_hires = True
     _new, _paste, _resize, _Draw = Image.new, Image.Image.paste, Image.Image.resize, ImageDraw.Draw
 
+    _RAW = [0]   # fromarray / frombytes créent une image déjà à la taille physique : pas de mise à l'échelle
     def new(mode, size, color=0):
+        if _RAW[0]: return _new(mode, size, color)
         return _new(mode, (max(1, P(size[0])), max(1, P(size[1]))), color)
     Image.new = new
+    def _raw(fn):
+        def w(*a, **k):
+            _RAW[0] += 1
+            try: return fn(*a, **k)
+            finally: _RAW[0] -= 1
+        return w
+    Image.fromarray, Image.frombytes, Image.frombuffer = _raw(Image.fromarray), _raw(Image.frombytes), _raw(Image.frombuffer)
 
     _PD = [0]
     def paste(self, im, box=None, mask=None):

@@ -296,3 +296,66 @@ def build_track(events, total, music_gain=0.16, bpm=104, ambience_gain=0.0, melo
     y = y[: int(total * SR)]
     y /= max(1.0, np.abs(y).max() / 0.9)
     return np.stack([y, y], 1).astype(np.float32)
+
+# ---- ambiance « Lumière noire » (fond noir, pictos lumineux) : sons feutrés et cinématiques ----
+def cine_hit():   # impact cinématique grave avec longue traîne
+    d = 2.6; t = _t(d)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(90, 32, len(t))) / SR) * np.exp(-t * 1.6)
+    y = np.tanh(y * 1.8)
+    tail = _lp(rng.standard_normal(len(t)), 40) * np.exp(-t * 1.2) * 0.35
+    y[:900] += rng.standard_normal(900) * np.linspace(0.7, 0, 900)
+    y = y + tail
+    return 0.95 * y / (np.abs(y).max() + 1e-9)
+def ui_tick():   # petit « tic » de verre (apparition d'un élément)
+    t = _t(0.06); y = np.sin(2 * np.pi * 3200 * t) * np.exp(-t * 90) + 0.4 * np.sin(2 * np.pi * 5100 * t) * np.exp(-t * 140)
+    return 0.6 * y
+def shimmer():   # halo qui s'allume : souffle doux + harmoniques aiguës
+    d = 0.7; t = _t(d); env = np.sin(np.linspace(0, np.pi, len(t))) ** 2
+    y = _lp(rng.standard_normal(len(t)), 4) * 0.4 * env
+    for f in (1760, 2217, 2637, 3520): y += np.sin(2 * np.pi * f * t) * 0.12 * env * np.exp(-t * 3)
+    return 0.7 * y / (np.abs(y).max() + 1e-9)
+def counter():   # compteur qui défile : rafale de tics qui accélère puis ralentit
+    d = 1.6; n = int(d * SR); y = np.zeros(n); k = 0.0
+    while k < d - 0.05:
+        seg = ui_tick() * 0.6; i = int(k * SR); y[i:i + len(seg)] += seg[: n - i]
+        k += 0.11 - 0.07 * np.sin(np.pi * k / d)
+    return y
+def heartbeat():   # battement de cœur grave (tension)
+    out = np.zeros(int(1.0 * SR))
+    for a, g in ((0.0, 1.0), (0.24, 0.7)):
+        t = _t(0.22); s = np.sin(2 * np.pi * 55 * t) * np.exp(-t * 22) * g
+        i = int(a * SR); out[i:i + len(s)] += s
+    return 0.9 * out
+def piano():   # note de piano feutrée (mise en valeur)
+    d = 2.2; t = _t(d); f = 440.0
+    y = sum(np.sin(2 * np.pi * f * m * t) * a * np.exp(-t * (1.5 + m)) for m, a in ((1, 1.0), (2, 0.4), (3, 0.15), (4, 0.08)))
+    return 0.5 * y * _env(len(t), 0.004)
+SFX.update({"cine_hit": (cine_hit, 0.9), "ui_tick": (ui_tick, 0.22), "shimmer": (shimmer, 0.22), "counter": (counter, 0.25),
+            "heartbeat": (heartbeat, 0.55), "piano": (piano, 0.25)})
+
+def dark_music(total, bpm=72):
+    """Nappe sombre et cinématique : drone en la mineur qui respire + arpèges de piano lointains + pulsation sourde."""
+    n = int(total * SR); t = np.arange(n) / SR; beat = 60 / bpm
+    chords = [(110.0, 130.8, 164.8), (87.3, 110.0, 130.8), (98.0, 123.5, 146.8), (82.4, 98.0, 123.5)]   # Am, F, G, Em
+    y = np.zeros(n); bar = 4 * beat
+    for j in range(int(total / bar) + 1):
+        a, b = int(j * bar * SR), min(n, int((j + 1) * bar * SR + 0.5 * SR))
+        if a >= n: break
+        tt = t[a:b] - t[a]; ch = chords[j % 4]
+        env = np.minimum(1, tt / 0.8) * np.minimum(1, (tt[-1] - tt + 1e-3) / 0.6)
+        pad = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.003 * tt) for f in ch)
+        y[a:b] += pad * env * 0.10
+        for k, f in enumerate((ch[0] * 4, ch[1] * 4, ch[2] * 4, ch[1] * 4)):   # arpège de piano feutré
+            s = int(a + k * beat * SR)
+            if s >= n: break
+            d = int(1.6 * SR); te = np.arange(min(d, n - s)) / SR
+            note = (np.sin(2 * np.pi * f * te) + 0.3 * np.sin(4 * np.pi * f * te)) * np.exp(-te * 2.5) * 0.05
+            y[s:s + len(note)] += note
+            e = s + int(beat * 0.75 * SR)   # écho
+            if e < n: m = min(len(note), n - e); y[e:e + m] += note[:m] * 0.35
+        s = a   # pulsation sourde à chaque mesure
+        p = np.sin(2 * np.pi * 48 * np.arange(int(0.3 * SR)) / SR) * np.exp(-np.arange(int(0.3 * SR)) / SR * 14) * 0.25
+        m = min(len(p), n - s); y[s:s + m] += p[:m]
+    air = _lp(rng.standard_normal(n), 60) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.05 * t)) * 0.6
+    y += air * 0.06
+    return y / (np.abs(y).max() + 1e-9)
