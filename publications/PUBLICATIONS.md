@@ -218,8 +218,6 @@ Regarde jusqu'à la fin : l'exercice qui l'a fait bouger, sans sauter dans le vi
 📩 Envoie-la à quelqu'un qui repousse son projet depuis trop longtemps.
 💬 C'est quoi, ton « et si » ?
 
-Histoire inventée. Contenu éducatif, pas un conseil financier. Étude : Gilovich & Medvec, Psychological Review, 1995.
-
 **Hashtags :**
 #argent #mindset #business #entrepreneur #regret #educationfinanciere #mrseck #expliqueparsami
 
