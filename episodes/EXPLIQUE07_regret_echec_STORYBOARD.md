@@ -64,7 +64,7 @@ Pas de HUD, pas de barre de progression, pas d'écran de fin.
   confettis et cœurs sur « abonne-toi ».
 - Toujours : pas de HUD, pas de barre de progression, pas d'écran de fin, mentions à la fin. Aucun chiffre inventé.
 
-## Proposition v2 du script selon D-015 (en attente de validation)
+## Script v2 selon D-015 (validé le 05/12/2026, 1 138 crédits)
 Audit du script actuel : bon hook (contradiction), mais pas de boucle ouverte, pas de relance « pourquoi ? », pas de déclencheur de partage, fin qui ne renvoie pas au début.
 Changements : promesse de l'exercice dès 5 s, « Mais il ne le fait jamais » + « Pourquoi ? » (relance), phrases raccourcies, partage ciblé, dernière phrase qui reboucle sur la première.
 Clips 8 et 9 inchangés (voix actuelle réutilisée). À regénérer : 9 clips, environ 1 138 crédits.
@@ -80,3 +80,15 @@ Clips 8 et 9 inchangés (voix actuelle réutilisée). À regénérer : 9 clips, 
 8. Cette image lui fait plus peur que le risque. Mais attention : il ne saute pas dans le vide.  *(inchangé)*
 9. Il garde son salaire. Il teste le soir et le week-end. Et il fixe la somme qu'il accepte de perdre. Pas un euro de plus.  *(inchangé)*
 10. Envoie ça à quelqu'un qui repousse son projet depuis trop longtemps. Et toi, c'est quoi ton « et si » ? Dis-le en commentaire, et abonne-toi. Parce que le plus cher, ce n'est jamais l'échec.
+
+## Production v2 (05/12/2026)
+- Voix : 9 clips neufs Kev eleven_v4 (148 + 120 + 108 + 100 + 95 + 192 + 72 + 113 + 190 = 1 138 crédits), clips 9 et 10 repris d'audio_X10 → production/audio_X11/.
+- Rendu : production/render_R07v2.py → videos/X07_regret_echec_REC_v2.mp4 (72,9 s, 29 plans, 186 effets sonores, −13,1 LUFS).
+- Grille D-015 :
+  - [x] Hook lisible sans le son : « LE PLUS CHER DE TA VIE ? », billets et pièces, puis « L'ÉCHEC » barré « NON ».
+  - [x] Boucle ouverte avant 8 s : carte « ? » (« autre chose… ») + cadeau « À LA FIN : L'EXERCICE », tenue au plan « L'EXERCICE » (le cadeau s'ouvre).
+  - [x] Relances : « JAMAIS » (≈ 13 s), « POURQUOI ? » (≈ 15 s), « EN GROS PLAN », « LA FACTURE », « TROP TARD ».
+  - [x] Personnage avec désir et obstacle (Karim, son business, ses deux peurs).
+  - [x] Une seule source réelle (Gilovich & Medvec, 1995), aucun chiffre inventé.
+  - [x] Partage (« ENVOIE ÇA à celui qui repousse »), question à commentaire, abonne-toi.
+  - [x] Dernier plan qui reboucle sur le hook : « LE PLUS CHER… JAMAIS L'ÉCHEC ».
