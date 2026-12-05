@@ -198,3 +198,31 @@ Contenu éducatif, pas un conseil financier.
 
 **Commentaire épinglé :**
 Laquelle tu as déjà ? N°3, N°2 ou N°1 ? 👇 (La 4ᵉ arrive en partie 2.)
+
+---
+
+## Vidéo n° 7 — Crains le regret, pas l'échec (format REC)
+
+- **Fichier :** `videos/X07_regret_echec_REC.mp4` (≈ 67 s, 9:16)
+- **Sujet intemporel.**
+
+**Titre (YouTube Shorts) :**
+Tu as peur d'échouer ? Mauvaise peur 👀
+
+**Légende :**
+Karim a un bon job… et une idée qui le travaille depuis des années 💡
+L'échec lui dit « reste ». Le regret lui dit « vas-y ».
+Des chercheurs de Cornell l'ont observé : avec les années, ce qui pèse le plus, c'est ce qu'on n'a jamais tenté ⏳
+Mais pas question de sauter dans le vide : il garde son salaire, teste le soir et fixe ce qu'il accepte de perdre.
+
+Histoire inventée. Contenu éducatif, pas un conseil financier. Étude : Gilovich & Medvec, Psychological Review, 1995.
+
+**Hashtags :**
+#argent #mindset #business #entrepreneur #regret #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Tu as peur d'échouer ? Mauvaise peur 👀 Le regret coûte plus cher… (et on ne saute pas dans le vide) 👇 C'est quoi, ton « et si » ?
+#argent #mindset #mrseck #expliqueparsami #entrepreneur
+
+**Commentaire épinglé :**
+C'est quoi, ton « et si » ? 👇
