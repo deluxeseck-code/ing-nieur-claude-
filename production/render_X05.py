@@ -13,6 +13,7 @@ import render_X03 as B          # décor de rue, étiquettes, SAMI
 import render_X02 as X          # petits accessoires (billet, jetons, note, confettis)
 import sami as S_
 import tighten, fx
+import style_mrseck as ST   # style MR SECK commun (D-014)
 
 W, H, FPS, font = B.W, B.H, B.FPS, B.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = B.INK, B.GOLD, B.RED, B.GREEN, B.WHITE, B.DGOLD
@@ -22,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ADIR = os.path.join(HERE, "au
 
 tighten.MAXP, tighten.TEMPO = 0.08, 1.09
 CLIPS = tighten.tighten(json.load(open(os.path.join(ADIR, "clips.json"))), ADIR)
-GAP, END = 0.12, 1.4   # pas de carte résumé (D-012)
+GAP, END = 0.12, 2.4   # fin = écran MR SECK « Envoie ça » (D-014)
 HOLD = {0: 0.4, 1: 0.2, 5: 0.2, 6: 0.5, 7: 0.4, 8: 0.3, 10: 0.6}
 STARTS, t = [], 0.0
 for c in CLIPS: STARTS.append(t); t += c["dur"] + GAP + HOLD.get(len(STARTS) - 1, 0)
@@ -464,21 +465,7 @@ def groups(ws):
     if cur: out.append(cur)
     return out
 def caption(d, k, lt):
-    ws = CLIPS[k]["words"]; cur = None
-    for j, (w, a, b) in enumerate(ws):
-        if lt >= a - 0.02: cur = j
-    if cur is None or lt > ws[-1][2] + 0.4: return
-    g = next(g for g in groups(ws) if cur in g); words = [ws[j][0].rstrip(".,:;…!?").upper() for j in g]
-    size = 56
-    while d.textlength("   ".join(words), font=font(size)) > W - 60: size -= 2
-    fn = font(size); sp = d.textlength(" ", font=fn) * 1.7
-    tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
-    pop = 1 + 0.07 * (1 - ease((lt - ws[cur][1]) / 0.12))
-    for j, w in zip(g, words):
-        col = (255, 80, 70) if w.lower().strip("«» ") in KEYW else WHITE
-        f = font(int(size * pop)) if j == cur else fn
-        d.text((x + d.textlength(w, font=fn) / 2, 905), w, font=f, fill=col, anchor="mm", stroke_width=3, stroke_fill=(20, 20, 26))
-        x += d.textlength(w, font=fn) + sp
+    ST.caption(d, CLIPS[k]["words"], lt, KEYW)
 
 GAGS = {3: ("Ça sent le business… et pas que.", 0.62), 7: ("Le camion ne se paie pas tout seul.", 0.8)}
 CONFETTI = {9: "honnête", 10: "abonne"}
@@ -510,9 +497,12 @@ def _hcoin(d, x, y, r, tt):
     d.ellipse([x - w, y - r, x + w, y + r], fill=(255, 200, 40), outline=INK, width=3)
     if w > r * 0.4: d.text((x, y), "€", font=font(int(r * 1.1)), fill=(150, 90, 0), anchor="mm")
 
+MENTIONS = ['Contenu éducatif, pas un conseil en investissement.', "Aucun revenu n'est garanti."]
+
 def frame(tt):
     global NOW
     NOW = tt; wo = woff(tt)
+    if tt >= TOTAL - END: return ST.end_screen(tt, TOTAL, END, MENTIONS, sfx)   # D-014
     im = B.street(tt, wo); d = ImageDraw.Draw(im)
     endc = False   # plus de carte résumé : fin sur « abonne-toi » (D-012)
     k = NS - 1 if endc else pos(tt); lt = tt - STARTS[k]
@@ -521,7 +511,7 @@ def frame(tt):
     else: sfx("swoosh", STARTS[k], key=("wh", k))
     if walking(tt):
         step = int(tt * 3.2); sfx("step", step / 3.2, key=("pas", step))
-    garland(d, tt); speed_lines(d, tt)
+    speed_lines(d, tt)
     for j in (k - 1, k):
         if 0 <= j < NS: prop(j, d, PX + WEND[j] - wo, tt - STARTS[j], tt)
     if not endc: falling_leaves(d, tt, k, lt)
@@ -536,7 +526,7 @@ def frame(tt):
     else: end_card(im, d, tt)
     if k == 0 and lt < 1.8 and not endc:   # étiquette du prénom
         sfx("plop", 0.2, key="nametag"); sticker(im, "SAMI", SAMI_X + 130, GROUND - 230, lt - 0.2, "gold", 28, -6)
-    street_life(d, tt); snow(d, tt)
+    street_life(d, tt)
     kz, (shx, shy) = bubbles(d, k, lt, sx, sy) if not endc else (0.0, (0, 0))
     if not endc:
         if k in CONFETTI:
@@ -546,11 +536,6 @@ def frame(tt):
             txt, frac = GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1225)
         caption(d, k, lt)
-    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions + signature sur le dernier plan (D-012)
-        sfx("sting", TOTAL - END, key="sting")
-        sticker(im, "SAMI · MR SECK", 500, 715, tt - (TOTAL - END) + 0.2, "red", 34, -3)
-        d.text((360, 1190), 'Contenu éducatif, pas un conseil en investissement.', font=font(21), fill=(230, 230, 236), anchor="mm")
-        d.text((360, 1224), "Aucun revenu n'est garanti.", font=font(21), fill=(230, 230, 236), anchor="mm")
     # HOOK VISUEL (D-012) : zoom choc + secousse dès la 1re image, pluie de pièces
     if tt < 0.5:
         kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))
@@ -565,8 +550,6 @@ def frame(tt):
         cw, ch = W / z, H / z
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
-    d = ImageDraw.Draw(im)   # barre de progression (rétention, D-012)
-    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=GOLD)
     return im
 
 def main():

@@ -14,12 +14,13 @@ from PIL import Image, ImageDraw
 import render_X02 as X
 import sami as S_
 import fx
+import style_mrseck as ST   # style MR SECK commun (D-014)
 
 W, H, FPS, font = X.W, X.H, X.FPS, X.font
 INK, GOLD, RED, GREEN, WHITE, DGOLD = X.INK, X.GOLD, X.RED, X.GREEN, X.WHITE, X.DGOLD
 CLIPS, STARTS, TOTAL, END, HOLD = X.CLIPS, X.STARTS, X.TOTAL, X.END, X.HOLD
 at, sfx = X.at, X.sfx
-END = 1.4; TOTAL = X.TOTAL - X.END + END; X.END, X.TOTAL = END, TOTAL   # pas de carte résumé (D-012)
+END = 2.4; TOTAL = X.TOTAL - X.END + END; X.END, X.TOTAL = END, TOTAL   # pas de carte résumé (D-012)
 SKY_T, SKY_B = (120, 200, 245), (200, 236, 252)
 GROUND, CURB, ROAD, DASH = 790, 812, (52, 56, 66), (235, 235, 225)
 SAMI_X, PX = 200, 500                 # SAMI à gauche, accessoire du plan à droite
@@ -68,7 +69,10 @@ def house(d, x, base, w, h, col, roof):
         d.rectangle([wx, base - h * 0.7, wx + w * 0.18, base - h * 0.45], fill=(170, 215, 245), outline=INK, width=2)
     d.rectangle([x + w * 0.42, base - h * 0.38, x + w * 0.58, base], fill=(150, 98, 64), outline=INK, width=2)
 
-def street(tt, wo):
+def street(tt, wo):   # rue « crépuscule d'hiver » (D-014), partagée par toutes les vidéos
+    return ST.street(tt, wo)
+
+def street_v1(tt, wo):
     im = sky(); d = ImageDraw.Draw(im)
     rnd = random.Random(3)
     for j in range(7):   # nuages qui dérivent (et défilent un peu)
@@ -109,6 +113,7 @@ def street(tt, wo):
 _STK = {}
 STYLES = {"ink": ((24, 24, 32), WHITE, WHITE), "white": (WHITE, INK, INK), "red": (RED, WHITE, INK), "green": ((36, 150, 80), WHITE, INK),
           "gold": ((255, 200, 60), INK, INK), "navy": ((36, 52, 92), WHITE, INK)}
+STYLES.update(ST.STICKER_STYLES); S_.set_outfit("costume")   # D-014
 def sticker_img(txt, style, size):
     key = (txt, style, size)
     if key not in _STK:
@@ -403,22 +408,7 @@ KEYW = {"horloge", "d'horloge", "jamais", "case", "100", "euros", "oublier", "l'
         "même", "argent", "maths", "trente-sept", "dix-neuf", "zéro", "casino", "virgule", "pour", "cent", "bas", "temps", "poche",
         "limite", "vrais", "maison", "pain", "fond", "abonne-toi"}
 def caption(d, k, lt):
-    ws = CLIPS[k]["words"]; cur = None
-    for j, (w, a, b) in enumerate(ws):
-        if lt >= a - 0.02: cur = j
-    if cur is None or lt > ws[-1][2] + 0.4: return
-    g = next(g for g in X.groups(ws) if cur in g); words = [ws[j][0].rstrip(".,:;…").upper() for j in g]
-    size = 56
-    while d.textlength(" ".join(words), font=font(size)) > W - 60: size -= 2
-    sp = d.textlength(" ", font=font(size)) * 1.7; fn = font(size)
-    tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
-    pop = 1 + 0.07 * (1 - ease((lt - ws[cur][1]) / 0.12))
-    for j, w in zip(g, words):
-        key = w.lower().strip("?!«» ")
-        col = (255, 80, 70) if key in KEYW else WHITE
-        f = font(int(size * pop)) if j == cur else fn
-        d.text((x + d.textlength(w, font=fn) / 2, 905), w, font=f, fill=col, anchor="mm", stroke_width=3, stroke_fill=(20, 20, 26))
-        x += d.textlength(w, font=fn) + sp
+    ST.caption(d, CLIPS[k]["words"], lt, KEYW)
 
 # ---------------- carte de fin ----------------
 def end_card(im, d, tt, wo):
@@ -441,9 +431,12 @@ def _hcoin(d, x, y, r, tt):
     d.ellipse([x - w, y - r, x + w, y + r], fill=(255, 200, 40), outline=INK, width=3)
     if w > r * 0.4: d.text((x, y), "€", font=font(int(r * 1.1)), fill=(150, 90, 0), anchor="mm")
 
+MENTIONS = ["Les jeux d'argent peuvent créer une dépendance.", 'Contenu éducatif. Simulation illustrative.']
+
 def frame(tt):
     X.NOW = tt
     wo = woff(tt)
+    if tt >= TOTAL - END: return ST.end_screen(tt, TOTAL, END, MENTIONS, sfx)   # D-014
     im = street(tt, wo); d = ImageDraw.Draw(im)
     endc = False   # plus de carte résumé : fin sur « abonne-toi » (D-012)
     k = NS - 1 if endc else X.pos(tt); lt = tt - STARTS[k]
@@ -489,11 +482,6 @@ def frame(tt):
             txt, frac = X.GAGS[k]; a = lt - frac * dur(k)
             if a >= 0: sfx("boing", STARTS[k] + frac * dur(k), key=("gag", k)); X.note(im, txt, a, y=1160)
         caption(d, k, lt)
-    if k == NS - 1 and lt >= at(k, "abonne"):   # mentions + signature sur le dernier plan (D-012)
-        sfx("sting", TOTAL - END, key="sting")
-        sticker(im, "SAMI · MR SECK", 500, 715, tt - (TOTAL - END) + 0.2, "red", 34, -3)
-        d.text((360, 1190), "Les jeux d'argent peuvent créer une dépendance.", font=font(21), fill=(230, 230, 236), anchor="mm")
-        d.text((360, 1224), 'Contenu éducatif. Simulation illustrative.', font=font(21), fill=(230, 230, 236), anchor="mm")
     # HOOK VISUEL (D-012) : zoom choc + secousse dès la 1re image, pluie de pièces
     if tt < 0.5:
         kz = max(kz, 0.2 * (1 - ease(tt / 0.5)))
@@ -509,8 +497,6 @@ def frame(tt):
         cw, ch = W / z, H / z
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
-    d = ImageDraw.Draw(im)   # barre de progression (rétention, D-012)
-    d.rectangle([0, 0, W, 8], fill=(30, 30, 40)); d.rectangle([0, 0, int(W * tt / TOTAL), 8], fill=GOLD)
     return im
 
 def main():

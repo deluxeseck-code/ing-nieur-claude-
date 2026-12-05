@@ -28,3 +28,4 @@ Demande : « sois plus original avec tes couleurs, choix de combinaison parfaite
 - écran de fin en dégradé indigo → prune.
 Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui ressortent sur un fond sombre (lisibilité mobile).
 - 05/12/2026 : à la demande de l'utilisateur, la barre de progression en haut de l'image est retirée (complète D-012).
+- 05/12/2026 : D-014 appliquée aux vidéos 1 à 5 (0 crédit, voix existantes) : palette « crépuscule d'hiver », SAMI en costume, sous-titres Anton avec mots-clés en or, étiquettes corail / menthe / or, écran de fin MR SECK « Envoie ça → » (2,4 s) avec les mentions, sans barre de progression. Style commun : production/style_mrseck.py.
