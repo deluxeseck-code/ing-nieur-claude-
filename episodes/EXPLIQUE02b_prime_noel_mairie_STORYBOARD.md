@@ -134,7 +134,7 @@ Les minutages sont estimés après le resserrage habituel des pauses. Ils seront
 - **Écran de fin (≈ 2 s) :**
   - fond bleu nuit `#1B2440` ;
   - SAMI au centre qui salue ;
-  - avatar rond + « @[ton_compte] » ;
+  - avatar rond + nom du compte : « MR SECK » (le projet de Mr Seck ; identifiant exact « @… » à confirmer avant le rendu) ;
   - bouton rouge arrondi « Envoie ça → » qui pulse ;
   - mentions en bas : « Contenu éducatif. Les règles changent selon la commune : renseigne-toi auprès de ta mairie ou de ton CCAS, et de ta CAF / MSA. »
 - **Geste :** SAMI fait un clin d'œil et pointe le bouton.
