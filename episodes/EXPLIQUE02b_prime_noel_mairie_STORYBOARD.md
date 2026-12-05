@@ -30,7 +30,7 @@
   - punch de zoom à chaque nouvelle scène ;
   - barre de progression en haut.
 
-### Script voix off minuté (11 répliques + fin, ≈ 1 040 caractères)
+### Script voix off minuté (13 répliques, 1 080 caractères)
 Les minutages sont estimés après le resserrage habituel des pauses. Ils seront recalés sur la vraie voix.
 
 | # | Temps | Voix (SAMI) |
@@ -141,4 +141,4 @@ Les minutages sont estimés après le resserrage habituel des pauses. Ils seront
 - **Fiche :** avatar cercle 140 px (tête de SAMI sur fond jaune moutarde). Bouton rouge `#E63B2E` 360×90 px, texte blanc, flèche.
 
 ### Coût voix (ElevenLabs, D-002)
-13 répliques, ≈ 1 040 caractères → **≈ 1 040 crédits**. Génération **seulement après « valide »**.
+13 répliques, 1 080 caractères → **≈ 1 080 crédits**. Génération **seulement après « valide »**.
