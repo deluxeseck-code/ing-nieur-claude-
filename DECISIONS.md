@@ -18,3 +18,12 @@
 | D-013 | 05/12/2026 | **Plafond ElevenLabs :** jamais plus de **2 000 crédits** dépensés sans validation explicite de la direction. Ce plafond s'ajoute à la règle existante : chaque génération est annoncée avec son coût et attend « valide ». | Production audio | VALIDÉ |
 
 Toute modification d'une décision validée doit être soumise à la direction générale (Prompt 00) et documentée ici.
+
+## D-014 — Palette originale « crépuscule d'hiver » (05/12/2026)
+Demande : « sois plus original avec tes couleurs, choix de combinaison parfaite ». Le ciel moutarde du gabarit est remplacé par une palette propre à MR SECK :
+- ciel en dégradé bleu nuit #1B2A4E → prune #5C3C7A → pêche #FF9A76, soleil bas avec halo, étoiles qui scintillent ;
+- silhouettes lointaines prune foncé #4A3468 ; maisons crème #F7E8D2, sauge #78BAB0, vieux rose #E8A096 ; toits bleu canard #265462 ; fenêtres allumées ambre #FFD67A ; arbres pin #2E6E5A ;
+- route aubergine-encre #28263A ;
+- accents : corail #FF5A5F (tampons, cadeau, bouton), menthe #20B296 (validé, aides), or #FFC83C (mots-clés des sous-titres, barre de progression) ;
+- écran de fin en dégradé indigo → prune.
+Principe : harmonie complémentaire bleu / orangé, avec des accents vifs qui ressortent sur un fond sombre (lisibilité mobile).

@@ -309,8 +309,13 @@ def label_tag(d, x, y, txt, size=18, fill=WHITE, col=INK):
     d.text((x, y), txt, font=font(size), fill=col, anchor="mm")
 
 # ---------------- style « ciel moutarde » (gabarit de la direction) ----------------
-MUSTARD, ROAD8, OCRE = (242, 199, 68), (58, 61, 69), [(232, 210, 166), (217, 181, 122), (201, 154, 91)]
-RED8, GREEN8, YEL8, NIGHT = (230, 59, 46), (63, 163, 77), (255, 210, 63), (27, 36, 64)
+# Palette originale MR SECK « crépuscule d'hiver » : bleu nuit → prune → pêche,
+# fenêtres allumées ambre, accents corail / menthe / or (complémentaires bleu-orangé).
+SKY_T, SKY_M, SKY_B = (27, 42, 78), (92, 60, 122), (255, 154, 118)
+MUSTARD, ROAD8 = (255, 154, 118), (40, 38, 58)
+OCRE = [(247, 232, 210), (120, 186, 176), (232, 160, 150)]   # crème, sauge, vieux rose
+ROOF8, DOOR8, WIN8, PINE8, FAR8 = (38, 84, 98), (92, 60, 122), (255, 214, 122), (46, 110, 90), (74, 52, 104)
+RED8, GREEN8, YEL8, NIGHT = (255, 90, 95), (32, 178, 150), (255, 200, 60), (33, 30, 72)
 FONT_C = os.path.join(HERE, "fonts", "Anton-latin.woff")
 _FC = {}
 def fontc(n):
@@ -323,35 +328,42 @@ def sky8():
     global _BG8
     if _BG8 is None:
         im = Image.new("RGB", (W, H), ROAD8); d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, W, GROUND], fill=MUSTARD)
+        for y in range(GROUND):
+            t = y / GROUND
+            a, b, u = (SKY_T, SKY_M, t / 0.5) if t < 0.5 else (SKY_M, SKY_B, (t - 0.5) / 0.5)
+            d.line([(0, y), (W, y)], fill=tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3)))
+        for r_ in range(150, 0, -6):   # soleil bas, halo doux
+            k_ = r_ / 150; col = tuple(int(SKY_B[i] + ((255, 226, 170)[i] - SKY_B[i]) * (1 - k_) ** 0.6) for i in range(3))
+            d.ellipse([520 - r_, GROUND - 170 - r_, 520 + r_, GROUND - 170 + r_], fill=col)
         _BG8 = im
     return _BG8.copy()
 
 def building8(d, x, base, w, h, col, kind):
     if kind == 0:   # maison
         d.rectangle([x, base - h, x + w, base], fill=col, outline=INK, width=4)
-        d.polygon([(x - 8, base - h), (x + w / 2, base - h - w * 0.42), (x + w + 8, base - h)], fill=OCRE[2], outline=INK)
-        d.rectangle([x + w * 0.4, base - h * 0.45, x + w * 0.6, base], fill=(150, 98, 64), outline=INK, width=3)
-        d.rectangle([x + w * 0.12, base - h * 0.8, x + w * 0.32, base - h * 0.55], fill=(250, 240, 210), outline=INK, width=3)
-        d.rectangle([x + w * 0.68, base - h * 0.8, x + w * 0.88, base - h * 0.55], fill=(250, 240, 210), outline=INK, width=3)
+        d.polygon([(x - 8, base - h), (x + w / 2, base - h - w * 0.42), (x + w + 8, base - h)], fill=ROOF8, outline=INK)
+        d.rectangle([x + w * 0.4, base - h * 0.45, x + w * 0.6, base], fill=DOOR8, outline=INK, width=3)
+        d.rectangle([x + w * 0.12, base - h * 0.8, x + w * 0.32, base - h * 0.55], fill=WIN8, outline=INK, width=3)
+        d.rectangle([x + w * 0.68, base - h * 0.8, x + w * 0.88, base - h * 0.55], fill=WIN8, outline=INK, width=3)
     else:   # immeuble
         d.rectangle([x, base - h, x + w, base], fill=col, outline=INK, width=4)
         for r in range(int(h / 40) - 1):
             for c in range(int(w / 34)):
-                d.rectangle([x + 10 + c * 34, base - h + 14 + r * 40, x + 30 + c * 34, base - h + 38 + r * 40], fill=(250, 240, 210), outline=INK, width=2)
+                d.rectangle([x + 10 + c * 34, base - h + 14 + r * 40, x + 30 + c * 34, base - h + 38 + r * 40], fill=WIN8 if (r * 7 + c * 3 + int(x)) % 5 else (70, 72, 96), outline=INK, width=2)
 
 def street8(tt, wo):
     im = sky8(); d = ImageDraw.Draw(im)
     rnd = random.Random(3)
-    for j in range(6):   # petits nuages blancs cartoon
-        x0 = rnd.uniform(0, 1100); y = rnd.uniform(140, 520); s = rnd.uniform(0.5, 0.8)
-        B.cloud(d, (x0 - 10 * tt - 0.15 * wo) % 1100 - 180, y, s)
+    for j in range(40):   # étoiles qui scintillent dans le haut du ciel
+        x0 = rnd.uniform(0, W); y = rnd.uniform(20, 420); ph = rnd.uniform(0, 6.3)
+        rr = 1.5 + 1.5 * (0.5 + 0.5 * math.sin(tt * 3 + ph)) * (1 - y / 420)
+        d.ellipse([x0 - rr, y - rr, x0 + rr, y + rr], fill=(255, 240, 220))
     xo = -(0.25 * wo) % 960   # silhouettes lointaines (aplats ocre, sans contour)
     for rep in (-1, 0, 1, 2):
         x = rep * 960 - xo; r2 = random.Random(5)
         while x < rep * 960 - xo + 960:
             w_ = r2.randint(60, 120); h_ = r2.randint(90, 230)
-            d.rectangle([x, GROUND - 30 - h_, x + w_, GROUND], fill=(226, 178, 80))
+            d.rectangle([x, GROUND - 30 - h_, x + w_, GROUND], fill=FAR8)
             x += w_ + r2.randint(0, 10)
     xo = -(0.6 * wo) % 1080   # maisons et immeubles beige/ocre + arbres ronds
     for rep in (-1, 0, 1):
@@ -363,11 +375,11 @@ def street8(tt, wo):
             if r2.random() < 0.6:
                 tx = x + w_ + 16
                 if -60 < tx < W + 60:
-                    d.line([(tx, GROUND), (tx, GROUND - 40)], fill=(120, 80, 50), width=6)
-                    d.ellipse([tx - 28, GROUND - 96, tx + 28, GROUND - 36], fill=(93, 187, 99), outline=INK, width=4)
+                    d.line([(tx, GROUND), (tx, GROUND - 40)], fill=(70, 50, 60), width=6)
+                    d.ellipse([tx - 28, GROUND - 96, tx + 28, GROUND - 36], fill=PINE8, outline=INK, width=4)
             x += w_ + r2.randint(24, 56)
-    d.rectangle([0, GROUND, W, B.CURB], fill=(214, 210, 200)); d.line([(0, GROUND), (W, GROUND)], fill=INK, width=4)
-    d.rectangle([0, B.CURB, W, B.CURB + 10], fill=(160, 158, 150)); d.line([(0, B.CURB + 10), (W, B.CURB + 10)], fill=INK, width=3)
+    d.rectangle([0, GROUND, W, B.CURB], fill=(206, 196, 216)); d.line([(0, GROUND), (W, GROUND)], fill=INK, width=4)
+    d.rectangle([0, B.CURB, W, B.CURB + 10], fill=(150, 138, 168)); d.line([(0, B.CURB + 10), (W, B.CURB + 10)], fill=INK, width=3)
     for x in range(int(-(wo % 120)), W + 120, 120): d.rectangle([x, 1010, x + 64, 1020], fill=WHITE)
     return im
 
@@ -669,7 +681,7 @@ def caption(d, k, lt):
     tw = sum(d.textlength(w, font=fn) for w in words) + sp * (len(words) - 1); x = (W - tw) / 2
     pop = 1 + 0.1 * (1 - ease((lt - ws[cur][1]) / 0.12))
     for j, w in zip(g, words):
-        col = RED8 if w.lower() in KEYW else WHITE
+        col = YEL8 if w.lower() in KEYW else WHITE
         f = fontc(size * pop) if j == cur else fn; cx = x + d.textlength(w, font=fn) / 2
         d.text((cx + 4, 912), w, font=f, fill=(10, 10, 14), anchor="mm")          # ombre
         d.text((cx, 906), w, font=f, fill=col, anchor="mm", stroke_width=2, stroke_fill=(10, 10, 14))
@@ -682,10 +694,12 @@ CONFETTI = {11: "additionner"}
 def end_screen(tt):
     a = tt - (TOTAL - END)
     im = Image.new("RGB", (W, H), NIGHT); d = ImageDraw.Draw(im)
+    for y in range(H):   # dégradé indigo → prune, comme le haut du ciel
+        u = y / H; d.line([(0, y), (W, y)], fill=tuple(int(NIGHT[i] + (SKY_M[i] - NIGHT[i]) * u) for i in range(3)))
     rnd = random.Random(9)
     for j in range(40):
         x, y = rnd.uniform(0, W), rnd.uniform(0, H); r = 2 + (j % 3)
-        if (j + int(tt * 4)) % 5: d.ellipse([x - r, y - r, x + r, y + r], fill=(70, 86, 130))
+        if (j + int(tt * 4)) % 5: d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 200, 170))
     ax, ay, R = 360, 250, 90   # avatar
     sc = min(1, a / 0.25)
     d.ellipse([ax - R * sc, ay - R * sc, ax + R * sc, ay + R * sc], fill=MUSTARD, outline=WHITE, width=6)
