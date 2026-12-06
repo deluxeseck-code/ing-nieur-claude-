@@ -50,3 +50,59 @@ Pas de HUD, pas de barre de progression, pas d'écran de fin, pas de mentions à
 - Sujet enseigné : contester un trop-perçu par écrit devant la commission de recours amiable (deux mois après la notification) et demander
   une remise de dette (art. L553-2 CSS : précarité, sauf fraude ou fausse déclaration, jamais automatique, à prouver).
 - Aucun montant. Pas de HUD, pas de barre de progression, pas d'écran de fin, pas de mentions à l'image.
+
+## Version 3 : une action par idée (D-016, 06/12/2026)
+Voix inchangée (0 crédit). Les plans passent de 36 à 59 : une idée de la voix off = une action visible, avec ou sans personnage, objets en grand.
+
+| Voix off | Plan |
+|---|---|
+| Un courrier de la CAF te réclame | courrier géant qui arrive, Yanis paniqué |
+| un trop-perçu ? | gros plan du courrier, tampon rouge « TROP-PERÇU ? » |
+| Avant de payer, | une main tend une liasse de billets |
+| attends. | panneau STOP géant, les billets reculent |
+| Tu as deux recours. | deux portes numérotées 1 et 2 |
+| Et à la fin, je te donne | « À LA FIN », enveloppe avec « ? » |
+| la lettre. | enveloppe dorée qui s'ouvre, la lettre sort |
+| Voici Yanis. Un matin, un courrier de la CAF : | projecteur sur Yanis, café du matin, lettre sortie de la boîte |
+| on lui réclame | le courrier désigne Yanis d'une flèche rouge |
+| de l'argent versé en trop. | pile de pièces géante qui dépasse la ligne LIMITE |
+| Une erreur | bâtiment CAF, panneau « ERREUR » |
+| qui ne vient pas de lui. | Yanis se désigne, secoue la tête, croix |
+| Il appelle. Longue attente, | téléphone qui sonne, horloge qui tourne vite |
+| et une seule réponse : | grand téléphone, un « 1 » à l'écran |
+| il faut rembourser. | « IL FAUT REMBOURSER » + courrier |
+| Ce que personne ne lui dit : il a deux recours. Et il faut les faire par écrit. | « chut », portes 1-2, feuille qui s'écrit |
+| Premier recours : | « 1 » géant |
+| contester. | tampon « JE CONTESTE » sur le courrier |
+| Il a deux mois | deux grandes pages MOIS 1 / MOIS 2 |
+| après la notification | courrier → flèche → horloge |
+| pour écrire à la | gros plan « Madame, Monsieur, » écrit au stylo |
+| commission de recours amiable de sa CAF. | bâtiment CAF + enseigne, l'enveloppe y entre |
+| Deuxième recours : | « 2 » géant |
+| demander une remise de dette. | bulle « une remise, svp », colonne DETTE, « REMISE ? » |
+| L'article L553-2 | page de l'article, loupe |
+| du code de la sécurité sociale le prévoit : | le Code s'ouvre à L553-2, « C'EST PRÉVU » |
+| en cas de précarité, | portefeuille vide géant |
+| la dette peut être réduite, | la colonne DETTE baisse |
+| ou même effacée. | gomme géante qui efface le reste |
+| Sauf en cas de fraude | « SAUF », fraudeur masqué barré |
+| ou de fausse déclaration. | déclaration tamponnée « FAUX », barrée |
+| Et ce n'est jamais automatique : | interrupteur AUTOMATIQUE éteint, « JAMAIS » |
+| il faut le demander, | Yanis lève la main, « je demande ! » |
+| et le prouver. | dossier PREUVES géant qui se coche |
+| Alors voilà la lettre… | la lettre s'écrit ligne par ligne, au mot près |
+| Il joint ses justificatifs : | enveloppe ouverte |
+| fiches de paie, / loyer, / factures. | un document géant par mot |
+| Et il l'envoie | guichet de la poste |
+| en recommandé. | enveloppe géante, tampon « RECOMMANDÉ » |
+| Résultat : sa dette | « RÉSULTAT », colonne DETTE pleine |
+| est réduite. | la colonne fond, Yanis saute, confettis |
+| Et le reste, | le morceau restant entouré d'or |
+| il le rembourse petit à petit. | tirelire géante, pièces une par une |
+| Envoie ça | gros plan téléphone, doigt sur « ENVOYER » |
+| à quelqu'un qui vient de recevoir un courrier de la CAF. | une amie avec son courrier, notification |
+| Et toi, | Yanis pointe le spectateur |
+| tu connaissais ces deux recours ? | portes 1 et 2 avec « ? » |
+| Dis-le en commentaire, et abonne-toi. | bulle commentaire, bouton S'ABONNER → ABONNÉ |
+| Parce qu'un courrier de la CAF, | retour sur l'image du hook (boucle) |
+| ce n'est pas toujours le dernier mot. | « TA LETTRE » se pose sur le courrier, « PAS LE DERNIER MOT » |

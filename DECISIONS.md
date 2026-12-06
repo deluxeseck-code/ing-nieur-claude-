@@ -57,3 +57,10 @@ révélation sourcée, récompense concrète, fin en boucle avec partage + comme
 S'applique à toutes les vidéos à venir. Les règles de fond (aucune source ni aucun chiffre inventés, D-001, D-002, D-013, brief/bilan) restent en vigueur. VALIDÉ.
 
 - 05/12/2026 : à la demande de l'utilisateur, les mentions (« Histoire inventée. Contenu éducatif… », source) sont retirées de l'image de la vidéo 7 v2. Elles restent dans la légende de publication.
+
+## D-016 — La vidéo fait ce que dit la voix off (06/12/2026)
+Demande de l'utilisateur : « chaque phrase ou idée dans la phrase de la voix off devient une action visible, avec des personnages ou sans personnage et des objets plus grands. »
+- Découpage **idée par idée** : une phrase qui porte deux idées (ex. « réduite, ou même effacée ») donne deux plans distincts, calés sur le mot de la voix.
+- Une idée peut être montrée **sans personnage** : gros plan d'objet (courrier, tampon, calendrier, Code, justificatif, tirelire…).
+- **Objets en grand**, qui occupent l'essentiel de l'image et restent lisibles sur mobile.
+- Appliquée d'abord à la vidéo 9 (59 plans au lieu de 36). S'applique à toutes les vidéos à venir. VALIDÉ.
