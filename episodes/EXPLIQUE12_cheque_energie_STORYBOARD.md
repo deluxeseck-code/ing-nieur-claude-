@@ -40,3 +40,17 @@ Nadia, adulte, voit ses voisins recevoir le chèque, pas elle. Style D-017, déc
 - Relances : « Erreur », « Et le piège », « Alors, trois gestes », « Et si ta facture est déjà trop lourde ? ».
 - Récompense concrète : 3 gestes + CCAS / FSL.
 - Fin en boucle : partage + commentaire + abonne-toi, retour sur la boîte aux lettres.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 592 crédits validés (« valide »). Dossier `production/audio_X16`.
+- Script : `production/render_R12.py` ; vidéo : `videos/X12_cheque_energie_REC.mp4` (83,7 s, 25 plans, −13 LUFS).
+- Style : D-016 (un plan par phrase, idées enchaînées dans le plan), D-017 (personnages adultes, palette sobre, étalonnage). Aucun logo officiel reproduit (chèque, site et documents dessinés génériques).
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Le chèque énergie vaut 48 à 277 € par an selon revenus et foyer ; il paie électricité, gaz, fioul.
+2. Rien reçu ≠ pas droit : envoi automatique seulement aux foyers repérés par l'État ; les autres doivent demander.
+3. Date limite : 31 décembre 2026 ; après, plus de demande possible pour 2026.
+4. Trois gestes : simulateur sur chequeenergie.gouv.fr (méfiance envers les copies) ; demande en ligne avec numéro fiscal et facture d'énergie récente à son nom ; 0 805 204 805 gratuit sans internet.
+5. Facture trop lourde : CCAS de la mairie → Fonds de solidarité logement, qui peut payer une partie des factures d'énergie.
+Écarts : aucun. Non abordés (renvoyés à la légende) : liste exacte des pièces (site officiel), règles du FSL propres à chaque département.

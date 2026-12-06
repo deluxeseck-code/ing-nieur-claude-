@@ -350,3 +350,34 @@ Ton chef te hurle dessus et tu craques ? Ça peut être un accident du travail :
 
 **Commentaire épinglé :**
 Étape 1 : le médecin LE JOUR MÊME. Envoie la vidéo à un collègue qui en a besoin 👇
+
+## Vidéo n° 12 — Chèque énergie : rien reçu ≠ pas droit, demande avant le 31 décembre (format REC)
+
+- **Fichier :** `videos/X12_cheque_energie_REC.mp4` (83,7 s, 9:16, format REC, D-015 / D-016 / D-017).
+- **À publier AVANT le 31/12/2026** (le guichet 2026 ferme ce jour-là ; après, la vidéo devient obsolète).
+
+**Titre (YouTube Shorts) :**
+Pas reçu ton chèque énergie ? Ça ne veut pas dire que tu n'y as pas droit ⚠️ (jusqu'au 31 décembre)
+
+**Légende :**
+En avril, les voisins de Nadia ont reçu leur chèque énergie. Elle, rien. Elle pense qu'elle n'y a pas droit 😔
+Erreur : le chèque n'arrive tout seul que chez les foyers que l'État a repérés. Les autres doivent le demander eux-mêmes.
+💶 De 48 à 277 € par an selon tes revenus et ton foyer, pour l'électricité, le gaz, le fioul…
+⏰ Demande 2026 possible jusqu'au 31 décembre 2026. Après, c'est fini.
+✅ 1. Simulateur sur chequeenergie.gouv.fr (uniquement ce site, méfie-toi des copies). 2. Demande en ligne : numéro fiscal (avis d'impôt) + justificatif d'énergie récent à ton nom. 3. Pas d'internet : 0 805 204 805 (gratuit).
+🏠 Facture déjà trop lourde ? Le CCAS de ta mairie peut t'aider à demander le Fonds de solidarité logement (FSL).
+
+📩 Envoie ça à quelqu'un qui n'a rien reçu cette année.
+💬 Et toi, tu l'as reçu, ton chèque énergie ?
+
+Histoire inventée. Contenu éducatif : la liste exacte des pièces est indiquée sur chequeenergie.gouv.fr ; le FSL dépend de chaque département. Sources : economie.gouv.fr (guichet du 1er avril au 31 décembre 2026), service-public.gouv.fr (barème 48 à 277 €), chequeenergie.gouv.fr, service-public.gouv.fr F1334 (FSL).
+
+**Hashtags :**
+#chequeenergie #energie #facture #aides #droits #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Pas reçu ton chèque énergie ? Tu as peut-être droit à 48 à 277 €. Demande-le avant le 31 décembre, les 3 gestes dans la vidéo 👇
+#chequeenergie #aides #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Seul site officiel : chequeenergie.gouv.fr. Sans internet : 0 805 204 805 (gratuit). Avant le 31 décembre 👇
