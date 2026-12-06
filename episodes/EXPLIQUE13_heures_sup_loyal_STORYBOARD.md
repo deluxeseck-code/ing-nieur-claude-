@@ -41,3 +41,18 @@ Karim, salarié, dit toujours oui quand son chef lui demande de rester. Style D-
 - Révélation sourcée : étude 2023 sur les employés loyaux ; Cour de cassation.
 - Récompense concrète : 3 réflexes + 3 ans pour réclamer + calcul au SMIC.
 - Fin en boucle : partage + commentaire + abonne-toi, retour aux deux bureaux.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 508 crédits validés (« valide »). Dossier `production/audio_X17`.
+- Script : `production/render_R13.py` ; vidéo : `videos/X13_heures_sup_loyal_REC.mp4` (78,7 s, 22 plans, −13 LUFS).
+- Style : D-016 (un plan par phrase, idées enchaînées dans le plan), D-017 (personnages adultes, palette sobre, étalonnage).
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Étude 2023 (Stanley, Neck & Neck) : les managers ciblent les employés loyaux pour du travail gratuit ; accepter renforce la réputation de loyauté (cercle vicieux).
+2. Au-delà de 35 h par semaine : heures supplémentaires.
+3. Sans accord : +25 % pour les 8 premières, +50 % au-delà ; ou repos (1 h 15 pour 1 h).
+4. Cour de cassation : dues si acceptées même tacitement, ou rendues nécessaires par le travail.
+5. Trois réflexes : noter ses heures (preuve), vérifier la fiche de paie, réclamer par écrit dans les 3 ans.
+6. Exemple au SMIC : 6 h sup = 92 € brut par semaine.
+Écarts : aucun. Non abordés (renvoyés à la légende) : forfait jours, taux conventionnel minimum de 10 %.

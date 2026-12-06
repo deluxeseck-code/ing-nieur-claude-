@@ -381,3 +381,34 @@ Pas reçu ton chèque énergie ? Tu as peut-être droit à 48 à 277 €. Demand
 
 **Commentaire épinglé :**
 Seul site officiel : chequeenergie.gouv.fr. Sans internet : 0 805 204 805 (gratuit). Avant le 31 décembre 👇
+
+## Vidéo n° 13 — Tu restes plus tard pour le même salaire : tes heures sup se paient (format REC)
+
+- **Fichier :** `videos/X13_heures_sup_loyal_REC.mp4` (78,7 s, 9:16, format REC, D-015 / D-016 / D-017).
+- **Sujet intemporel** (calcul à revoir si le SMIC change).
+
+**Titre (YouTube Shorts) :**
+Ton collègue part à 17 h, toi à 19 h, même salaire ? Tes heures sup se paient ⚠️
+
+**Légende :**
+Chaque soir, le chef de Karim lui demande de rester. Karim dit toujours oui 😔
+Une étude de 2023 l'a montré : les managers demandent plus de travail gratuit aux employés les plus loyaux… et ceux qui acceptent passent pour encore plus loyaux.
+⏱️ Au-delà de 35 h par semaine, chaque heure est une heure supplémentaire.
+💶 Sans accord d'entreprise : +25 % pour les 8 premières, +50 % au-delà. Ou en repos : 1 h 15 pour 1 h sup.
+⚖️ Pas d'autorisation signée ? Elles sont dues si l'employeur les a acceptées, même tacitement, ou si ton travail les rendait nécessaires (Cour de cassation).
+✅ 1. Note tes heures (arrivée, départ, mails tardifs). 2. Vérifie ta fiche de paie. 3. Réclame par écrit — tu as 3 ans.
+
+📩 Envoie ça à quelqu'un qui part toujours le dernier du bureau.
+💬 Et toi, combien d'heures en trop par semaine ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique. Ne concerne pas les cadres au forfait jours ; un accord collectif peut fixer un taux de majoration différent (10 % minimum). Calcul : SMIC 2026 (12,31 € brut/h) × 1,25 × 6 h = 92 € brut par semaine. Sources : Stanley, Neck & Neck, Journal of Experimental Social Psychology (2023) ; Code du travail art. L3121-28 et L3245-1 ; Cass. soc. 14 nov. 2018 n° 17-16.959 et 8 juil. 2020 n° 18-23.366 ; economie.gouv.fr ; service-public.fr.
+
+**Hashtags :**
+#heuressupplementaires #travail #salaire #droitdutravail #salarie #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Tu restes après 17 h pour le même salaire ? Au-delà de 35 h, chaque heure se paie +25 % (ou se récupère). Les 3 réflexes dans la vidéo 👇
+#heuressup #travail #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Réflexe n° 1 : note tes heures dès ce soir. Sans preuve, pas de paiement 👇
