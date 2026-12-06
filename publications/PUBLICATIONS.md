@@ -415,7 +415,7 @@ Réflexe n° 1 : note tes heures dès ce soir. Sans preuve, pas de paiement 👇
 
 ## Vidéo n° 14 — Tu pars pour 3 trucs, tu ressors avec un chariot plein : les courses sans plan (format REC)
 
-- **Fichier :** `videos/X14_courses_sans_plan_REC.mp4` (DUREE, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X14_courses_sans_plan_REC.mp4` (75,9 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
 - **Sujet intemporel.**
 
 **Titre (YouTube Shorts) :**

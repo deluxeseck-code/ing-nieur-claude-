@@ -44,7 +44,7 @@ Sofia et Mehdi, couple adulte. Style D-017, découpage D-016.
 
 ## Production (06/12/2026)
 - Voix : 11 clips Kev (eleven_v4), 1 519 crédits validés (« valide »). Dossier `production/audio_X18`.
-- Script : `production/render_R14.py` ; vidéo : `videos/X14_courses_sans_plan_REC.mp4` (25 plans).
+- Script : `production/render_R14.py` ; vidéo : `videos/X14_courses_sans_plan_REC.mp4` (75,9 s, 25 plans, −13 LUFS).
 - Accroche visuelle et sonore : rafale de bips de caisse dès la 1re image, panier « 3 TRUCS », puis chariot qui déborde et ticket qui se déroule jusqu'au sol (impact + « AÏE »).
 - Boucle : le dernier plan (« avant d'entrer dans le magasin ») ramène le panier « 3 TRUCS » du début.
 - Style : D-016 (un plan par phrase), D-017 (adultes, palette sobre, étalonnage), D-018 (situation vécue, question finale sur la vie du spectateur).
