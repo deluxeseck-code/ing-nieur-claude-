@@ -73,3 +73,11 @@ Demande de l'utilisateur : « Rendre la vidéo mature dans les yeux » (précis�
 - Plus de confettis ni de cœurs.
 - Étalonnage cinéma sur chaque image : désaturation légère, contraste doux, vignettage.
 - Appliquée à la vidéo 9 v5. À confirmer par l'utilisateur avant de l'étendre aux autres vidéos.
+
+## D-018 — Le spectateur d'abord, pas la viralité (06/12/2026)
+Principe donné par l'utilisateur : « derrière chaque écran, il y a un être humain ». Les techniques (hook, rétention, interaction) ne marchent que si la vidéo est pensée pour le public, pas pour nous.
+- Avant chaque brief, on écrit en une phrase **qui regarde** (ex. « parent d'un enfant de 20 ans qui vit à la maison ») et **ce que la personne y gagne** (argent, droit, protection, tranquillité).
+- **Accroche** : les premiers mots doivent décrire une situation que le spectateur vit lui-même (« tu », un moment concret), pas une formule à la mode copiée. Test : « si je vis ça, est-ce que je m'arrête ? ».
+- **Rétention** : chaque phrase doit répondre à la question que le spectateur se pose juste après la précédente. On coupe tout ce qui ne lui sert pas.
+- **Interaction** : la question finale porte sur sa vie (« tu l'as reçu ? », « combien d'heures en trop ? ») et le partage vise une personne précise de son entourage.
+- On juge une vidéo à la place du spectateur, pas selon nos goûts. Ajout au brief : section « Test du spectateur » (qui, ce qu'il gagne, ses objections possibles).
