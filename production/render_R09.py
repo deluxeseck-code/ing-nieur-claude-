@@ -5,6 +5,8 @@ pages officielles des CAF (contestation écrite devant la commission de recours 
 Aucune mention à l'image : elles vont dans la légende. Tout est dessiné par code (D-001).
 Version 4 (06/12/2026, D-016 corrigée) : chaque idée de la voix off = une action visible, objets en grand, MAIS sans multiplier les coupes :
 31 plans (un par phrase) ; les idées s'enchaînent à l'intérieur du plan, dans le même décor, calées sur le mot.
+Version 5 (06/12/2026) : allure « mature » : personnages adultes (veste, proportions réelles), palette sobre, sans confettis ni cœurs,
+étalonnage cinéma (désaturation, vignettage).
 Usage : python3 render_R09.py SORTIE.mp4
 """
 import math, random, sys
@@ -986,7 +988,7 @@ def scene(V, name, im, lt, dur, tt, s0):
         sh = 12 * math.sin(tt * 14) if a > 0 else 0
         hx, hy, r = yanis(d, 150 + sh, FLOOR + 50, 420, "dot", "flat", 0.4)
         if a > 0:
-            E.cross(d, hx, hy - r - 90, 50, a / 0.3)
+            E.cross(d, hx, hy - r - 45, 40, a / 0.3)
             tag(im, "PAS DE LUI", 200, 230, a - 0.1, WHITE, INK, 40, -3); s("pop", T(1, "vient") + 0.1)
     elif name == "call":   # il appelle (sonnerie) ; « longue attente » : l'horloge tourne, il s'endort
         d = night(im, tt, 7, 0.15)
@@ -1257,6 +1259,97 @@ def scene(V, name, im, lt, dur, tt, s0):
     else:
         return scene_v3(V, name, im, lt, dur, tt, s0)
     return im
+
+# ---------- v5 « mature » : personnages adultes, palette sobre, étalonnage cinéma ----------
+from PIL import ImageEnhance
+# palette sobre (remplace les couleurs vives)
+LIME, CORAL, GOLD, AMBER, MINT, RECRED, ICE, VIOLET = (170, 205, 160), (206, 98, 86), (220, 186, 120), (222, 172, 98), (104, 170, 152), (190, 56, 56), (178, 198, 218), (110, 96, 150)
+CAFB = (52, 92, 150); INK = (22, 22, 28)
+SKINS = {"orange": (196, 140, 104), "pink": (232, 190, 160), "blue": (150, 104, 76), "green": (226, 180, 140)}
+SUITS = {"orange": (58, 74, 96), "pink": (120, 70, 80), "blue": (54, 64, 84), "green": (70, 86, 74)}
+
+def adult(d, x, feet, h=300, col="blue", eyes="dot", mouth="smile", look=0.0, hair=None, hair_col=(40, 30, 26),
+          glasses=False, sweat=False, tilt=0.0, bob=0.0, dark=False):
+    """Personnage adulte : tête proportionnée, veste, chemise, pantalon. Retourne (hx, hy, r) comme person()."""
+    key = col if isinstance(col, str) else None
+    skin = SKINS.get(key, (214, 166, 128)); suit = SUITS.get(key, tuple(int(v * 0.55) for v in col) if not isinstance(col, str) else (60, 64, 80))
+    H_ = h * 1.5; feet = feet + h * 0.32   # cadrage plus serré : plus grand, les pieds descendent vers le bas de l'image
+    NOW = E.NOW; ph = (x * 0.013) % 6.283
+    bob += -1.5 * math.sin(NOW * 2.0 + ph)
+    if eyes in ("dot", "wide", "happy") and (NOW + ph) % 4.1 < 0.12: eyes = "line"
+    r = H_ * 0.082
+    hip = feet - H_ * 0.46 + bob; sh = feet - H_ * 0.80 + bob
+    hx = x + tilt * 0.3 + look * 4; hy = sh - r * 1.25
+    sw = H_ * 0.13
+    trous = (34, 34, 42)
+    for sgn in (-1, 1):   # jambes + chaussures
+        d.rounded_rectangle([x + sgn * sw * 0.45 - sw * 0.24, hip - 10, x + sgn * sw * 0.45 + sw * 0.24, feet - 6], int(sw * 0.12), fill=trous)
+        d.rounded_rectangle([x + sgn * sw * 0.45 - sw * 0.30 + sgn * 6, feet - 16, x + sgn * sw * 0.45 + sw * 0.30 + sgn * 6, feet + 2], 8, fill=(18, 16, 20))
+    # bras
+    for sgn in (-1, 1):
+        ax = x + sgn * (sw + sw * 0.12)
+        d.rounded_rectangle([ax - sw * 0.17, sh + 8, ax + sw * 0.17, hip + H_ * 0.07], int(sw * 0.15), fill=tuple(int(v * 0.85) for v in suit))
+        d.ellipse([ax - sw * 0.16, hip + H_ * 0.05, ax + sw * 0.16, hip + H_ * 0.05 + sw * 0.32], fill=skin)
+    if hair == "long": d.rounded_rectangle([hx - r * 1.12, hy - r * 0.9, hx + r * 1.12, hy + r * 1.9], int(r * 0.6), fill=hair_col)
+    # torse : veste, chemise en V
+    d.rounded_rectangle([x - sw, sh, x + sw, hip + H_ * 0.04], int(sw * 0.35), fill=suit)
+    d.polygon([(x - sw * 0.32, sh), (x + sw * 0.32, sh), (x, sh + H_ * 0.13)], fill=(236, 232, 224))
+    d.line([(x - sw * 0.32, sh), (x - sw * 0.05, sh + H_ * 0.2)], fill=tuple(int(v * 0.7) for v in suit), width=3)
+    d.line([(x + sw * 0.32, sh), (x + sw * 0.05, sh + H_ * 0.2)], fill=tuple(int(v * 0.7) for v in suit), width=3)
+    # cou + tête (légèrement ovale)
+    d.rectangle([hx - r * 0.38, hy + r * 0.6, hx + r * 0.38, sh + 4], fill=tuple(int(v * 0.88) for v in skin))
+    d.ellipse([hx - r * 0.86, hy - r, hx + r * 0.86, hy + r * 1.05], fill=skin)
+    for sgn in (-1, 1): d.ellipse([hx + sgn * r * 0.86 - r * 0.14, hy - r * 0.05, hx + sgn * r * 0.86 + r * 0.14, hy + r * 0.3], fill=tuple(int(v * 0.92) for v in skin))
+    if hair in ("short", "bob", "long", "tuft"):
+        d.chord([hx - r * 0.92, hy - r * 1.12, hx + r * 0.92, hy + r * 0.25], 180, 360, fill=hair_col)
+        if hair == "bob":
+            for sgn in (-1, 1): d.rounded_rectangle([hx + sgn * r * 0.9 - r * 0.22, hy - r * 0.45, hx + sgn * r * 0.9 + r * 0.22, hy + r * 0.75], 8, fill=hair_col)
+    ex, ey = r * 0.36, hy + r * 0.05; es = r * 0.09; lx = look * r * 0.1
+    ink = (30, 24, 24)
+    brow = {"wide": -0.22, "happy": -0.05, "line": 0.0}.get(eyes, 0.0)
+    for sgn in (-1, 1):
+        cx = hx + sgn * ex + lx
+        # sourcils (fins, inclinés selon l'émotion)
+        by = ey - r * 0.28 + brow * r
+        inner = r * (0.06 if eyes == "wide" else -0.02)
+        d.line([(cx - sgn * es * 2.2, by + inner), (cx + sgn * es * 2.2, by - inner * 0.5)], fill=hair_col if hair else ink, width=max(3, int(r * 0.09)))
+        if glasses: pass
+        if eyes in ("dot", None, "heart"):
+            d.ellipse([cx - es * 1.5, ey - es * 0.85, cx + es * 1.5, ey + es * 0.85], fill=(248, 246, 240)); d.ellipse([cx - es * 0.75 + lx * 0.3, ey - es * 0.8, cx + es * 0.75 + lx * 0.3, ey + es * 0.8], fill=ink)
+        elif eyes == "wide":
+            d.ellipse([cx - es * 1.6, ey - es * 1.15, cx + es * 1.6, ey + es * 1.15], fill=(248, 246, 240)); d.ellipse([cx - es * 0.7, ey - es * 0.7, cx + es * 0.7, ey + es * 0.7], fill=ink)
+        elif eyes == "happy": d.arc([cx - es * 1.5, ey - es * 0.9, cx + es * 1.5, ey + es * 1.1], 200, 340, fill=ink, width=max(3, int(es * 0.6)))
+        else: d.line([(cx - es * 1.4, ey + 2), (cx + es * 1.4, ey + 2)], fill=ink, width=max(3, int(es * 0.5)))
+    d.line([(hx + lx, ey + r * 0.05), (hx + lx - r * 0.08, ey + r * 0.35), (hx + lx + r * 0.04, ey + r * 0.38)], fill=tuple(int(v * 0.75) for v in skin), width=max(2, int(r * 0.06)))   # nez
+    my = hy + r * 0.62
+    lip = (120, 60, 56)
+    if mouth == "smile": d.arc([hx - r * 0.26, my - r * 0.14, hx + r * 0.26, my + r * 0.12], 20, 160, fill=lip, width=max(3, int(r * 0.07)))
+    elif mouth == "big": d.chord([hx - r * 0.28, my - r * 0.08, hx + r * 0.28, my + r * 0.2], 0, 180, fill=(90, 30, 34)); d.line([(hx - r * 0.22, my - r * 0.02), (hx + r * 0.22, my - r * 0.02)], fill=WHITE, width=max(2, int(r * 0.05)))
+    elif mouth == "o": d.ellipse([hx - r * 0.09, my - r * 0.06, hx + r * 0.09, my + r * 0.12], fill=(90, 30, 34))
+    elif mouth == "smirk": d.arc([hx - r * 0.05, my - r * 0.16, hx + r * 0.28, my + r * 0.08], 20, 120, fill=lip, width=max(3, int(r * 0.07)))
+    else: d.line([(hx - r * 0.18, my), (hx + r * 0.18, my)], fill=lip, width=max(3, int(r * 0.07)))
+    if glasses:
+        for sgn in (-1, 1): d.rounded_rectangle([hx + sgn * ex - r * 0.24, ey - r * 0.15, hx + sgn * ex + r * 0.24, ey + r * 0.15], int(r * 0.06), outline=(20, 20, 24), width=max(2, int(r * 0.05)))
+        d.line([(hx - ex + r * 0.24, ey), (hx + ex - r * 0.24, ey)], fill=(20, 20, 24), width=max(2, int(r * 0.05)))
+    if sweat:
+        sx, sy = hx + r * 0.75, hy - r * 0.3
+        d.polygon([(sx, sy - r * 0.2), (sx - r * 0.08, sy), (sx + r * 0.08, sy)], fill=(170, 200, 230)); d.ellipse([sx - r * 0.08, sy - r * 0.06, sx + r * 0.08, sy + r * 0.1], fill=(170, 200, 230))
+    return hx, hy, r
+
+person = adult
+E.LIME = (214, 190, 130)   # mots-clés des sous-titres : or doux au lieu du vert fluo
+E.confetti = lambda *a, **k: None   # plus de confettis ni de cœurs (allure adulte)
+E.hearts = lambda *a, **k: None
+_VIG = Image.new("L", (W, H), 170); _qv = ImageDraw.Draw(_VIG)
+for _j in range(40): _qv.ellipse([-260 + _j * 9, -200 + _j * 12, W + 260 - _j * 9, H + 200 - _j * 12], fill=int(170 * (1 - _j / 40) ** 1.6))
+_SHADOW = Image.new("RGB", (W, H), (8, 8, 14))
+def grade(im):   # étalonnage : couleurs désaturées, contraste doux, vignettage
+    im = ImageEnhance.Color(im).enhance(0.72)
+    im = ImageEnhance.Contrast(im).enhance(1.06)
+    return Image.composite(_SHADOW, im, _VIG.point(lambda v: int(v * 0.55)))
+_scene_v4 = scene
+def scene(V, name, im, lt, dur, tt, s0):
+    return grade(_scene_v4(V, name, im, lt, dur, tt, s0))
 
 V = RB.Video("audio_X13", PLAN_DEF, KEYW, scene, hold=HOLD, bpm=88)
 V.recut = False   # v4 : pas de recadrage automatique (moins de coupes)

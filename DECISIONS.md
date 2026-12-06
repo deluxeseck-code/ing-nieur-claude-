@@ -65,3 +65,11 @@ Demande de l'utilisateur : « chaque phrase ou idée dans la phrase de la voix o
 - **Objets en grand**, qui occupent l'essentiel de l'image et restent lisibles sur mobile.
 - **Sans multiplier les coupes** (retour de l'utilisateur sur la vidéo 9 v3 à 59 plans : « trop de coupes ») : un plan par phrase, de 2 à 3 s environ. Les idées de la phrase s'enchaînent DANS le plan, dans le même décor (un objet arrive, se transforme ou se fait tamponner sur le mot). Pas de recadrage automatique au milieu des plans longs.
 - Vidéo 9 v4 : 31 plans. S'applique à toutes les vidéos à venir. VALIDÉ.
+
+## D-017 — Allure « mature » (06/12/2026)
+Demande de l'utilisateur : « Rendre la vidéo mature dans les yeux » (précisé : allure générale + personnages plus adultes).
+- Personnages adultes : proportions réelles (petite tête, cou, épaules), veste, chemise, pantalon, chaussures ; sourcils, nez, yeux en amande ; plus de joues roses ni de tête « capsule ». Cadrage plus serré (plan taille).
+- Palette sobre : couleurs désaturées (sauge, or doux, rouge brique, bleu acier) ; mots-clés des sous-titres en or doux au lieu du vert fluo.
+- Plus de confettis ni de cœurs.
+- Étalonnage cinéma sur chaque image : désaturation légère, contraste doux, vignettage.
+- Appliquée à la vidéo 9 v5. À confirmer par l'utilisateur avant de l'étendre aux autres vidéos.

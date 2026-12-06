@@ -109,3 +109,6 @@ Voix inchangée (0 crédit). Les plans passent de 36 à 59 : une idée de la voi
 
 ## Version 4 : moins de coupes (06/12/2026)
 Retour de l'utilisateur sur la v3 : « trop de coupes ». On regroupe en 31 plans, un par phrase. Les actions du tableau ci-dessus restent toutes à l'image, mais elles s'enchaînent dans le même décor au lieu de changer de plan. Le recadrage automatique des plans longs est désactivé. 72,3 s, −13 LUFS, 0 crédit.
+
+## Version 5 : allure mature (D-017, 06/12/2026)
+Même découpage que la v4 (31 plans). Personnages adultes en veste, palette sobre, sans confettis ni cœurs, étalonnage cinéma. 72,3 s, −13 LUFS, 0 crédit.
