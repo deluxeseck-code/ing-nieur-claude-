@@ -258,3 +258,33 @@ Histoire inventée. Contenu éducatif, pas un conseil juridique. Source : articl
 
 **Commentaire épinglé :**
 Tu connaissais ce recours ? Envoie la vidéo à celui qui a une amende qui traîne 👇
+
+## Vidéo n° 9 — Trop-perçu de la CAF : tes deux recours (format REC)
+
+- **Fichier :** `videos/X09_trop_percu_caf_REC.mp4` (72,3 s, 9:16, format REC, script à haute rétention D-015).
+- **Sujet intemporel.**
+
+**Titre (YouTube Shorts) :**
+La CAF te réclame un trop-perçu ? Avant de payer, regarde ça ✋
+
+**Légende :**
+Un matin, Yanis reçoit un courrier de la CAF : on lui réclame de l'argent versé en trop. Une erreur qui ne vient pas de lui 😳
+Ce que personne ne lui dit : il a deux recours, à faire par écrit.
+1️⃣ Contester devant la commission de recours amiable, dans les deux mois.
+2️⃣ Demander une remise de dette en cas de précarité.
+La lettre est à la fin de la vidéo ✉️
+
+📩 Envoie-la à quelqu'un qui vient de recevoir un courrier de la CAF.
+💬 Tu connaissais ces deux recours ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique. Source : article L553-2 du Code de la sécurité sociale, caf.fr.
+
+**Hashtags :**
+#caf #tropperçu #argent #droits #budget #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+La CAF te réclame un trop-perçu ? Avant de payer, tu as deux recours ✋ La lettre est à la fin 👇 Tu connaissais ?
+#caf #argent #droits #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Tu connaissais ces deux recours ? Envoie la vidéo à celui qui vient de recevoir un courrier de la CAF 👇

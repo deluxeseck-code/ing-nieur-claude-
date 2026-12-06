@@ -1,6 +1,6 @@
 # EXPLIQUÉ PAR SAMI n° 9 — « Trop-perçu de la CAF : tes deux recours » (brief, 06/12/2026)
 
-**Statut :** brief soumis, en attente de validation (1366 crédits ElevenLabs).
+**Statut :** validé le 06/12/2026 (1 366 crédits), produit.
 
 ## Origine
 Vidéo de référence envoyée par l'utilisateur (TikTok, fond bleu nuit, personnage 3D, courrier de la CAF).
@@ -39,3 +39,14 @@ Yanis (histoire inventée), raconté par SAMI. Voix Kev. Format REC.
 - [x] Partage, question à commentaire, abonne-toi.
 - [x] Dernière phrase qui reboucle sur la première (« un courrier de la CAF… »).
 Pas de HUD, pas de barre de progression, pas d'écran de fin, pas de mentions à l'image.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev eleven_v4 (129 + 124 + 70 + 79 + 123 + 175 + 116 + 167 + 91 + 76 + 216 = 1 366 crédits) → production/audio_X13/.
+- Rendu : production/render_R09.py (moteur rec_base) → videos/X09_trop_percu_caf_REC.mp4 (72,3 s, 23 plans, 128 effets sonores, −13,0 LUFS).
+
+## Bilan
+- Hook visuel et sonore dès la 1re image : « LA CAF TE RÉCLAME UN TROP-PERÇU ? », courrier qui tremble, voile rouge, drop + glitch + battement de cœur.
+- Boucle ouverte tenue : « RECOURS 1 / RECOURS 2 » + enveloppe « la lettre, à la fin » → la lettre s'écrit ligne par ligne (contestation puis remise).
+- Sujet enseigné : contester un trop-perçu par écrit devant la commission de recours amiable (deux mois après la notification) et demander
+  une remise de dette (art. L553-2 CSS : précarité, sauf fraude ou fausse déclaration, jamais automatique, à prouver).
+- Aucun montant. Pas de HUD, pas de barre de progression, pas d'écran de fin, pas de mentions à l'image.
