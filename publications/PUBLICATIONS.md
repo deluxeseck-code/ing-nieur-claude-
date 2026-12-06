@@ -288,3 +288,34 @@ La CAF te réclame un trop-perçu ? Avant de payer, tu as deux recours ✋ La le
 
 **Commentaire épinglé :**
 Tu connaissais ces deux recours ? Envoie la vidéo à celui qui vient de recevoir un courrier de la CAF 👇
+
+## Vidéo n° 10 — Ton enfant majeur vit chez toi : le forfait qui se déduit (format REC)
+
+- **Fichier :** `videos/X10_enfant_majeur_forfait_REC.mp4` (83,2 s, 9:16, format REC, D-015 / D-016 / D-017).
+- **À publier avant le 31 décembre 2026** (date limite de réclamation pour les revenus 2023). Après cette date, retirer ou adapter la partie « 2023 ».
+
+**Titre (YouTube Shorts) :**
+Ton enfant de +18 ans vit chez toi ? Tu peux peut-être récupérer de l'argent 🏠
+
+**Légende :**
+Karine loge et nourrit son fils Théo, 23 ans. Sur sa déclaration d'impôts, elle ne met rien 😳
+Ce que personne ne lui a dit : c'est une pension alimentaire en nature, et ça se déduit.
+🏠 Forfait sans facture : 4 075 € (revenus 2025), 4 039 € (2024), 3 968 € (2023).
+✅ Conditions : enfant non rattaché à ton foyer fiscal, et pas assez de ressources pour vivre seul.
+✍️ Réclamation en ligne, une par année, case 6EL. Ton enfant déclare la même somme de son côté.
+⏳ Pour les revenus 2023, c'est jusqu'au 31 décembre 2026.
+
+📩 Envoie ça à un parent dont l'enfant vit encore à la maison.
+💬 Tu connaissais ce forfait ?
+
+Histoire inventée. Contenu éducatif, pas un conseil fiscal : l'économie réelle dépend de ta situation (3 600 € = exemple dans la tranche à 30 %). Sources : economie.gouv.fr, service-public.fr, impots.gouv.fr, LPF art. R*196-1.
+
+**Hashtags :**
+#impots #declarationderevenus #pensionalimentaire #enfantmajeur #argent #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Ton enfant majeur vit chez toi ? Loger et nourrir, ça se déduit : forfait de 4 075 € sans facture, et tu peux revenir 3 ans en arrière ⏳ Tu connaissais ?
+#impots #argent #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Pour les revenus 2023, la date limite c'est le 31 décembre 2026 ⏳ Envoie la vidéo à un parent concerné 👇

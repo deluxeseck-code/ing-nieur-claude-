@@ -34,3 +34,20 @@ Karine, mère ; Théo, 23 ans, son fils. Style D-017 (adultes, palette sobre), d
 - Révélation sourcée : forfait sans facture, 3 années rattrapables.
 - Récompense concrète : la réclamation pas à pas (messagerie, case 6EL, montant).
 - Fin en boucle : partage à un parent + commentaire + abonne-toi, retour sur l'image de la chambre.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 384 crédits validés (« valide »). Dossier `production/audio_X14`.
+- Script : `production/render_R10.py` ; vidéo : `videos/X10_enfant_majeur_forfait_REC.mp4` (83,2 s, 26 plans, −13 LUFS).
+- Style : personnages adultes et palette sobre (D-017), une action visible par idée dans un plan par phrase (D-016), pas de recadrage automatique.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, phrase par phrase, conformes au brief :
+1. Loger et nourrir un enfant majeur = pension alimentaire en nature, déductible.
+2. Forfait sans justificatif : 4 075 € (revenus 2025).
+3. Deux conditions : enfant non rattaché au foyer fiscal ; ressources insuffisantes pour vivre seul.
+4. Rattrapage : 3 968 € (2023), 4 039 € (2024), 4 075 € (2025).
+5. Date limite par année ; pour 2023 : 31/12/2026 (les dates 2027 et 2028 des autres années sont affichées à l'écran).
+6. Méthode : réclamation en ligne dans la messagerie impots.gouv, une par année, case 6EL, montant du forfait.
+7. L'enfant déclare la même somme ; s'il gagne peu, il peut rester non imposable.
+8. Exemple chiffré : 12 082 € déduits sur 3 ans, environ 3 600 € d'impôt en moins dans la tranche à 30 %.
+Écarts avec le brief : aucun. Non abordés (volontairement) : plafond de 6 855 €, forfait doublé si l'enfant est marié ou pacsé, hébergement partiel au prorata.
