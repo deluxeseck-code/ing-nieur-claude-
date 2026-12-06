@@ -41,3 +41,19 @@ Sofia et Mehdi, couple adulte. Style D-017, découpage D-016.
 - Révélation sourcée : étude PNAS 2015 ; chiffre ADEME.
 - Récompense concrète : 3 changements + la règle du plaisir.
 - Fin en boucle : partage à la personne avec qui on fait les courses + question liste/impro.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 519 crédits validés (« valide »). Dossier `production/audio_X18`.
+- Script : `production/render_R14.py` ; vidéo : `videos/X14_courses_sans_plan_REC.mp4` (25 plans).
+- Accroche visuelle et sonore : rafale de bips de caisse dès la 1re image, panier « 3 TRUCS », puis chariot qui déborde et ticket qui se déroule jusqu'au sol (impact + « AÏE »).
+- Boucle : le dernier plan (« avant d'entrer dans le magasin ») ramène le panier « 3 TRUCS » du début.
+- Style : D-016 (un plan par phrase), D-017 (adultes, palette sobre, étalonnage), D-018 (situation vécue, question finale sur la vie du spectateur).
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Faire les courses le ventre vide fait acheter plus, même du non-alimentaire (PNAS 2015).
+2. Une promo n'est une économie que si on aurait acheté le produit de toute façon.
+3. Sans plan : ticket long, rien ne fait un repas, livraison, gaspillage (ADEME : environ 19 kg encore mangeables par personne et par an).
+4. Trois changements : écrire les repas de la semaine (10 min le dimanche), liste partagée faite depuis ces repas + manger avant de partir, regarder en haut et en bas des rayons (premiers prix souvent loin des yeux).
+5. Règle anti-craquage : un plaisir chacun, hors liste.
+Écarts : aucun. Aucun montant ni pourcentage d'économie affiché.

@@ -412,3 +412,37 @@ Tu restes après 17 h pour le même salaire ? Au-delà de 35 h, chaque heure se 
 
 **Commentaire épinglé :**
 Réflexe n° 1 : note tes heures dès ce soir. Sans preuve, pas de paiement 👇
+
+## Vidéo n° 14 — Tu pars pour 3 trucs, tu ressors avec un chariot plein : les courses sans plan (format REC)
+
+- **Fichier :** `videos/X14_courses_sans_plan_REC.mp4` (DUREE, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Sujet intemporel.**
+
+**Titre (YouTube Shorts) :**
+Tu pars pour 3 trucs et tu ressors avec un chariot plein ? Ce n'est pas la volonté 🛒
+
+**Légende :**
+Samedi, 18 h. Sofia et Mehdi n'ont pas mangé, pas de liste. « On verra sur place. » 😅
+🍽️ Une étude (PNAS, 2015) l'a montré : quand on a faim, on achète plus… même des objets qui ne se mangent pas.
+🏷️ « 3 pour 2 » : une promo n'est une économie que si tu l'aurais acheté de toute façon.
+🗑️ Résultat : ticket long, rien pour faire un repas, livraison… et environ 19 kg de nourriture encore mangeable jetés par personne et par an en France (ADEME).
+✅ Leurs 3 changements :
+1. Le dimanche soir, 10 minutes pour écrire les repas de la semaine.
+2. Une liste partagée sur le téléphone, faite à partir de ces repas — et on mange avant de partir.
+3. Regarder en haut et en bas des rayons : les premiers prix sont souvent loin des yeux.
+🍫 Et une règle pour ne pas craquer : un plaisir chacun, hors liste.
+
+📩 Envoie ça à la personne avec qui tu fais les courses.
+💬 Et toi, tu fais une liste ou tu improvises ?
+
+Histoire inventée. Contenu éducatif. Sources : Xu, Schwarz & Wyer, « Hunger promotes acquisition of nonfood objects », PNAS 112(9), 2015 ; ADEME / SDES, gaspillage alimentaire des ménages ; Cultures & Santé, « Tentations en rayons » (2012).
+
+**Hashtags :**
+#courses #budget #economies #antigaspi #listedecourses #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Courses le ventre vide et sans liste = chariot plein et ticket qui pique. Les 3 changements de Sofia et Mehdi dans la vidéo 👇
+#courses #budget #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Ce dimanche soir : 10 minutes pour écrire tes repas de la semaine. Tu me dis si ton ticket raccourcit 👇
