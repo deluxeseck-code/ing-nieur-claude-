@@ -90,7 +90,7 @@ class Video:
         if j > 0: self.sfx("click", s0, key=("cut", j))
         z = 1.04 + 0.035 * lt / max(1.0, dur) + 0.06 * max(0.0, 1 - lt / 0.2)
         shx = 5 * math.sin(tt * 1.1) + 3 * math.sin(tt * 2.7 + 1); shy = 4 * math.sin(tt * 1.6 + 2) + 2 * math.sin(tt * 3.3)
-        if dur > 3.2 and lt > dur / 2 and not hook:   # plan long : recadrage serré au milieu (effet de coupe)
+        if getattr(self, "recut", True) and dur > 3.2 and lt > dur / 2 and not hook:   # plan long : recadrage serré au milieu (effet de coupe)
             m = lt - dur / 2; z += 0.10 + 0.06 * max(0.0, 1 - m / 0.2); shy -= 60; self.sfx("click", s0 + dur / 2, key=("recut", s0))
         if tt < 0.6:
             z += 0.16 * (1 - ease(tt / 0.6)); r_ = random.Random(int(tt * 100)); shx, shy = r_.randint(-18, 18), r_.randint(-18, 18)

@@ -63,4 +63,5 @@ Demande de l'utilisateur : « chaque phrase ou idée dans la phrase de la voix o
 - Découpage **idée par idée** : une phrase qui porte deux idées (ex. « réduite, ou même effacée ») donne deux plans distincts, calés sur le mot de la voix.
 - Une idée peut être montrée **sans personnage** : gros plan d'objet (courrier, tampon, calendrier, Code, justificatif, tirelire…).
 - **Objets en grand**, qui occupent l'essentiel de l'image et restent lisibles sur mobile.
-- Appliquée d'abord à la vidéo 9 (59 plans au lieu de 36). S'applique à toutes les vidéos à venir. VALIDÉ.
+- **Sans multiplier les coupes** (retour de l'utilisateur sur la vidéo 9 v3 à 59 plans : « trop de coupes ») : un plan par phrase, de 2 à 3 s environ. Les idées de la phrase s'enchaînent DANS le plan, dans le même décor (un objet arrive, se transforme ou se fait tamponner sur le mot). Pas de recadrage automatique au milieu des plans longs.
+- Vidéo 9 v4 : 31 plans. S'applique à toutes les vidéos à venir. VALIDÉ.

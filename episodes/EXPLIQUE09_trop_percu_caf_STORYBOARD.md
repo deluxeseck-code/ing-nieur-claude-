@@ -106,3 +106,6 @@ Voix inchangée (0 crédit). Les plans passent de 36 à 59 : une idée de la voi
 | Dis-le en commentaire, et abonne-toi. | bulle commentaire, bouton S'ABONNER → ABONNÉ |
 | Parce qu'un courrier de la CAF, | retour sur l'image du hook (boucle) |
 | ce n'est pas toujours le dernier mot. | « TA LETTRE » se pose sur le courrier, « PAS LE DERNIER MOT » |
+
+## Version 4 : moins de coupes (06/12/2026)
+Retour de l'utilisateur sur la v3 : « trop de coupes ». On regroupe en 31 plans, un par phrase. Les actions du tableau ci-dessus restent toutes à l'image, mais elles s'enchaînent dans le même décor au lieu de changer de plan. Le recadrage automatique des plans longs est désactivé. 72,3 s, −13 LUFS, 0 crédit.

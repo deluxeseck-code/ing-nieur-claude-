@@ -3,7 +3,8 @@ Script à haute rétention (D-015). Voix Kev (audio_X13, 11 clips, 1 366 crédit
 Sources : art. L553-2 du Code de la sécurité sociale (dette réduite ou remise en cas de précarité, sauf fraude ou fausses déclarations) ;
 pages officielles des CAF (contestation écrite devant la commission de recours amiable sous deux mois). Aucun montant à l'écran.
 Aucune mention à l'image : elles vont dans la légende. Tout est dessiné par code (D-001).
-Version 3 (06/12/2026, D-016) : chaque phrase ET chaque idée de la voix off = une action visible (avec ou sans personnage), objets en grand.
+Version 4 (06/12/2026, D-016 corrigée) : chaque idée de la voix off = une action visible, objets en grand, MAIS sans multiplier les coupes :
+31 plans (un par phrase) ; les idées s'enchaînent à l'intérieur du plan, dans le même décor, calées sur le mot.
 Usage : python3 render_R09.py SORTIE.mp4
 """
 import math, random, sys
@@ -576,7 +577,7 @@ def doc(d, x, y, s, title, col, icon=None):   # grand justificatif dessiné (auc
     elif icon == "euro":
         d.text((x + w - 90 * s, y + h - 110 * s), "€", font=font(int(90 * s)), fill=col, anchor="mm")
 
-def scene(V, name, im, lt, dur, tt, s0):
+def scene_v3(V, name, im, lt, dur, tt, s0):
     s, T = V.sfx, V.T
     d = ImageDraw.Draw(im)
     # ---------- clip 0 ----------
@@ -892,6 +893,372 @@ def scene(V, name, im, lt, dur, tt, s0):
         return scene_v2(V, name, im, lt, dur, tt, s0)
     return im
 
+# ---------- v4 : moins de coupes. Un plan par phrase ; les idées s'enchaînent DANS le plan (même décor) ----------
+PLAN_DEF = [(0, None, 1, "hook"), (0, "Avant", 1, "stop"), (0, "deux", 1, "two"), (0, "fin", 1, "promise"),
+            (1, None, 1, "voici"), (1, "courrier", 1, "mail"), (1, "Une", 1, "error"),
+            (2, None, 1, "call"), (2, "seule", 1, "answer"),
+            (3, None, 1, "secret"), (3, "Et", 1, "write"),
+            (4, None, 1, "c1"), (4, "deux", 1, "months"), (4, "pour", 1, "cra"),
+            (5, None, 1, "c2"), (5, "L'article", 1, "law"), (5, "précarité", 1, "poor"), (5, "réduite", 1, "reduce"),
+            (6, None, 1, "fraud"), (6, "Et", 1, "auto"), (6, "demander", 1, "prove"),
+            (7, None, 1, "letter"), (7, "si", 1, "letter2"),
+            (8, None, 1, "proofs"), (8, "Et", 1, "send"),
+            (9, None, 1, "result"), (9, "reste", 1, "rest"),
+            (10, None, 1, "share"), (10, "toi,", 1, "ask"), (10, "Dis-le", 1, "comment"), (10, "Parce", 1, "loop")]
+
+def scene(V, name, im, lt, dur, tt, s0):
+    s, T = V.sfx, V.T
+    d = ImageDraw.Draw(im)
+    if name == "hook":   # courrier géant, puis le tampon TROP-PERÇU s'y écrase
+        d = night(im, tt, 1, 0.35)
+        k = back((lt + 0.12) / 0.3)
+        courrier(d, 420, 640, 1.75 * min(1.08, k), 7 * math.sin(tt * 40))
+        yanis(d, 130, FLOOR + 60, 360, "wide", "o", 0.7, sweat=True, bob=5 * abs(math.sin(tt * 14)))
+        E.slam_text(im, "LA CAF TE RÉCLAME", 360, 170, lt + 0.09, 58, WHITE, -3)
+        a = tt - T(0, "trop-perçu")
+        E.slam_text(im, "TROP-PERÇU ?", 420, 640, a, 70, RECRED, -10); s("stamp", T(0, "trop-perçu")); s("hit", T(0, "trop-perçu"))
+        im = pulse(im, 0.5 * abs(math.sin(lt * 7)))
+        V.hook_sounds(); s("heartbeat", 0.05); s("riser", 0.3)
+    elif name == "stop":   # la main tend les billets… STOP géant, les billets reculent
+        d = night(im, tt, 2, 0.2)
+        a = tt - T(0, "attends")
+        x = 160 + 260 * ease(lt / 0.6) if a < 0 else 420 - 220 * ease(a / 0.4)
+        for j in range(3): P.banknote(d, x + j * 14, 640 - j * 18, 1.8, "€", (120, 200, 140), -8)
+        hand(d, x - 160, 700, 1.5)
+        tag(im, "AVANT DE PAYER…", 360, 200, lt - 0.05, WHITE, INK, 42, -3); s("pop", s0 + 0.05); s("slide_up", s0 + 0.1)
+        if a > 0:
+            k = back(a / 0.25); cx, cy, r = 400, 470, 200 * min(1.05, k)
+            if k > 0.1:
+                d = ImageDraw.Draw(im)
+                pts = [(cx + r * math.cos(math.pi / 8 + j * math.pi / 4), cy + r * math.sin(math.pi / 8 + j * math.pi / 4)) for j in range(8)]
+                d.polygon(pts, fill=RECRED); d.line(pts + [pts[0]], fill=WHITE, width=12)
+                d.text((cx, cy), "STOP", font=font(int(96 * max(0.2, min(1, k)))), fill=WHITE, anchor="mm")
+            s("stamp", T(0, "attends")); s("hit", T(0, "attends"))
+            tag(im, "ATTENDS", 360, 820, a - 0.1, AMBER, INK, 50, 3)
+    elif name == "promise":   # « À LA FIN » : l'enveloppe grossit puis s'ouvre sur « la lettre »
+        d = night(im, tt, 3, 0.1)
+        a = tt - T(0, "lettre")
+        rays(im, 360, 600, a, GOLD, 16, 160, 420); d = ImageDraw.Draw(im)
+        up = ease((a - 0.1) / 0.4) if a > 0 else 0
+        if up > 0:
+            d.rounded_rectangle([200, 560 - 240 * up, 520, 680], 12, fill=PAPER)
+            for j in range(4): d.line([(230, 600 - 240 * up + j * 40), (490, 600 - 240 * up + j * 40)], fill=(190, 190, 200), width=6)
+        k = back((lt - 0.05) / 0.4)
+        if k > 0.1: envelope(d, 360, 680, (1.3 + 0.7 * ease(a / 0.3) if a > 0 else 1.3) * min(1.05, k), None)
+        if a < 0 and k > 0.7: d.text((360, 660), "?", font=font(90), fill=RECRED, anchor="mm")
+        tag(im, "À LA FIN", 360, 230, lt - 0.1, LIME, INK, 48, -3); s("whoosh", s0 + 0.05); s("hit", s0 + 0.1)
+        tag(im, "TA LETTRE", 360, 900, a, GOLD, INK, 48, 2); s("sparkle", T(0, "lettre")); s("ding", T(0, "lettre") + 0.1)
+    elif name == "voici":   # projecteur sur Yanis, puis le soleil se lève derrière lui (un matin)
+        a = tt - T(1, "matin")
+        if a < 0:
+            d = night(im, tt, 4, 0, "bricks")
+            g = E.spot_layer(360, 120, 520, 0.5 * ease(lt / 0.3)); im.paste(g, (0, 0), g); d = ImageDraw.Draw(im)
+        else:
+            d = morning_bg(im, tt, a)
+        yanis(d, 360, FLOOR + 40, 440, "happy", "big" if a < 0 else "flat", 0, bob=4 * abs(math.sin(tt * 6)))
+        tag(im, "YANIS", 360, 230, lt - 0.1, LIME, INK, 52, -3); s("pop", s0 + 0.1); s("sparkle", s0 + 0.15)
+        if a > 0: tag(im, "UN MATIN", 360, 320, a, AMBER, INK, 44, 3); s("chirp", T(1, "matin"))
+    elif name == "mail":   # il sort le courrier ; « réclame » : flèche ; « l'argent… en trop » : pièces qui débordent
+        d = morning_bg(im, tt, 1.5)
+        hx, hy, r = yanis(d, 170, FLOOR + 30, 400, "dot" if tt < T(1, "réclame") else "wide", "o", 0.6)
+        k = ease((lt - 0.1) / 0.5)
+        cx, cy = 520 - 40 * k, 560 - 80 * k
+        courrier(d, cx, cy, 0.6 + 0.6 * k); s("slide_up", s0 + 0.1)
+        tag(im, "COURRIER DE LA CAF", 360, 180, lt - 0.05, ICE, INK, 36, -2); s("pop", s0 + 0.05)
+        a = tt - T(1, "réclame")
+        if a > 0: tag(im, "ON LUI RÉCLAME", 360, 260, a, WHITE, INK, 34, 3); s("whoosh", T(1, "réclame"))
+        b = tt - T(1, "l'argent")
+        if b > 0:   # pièces qui jaillissent du courrier et s'empilent au-dessus de la ligne
+            d = ImageDraw.Draw(im); n = int(min(10, 1 + b / 0.08))
+            for j in range(n): P.chip(d, 590, 820 - j * 40, 60, GOLD if j < 6 else (255, 120, 110), "€"); s("coin", T(1, "l'argent") + j * 0.08, key=("pile", j))
+            d.line([(510, 820 - 6 * 40 + 20), (680, 820 - 6 * 40 + 20)], fill=RECRED, width=8)
+        c = tt - T(1, "trop")
+        tag(im, "VERSÉ EN TROP", 520, 340, c, CORAL, WHITE, 40, -3); s("hit", T(1, "trop"))
+    elif name == "error":   # ERREUR sur la CAF, puis Yanis secoue la tête
+        d = night(im, tt, 6, 0)
+        P.building(d, 470, FLOOR + 30, 420, 400, "CAF", True)
+        k = back((lt - 0.05) / 0.3)
+        if k > 0.1:
+            d.rounded_rectangle([470 - 170 * k, 360 - 55 * k, 470 + 170 * k, 360 + 55 * k], 16, fill=AMBER, outline=INK, width=6)
+            if k > 0.6: d.text((470, 360), "ERREUR", font=font(60), fill=INK, anchor="mm")
+        s("buzzer", s0); s("glitch", s0 + 0.02)
+        a = tt - T(1, "vient")
+        sh = 12 * math.sin(tt * 14) if a > 0 else 0
+        hx, hy, r = yanis(d, 150 + sh, FLOOR + 50, 420, "dot", "flat", 0.4)
+        if a > 0:
+            E.cross(d, hx, hy - r - 90, 50, a / 0.3)
+            tag(im, "PAS DE LUI", 200, 230, a - 0.1, WHITE, INK, 40, -3); s("pop", T(1, "vient") + 0.1)
+    elif name == "call":   # il appelle (sonnerie) ; « longue attente » : l'horloge tourne, il s'endort
+        d = night(im, tt, 7, 0.15)
+        a = tt - T(2, "Longue")
+        hx, hy, r = yanis(d, 220, FLOOR + 40, 420, "dot" if a < 0 else "line", "o" if a < 0 else "flat", 0.6)
+        x0, y0, x1, y1 = P.phone(d, hx + r + 30, hy + 10, 0.32, (30, 40, 70))
+        if a < 0:
+            for j in range(3):
+                rr = 30 + ((lt * 120 + j * 40) % 120)
+                d.arc([x1 + 10 - rr, y0 + 40 - rr, x1 + 10 + rr, y0 + 40 + rr], -50, 50, fill=WHITE, width=5)
+            s("ring", s0 + 0.05)
+        else:
+            k = back(a / 0.3)
+            if k > 0.1: P.clock(d, 540, 430, int(130 * min(1.05, k)), 9 + a * 6)
+            for j in range(3):
+                zx = hx + 60 + j * 34; zy = hy - r - 30 - j * 40 - (a * 20) % 20
+                d.text((zx, zy), "z", font=font(30 + j * 8), fill=ICE, anchor="mm")
+            if int(a * 3) != int((a - 1 / 30) * 3): s("tictac", tt)
+            tag(im, "LONGUE ATTENTE…", 360, 290, a, WHITE, INK, 38, 3)
+        tag(im, "IL APPELLE", 360, 200, lt - 0.05, WHITE, INK, 44, -3)
+    elif name == "answer":   # grand téléphone « 1 seule réponse », puis IL FAUT REMBOURSER
+        d = night(im, tt, 7, 0.2)
+        a = tt - T(2, "faut")
+        x0, y0, x1, y1 = P.phone(d, 420, 640, 0.95, (30, 40, 70))
+        d.rounded_rectangle([x0 + 20, y0 + 40, x1 - 20, y0 + 110], 16, fill=(60, 70, 110)); d.text(((x0 + x1) / 2, y0 + 75), "CAF", font=font(38), fill=WHITE, anchor="mm")
+        if a < 0: d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 20), "1", font=font(240), fill=WHITE, anchor="mm")
+        else:
+            d.rounded_rectangle([x0 + 20, y0 + 180, x1 - 20, y0 + 380], 20, fill=RECRED)
+            d.text(((x0 + x1) / 2, y0 + 250), "IL FAUT", font=font(42), fill=WHITE, anchor="mm"); d.text(((x0 + x1) / 2, y0 + 310), "REMBOURSER", font=font(36), fill=WHITE, anchor="mm")
+            s("buzzer", T(2, "faut")); s("slam", T(2, "faut"))
+            im = pulse(im, 0.6 * max(0, 1 - a / 0.6)); d = ImageDraw.Draw(im)
+        yanis(d, 130, FLOOR + 60, 340, "wide" if a > 0 else "dot", "o", 0.6, sweat=a > 0)
+        tag(im, "UNE SEULE RÉPONSE", 360, 190, lt - 0.05, WHITE, INK, 36, -2); s("ui_tick", s0 + 0.05)
+    elif name == "secret":   # « chut » autour de lui, puis les deux portes apparaissent derrière
+        d = night(im, tt, 8, 0.1, "cafe")
+        a = tt - T(3, "deux")
+        if a > 0:
+            for j in range(2):
+                k = back((a - j * 0.15) / 0.3) if a - j * 0.15 > 0 else 0
+                if k < 0.1: continue
+                x = 200 + j * 320
+                d.rounded_rectangle([x - 110 * k, 560 - 230 * k, x + 110 * k, 560 + 160 * k], 20, fill=(40, 34, 70), outline=(LIME, ICE)[j], width=8)
+                d.text((x, 470), str(j + 1), font=font(int(130 * min(1, k))), fill=(LIME, ICE)[j], anchor="mm")
+                s("whoosh", T(3, "deux") + j * 0.15, key=("sd", j))
+        for j, (col, hair, x) in enumerate((("blue", "bob", 90), ("green", "short", 630))):
+            person(d, x, FLOOR + 60, 300, col, "line", "flat", 1 if j == 0 else -1, hair, (50, 34, 30))
+            if a < 0: d.text((x + (40 if j == 0 else -40), FLOOR - 290), "chut", font=font(30), fill=ICE, anchor="mm")
+        yanis(d, 360, FLOOR + 60, 360, "dot" if a < 0 else "happy", "o" if a < 0 else "big", 0)
+        tag(im, "PERSONNE NE LUI DIT", 360, 200, lt - 0.05, WHITE, INK, 36, -3); s("shimmer", s0 + 0.1)
+        if a > 0: tag(im, "2 RECOURS", 360, 830, a, LIME, INK, 44, 3)
+    elif name == "c1":   # « 1 » géant, puis tampon JE CONTESTE sur le courrier
+        d = night(im, tt, 10, 0, "gallery")
+        a = tt - T(4, "contester")
+        k = back(lt / 0.3)
+        if k > 0.1: d.text((180, 560), "1", font=font(int(380 * min(1.05, k))), fill=LIME, anchor="mm", stroke_width=10, stroke_fill=(10, 8, 16))
+        courrier(d, 470, 600, 1.25)
+        tag(im, "PREMIER RECOURS", 360, 180, lt - 0.05, WHITE, INK, 44, -2); s("whoosh", s0); s("hit", s0 + 0.1)
+        E.slam_text(im, "JE CONTESTE", 470, 600, a, 54, LIME, -14); s("stamp", T(4, "contester")); s("slam", T(4, "contester"))
+    elif name == "months":   # deux pages MOIS 1 / MOIS 2, puis le courrier (notification) lance le chrono
+        d = night(im, tt, 10)
+        a = tt - T(4, "après")
+        for j in range(2):
+            b = lt - 0.02 - j * 0.15
+            if b < 0: continue
+            k = back(b / 0.2); x = 230 + j * 260
+            if k < 0.1: continue
+            d.rounded_rectangle([x - 110 * k, 430 - 130 * k, x + 110 * k, 430 + 130 * k], 18, fill=WHITE); d.rectangle([x - 110 * k, 430 - 130 * k, x + 110 * k, 430 - 70 * k], fill=RECRED)
+            if k > 0.6: d.text((x, 460), f"MOIS {j + 1}", font=font(42), fill=INK, anchor="mm")
+            s("ui_tick", s0 + 0.02 + j * 0.15, key=("m", j))
+        tag(im, "2 MOIS", 360, 210, lt - 0.05, AMBER, INK, 56, -3)
+        if a > 0:
+            k = ease(a / 0.3); courrier(d, 230, 790, 0.7 * max(0.1, k))
+            P.clock(d, 500, 790, 90, 12 + a * 8)
+            tag(im, "APRÈS LA NOTIFICATION", 360, 630, a, WHITE, INK, 32, 2); s("pop", T(4, "après")); s("tictac", T(4, "après") + 0.2)
+    elif name == "cra":   # il écrit, puis l'enveloppe entre dans la CAF (commission)
+        d = night(im, tt, 11)
+        a = tt - T(4, "commission")
+        P.building(d, 470, FLOOR + 30, 420, 360, "CAF", True)
+        hx, hy, r = yanis(d, 150, FLOOR + 50, 380, "happy", "smile", 0.6)
+        if a < 0:
+            d.rounded_rectangle([hx + 40, hy + 40, hx + 230, hy + 270], 10, fill=PAPER)
+            n = int(min(4, lt / 0.15)); fr = (lt / 0.15) % 1
+            for j in range(n + 1): d.line([(hx + 60, hy + 80 + j * 40), (hx + 60 + 150 * (1 if j < n else fr), hy + 80 + j * 40)], fill=(60, 70, 110), width=6)
+            if int(lt * 8) != int((lt - 1 / 30) * 8): s("type", tt)
+            tag(im, "IL ÉCRIT", 360, 200, lt - 0.05, WHITE, INK, 40, -3)
+        else:
+            d.rounded_rectangle([250, 300, 690, 400], 16, fill=ICE, outline=INK, width=5)
+            d.text((470, 330), "COMMISSION DE RECOURS", font=font(28), fill=INK, anchor="mm"); d.text((470, 372), "AMIABLE", font=font(32), fill=INK, anchor="mm")
+            if a < 0.8: envelope(d, 220 + 250 * ease(a / 0.7), 640 - 80 * math.sin(min(1, a / 0.7) * math.pi), 0.9 * (1 - 0.6 * ease(a / 0.7)))
+            s("pop", T(4, "commission")); s("whoosh", T(4, "commission") + 0.1); s("ding", T(4, "commission") + 0.9)
+    elif name == "c2":   # « 2 » géant, puis la remise demandée (bulle + colonne DETTE)
+        d = night(im, tt, 12, 0, "gallery")
+        a = tt - T(5, "demander")
+        k = back(lt / 0.3)
+        if a < 0:
+            if k > 0.1: d.text((360, 560), "2", font=font(int(420 * min(1.05, k))), fill=ICE, anchor="mm", stroke_width=10, stroke_fill=(10, 8, 16))
+        else:
+            d.text((600, 330), "2", font=font(150), fill=ICE, anchor="mm", stroke_width=6, stroke_fill=(10, 8, 16))
+            yanis(d, 170, FLOOR + 40, 400, "happy", "smile", 0.6)
+            big_debt(d, 500, 820, 1.0, 180, 380)
+            bubble(im, "une remise, svp", 300, 290, a, 38, "left"); s("plop", T(5, "demander"))
+            tag(im, "REMISE ?", 500, 520, tt - T(5, "dette"), MINT, WHITE, 40, 3); s("ding", T(5, "dette"))
+        tag(im, "DEUXIÈME RECOURS", 360, 180, lt - 0.05, WHITE, INK, 44, -2); s("whoosh", s0); s("hit", s0 + 0.1)
+    elif name == "law":   # le Code arrive, s'ouvre à L553-2, « C'EST PRÉVU »
+        d = night(im, tt, 12, 0, "gallery")
+        op = ease((tt - T(5, "sociale") - 0.1) / 0.4) if tt > T(5, "sociale") + 0.1 else 0
+        kb = back((tt - T(5, "code")) / 0.35) if tt > T(5, "code") else 0
+        if kb < 0.1:   # avant « code » : l'étiquette de l'article seule, en grand
+            d.text((360, 560), "L553-2", font=font(int(130 * min(1, back(lt / 0.3) + 0.01))), fill=ICE, anchor="mm", stroke_width=6, stroke_fill=(10, 8, 16))
+        else: book(d, 360, 580, 1.6 * min(1.08, kb), "CODE DE LA|SÉCURITÉ|SOCIALE", "L553-2", op); s("whoosh", T(5, "code"))
+        if op > 0: s("swoosh", T(5, "sociale") + 0.1); s("shimmer", T(5, "sociale") + 0.2)
+        tag(im, "ARTICLE L553-2", 360, 200, lt - 0.05, ICE, INK, 44, -3); s("sting", s0 + 0.05)
+        tag(im, "C'EST PRÉVU", 360, 920, tt - T(5, "prévoit"), LIME, INK, 46, 3); s("ding", T(5, "prévoit"))
+    elif name == "reduce":   # la colonne baisse (réduite), puis la gomme efface le reste
+        d = night(im, tt, 13)
+        b = tt - T(5, "effacée")
+        f = 1 - 0.55 * ease((lt - 0.1) / 0.5)
+        if b > 0: f = 0.45 * (1 - ease(b / 0.6))
+        big_debt(d, 420, 840, f)
+        yanis(d, 130, FLOOR + 60, 320, "wide" if b < 0 else "happy", "big", 0.6)
+        tag(im, "RÉDUITE", 420, 200, lt - 0.05, AMBER, INK, 52, -3); s("slide_down", s0 + 0.1)
+        if tt > T(5, "même") - 0.05:
+            ex, ey = 420 + 40 * math.sin(tt * 18), 840 - 560 * f - 40
+            d.rounded_rectangle([ex - 110, ey - 45, ex + 110, ey + 45], 18, fill=(255, 150, 180)); d.rectangle([ex - 110, ey - 45, ex - 40, ey + 45], fill=(80, 120, 200))
+        if b > 0: tag(im, "OU MÊME EFFACÉE", 420, 290, b, MINT, WHITE, 44, 3); s("scratch", T(5, "effacée")); s("sparkle", T(5, "effacée") + 0.3)
+    elif name == "fraud":   # SAUF ; fraudeur barré ; puis formulaire FAUX barré à côté
+        d = night(im, tt, 14, 0.2)
+        a1 = tt - T(6, "fraude"); a2 = tt - T(6, "fausse")
+        if a1 > -0.3:
+            hx, hy, r = person(d, 190, FLOOR + 40, 400, (60, 60, 70), "dot", "flat", 0.4, "short", (20, 20, 24))
+            d.rectangle([hx - r, hy - r * 0.35, hx + r, hy + r * 0.05], fill=(20, 20, 24))
+            d.ellipse([hx - r * 0.55, hy - r * 0.25, hx - r * 0.15, hy - r * 0.05], fill=WHITE); d.ellipse([hx + r * 0.15, hy - r * 0.25, hx + r * 0.55, hy - r * 0.05], fill=WHITE)
+        if a1 > 0:
+            tag(im, "FRAUDE", 190, 340, a1, (255, 120, 120), INK, 40, -3); s("buzzer", T(6, "fraude"))
+            E.cross(d, 190, FLOOR - 200, 150, (a1 - 0.15) / 0.3)
+        if a2 > 0:
+            k = back(a2 / 0.3)
+            if k > 0.1: doc(d, 520, 620, 0.62 * min(1.05, k), "DÉCLARATION", (120, 120, 140))
+            E.slam_text(im, "FAUX", 520, 640, a2 - 0.1, 64, RECRED, -10); s("stamp", T(6, "fausse") + 0.1)
+            d = ImageDraw.Draw(im); E.cross(d, 520, 620, 150, (a2 - 0.35) / 0.3)
+            tag(im, "FAUSSE DÉCLARATION", 520, 340, a2, (255, 120, 120), INK, 28, 3)
+        E.slam_text(im, "SAUF", 360, 190, lt - 0.02, 92, AMBER, -4); s("slam", s0)
+    elif name == "prove":   # il lève la main (demander), puis le dossier PREUVES se coche
+        d = night(im, tt, 14)
+        a = tt - T(6, "prouver")
+        hx, hy, r = yanis(d, 170, FLOOR + 40, 420, "happy", "big", 0.6)
+        if a < 0: hand(d, hx + r * 2.0, hy + r * 0.2 - 20 * abs(math.sin(tt * 8)), 0.8)
+        bubble(im, "je demande !", 340, 290, lt - 0.05, 40, "left"); s("plop", s0 + 0.05)
+        if a > 0:
+            k = back(a / 0.3); d = ImageDraw.Draw(im)
+            if k > 0.1:
+                d.rounded_rectangle([340, 640 - 220 * k, 680, 640 + 220 * k], 20, fill=(240, 200, 110)); d.rectangle([340, 640 - 220 * k, 500, 640 - 185 * k], fill=(220, 180, 90))
+                if k > 0.6:
+                    d.text((510, 520), "PREUVES", font=font(54), fill=INK, anchor="mm")
+                    for j in range(3): P.checkbox(d, 410, 610 + j * 80, 26, (a - 0.2 - j * 0.15) / 0.2); d.line([(460, 610 + j * 80), (640, 610 + j * 80)], fill=(160, 120, 60), width=9)
+            s("stamp", T(6, "prouver")); s("ding", T(6, "prouver") + 0.3)
+            tag(im, "ET LE PROUVER", 510, 900, a, LIME, INK, 38, 3)
+    elif name == "proofs":   # chaque justificatif arrive en grand sur son mot, puis tombe dans l'enveloppe
+        d = night(im, tt, 16)
+        envelope(d, 360, 820, 1.8)
+        for j, (w, title, col, icon) in enumerate((("fiches", "FICHE DE PAIE", MINT, "euro"), ("loyer", "LOYER", GOLD, "house"), ("factures", "FACTURE", CORAL, "bolt"))):
+            a = tt - T(8, w)
+            nxt = T(8, ("loyer", "factures", "Et")[j]) - T(8, w) if j < 2 else 0.5
+            if a < 0: continue
+            fall = ease((a - nxt + 0.15) / 0.3) if a > nxt - 0.15 else 0
+            if fall >= 1: continue
+            x = 360 + 420 * (1 - ease(a / 0.2))
+            doc(d, x, 500 + 320 * fall, 0.95 * (1 - 0.5 * fall), title, col, icon)
+            s("swoosh", T(8, w), key=("pd", j)); s("plop", T(8, w) + nxt, key=("pf", j))
+        tag(im, "SES JUSTIFICATIFS", 360, 160, lt - 0.05, WHITE, INK, 40, -2); s("pop", s0 + 0.05)
+    elif name == "send":   # guichet de la poste, tampon RECOMMANDÉ sur la grande enveloppe
+        d = night(im, tt, 16, 0, "bricks")
+        d.rectangle([380, FLOOR - 150, W, FLOOR + 60], fill=(200, 160, 60)); d.rectangle([380, FLOOR - 170, W, FLOOR - 150], fill=(230, 190, 80))
+        d.rectangle([400, 300, 700, 360], fill=(230, 190, 80)); d.text((550, 330), "LA POSTE", font=font(30), fill=INK, anchor="mm")
+        person(d, 590, FLOOR - 150, 240, (60, 110, 200), "dot", "smile", -0.6, "bob", (40, 30, 30))
+        yanis(d, 150, FLOOR + 50, 340, "happy", "smile", 0.6)
+        a = tt - T(8, "recommandé")
+        envelope(d, 360, 560, 1.4)
+        if a > 0: E.slam_text(im, "RECOMMANDÉ", 360, 600, a, 48, RECRED, -8); s("stamp", T(8, "recommandé")); s("ding", T(8, "recommandé") + 0.3)
+        tag(im, "IL L'ENVOIE", 360, 200, lt - 0.05, WHITE, INK, 40, -3); s("pop", s0 + 0.05)
+    elif name == "result":   # RÉSULTAT, colonne pleine, puis elle fond et Yanis saute
+        d = night(im, tt, 17)
+        a = tt - T(9, "réduite")
+        f = 1 - 0.6 * ease(a / 0.5) if a > 0 else 1
+        big_debt(d, 470, 860, f, 200, 460)
+        jump = 70 * abs(math.sin(min(1, a / 0.5) * math.pi)) if a > 0 else 0
+        yanis(d, 170, FLOOR + 40 - jump, 400, "happy" if a > 0 else "dot", "big" if a > 0 else "flat", 0.6)
+        E.slam_text(im, "RÉSULTAT", 360, 200, lt - 0.02, 86, LIME, -4); s("slam", s0)
+        if a > 0:
+            tag(im, "DETTE RÉDUITE", 470, 300, a, MINT, WHITE, 44, 3); s("ding", T(9, "réduite")); s("slide_down", T(9, "réduite")); s("boing", T(9, "réduite") + 0.1)
+            d = ImageDraw.Draw(im); E.confetti(d, a * 0.8, 21, 360, 260)
+    elif name == "rest":   # le reste entouré, puis il le verse pièce par pièce dans la tirelire
+        d = night(im, tt, 17)
+        b = tt - T(9, "rembourse")
+        big_debt(d, 200, 860, 0.4 * (1 - 0.8 * ease(b / 1.4)) if b > 0 else 0.4, 170, 460, label="LE RESTE")
+        E.piggy(d, 500, 720, 1.5, "")
+        if b < 0:
+            k = ease(lt / 0.3); d.rounded_rectangle([200 - 110, 860 - 184 - 30, 200 + 110, 890], 30, outline=GOLD, width=int(4 + 8 * k))
+        else:
+            for j in range(6):
+                a = b - j * 0.22
+                if 0 <= a <= 0.4: E.coin(d, 200 + 300 * ease(a / 0.4), 640 - 120 * math.sin(min(1, a / 0.4) * math.pi), 30); s("coin", T(9, "rembourse") + j * 0.22 + 0.35, key=("pc", j))
+        tag(im, "LE RESTE", 360, 220, lt - 0.05, WHITE, INK, 48, -3); s("pop", s0 + 0.05)
+        tag(im, "PETIT À PETIT", 360, 310, tt - T(9, "petit"), GOLD, INK, 44, 3)
+    elif name == "share":   # le doigt appuie sur ENVOYER, le message vole vers l'amie qui tient son courrier
+        d = night(im, tt, 18, 0, "bricks")
+        x0, y0, x1, y1 = P.phone(d, 220, 600, 0.75, (40, 60, 90))
+        d.rounded_rectangle([x0 + 14, y0 + 40, x1 - 14, y0 + 110], 16, fill=LIME); d.text(((x0 + x1) / 2, y0 + 75), "regarde ça", font=font(26), fill=INK, anchor="mm")
+        pressed = lt > 0.35
+        d.rounded_rectangle([x0 + 30, y1 - 110, x1 - 30, y1 - 40], 30, fill=(120, 120, 130) if pressed else CAFB)
+        d.text(((x0 + x1) / 2, y1 - 75), "ENVOYÉ" if pressed else "ENVOYER", font=font(26), fill=WHITE, anchor="mm")
+        d.ellipse([(x0 + x1) / 2 + 10, y1 - 95 - (0 if pressed else 25), (x0 + x1) / 2 + 70, y1 - 35 - (0 if pressed else 25)], fill=SKIN)
+        if pressed: s("click", s0 + 0.35)
+        a = tt - T(10, "quelqu'un")
+        if a > 0:
+            hx, hy, r = person(d, 560, FLOOR + 60, 380, "pink", "wide", "o", -0.6, "long", (60, 40, 30))
+            courrier(d, 560, hy + r * 1.9, 0.5)
+            if a < 0.6:
+                px = 330 + 200 * ease(a / 0.6); py = 450 - 120 * math.sin(min(1, a / 0.6) * math.pi)
+                d.polygon([(px - 30, py + 10), (px + 30, py - 14), (px - 8, py + 24)], fill=WHITE); s("swoosh", T(10, "quelqu'un"))
+            else: d.ellipse([hx + r * 0.5, hy - r * 1.6, hx + r * 0.5 + 60, hy - r * 1.6 + 60], fill=RECRED); s("ding", T(10, "quelqu'un") + 0.6)
+        E.slam_text(im, "ENVOIE ÇA", 360, 170, lt - 0.02, 76, LIME, -4); s("slam", s0)
+    elif name == "ask":   # il pointe le spectateur, puis les deux portes « ? » apparaissent
+        d = night(im, tt, 18, 0, "bricks")
+        a = tt - T(10, "connaissais")
+        if a > 0:
+            for j in range(2):
+                k = back((a - j * 0.12) / 0.3) if a - j * 0.12 > 0 else 0
+                if k < 0.1: continue
+                x = 130 + j * 460
+                d.rounded_rectangle([x - 90 * k, 560 - 220 * k, x + 90 * k, 560 + 180 * k], 18, fill=(40, 34, 70), outline=(LIME, ICE)[j], width=8)
+                d.text((x, 520), str(j + 1), font=font(int(110 * min(1, k))), fill=(LIME, ICE)[j], anchor="mm")
+                d.text((x, 300 - 8 * math.sin(tt * 6 + j)), "?", font=font(int(80 * min(1, k))), fill=WHITE, anchor="mm")
+                s("whoosh", T(10, "connaissais") + j * 0.12, key=("kd", j))
+        hx, hy, r = yanis(d, 360, FLOOR + 40, 480, "dot", "big", 0)
+        k = back(lt / 0.25)
+        if k > 0.1 and a < 0: d.ellipse([hx - 45 * k, hy + r * 1.1 - 45 * k, hx + 45 * k, hy + r * 1.1 + 45 * k], fill=SKIN)
+        E.slam_text(im, "ET TOI ?", 360, 180, lt - 0.02, 86, LIME, -3); s("slam", s0)
+        if a > 0: tag(im, "TU CONNAISSAIS ?", 360, 290, a, WHITE, INK, 38, 3)
+    elif name == "comment":   # bulle commentaire, puis bouton S'ABONNER → ABONNÉ
+        d = night(im, tt, 18, 0, "bricks")
+        yanis(d, 160, FLOOR + 40, 380, "happy", "big", 0.6, bob=4 * abs(math.sin(tt * 8)))
+        k = back((lt - 0.05) / 0.3)
+        if k > 0.1:
+            cx, cy = 490, 440
+            d.rounded_rectangle([cx - 140 * k, cy - 100 * k, cx + 140 * k, cy + 80 * k], int(40 * k), fill=WHITE)
+            d.polygon([(cx - 60 * k, cy + 78 * k), (cx - 100 * k, cy + 140 * k), (cx - 10 * k, cy + 78 * k)], fill=WHITE)
+            for j in range(3): d.ellipse([cx - 70 + j * 70 - 15 * k, cy - 10 - 15 * k, cx - 70 + j * 70 + 15 * k, cy - 10 + 15 * k], fill=INK)
+            s("plop", s0 + 0.05)
+        tag(im, "DIS-LE EN COMMENTAIRE", 360, 200, lt - 0.05, GOLD, INK, 32, -2)
+        a = tt - T(10, "abonne")
+        if a > 0:
+            kb = back(a / 0.2); pressed = a > 0.28; cx, cy = 490, 700
+            if kb > 0.1:
+                d.rounded_rectangle([cx - 160 * kb, cy - 55 * kb, cx + 160 * kb, cy + 55 * kb], int(28 * kb), fill=(120, 120, 130) if pressed else RECRED)
+                d.text((cx, cy), "ABONNÉ" if pressed else "S'ABONNER", font=font(int(38 * min(1, kb))), fill=WHITE, anchor="mm")
+            if pressed: s("click", T(10, "abonne") + 0.28); s("sparkle", T(10, "abonne") + 0.3)
+            d = ImageDraw.Draw(im); E.hearts(d, 620, 640, a, 4, 2); E.confetti(d, a, 11, 360, 120)
+    elif name == "loop":   # retour sur l'image du hook ; TA LETTRE se pose sur le courrier
+        d = night(im, tt, 1, 0.35)
+        courrier(d, 420, 640, 1.75)
+        a = tt - T(10, "toujours")
+        yanis(d, 130, FLOOR + 60, 360, "happy" if a > 0 else "dot", "big" if a > 0 else "flat", 0.7)
+        if a > 0: k = ease(a / 0.35); envelope(d, 420 + 400 * (1 - k), 680, 1.9, "TA LETTRE"); s("whoosh", T(10, "toujours"))
+        E.slam_text(im, "UN COURRIER DE LA CAF", 360, 170, lt - 0.02, 46, WHITE, -3); s("slam", s0); s("riser", s0)
+        b = tt - T(10, "dernier")
+        E.slam_text(im, "PAS LE DERNIER MOT", 360, 260, b, 52, LIME, -2); s("stamp", T(10, "dernier")); s("cine_hit", T(10, "dernier"))
+    else:
+        return scene_v3(V, name, im, lt, dur, tt, s0)
+    return im
+
 V = RB.Video("audio_X13", PLAN_DEF, KEYW, scene, hold=HOLD, bpm=88)
+V.recut = False   # v4 : pas de recadrage automatique (moins de coupes)
 if __name__ == "__main__":
     V.render(sys.argv[1])
