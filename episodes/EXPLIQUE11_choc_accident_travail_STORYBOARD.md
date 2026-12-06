@@ -41,3 +41,18 @@ Lina, salariée, humiliée par son chef en pleine réunion. Style D-017 (adultes
 - Révélation sourcée : Cour de cassation 2017 + L411-1.
 - Récompense concrète : 4 étapes + recours CPAM.
 - Fin en boucle : partage + commentaire + abonne-toi, retour sur la scène de la réunion.
+
+## Production (06/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 586 crédits validés (« valide »). Dossier `production/audio_X15`.
+- Script : `production/render_R11.py` ; vidéo : `videos/X11_choc_accident_travail_REC.mp4` (82,4 s, 25 plans, −13 LUFS).
+- Style : D-016 (un plan par phrase, idées enchaînées dans le plan), D-017 (personnages adultes, palette sobre, étalonnage).
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Un choc psychologique soudain au temps et au lieu de travail peut être un accident du travail (Cour de cassation, 2017).
+2. Arrêt maladie : 3 jours de carence, puis environ 50 % du salaire.
+3. Accident du travail : 60 % dès le lendemain, 80 % à partir du 29e jour ; exemple au SMIC : 773 € contre 1 054 €, environ 280 € de plus sur un mois.
+4. Soins à 100 % ; pas de licenciement pendant l'arrêt sauf cas très limités (faute grave…).
+5. Démarches : médecin le jour même ; récit précis (jour, heure, paroles, témoins, ressenti) ; certificat d'accident du travail ; employeur prévenu sous 24 h.
+6. Refus de l'employeur : déclaration par le salarié à la CPAM jusqu'à 2 ans ; la caisse décide.
+Écarts : aucun. Non abordés (renvoyés à la légende) : nouveau plafond AT au 1er novembre 2026, complément de salaire de l'employeur.

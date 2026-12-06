@@ -319,3 +319,34 @@ Ton enfant majeur vit chez toi ? Loger et nourrir, ça se déduit : forfait de 4
 
 **Commentaire épinglé :**
 Pour les revenus 2023, la date limite c'est le 31 décembre 2026 ⏳ Envoie la vidéo à un parent concerné 👇
+
+## Vidéo n° 11 — Ton chef te hurle dessus : ça peut être un accident du travail (format REC)
+
+- **Fichier :** `videos/X11_choc_accident_travail_REC.mp4` (82,4 s, 9:16, format REC, D-015 / D-016 / D-017).
+- **Sujet intemporel** (montants à revoir si le SMIC ou les règles d'indemnisation changent).
+
+**Titre (YouTube Shorts) :**
+Ton chef t'a humilié et tu as craqué ? Ne demande pas tout de suite un arrêt maladie ⚠️
+
+**Légende :**
+En pleine réunion, le chef de Lina l'humilie devant tout le monde. Elle tremble, elle n'arrive plus à respirer 😔
+Ce qu'elle ignore : un choc psychologique soudain, au temps et au lieu de travail, peut être reconnu comme accident du travail.
+💶 Indemnisé à 60 % dès le lendemain, puis 80 % à partir du 29e jour, sans jours de carence.
+🏥 Soins pris en charge à 100 %, protection contre le licenciement pendant l'arrêt.
+✅ 1. Médecin le jour même. 2. Raconte tout : jour, heure, paroles, témoins, ce que tu ressens. 3. Certificat d'accident du travail. 4. Préviens ton employeur sous 24 h.
+🛑 S'il refuse de déclarer, fais-le toi-même auprès de ta CPAM (jusqu'à 2 ans).
+
+📩 Envoie ça à quelqu'un qui en bave au travail.
+💬 Tu savais qu'une engueulade pouvait devenir un accident du travail ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique : la reconnaissance n'est pas automatique, c'est la CPAM qui décide. Exemple calculé au SMIC (1 867,02 € brut), 1 mois d'arrêt, montants nets, hors complément employeur. Depuis le 1er novembre 2026, les indemnités d'accident du travail sont plafonnées plus bas pour les salaires au-dessus d'environ 1,8 SMIC. Sources : Code de la sécurité sociale art. L411-1, Cass. 2e civ. 4 mai 2017 n° 15-29.411, Code du travail art. L1226-9, service-public.fr, code.travail.gouv.fr.
+
+**Hashtags :**
+#travail #accidentdutravail #droitdutravail #salarie #arretmaladie #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Ton chef te hurle dessus et tu craques ? Ça peut être un accident du travail : mieux payé, soins à 100 %, protégé du licenciement. Les 4 étapes dans la vidéo 👇
+#travail #droits #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Étape 1 : le médecin LE JOUR MÊME. Envoie la vidéo à un collègue qui en a besoin 👇
