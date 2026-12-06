@@ -746,12 +746,12 @@ function caption(t){
 }
 
 // ---------- scenes ----------
-function shot(s,t,a,kind){const k=easeInOut(clamp((t-a)/3));const v=[[1.12,1.25,540,1100,540,1160],[1.28,1.14,540,1220,540,1140],[1.18,1.3,480,1140,600,1200],[1.25,1.12,600,1200,520,1120]][kind%4];return cam(s,lerp(v[0],v[1],k),lerp(v[2],v[4],k),lerp(v[3],v[5],k));}
+function shot(s,t,a,kind){const k=easeInOut(clamp((t-a)/3));const v=[[1.12,1.25,540,1100,540,1160],[1.28,1.14,540,1220,540,1140],[1.18,1.3,480,1140,600,1200],[1.25,1.12,600,1200,520,1120]][kind%4];const z=lerp(v[0],v[1],k);return cam(s,z,lerp(v[2],v[4],k),Math.min(lerp(v[3],v[5],k),220+960/z));}
 const S=[]; const sc=(a,b,f)=>{const idx=S.length;S.push({a,b,f:(t)=>shot(f(t),t,a,idx)});};
 const Q=(o)=>Object.assign({x:520,y:1500,s:1,joey:1},o);
 const B=(t,o)=>bush(t,o)+ambBush(t);
 sc(0,3.74,(t)=>{let s=B(t)+quokka(Q({x:420,y:1500,joey:t<1.3?1:0,run:1,enter:false}),t)+joey(700,1560,.6,t,{cry:t>1.4,wiggle:1})+fox(980,1520,.6,t,{mouth:1,flip:1});
-  return s+bigText([["L'ANIMAL LE PLUS",'#fff',80],["SOURIANT DU MONDE","#ffd23a",86],["LÂCHE SON BÉBÉ",'#fff',90]],250,t,.05);});
+  return s+bigText([["L'ANIMAL LE PLUS",'#fff',80],["SOURIANT DU MONDE","#ffd23a",86],["LÂCHE SON BÉBÉ",'#fff',90]],440,t,.05);});
 sc(3.74,5.54,(t)=>B(t)+label(540,450,pop(t,3.8),'AUSTRALIE','#f2c230')+mapAU(540,1250,pop(t,3.9)*.9,t,0).replace(/<g transform="translate\(-200,60\)[^]*?<\/g>/,''));
 sc(5.54,7.5,(t)=>B(t)+quokka(Q({x:540,y:1500,s:.7,joey:0,eye:'closed'}),t)+g(`<ellipse rx="80" ry="60" fill="#f39c33" stroke="${OL}" stroke-width="6"/><path d="M-60,-40 l-10,-50 l40,30 M60,-40 l10,-50 l-40,30" fill="#f39c33" stroke="${OL}" stroke-width="6"/>`,`translate(850,1400) scale(${pop(t,6.6)})`)+label(850,1250,pop(t,6.7)*.8,'= UN CHAT','#fff'));
 sc(7.5,9.1,(t)=>B(t)+quokka(Q({x:400,y:1500,s:.8,joey:0}),t)+label(540,450,pop(t,7.55),'QUOKKA','#ff9f43')+g(`<path d="M0,0 L-30,-280 L40,-300 L60,-60 M-20,-200 L-120,-160 M40,-60 L120,0" stroke="${OL}" stroke-width="18" stroke-linecap="round" fill="none"/>`,`translate(860,1500) scale(${pop(t,8.4)*.7})`)+label(860,1000,pop(t,8.5)*.7,'KANGOUROU','#fff'));
