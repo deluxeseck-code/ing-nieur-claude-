@@ -601,7 +601,7 @@ Ton trajet aller, c'est combien de km ? Je te dis si ça vaut le coup de calcule
 
 ## Vidéo n° 20 — Ton pote te doit 300 € depuis 8 mois (format REC)
 
-- **Fichier :** `videos/X20_reclamer_argent_prete_REC.mp4` (9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X20_reclamer_argent_prete_REC.mp4` (69,8 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
 - **Sujet intemporel.**
 
 **Titre (YouTube Shorts) :**

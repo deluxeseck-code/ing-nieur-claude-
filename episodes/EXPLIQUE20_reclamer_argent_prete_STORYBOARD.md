@@ -52,7 +52,7 @@ Voix Kev (eleven_v4), 11 clips, 1 310 caractères ≈ **1 310 crédits** (sous l
 
 ## Production (07/12/2026)
 - Voix : 11 clips Kev (eleven_v4), 1 310 crédits validés (« Les deux (2 852 crédits) »). Dossier `production/audio_X24`.
-- Script : `production/render_R20.py` ; vidéo : `videos/X20_reclamer_argent_prete_REC.mp4` ; planche `videos/X20_planche.png`.
+- Script : `production/render_R20.py` ; vidéo : `videos/X20_reclamer_argent_prete_REC.mp4` (69,8 s, 28 plans, −13 LUFS) ; planche `videos/X20_planche.png`.
 - Accroche : resto, Théo rit, une bulle de pensée « 300 € · 8 MOIS » grossit au-dessus de Nadia, pulsation rouge (impact sonore commun, battement de cœur, ding). Plan 2 : Théo brandit son téléphone neuf qui brille. Boucle : retour au resto, Théo pose 50 € sur la table.
 
 ## Bilan d'enseignement
