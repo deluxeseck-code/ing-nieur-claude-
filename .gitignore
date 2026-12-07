@@ -7,3 +7,5 @@ production/audio_X04/_tight/
 production/audio_X05/_tight/
 production/audio_X06/_tight/
 production/audio_X07/_tight/
+production/audio_*/_tight/
+videos/*.video.mp4
