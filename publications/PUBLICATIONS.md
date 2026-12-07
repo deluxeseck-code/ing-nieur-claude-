@@ -662,3 +662,32 @@ Tu ris aux blagues qui te blessent pour ne pas faire d'histoire ? La phrase calm
 **Commentaire épinglé :**
 La phrase à garder : « Je n'apprécie pas cette blague. Merci d'arrêter. » Tu l'as déjà dite ? 👇
 
+
+## Vidéo n° 22 — La blague de trop (format SÉRIE, dialogue + voix off)
+
+- **Fichier :** `videos/X22_serie_blague_de_trop_REC.mp4` (9:16, format série, D-015 / D-016 / D-017 / D-018).
+- **Même thème que les vidéos n° 20 et 21** : les espacer de quelques jours.
+
+**Titre (YouTube Shorts) :**
+« T'es toujours le dernier à sortir ta carte » 😬 La blague de trop
+
+**Légende :**
+Au resto, l'addition arrive. Léa lance devant tout le monde : « Sam, t'es toujours le dernier à sortir ta carte. » Tout le monde rit. Sam, lui, ne rit pas. 😶
+Le soir, Nora lui dit de laisser tomber : « Parfois, il faut juste se taire. »
+Mais rester calme, ce n'est pas avoir peur de parler.
+🗣️ Une phrase suffit : « Je n'apprécie pas. Merci d'arrêter. » Pas besoin de crier.
+💸 Et faire attention à son argent, ce n'est pas être radin : c'est savoir où part ce qu'on gagne.
+
+📩 Envoie ça à quelqu'un qui dit toujours oui.
+💬 Et toi, tu as déjà laissé passer une blague de trop ?
+
+Histoire inventée. Contenu éducatif.
+
+**Hashtags :**
+#limites #argent #amitie #couple #confiance #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Elle le traite de radin devant tout le monde… et sa copine lui dit de se taire 😬 #limites #argent #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Team Sam ou team Nora ? Dis-le en commentaire 👇
