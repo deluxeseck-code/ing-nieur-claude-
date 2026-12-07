@@ -446,3 +446,64 @@ Courses le ventre vide et sans liste = chariot plein et ticket qui pique. Les 3 
 
 **Commentaire épinglé :**
 Ce dimanche soir : 10 minutes pour écrire tes repas de la semaine. Tu me dis si ton ticket raccourcit 👇
+
+## Vidéo n° 15 — Ton grand vit encore chez toi ? Ton frigo plein compte pour tes impôts (format REC)
+
+- **Fichier :** `videos/X15_enfant_majeur_frigo_REC.mp4` (81,1 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **À publier avant le 31/12/2026** (date limite pour les revenus 2023). Même sujet que la vidéo n° 10 : ne pas les publier le même jour.
+
+**Titre (YouTube Shorts) :**
+Ton enfant majeur vit chez toi ? 4 075 € à déduire de tes impôts, par enfant 🧾
+
+**Légende :**
+Hugo, 20 ans, et Inès, 22 ans, vivent toujours chez Laurent. Il les loge, il les nourrit… et sur sa déclaration : rien 😬
+🏠 Loger et nourrir un enfant majeur, c'est une pension alimentaire en nature : ça se déduit de tes revenus.
+🧾 Sans justificatif : forfait de 4 075 € par an et par enfant (revenus 2025). 2 enfants = case 6EL + case 6EM.
+✅ Conditions : l'enfant n'est pas rattaché à ton foyer fiscal et n'a pas de quoi vivre seul.
+📅 La correction en ligne a fermé le 30 novembre ? Il reste la réclamation, depuis ta messagerie sur impots.gouv. Tu peux remonter 3 ans : 3 968 € pour 2023 (jusqu'au 31/12/2026), 4 039 € pour 2024, 4 075 € pour 2025.
+👦 En face, ton enfant déclare la somme reçue ; avec peu de revenus, il peut rester non imposable.
+💶 Dans la tranche à 30 % : plus de 1 200 € d'impôt en moins par an et par enfant.
+
+📩 Envoie ça à un parent qui a encore un grand à la maison.
+💬 Et toi, tu l'as déjà déclaré, ce forfait ?
+
+Histoire inventée. Contenu éducatif, pas un conseil fiscal personnalisé. Rattacher son enfant ou déduire la pension : on ne peut pas cumuler, compare avec le simulateur d'impots.gouv. Plafond : 6 855 € par enfant avec justificatifs. Calcul : 4 075 € × 30 % = 1 222,50 €. Sources : economie.gouv.fr ; service-public.gouv.fr (F34931, F35777) ; impots.gouv.fr ; Livre des procédures fiscales, art. R*196-1.
+
+**Hashtags :**
+#impots #pensionalimentaire #enfantmajeur #declarationdimpots #famille #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Ton grand vit encore chez toi ? Forfait de 4 075 € par enfant à déduire, même sans factures. Et pour 2023, c'est avant le 31 décembre 👇
+#impots #famille #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Correction en ligne fermée ≠ trop tard : passe par une réclamation dans ta messagerie impots.gouv 👇
+
+## Vidéo n° 16 — Ton budget a raté ? Ceux qui réussissent ratent aussi (format REC)
+
+- **Fichier :** `videos/X16_budget_rate_essais_REC.mp4` (DUREE16, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Sujet intemporel** (idéal en janvier, saison des bonnes résolutions).
+
+**Titre (YouTube Shorts) :**
+Tu as lâché ton budget au bout de 2 semaines ? Ce n'est pas que tu es nul avec l'argent 📉
+
+**Légende :**
+Yasmine a raté son budget en janvier. Puis en mars. Même tableau, mêmes règles, même résultat… « Je suis nulle avec l'argent. » 😔
+🔬 Une étude publiée dans Nature (2019) l'a montré, chez des chercheurs et des créateurs d'entreprise : au départ, ceux qui réussiront et ceux qui échoueront se ressemblent. La différence : tirer une leçon de chaque échec.
+📈 Une autre étude (Nature Communications, 2019) : des chercheurs ratés de justesse qui ont continué ont ensuite publié plus souvent des travaux très cités (16,1 % contre 13,3 %). Mais un échec augmente aussi le risque d'abandonner pour de bon.
+✅ La méthode de Yasmine : après chaque mois raté, 1 seule cause notée, 1 seule règle changée (pour elle : une enveloppe « sorties » fixée à l'avance).
+
+📩 Envoie ça à quelqu'un qui dit qu'il est nul avec l'argent.
+💬 Et toi, tu en es à combien d'essais ?
+
+Histoire inventée. Contenu éducatif. Les études portent sur la recherche et l'entrepreneuriat, pas sur le budget : la méthode est un conseil pratique. Sources : Yin, Wang, Evans & Wang, « Quantifying the dynamics of failure across science, startups and security », Nature 575 (2019) ; Wang, Jones & Wang, « Early-career setback and future career impact », Nature Communications 10 (2019).
+
+**Hashtags :**
+#budget #argent #epargne #motivation #finances #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Budget raté = pas un échec, un brouillon. La seule règle : ne refais pas le même essai. La méthode dans la vidéo 👇
+#budget #argent #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Ton dernier budget a lâché à cause de quoi ? Une seule cause, en commentaire 👇

@@ -53,3 +53,20 @@ Laurent, le père ; Hugo, 20 ans, et Inès, 22 ans. Style D-017, découpage D-01
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 456 caractères ≈ **1 456 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 456 crédits validés (« valide les deux »). Dossier `production/audio_X19`.
+- Script : `production/render_R15.py` ; vidéo : `videos/X15_enfant_majeur_frigo_REC.mp4` (81,1 s, 18 plans, −13 LUFS).
+- Accroche : frigo ouvert qui se vide pendant que le solde du compte chute (porte, pops, glitch). Boucle : le frigo se remplit au dernier plan, avec la déclaration case 6EL.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Loger et nourrir un enfant majeur = pension alimentaire en nature, déductible.
+2. Forfait sans justificatif : 4 075 € par an et par enfant (revenus 2025).
+3. Deux enfants = deux forfaits : cases 6EL et 6EM.
+4. Deux conditions : enfant non rattaché ; pas de quoi vivre seul.
+5. Correction en ligne fermée le 30 novembre, mais réclamation possible depuis la messagerie impots.gouv.
+6. Trois ans en arrière ; pour les revenus 2023, date limite le 31/12/2026.
+7. Les enfants déclarent la somme reçue ; avec peu de revenus, ils peuvent rester non imposables.
+8. Ordre de grandeur dans la tranche à 30 % : plus de 1 200 € par an et par enfant, plus de 2 400 € pour deux.
+Écarts : aucun. Renvoyés à la légende : montants 2023 et 2024, plafond 6 855 €, simulateur rattachement / pension.

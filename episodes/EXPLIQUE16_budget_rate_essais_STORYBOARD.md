@@ -48,3 +48,17 @@ Yasmine, 28 ans. Style D-017, découpage D-016.
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 657 caractères ≈ **1 657 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 657 crédits validés (« valide les deux »). Dossier `production/audio_X20`.
+- Script : `production/render_R16.py` ; vidéo : `videos/X16_budget_rate_essais_REC.mp4` (21 plans).
+- Accroche : feuille « BUDGET » froissée qui tombe dans la poubelle sous « ESSAI 1 » (froissement, chute, buzzer). Boucle : feuille neuve « ESSAI 5 », « c'est un brouillon ».
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Rater un budget au début est courant ; conclure « je suis nul avec l'argent » est le piège.
+2. Nature 2019 : ceux qui réussiront et ceux qui échoueront se ressemblent au départ ; les premiers tirent une leçon de chaque échec et chaque essai est meilleur, les autres répètent et finissent par lâcher.
+3. Nature Communications 2019 : les chercheurs ratés de justesse qui ont continué ont ensuite publié plus souvent des travaux marquants ; mais l'échec augmente aussi le risque d'abandonner.
+4. Le vrai danger : arrêter.
+5. Méthode (présentée comme celle de Yasmine) : après chaque mois raté, noter une seule cause et changer une seule règle (enveloppe sorties fixée à l'avance).
+Écarts : aucun. Chiffres des études (16,1 % / 13,3 %, plus de 10 % d'abandon en plus) renvoyés à la légende.

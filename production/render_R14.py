@@ -493,7 +493,7 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
         a = tt - T(10, "avant"); b = tt - T(10, "magasin")
         if b < 0:
             x0, y0, x1, y1 = list_paper(d, 360, 560, 1.3, LIST)
-            for j in range(int(min(5, max(0, lt - 0.3) / 0.25))): P.checkbox(d, x1 - 40, y0 + 102 + j * 65, 0.5, 1.0)
+            for j in range(int(min(5, max(0, lt - 0.3) / 0.25))): P.checkbox(d, x1 - 40, y0 + 102 + j * 65, 18, 1.0)
         else:
             basket(d, 360, 600, 1.5 * min(1.05, back(b / 0.25)), 3); s("recbeep", T(10, "magasin")); s("cine_hit", T(10, "magasin"))
             tag(im, "3 TRUCS", 360, 380, b, WHITE, INK, 52, -3)
