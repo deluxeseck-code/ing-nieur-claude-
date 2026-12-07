@@ -507,3 +507,33 @@ Budget raté = pas un échec, un brouillon. La seule règle : ne refais pas le m
 
 **Commentaire épinglé :**
 Ton dernier budget a lâché à cause de quoi ? Une seule cause, en commentaire 👇
+
+## Vidéo n° 17 — Pas droit à la prime de Noël ? Demande à ta mairie (format REC)
+
+- **Fichier :** `videos/X17_aide_fin_annee_mairie_REC.mp4` (85 s environ, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **À publier avant le 15/12/2026** (sujet saisonnier : versement de la prime de Noël et dates limites des CCAS).
+
+**Titre (YouTube Shorts) :**
+Pas de prime de Noël pour toi ? Ta mairie a peut-être une aide 🎄
+
+**Légende :**
+Le 15 décembre, la prime de Noël tombe… mais seulement pour le RSA, l'ASS et l'AER (152,45 € pour une personne seule). Sonia élève seule ses deux enfants avec un petit salaire : rien pour elle. 😔
+🏛️ Mais certaines mairies ont leur propre aide de fin d'année, via le CCAS : bon d'achat, colis, repas ou aide en argent. Certaines l'ouvrent aux salariés modestes et aux demandeurs d'emploi.
+⚠️ Chaque commune fixe ses règles (âge, revenus, durée de résidence), parfois les allocataires du RSA sont exclus, et souvent il faut déposer un dossier avant une date limite.
+📞 La question à poser à ta mairie : « Existe-t-il une aide de fin d'année au CCAS, et jusqu'à quand puis-je la demander ? »
+👵 Pour les plus âgés : colis ou repas de Noël, souvent sur inscription.
+
+📩 Envoie ça à quelqu'un qui n'a pas droit à la prime de Noël.
+💬 Et toi, ta mairie fait quelque chose pour les fêtes ?
+
+Histoire inventée. Contenu éducatif. Ces aides n'existent pas partout : chaque commune décide, et chaque CCAS a sa propre liste de pièces (les trois papiers de Sonia sont un exemple). Prime de Noël versée à partir du 15/12/2026 sous réserve du décret. Sources : Caf (« Prime de Noël 2026 ») ; La finance pour tous (27/11/2026) ; Mes Allocs (« Aide Noël 2026 », « Colis de Noël ») ; aide-sociale.fr ; UNCCAS.
+
+**Hashtags :**
+#primedenoel #ccas #mairie #aidesociale #noel #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Pas au RSA = pas de prime de Noël. Mais ta mairie a peut-être sa propre aide, et elle se demande avant une date limite 👇
+#primedenoel #ccas #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Dis-nous ta ville et ce que propose ton CCAS pour les fêtes : ça aidera les voisins 👇

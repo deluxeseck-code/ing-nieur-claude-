@@ -51,3 +51,17 @@ Sonia, 38 ans, mère solo de deux enfants. Style D-017, découpage D-016.
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 637 caractères ≈ **1 637 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 637 crédits validés (« valide »). Dossier `production/audio_X21`.
+- Script : `production/render_R17.py` ; vidéo : `videos/X17_aide_fin_annee_mairie_REC.mp4` (DUREE s, 26 plans, LUFS LUFS).
+- Accroche : calendrier 15 DÉC, trois téléphones de voisins qui s'allument « +152 € » en cascade (dings et caisse), puis le solde de Sonia à 0 € et « RIEN » (buzzer). Boucle : la notification « MAIRIE · CCAS — Aide de fin d'année » arrive.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. La prime de Noël est réservée au RSA, à l'ASS et à l'AER (152 € pour une personne seule), versée automatiquement à partir du 15 décembre.
+2. Certaines mairies ont leur propre aide de fin d'année, via le CCAS ; formes : bon d'achat, colis, repas, aide en argent ; parfois ouverte aux salariés modestes et aux demandeurs d'emploi.
+3. Chaque commune fixe ses règles (âge, revenus, durée de résidence) ; parfois les allocataires du RSA sont exclus.
+4. Le piège : ce n'est souvent pas automatique ; dossier à déposer avant une date limite qui change selon la ville.
+5. Action : appeler sa mairie avec une seule question, préparer ses papiers, déposer le dossier ; penser aux parents âgés (colis ou repas sur inscription).
+Écarts : aucun. Les dates limites sont montrées par « ? » (aucune date inventée) ; aucun montant municipal cité.
