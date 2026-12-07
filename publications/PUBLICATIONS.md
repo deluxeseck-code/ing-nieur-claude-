@@ -537,3 +537,33 @@ Pas au RSA = pas de prime de Noël. Mais ta mairie a peut-être sa propre aide, 
 
 **Commentaire épinglé :**
 Dis-nous ta ville et ce que propose ton CCAS pour les fêtes : ça aidera les voisins 👇
+
+## Vidéo n° 18 — Premier de la classe, mais toujours dans le rouge (format REC)
+
+- **Fichier :** `videos/X18_premier_de_la_classe_REC.mp4` (DUREE18, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Sujet intemporel** (idéal en janvier, période des entretiens annuels).
+
+**Titre (YouTube Shorts) :**
+Tu avais de bonnes notes… et tu es encore à découvert le 20 du mois ? 📚
+
+**Légende :**
+Camille, première de la classe, mention très bien, CDI sérieux. Depuis 6 ans, elle attend qu'on lui propose une augmentation. Personne ne l'a fait. 😶
+🎓 La chercheuse Karen Arnold a suivi 81 premiers de promo pendant 14 ans : la plupart ont très bien réussi, mais à 32 ans, très peu étaient devenus exceptionnels dans leur domaine. « Ce ne sont ni des entrepreneurs, ni des casse-codes : ils réussissent dans les institutions existantes. »
+💼 Thomas Stanley a interrogé 733 millionnaires américains : leur moyenne à l'université était de 2,92 sur 4. Bien, sans plus.
+📝 Pourquoi ? L'école récompense surtout le fait de suivre la consigne. Dans la vie, personne ne t'écrit : « demande une augmentation », « lance ton projet », « commence à épargner ».
+✅ Ce que fait Camille : elle note tout ce qu'elle a apporté dans l'année et demande elle-même un rendez-vous pour son salaire. Pas une garantie, mais sans demande, la réponse est toujours non.
+
+📩 Envoie ça à un ancien bon élève.
+💬 Et toi, qu'est-ce que tu attends qu'on t'autorise à faire ?
+
+Histoire inventée. Contenu éducatif. Les bonnes notes restent utiles : ces études montrent qu'elles ne suffisent pas, pas qu'elles nuisent. Études américaines ; chez Stanley, il s'agit d'une moyenne, pas d'un lien de cause à effet. Sources : Karen Arnold, « Lives of Promise: What Becomes of High School Valedictorians » (1995) ; Thomas J. Stanley, « The Millionaire Mind » (2000).
+
+**Hashtags :**
+#argent #salaire #augmentation #ecole #carriere #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Premier de la classe ≠ plus riche. L'école note les consignes ; dans la vie, personne ne t'en donne. Ce que Camille a fait 👇
+#argent #salaire #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+La dernière fois que tu as demandé une augmentation, c'était quand ? 👇

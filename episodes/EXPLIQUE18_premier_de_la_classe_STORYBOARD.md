@@ -49,3 +49,17 @@ Camille, 31 ans, ancienne première de la classe, salariée en CDI depuis six an
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 579 caractères ≈ **1 579 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 579 crédits validés (« valide »). Dossier `production/audio_X22`.
+- Script : `production/render_R18.py` ; vidéo : `videos/X18_premier_de_la_classe_REC.mp4` (DUREE18, 24 plans, LUFS18).
+- Accroche : bulletin dont les cinq « 18/20 » se tamponnent en rafale (tampons rythmés), cases cochées, puis appli bancaire « < 0 € » sous le calendrier « 20 » (buzzer). Boucle : feuille « CONSIGNE : » vide, curseur qui clignote.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. De bonnes notes et du sérieux ne garantissent pas une bonne situation financière.
+2. Arnold (1995) : 81 premiers de promo suivis 14 ans ; la plupart réussissent bien, très peu deviennent exceptionnels ; ils réussissent dans les cadres existants.
+3. L'école récompense surtout le respect de la consigne ; dans la vie, personne ne donne la consigne (augmentation, projet, épargne).
+4. Stanley (2000) : 733 millionnaires américains, moyenne universitaire 2,92 sur 4.
+5. Action : noter ce qu'on a apporté dans l'année et demander soi-même un rendez-vous salarial ; pas une garantie, mais sans demande, c'est non.
+Écarts : aucun. Les deux personnages en or du plan « très peu » sont une illustration, sans chiffre affiché.
