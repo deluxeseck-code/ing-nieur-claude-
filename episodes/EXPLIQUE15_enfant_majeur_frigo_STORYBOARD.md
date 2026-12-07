@@ -18,7 +18,7 @@ Vidéo de référence envoyée par l'utilisateur (sans texte). Même sujet que l
 ## Sources (vérifiables, déjà vérifiées pour la n° 10 le 06/12/2026)
 - Forfait logement + nourriture sans justificatif, enfant majeur non rattaché et dans le besoin : 4 075 € par enfant (revenus 2025) — economie.gouv.fr, « Impôt : tout savoir sur la déduction des pensions alimentaires » ; service-public.gouv.fr F34931.
 - Case 6EL, 6EM pour un 2e enfant ; enfant rattaché = pas de déduction ; l'enfant déclare la somme reçue — impots.gouv.fr, « Puis-je déduire l'aide que j'apporte à mes enfants majeurs ? » ; service-public F35777.
-- Correction en ligne de la déclaration 2026 (revenus 2025) : service ouvert jusqu'au 30/11/2026 ; ensuite, réclamation dans la messagerie sécurisée.
+- Correction en ligne de la déclaration 2026 (revenus 2025) : service ouvert du 29/07 au 30/11/2026 inclus ; ensuite, réclamation depuis l'espace Finances publiques — impots.gouv.fr (actualité « Ouverture du service de correction ») ; Moneyvox, « la DGFiP permet de corriger la déclaration 2026 jusqu'au 30 novembre » (vérifié le 07/12/2026).
 - Réclamation : jusqu'au 31 décembre de la 2e année suivant la mise en recouvrement (LPF art. R*196-1). Revenus 2023 (imposés en 2024) → 31/12/2026.
 - Calcul affiché (le nôtre, pas une promesse) : 4 075 × 30 % = 1 222,50 € → « plus de 1 200 € » ; × 2 enfants = 2 445 € → « plus de 2 400 € ».
 
