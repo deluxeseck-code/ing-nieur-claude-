@@ -13,10 +13,10 @@ Demande de l'utilisateur : refaire la vidéo de référence (Panda, Pig, « je r
 Aucun chiffre ni règle de droit dans ce script : pas de source nécessaire. Histoire inventée (légende).
 
 ## Personnages (inventés, adultes, D-017) et voix ElevenLabs
-- **Sam**, 30 ans : Jean / Solan « Natural and Professional » (), jeune homme, parisien.
-- **Léa**, son amie : Lisa (), jeune femme, expressive.
-- **Nora**, la compagne de Sam : Paula M « Warm & Conversational » ().
-- **Voix off** : Kev (), la voix MR SECK habituelle.
+- **Sam**, 30 ans : Jean / Solan « Natural and Professional » (`Pusu0gPf7gLZlyRLR2qN`), jeune homme, parisien.
+- **Léa**, son amie : Lisa (`SS96pcQPRECLpa3gaFwY`), jeune femme, expressive.
+- **Nora**, la compagne de Sam : Paula M « Warm & Conversational » (`r77acJhQ7tAysM3mQTBA`).
+- **Voix off** : Kev (`jGpnMdbhtKgQbVrYezOx`), la voix MR SECK habituelle.
 Modèle eleven_v4, une prise par réplique.
 
 ## Format série
