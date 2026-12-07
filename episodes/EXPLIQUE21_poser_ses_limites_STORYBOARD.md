@@ -25,7 +25,7 @@ Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
 - « Peuvent être » : une blague isolée n'est pas du harcèlement moral (répétition nécessaire) ; c'est le juge qui qualifie.
 - « Cette image peut compter » : pas d'étude citée, formulé au conditionnel ; aucun chiffre inventé.
 - La suite heureuse (Julien arrête, Inès a le projet) est celle de l'histoire, pas une promesse.
-- Légende : si les propos visent le sexe, l'origine, etc., d'autres règles existent (agissement sexiste, discrimination ; un seul fait peut suffire pour l'agissement sexiste) ; ressources : RH, CSE, médecin du travail, inspection du travail ; 3919 non pertinent ici.
+- Légende : si les propos visent le sexe, l'origine, etc., d'autres règles existent (agissement sexiste, discrimination ; un seul fait peut suffire pour l'agissement sexiste) ; ressources : RH, CSE, médecin du travail, inspection du travail.
 
 ## Personnages (inventés)
 Inès, 31 ans ; Julien, son collègue ; le chef (silhouette). Open space et salle de réunion. Style D-017 (adultes, palette sobre), découpage D-016.
