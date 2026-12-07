@@ -665,7 +665,7 @@ La phrase à garder : « Je n'apprécie pas cette blague. Merci d'arrêter. » T
 
 ## Vidéo n° 22 — La blague de trop (format SÉRIE, dialogue + voix off)
 
-- **Fichier :** `videos/X22_serie_blague_de_trop_REC.mp4` (9:16, format série, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X22_serie_blague_de_trop_REC.mp4` (64,2 s, 27 plans, −13 LUFS, 9:16, format série, D-015 / D-016 / D-017 / D-018).
 - **Même thème que les vidéos n° 20 et 21** : les espacer de quelques jours.
 
 **Titre (YouTube Shorts) :**
