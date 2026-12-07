@@ -510,7 +510,7 @@ Ton dernier budget a lâché à cause de quoi ? Une seule cause, en commentaire 
 
 ## Vidéo n° 17 — Pas droit à la prime de Noël ? Demande à ta mairie (format REC)
 
-- **Fichier :** `videos/X17_aide_fin_annee_mairie_REC.mp4` (85 s environ, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X17_aide_fin_annee_mairie_REC.mp4` (85,1 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
 - **À publier avant le 15/12/2026** (sujet saisonnier : versement de la prime de Noël et dates limites des CCAS).
 
 **Titre (YouTube Shorts) :**

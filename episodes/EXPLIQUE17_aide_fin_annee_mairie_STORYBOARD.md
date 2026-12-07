@@ -54,7 +54,7 @@ Voix Kev (eleven_v4), 11 clips, 1 637 caractères ≈ **1 637 crédits** (sous l
 
 ## Production (07/12/2026)
 - Voix : 11 clips Kev (eleven_v4), 1 637 crédits validés (« valide »). Dossier `production/audio_X21`.
-- Script : `production/render_R17.py` ; vidéo : `videos/X17_aide_fin_annee_mairie_REC.mp4` (DUREE s, 26 plans, LUFS LUFS).
+- Script : `production/render_R17.py` ; vidéo : `videos/X17_aide_fin_annee_mairie_REC.mp4` (85,1 s, 26 plans, −13 LUFS).
 - Accroche : calendrier 15 DÉC, trois téléphones de voisins qui s'allument « +152 € » en cascade (dings et caisse), puis le solde de Sonia à 0 € et « RIEN » (buzzer). Boucle : la notification « MAIRIE · CCAS — Aide de fin d'année » arrive.
 
 ## Bilan d'enseignement
