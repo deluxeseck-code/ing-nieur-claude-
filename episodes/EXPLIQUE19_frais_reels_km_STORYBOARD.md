@@ -59,3 +59,18 @@ Malik, 34 ans, salarié, voiture 5 CV. Style D-017, découpage D-016.
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 542 caractères ≈ **1 542 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 542 crédits validés (« Les deux (2 852 crédits) »). Dossier `production/audio_X23`.
+- Script : `production/render_R19.py` ; vidéo : `videos/X19_frais_reels_km_REC.mp4` (86,3 s, 26 plans, −13 LUFS) ; planche `videos/X19_planche.png`.
+- Accroche : carte vue de dessus, la voiture trace sa route de la maison au bureau, le compteur défile de 0 à 15 KM (impact sonore commun, tic-tac, ding à l'arrivée). Plan suivant : avis d'impôt tamponné « TROP PAYÉ » (caisse puis tampon et buzzer). Boucle : la case « 10 % » est barrée, « FRAIS RÉELS » se coche, puis retour sur la carte, la voiture repart.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Par défaut, les impôts déduisent 10 % du salaire pour frais (ici 2 500 € pour 25 000 €).
+2. Option des frais réels : on déduit ce que coûte vraiment le trajet, avec le barème kilométrique officiel.
+3. Calcul complet : 15 km × 2 × 220 jours = 6 600 km ; 5 CV : 6 600 × 0,357 + 1 395 = 3 751 € ; 1 251 € de plus déduits, environ 138 € d'impôt en moins dans la tranche à 11 %.
+4. Pièges : les remboursements de l'employeur s'ajoutent au salaire ; au-delà de 40 km aller, il faut une vraie raison.
+5. Réclamation sur impots.gouv pour les trois dernières déclarations ; pour celle de 2024, limite au 31 décembre.
+6. Garder les preuves (carte grise, jours travaillés, calcul).
+Écarts : le bruit de moteur prévu est remplacé par un souffle (pas d'effet moteur dans la banque de sons) ; le « TROP PAYÉ » arrive au plan 2 (2,7 s), pas dans le plan d'accroche.
