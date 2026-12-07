@@ -481,7 +481,7 @@ Correction en ligne fermée ≠ trop tard : passe par une réclamation dans ta m
 
 ## Vidéo n° 16 — Ton budget a raté ? Ceux qui réussissent ratent aussi (format REC)
 
-- **Fichier :** `videos/X16_budget_rate_essais_REC.mp4` (DUREE16, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X16_budget_rate_essais_REC.mp4` (86,5 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
 - **Sujet intemporel** (idéal en janvier, saison des bonnes résolutions).
 
 **Titre (YouTube Shorts) :**

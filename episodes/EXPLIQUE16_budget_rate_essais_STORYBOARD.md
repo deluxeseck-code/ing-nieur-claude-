@@ -51,7 +51,7 @@ Voix Kev (eleven_v4), 11 clips, 1 657 caractères ≈ **1 657 crédits** (sous l
 
 ## Production (07/12/2026)
 - Voix : 11 clips Kev (eleven_v4), 1 657 crédits validés (« valide les deux »). Dossier `production/audio_X20`.
-- Script : `production/render_R16.py` ; vidéo : `videos/X16_budget_rate_essais_REC.mp4` (21 plans).
+- Script : `production/render_R16.py` ; vidéo : `videos/X16_budget_rate_essais_REC.mp4` (86,5 s, 21 plans, −13 LUFS).
 - Accroche : feuille « BUDGET » froissée qui tombe dans la poubelle sous « ESSAI 1 » (froissement, chute, buzzer). Boucle : feuille neuve « ESSAI 5 », « c'est un brouillon ».
 
 ## Bilan d'enseignement
