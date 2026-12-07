@@ -1,0 +1,55 @@
+# EXPLIQUÉ n° 21 — Tu ris à une blague qui t'a blessé ? Pose ta limite (brief, 07/12/2026)
+
+## Origine
+Vidéo de référence envoyée par l'utilisateur (transcription fournie : Panda, Pig et une amie ; une « blague » humiliante, Pig demande à Panda de « laisser passer », puis la leçon : parler pour soi n'est pas être difficile, il y a une différence entre être calme et avoir peur de parler). Sujet repris : poser une limite calmement au lieu de tout tolérer pour éviter la confrontation. Adaptation MR SECK : les « blagues » répétées au travail, qui abîment ton image et peuvent peser sur ta carrière, et ce que dit le droit. Personnages, script, dessins et sons sont les nôtres (aucun animal, aucune image IA).
+Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
+
+## Test du spectateur (D-018)
+- **Qui regarde :** un salarié qui encaisse des moqueries de collègues et rit avec les autres pour ne pas faire d'histoire.
+- **Ce qu'il gagne :** une phrase simple et calme pour recadrer, la différence entre calme et peur, quoi noter si ça continue, et à qui en parler ; savoir que « c'était pour rire » n'efface pas tout.
+- **Ses objections, et la phrase qui y répond :**
+  - « Je vais passer pour celui qui ne supporte rien » → clips 2, 6 et 9.
+  - « C'est juste de l'humour » → clip 8.
+  - « Je ne veux pas d'embrouille » → clips 5 et 6 (pas de cri, pas d'insulte, une phrase).
+  - « Ça ne change rien à ma paie » → clips 3 et 4 (image, projets, augmentations : « peut compter »).
+- **Accroche :** situation vécue (en réunion, tout le monde rit d'une moquerie contre toi, et tu ris aussi).
+- **Question finale :** sur la vie du spectateur (« quelle remarque tu n'as jamais osé recadrer ? »).
+
+## Sources (vérifiables, consultées le 07/12/2026)
+- Harcèlement moral au travail : « agissements répétés » qui ont « pour objet ou pour effet » une dégradation des conditions de travail susceptible de porter atteinte aux droits et à la dignité, d'altérer la santé ou de compromettre l'avenir professionnel (Code du travail, art. L1152-1). « Pour effet » : l'intention de blesser n'est pas nécessaire, d'où « même s'ils sont dits en rigolant ». — Légifrance ; DREETS Bretagne (fiche « Harcèlement moral : Code du travail et Code pénal ») ; CFDT, fiche droits.
+- L'employeur doit prendre toutes les dispositions nécessaires pour prévenir le harcèlement moral (art. L1152-4). — INRS.
+- Le contexte ou l'« humour » invoqué n'excuse pas des propos dégradants (analyses CMS Francis Lefebvre, « De la parfois délicate gestion de l'humour en entreprise »).
+- Délit pénal : jusqu'à 2 ans de prison et 30 000 € d'amende (Code pénal, art. 222-33-2) — non cité dans la voix, seulement dans la légende.
+
+## Prudences
+- « Peuvent être » : une blague isolée n'est pas du harcèlement moral (répétition nécessaire) ; c'est le juge qui qualifie.
+- « Cette image peut compter » : pas d'étude citée, formulé au conditionnel ; aucun chiffre inventé.
+- La suite heureuse (Julien arrête, Inès a le projet) est celle de l'histoire, pas une promesse.
+- Légende : si les propos visent le sexe, l'origine, etc., d'autres règles existent (agissement sexiste, discrimination ; un seul fait peut suffire pour l'agissement sexiste) ; ressources : RH, CSE, médecin du travail, inspection du travail ; 3919 non pertinent ici.
+
+## Personnages (inventés)
+Inès, 31 ans ; Julien, son collègue ; le chef (silhouette). Open space et salle de réunion. Style D-017 (adultes, palette sobre), découpage D-016.
+
+## Script v1 (D-015 / D-018, 11 clips, 1 413 caractères ≈ 1 413 crédits)
+ 0. Un collègue se moque de toi en réunion. Tout le monde rit. Et toi aussi, tu ris. Alors que ça t'a fait mal.
+ 1. Voici Inès. Chaque lundi, en réunion, Julien lance la même blague : elle est trop lente, il faudrait la secouer.
+ 2. Elle rit avec les autres. Elle a peur de passer pour celle qui ne supporte rien.
+ 3. Le problème : à force de rire, elle lui fait croire que c'est d'accord. Et devant le chef, cette image de lenteur lui colle à la peau.
+ 4. Quand on choisit qui aura le prochain projet, ou la prochaine augmentation, cette image peut compter.
+ 5. Alors Inès change une chose. Elle ne crie pas, elle n'insulte personne. Elle dit juste, calmement : je n'apprécie pas cette blague. Merci d'arrêter.
+ 6. Pas besoin de transformer chaque remarque en dispute. Il y a une différence entre rester calme et avoir peur de parler.
+ 7. Si ça continue, elle note tout : la date, la phrase, les témoins. Et elle en parle aux RH, ou à un représentant du personnel.
+ 8. Bon à savoir : au travail, des propos répétés qui dégradent tes conditions de travail peuvent être du harcèlement moral. Même s'ils sont dits en rigolant.
+ 9. Julien a arrêté. Et Inès a eu le projet suivant. Poser une limite, ce n'est pas être difficile. C'est montrer que tu comptes aussi.
+10. Envoie ça à quelqu'un qui rit à des blagues qui le blessent. Et toi, quelle remarque tu n'as jamais osé recadrer ? Dis-le en commentaire, et abonne-toi. Parce qu'être gentil, ce n'est pas tout accepter.
+
+## Grille D-015
+- Accroche 0–3 s : visuelle (salle de réunion, Julien pointe Inès, des bulles « HA HA » éclatent tout autour, le sourire d'Inès se fige puis se fissure) et sonore (impact commun, rires en rafale rendus par des « pop » rythmés, puis silence net et battement de cœur).
+- Boucle ouverte : « Alors que ça t'a fait mal » (réponse clips 5 et 9).
+- Personnage + conflit : Inès rit pour ne pas passer pour celle qui ne supporte rien.
+- Relances : « Le problème », « Alors », « Bon à savoir ».
+- Récompense : la phrase exacte à dire, quoi noter, à qui en parler, et la règle « même en rigolant ».
+- Fin en boucle : retour en réunion, Julien ouvre la bouche pour sa blague… Inès le regarde, il se tait (renvoie à l'accroche).
+
+## Coût ElevenLabs
+Voix Kev (eleven_v4), 11 clips, 1 413 caractères ≈ **1 413 crédits** (sous la limite des 2 000).
