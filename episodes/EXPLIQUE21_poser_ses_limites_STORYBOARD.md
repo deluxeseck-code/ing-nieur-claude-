@@ -2,7 +2,7 @@
 
 ## Origine
 Vidéo de référence envoyée par l'utilisateur (transcription fournie : Panda, Pig et une amie ; une « blague » humiliante, Pig demande à Panda de « laisser passer », puis la leçon : parler pour soi n'est pas être difficile, il y a une différence entre être calme et avoir peur de parler). Sujet repris : poser une limite calmement au lieu de tout tolérer pour éviter la confrontation. Adaptation MR SECK : les « blagues » répétées au travail, qui abîment ton image et peuvent peser sur ta carrière, et ce que dit le droit. Personnages, script, dessins et sons sont les nôtres (aucun animal, aucune image IA).
-Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
+Même vidéo de référence que la n° 20 (fichier identique) : la n° 20 avait été déduite des seules images ; la n° 21 suit la transcription. Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
 
 ## Test du spectateur (D-018)
 - **Qui regarde :** un salarié qui encaisse des moqueries de collègues et rit avec les autres pour ne pas faire d'histoire.

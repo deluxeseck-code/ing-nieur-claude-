@@ -3,6 +3,8 @@
 ## Origine
 Vidéo de référence envoyée par l'utilisateur (sans texte, en anglais, « POV: You learned to confront people »). Piste audio non transcrite (pas d'outil de transcription disponible ; pas de crédits ElevenLabs engagés pour ça) : sujet déduit des images. Sujet repris : apprendre à confronter quelqu'un calmement, en privé, au lieu de subir en silence. Adaptation MR SECK : réclamer l'argent prêté à un proche. Personnages, script, dessins et sons sont les nôtres (aucun animal, aucune image IA).
 
+Note (07/12/2026) : l'utilisateur a ensuite fourni la transcription de cette même vidéo (fichier identique). Le vrai sujet est « oser poser ses limites au lieu de tout tolérer pour éviter la confrontation » (Panda, Pig, une « blague » humiliante). La vidéo n° 20 reste valable (même idée : oser parler calmement) ; le sujet exact a été traité dans la vidéo n° 21. Validé par l'utilisateur.
+
 ## Test du spectateur (D-018)
 - **Qui regarde :** quelqu'un qui a prêté de l'argent à un ami ou un proche et n'ose pas le réclamer.
 - **Ce qu'il gagne :** une méthode pour en parler sans conflit (en privé, les faits, une date ou un échéancier, une confirmation écrite) et les règles à connaître (écrit au-delà de 1 500 €, délai de cinq ans).
