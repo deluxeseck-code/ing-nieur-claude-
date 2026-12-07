@@ -49,3 +49,17 @@ Nadia, 29 ans ; Théo, son ami. Style D-017 (adultes, palette sobre), découpage
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 310 caractères ≈ **1 310 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 310 crédits validés (« Les deux (2 852 crédits) »). Dossier `production/audio_X24`.
+- Script : `production/render_R20.py` ; vidéo : `videos/X20_reclamer_argent_prete_REC.mp4` ; planche `videos/X20_planche.png`.
+- Accroche : resto, Théo rit, une bulle de pensée « 300 € · 8 MOIS » grossit au-dessus de Nadia, pulsation rouge (impact sonore commun, battement de cœur, ding). Plan 2 : Théo brandit son téléphone neuf qui brille. Boucle : retour au resto, Théo pose 50 € sur la table.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Se taire coûte deux fois : l'argent ne revient pas, la rancœur s'installe.
+2. Méthode : en tête-à-tête, le lendemain, calmement ; dire les faits sans reproche (« en avril, je t'ai prêté 300 €, j'en ai besoin, tu peux me rembourser quand ? »).
+3. Demander une date précise ou un échéancier (50 € par mois), puis confirmer par message.
+4. Au-delà de 1 500 €, un écrit est en principe exigé pour prouver le prêt (reconnaissance de dette signée).
+5. En général, cinq ans pour agir en justice.
+Écarts : pas de bruit de conversation de resto (absent de la banque de sons) ; le message de confirmation à l'écran (« 50 € par mois, dès janvier ? ») et la date du calendrier (5 janvier) sont des détails de l'histoire inventée.

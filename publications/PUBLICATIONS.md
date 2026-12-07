@@ -567,3 +567,67 @@ Premier de la classe ≠ plus riche. L'école note les consignes ; dans la vie, 
 
 **Commentaire épinglé :**
 La dernière fois que tu as demandé une augmentation, c'était quand ? 👇
+
+## Vidéo n° 19 — 15 km pour aller bosser ? Tu paies peut-être trop d'impôts (format REC)
+
+- **Fichier :** `videos/X19_frais_reels_km_REC.mp4` (86,3 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **À publier avant le 31/12/2026** (date limite de réclamation pour la déclaration 2024).
+
+**Titre (YouTube Shorts) :**
+Tu fais 15 km en voiture pour aller bosser ? Tu paies peut-être trop d'impôts 🚗
+
+**Légende :**
+Malik habite à 15 km de son travail, il y va en voiture, il gagne 25 000 € par an. Chaque année, il laisse l'option par défaut : 10 % de déduction, soit 2 500 €. 🤷
+🚗 L'autre option, ce sont les frais réels, avec le barème kilométrique officiel : 15 km × 2 × 220 jours = 6 600 km. Pour une 5 CV : 6 600 × 0,357 + 1 395 = 3 751 €.
+💶 3 751 € contre 2 500 € : 1 251 € de plus déduits, soit environ 138 € d'impôt en moins par an dans la tranche à 11 %.
+⚠️ Si ton employeur rembourse une partie de tes trajets, tu dois l'ajouter à ton salaire. Au-delà de 40 km aller, il faut une vraie raison (et un seul aller-retour par jour, en général).
+📅 Tu peux corriger tes trois dernières déclarations par une réclamation sur impots.gouv.fr. Pour la déclaration 2024, c'est jusqu'au 31 décembre.
+🗂️ Garde tes preuves : carte grise, jours travaillés, calcul.
+
+📩 Envoie ça à quelqu'un qui prend sa voiture tous les jours.
+💬 Et toi, tu fais combien de kilomètres pour aller travailler ?
+
+Histoire inventée. Contenu éducatif, pas un conseil fiscal. Chacun compte ses propres jours travaillés (congés, télétravail, arrêts à retirer). Le gain réel dépend de ta situation : avec la décote ou si tu n'es pas imposable, il peut être plus faible, voire nul. Fais le calcul avec le simulateur d'impots.gouv.fr avant de réclamer. Voiture électrique : barème majoré de 20 %. Déduction forfaitaire 2025 : minimum 509 €, maximum 14 555 €. Sources : barème kilométrique (arrêté du 27/03/2023, inchangé depuis) ; impots.gouv.fr ; service-public.fr ; Livre des procédures fiscales, art. R*196-1.
+
+**Hashtags :**
+#impots #fraisreels #declarationdimpots #voiture #salarie #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+15 km en voiture pour aller bosser ? Les frais réels peuvent battre les 10 %. Le calcul complet de Malik, et la date limite du 31/12 👇
+#impots #fraisreels #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Ton trajet aller, c'est combien de km ? Je te dis si ça vaut le coup de calculer 👇
+
+## Vidéo n° 20 — Ton pote te doit 300 € depuis 8 mois (format REC)
+
+- **Fichier :** `videos/X20_reclamer_argent_prete_REC.mp4` (9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Sujet intemporel.**
+
+**Titre (YouTube Shorts) :**
+Ton pote te doit 300 € depuis 8 mois… et il montre son nouveau téléphone 📱
+
+**Légende :**
+En avril, Nadia a prêté 300 € à Théo « juste pour finir le mois ». Depuis, plus un mot. Elle n'ose pas en parler : peur de passer pour la radine, ou de perdre un ami. 😶
+⏳ Le problème : chaque mois de silence, l'argent ne revient pas… et la rancœur s'installe.
+🗣️ Ce qu'elle fait : pas devant tout le monde. Seule à seul, le lendemain, calmement. Les faits, sans reproche : « En avril, je t'ai prêté 300 €. J'en ai besoin. Tu peux me rembourser quand ? »
+📅 Elle demande une date précise ou un échéancier (50 € par mois, par exemple), puis elle le confirme par message.
+📝 Bon à savoir : au-delà de 1 500 €, la loi exige en principe un écrit pour prouver un prêt (une reconnaissance de dette signée).
+⚖️ Et un prêt n'est pas réclamable pour toujours : en général, tu as cinq ans pour agir en justice.
+🤝 Théo rembourse en six fois, et ils sont toujours amis.
+
+📩 Envoie ça à quelqu'un qui n'ose pas réclamer son argent.
+💬 Et toi, on te doit combien ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique. « En principe » et « en général » : il existe des exceptions (par exemple quand un écrit était impossible à obtenir). Si la discussion bloque, renseigne-toi sur justice.fr ou auprès d'un commissaire de justice. Sources : Code civil, art. 1359 (preuve par écrit au-delà de 1 500 €) et art. 2224 (prescription de cinq ans).
+
+**Hashtags :**
+#argent #pret #amitie #rembourser #budget #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+On te doit de l'argent et tu n'oses pas le réclamer ? La phrase exacte de Nadia, et les 2 règles à connaître 👇
+#argent #amitie #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+Tu as déjà réclamé de l'argent à un ami ? Ça s'est passé comment ? 👇
+
