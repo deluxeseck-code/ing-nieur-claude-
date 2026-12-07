@@ -53,3 +53,17 @@ Inès, 31 ans ; Julien, son collègue ; le chef (silhouette). Open space et sall
 
 ## Coût ElevenLabs
 Voix Kev (eleven_v4), 11 clips, 1 413 caractères ≈ **1 413 crédits** (sous la limite des 2 000).
+
+## Production (07/12/2026)
+- Voix : 11 clips Kev (eleven_v4), 1 413 crédits validés (« valide »). Dossier `production/audio_X25`.
+- Script : `production/render_R21.py` ; vidéo : `videos/X21_poser_ses_limites_REC.mp4` (72,7 s, 28 plans, −13 LUFS) ; planche `videos/X21_planche.png`.
+- Accroche : salle de réunion, bulle « T'ES TROP LENTE ! », puis six bulles « HA HA » qui éclatent en rafale (pops rythmés), Inès rit aussi, puis gros plan : son sourire se fissure (coup sourd, battement de cœur, glitch). Boucle : retour en réunion, Julien commence « T'ES TROP… », puis se tait.
+
+## Bilan d'enseignement
+Sujets réellement enseignés, conformes au brief :
+1. Rire à une moquerie pour éviter la gêne, c'est laisser croire que c'est d'accord ; l'image peut coller (projets, augmentations : « peut compter »).
+2. Poser une limite sans cri ni insulte : « Je n'apprécie pas cette blague. Merci d'arrêter. »
+3. Rester calme ≠ avoir peur de parler.
+4. Si ça continue : noter date, phrase, témoins ; en parler aux RH ou à un représentant du personnel.
+5. Des propos répétés qui dégradent les conditions de travail peuvent être du harcèlement moral, même dits en rigolant.
+Écarts : le doigt pointé prévu dans l'accroche a été retiré (rendu peu lisible) ; les rires sont des bulles « HA HA » avec des pops, pas de vrais rires (pas d'effet de rire dans la banque de sons).

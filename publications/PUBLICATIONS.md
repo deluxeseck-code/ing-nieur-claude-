@@ -631,3 +631,34 @@ On te doit de l'argent et tu n'oses pas le réclamer ? La phrase exacte de Nadia
 **Commentaire épinglé :**
 Tu as déjà réclamé de l'argent à un ami ? Ça s'est passé comment ? 👇
 
+## Vidéo n° 21 — Tu ris à une blague qui t'a blessé ? Pose ta limite (format REC)
+
+- **Fichier :** `videos/X21_poser_ses_limites_REC.mp4` (72,7 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Sujet intemporel.** Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
+
+**Titre (YouTube Shorts) :**
+Un collègue se moque de toi en réunion… et toi aussi, tu ris ? 😬
+
+**Légende :**
+Chaque lundi, en réunion, Julien lance la même blague sur Inès : « trop lente, faut la secouer ». Tout le monde rit. Elle aussi, pour ne pas passer pour celle qui ne supporte rien. 😶
+⚠️ Le problème : à force de rire, elle laisse croire que c'est d'accord. Et devant le chef, l'image colle. Quand on choisit qui aura le prochain projet ou la prochaine augmentation, ça peut compter.
+🗣️ Ce qu'elle fait : pas de cri, pas d'insulte. Une phrase, calmement : « Je n'apprécie pas cette blague. Merci d'arrêter. »
+🧘 Rester calme, ce n'est pas avoir peur de parler.
+📝 Si ça continue : elle note la date, la phrase, les témoins, et elle en parle aux RH ou à un représentant du personnel.
+⚖️ Bon à savoir : au travail, des propos répétés qui dégradent tes conditions de travail peuvent être du harcèlement moral, même s'ils sont dits « pour rire ».
+
+📩 Envoie ça à quelqu'un qui rit à des blagues qui le blessent.
+💬 Et toi, quelle remarque tu n'as jamais osé recadrer ?
+
+Histoire inventée. Contenu éducatif, pas un conseil juridique. Une blague isolée ne suffit pas : le harcèlement moral suppose des agissements répétés, et c'est le juge qui tranche. L'intention de blesser n'est pas nécessaire (« pour objet ou pour effet »). Si les propos visent ton sexe, ton origine, etc., d'autres règles s'appliquent (agissement sexiste, discrimination ; un seul fait peut suffire pour l'agissement sexiste). Interlocuteurs possibles : RH, CSE, médecin du travail, inspection du travail. Sources : Code du travail, art. L1152-1 et L1152-4 ; Code pénal, art. 222-33-2 (jusqu'à 2 ans de prison et 30 000 € d'amende) ; DREETS ; INRS.
+
+**Hashtags :**
+#travail #harcelement #limites #confiance #carriere #educationfinanciere #mrseck #expliqueparsami
+
+**Version courte TikTok :**
+Tu ris aux blagues qui te blessent pour ne pas faire d'histoire ? La phrase calme d'Inès, et ce que dit le droit du travail 👇
+#travail #limites #mrseck #expliqueparsami
+
+**Commentaire épinglé :**
+La phrase à garder : « Je n'apprécie pas cette blague. Merci d'arrêter. » Tu l'as déjà dite ? 👇
+
