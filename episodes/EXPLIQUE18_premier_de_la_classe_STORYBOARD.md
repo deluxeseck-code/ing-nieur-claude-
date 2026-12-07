@@ -52,7 +52,7 @@ Voix Kev (eleven_v4), 11 clips, 1 579 caractères ≈ **1 579 crédits** (sous l
 
 ## Production (07/12/2026)
 - Voix : 11 clips Kev (eleven_v4), 1 579 crédits validés (« valide »). Dossier `production/audio_X22`.
-- Script : `production/render_R18.py` ; vidéo : `videos/X18_premier_de_la_classe_REC.mp4` (DUREE18, 24 plans, LUFS18).
+- Script : `production/render_R18.py` ; vidéo : `videos/X18_premier_de_la_classe_REC.mp4` (81,4 s, 24 plans, −13 LUFS).
 - Accroche : bulletin dont les cinq « 18/20 » se tamponnent en rafale (tampons rythmés), cases cochées, puis appli bancaire « < 0 € » sous le calendrier « 20 » (buzzer). Boucle : feuille « CONSIGNE : » vide, curseur qui clignote.
 
 ## Bilan d'enseignement

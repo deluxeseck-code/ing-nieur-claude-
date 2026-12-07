@@ -540,7 +540,7 @@ Dis-nous ta ville et ce que propose ton CCAS pour les fêtes : ça aidera les vo
 
 ## Vidéo n° 18 — Premier de la classe, mais toujours dans le rouge (format REC)
 
-- **Fichier :** `videos/X18_premier_de_la_classe_REC.mp4` (DUREE18, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X18_premier_de_la_classe_REC.mp4` (81,4 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
 - **Sujet intemporel** (idéal en janvier, période des entretiens annuels).
 
 **Titre (YouTube Shorts) :**
