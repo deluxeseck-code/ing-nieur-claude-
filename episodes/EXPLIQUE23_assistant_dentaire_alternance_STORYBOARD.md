@@ -45,3 +45,4 @@ Référence envoyée le 08/12/2026 (vidéo 3D d'un autre créateur, 65 s) : on r
 - Vidéo : `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,4 s, 24 plans, −13,2 LUFS), planche `videos/X23_planche.png`.
 - Corrections après la planche : bulletins de paie recentrés (ils sortaient de l'image), étiquette « TU ASSISTES » recentrée, bande sombre sous les sous-titres.
 - À faire avant publication : vérifier sur Légifrance le montant de la grille 2026 (13,93 €/h).
+- Mise à jour 08/12 : SMIC du 1er décembre → phrase « 815 euros » regénérée (74 crédits) et insérée dans audio_X27/05.mp3 (ancien : 05_v1_802.mp3). Bulletin à 815 €.

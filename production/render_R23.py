@@ -15,7 +15,7 @@ R9.SUITS["dent"] = (226, 230, 236); R9.SKINS["dent"] = (232, 196, 166)
 R9.SUITS["pat"] = (214, 170, 70); R9.SKINS["pat"] = (204, 160, 124)
 
 KEYW = {"bac", "d'argent", "école", "paie", "apprends", "assistant", "dentaire", "cabinet", "dentiste", "dix-huit", "mois", "alternance",
-        "cours", "gratuite", "payé", "802", "euros", "brut", "l'âge", "vingt-six", "smic", "instruments", "stériliser", "aspirer",
+        "cours", "gratuite", "payé", "815", "euros", "brut", "l'âge", "vingt-six", "smic", "instruments", "stériliser", "aspirer",
         "accueillir", "rendez-vous", "attention", "soins", "soignes", "titre", "niveau", "d'urgence", "obligatoire", "112",
         "convention", "france", "travail", "appelle", "voie", "métier", "commentaire", "abonne-toi"}
 HOLD = {k: 0.22 for k in range(11)}
@@ -194,11 +194,11 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
             e = lt - 0.3 - j * 0.1
             if e > 0: P.banknote(d, 120 + j * 120, 200 + 40 * (1 - ease(e / 0.3)) + (j % 2) * 30, 0.5, "", (120, 190, 140), 0); s("cash", s0 + 0.3, key="cash")
         tag(im, "TU ES PAYÉ", 360, 120, tt - T(4, "payé"), GOLD, INK, 40, -3)
-    elif name == "slip":   # « À dix-huit ans, en première année, c'est au moins 802 euros brut par mois. »
+    elif name == "slip":   # « À dix-huit ans, en première année, c'est au moins 815 euros brut par mois. »
         d = cabinet(im, tt, 0.1)
         slip(d, 360, 500, back((lt - 0.05) / 0.3), "815 € BRUT", "18-20 ANS · 1RE ANNÉE"); s("swoosh", s0 + 0.05)
         tag(im, "AU MOINS", 360, 150, tt - T(4, "moins"), WHITE, INK, 36, -3); s("ui_tick", T(4, "moins"))
-        if tt > T(4, "802"): s("coin", T(4, "802"))
+        if tt > T(4, "815"): s("coin", T(4, "815"))
     elif name == "age":   # « Et ça monte avec l'âge : à partir de vingt-six ans, c'est au moins le SMIC. »
         d = cabinet(im, tt, 0.05)
         bars = (("18-20", 0.43), ("21-25", 0.53), ("26+", 1.0))
