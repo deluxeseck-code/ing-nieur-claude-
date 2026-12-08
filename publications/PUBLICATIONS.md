@@ -696,6 +696,7 @@ Team Sam ou team Nora ? Dis-le en commentaire 👇
 
 - **Fichier :** `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,4 s, 24 plans, −13,2 LUFS, 9:16, D-015 à D-020).
 - **Avant de publier :** vérifier sur Légifrance la grille 2026 de la convention collective des cabinets dentaires (13,93 €/h, soit 2 112 € brut/mois).
+- **Mise à jour 08/12 :** légende alignée sur le SMIC du 1er décembre 2026. La voix dit « au moins 802 euros » : ça reste vrai (le minimum est maintenant 815 €), mais le bulletin à l'image affiche 802 €.
 
 **Titre (YouTube Shorts) :**
 Pas le bac, pas d'argent pour une école ? Ce métier te paie pendant que tu apprends 🦷
@@ -704,7 +705,7 @@ Pas le bac, pas d'argent pour une école ? Ce métier te paie pendant que tu app
 Assistant dentaire : tu travailles au cabinet, juste à côté du dentiste. 🦷
 📅 18 mois de formation en alternance : la plupart du temps au cabinet, le reste en cours.
 🎓 En apprentissage, la formation est gratuite pour toi.
-💶 Et tu es payé : au moins 802 € brut par mois à 18-20 ans en 1re année, 989 € à 21-25 ans, et au moins le SMIC (1 867 € brut) à partir de 26 ans.
+💶 Et tu es payé : au moins 815 € brut par mois à 18-20 ans en 1re année, 1 005 € à 21-25 ans, et au moins le SMIC (1 897 € brut) à partir de 26 ans.
 🧰 Ton travail : préparer et stériliser les instruments, aspirer pendant les soins, accueillir les patients, gérer les rendez-vous. Les soins, c'est le dentiste.
 📜 À la fin : un titre de niveau bac, avec la formation aux gestes d'urgence (AFGSU 2). Ce titre est obligatoire pour exercer.
 💼 Ensuite : au moins 2 112 € brut par mois selon la convention collective.
@@ -713,7 +714,7 @@ Assistant dentaire : tu travailles au cabinet, juste à côté du dentiste. 🦷
 📩 Envoie ça à quelqu'un qui cherche sa voie.
 💬 Et toi, tu ferais ce métier ?
 
-Contenu éducatif. Montants bruts minimaux au 1er juin 2026, l'employeur peut payer plus (et le minimum conventionnel s'applique s'il est plus favorable). Les conditions d'entrée varient selon les centres de formation. Sources : France Compétences, fiche RNCP 38144 (titre Assistant dentaire, niveau 4) ; arrêté du 8 juin 2018 ; Code de la santé publique, art. L4393-8 ; Code du travail, art. L6211-1 (formation gratuite pour l'apprenti) ; service-public.fr (salaire de l'apprenti) ; convention collective des cabinets dentaires (IDCC 1619), accord du 12 février 2026.
+Contenu éducatif. Montants bruts minimaux au 1er décembre 2026 (SMIC à 1 897,35 €, décret n° 2026-1082), l'employeur peut payer plus (et le minimum conventionnel s'applique s'il est plus favorable). Les conditions d'entrée varient selon les centres de formation. Sources : France Compétences, fiche RNCP 38144 (titre Assistant dentaire, niveau 4) ; arrêté du 8 juin 2018 ; Code de la santé publique, art. L4393-8 ; Code du travail, art. L6211-1 (formation gratuite pour l'apprenti) ; service-public.fr (salaire de l'apprenti) ; convention collective des cabinets dentaires (IDCC 1619), accord du 12 février 2026.
 
 **Hashtags :**
 #alternance #apprentissage #assistantdentaire #metier #orientation #sansbac #educationfinanciere #mrseck
@@ -723,3 +724,38 @@ Pas le bac ? Assistant dentaire : 18 mois en alternance, formation gratuite, pay
 
 **Commentaire épinglé :**
 Tu as quel âge ? Je te dis le salaire minimum d'apprenti qui correspond 👇
+
+---
+
+## EXPLIQUÉ n° 24 — Travailler en maternelle sans diplôme : ATSEM
+
+- **Fichier :** `videos/X24_atsem_sans_diplome_REC.mp4` (D-015 à D-020, hook « freeze »).
+- **Avant de publier :** revérifier sur Légifrance la condition exacte du 3e concours (décret 92-850 : 4 ans d'activité professionnelle auprès de jeunes enfants).
+- Ne pas publier le même jour que la vidéo 23 (même registre « métier accessible »).
+
+**Titre (YouTube Shorts) :**
+Travailler en école maternelle sans diplôme ? Le métier d'ATSEM, payé par la mairie 🏫
+
+**Légende :**
+ATSEM, c'est l'agent territorial spécialisé des écoles maternelles. 🏫
+🎨 Tu prépares les activités, tu veilles à l'hygiène des petits, tu entretiens le matériel, et tu aides l'enseignant toute la journée.
+🎓 Concours externe : il faut le CAP Accompagnant éducatif petite enfance (il se prépare aussi en adulte, le CPF peut aider à le financer).
+👨‍👩‍👧‍👦 Dispensés du diplôme : les parents d'au moins 3 enfants et les sportifs de haut niveau.
+🚪 Deux autres portes : le concours interne (agents publics, 2 ans auprès de jeunes enfants) et le 3e concours (4 ans d'expérience auprès de jeunes enfants), sans condition de diplôme.
+📊 Depuis avril 2025 et pour 5 ans, au moins 60 % des postes vont au concours interne.
+🏢 Le concours est organisé par le centre de gestion de ton département.
+⚠️ Réussir ne veut pas dire être embauché : tu es inscrit sur une liste d'aptitude, et c'est à toi de démarcher les communes.
+💶 Au début : au niveau du SMIC, environ 1 897 € brut par mois.
+
+📩 Envoie ça à quelqu'un qui adore les enfants mais pense qu'il n'a pas le niveau.
+
+Contenu éducatif. Les dates et le nombre de postes changent selon les sessions et les départements : vérifie sur le site de ton centre de gestion. Sources : décret n° 92-850 du 28 août 1992 (statut des ATSEM) ; décret n° 81-317 du 7 avril 1981 (dispense de diplôme des pères et mères de 3 enfants) ; décret n° 2025-360 du 18 avril 2025 (répartition des postes) ; décret n° 2026-1082 du 25 novembre 2026 (SMIC au 1er décembre 2026 : 1 897,35 € brut pour 35 h).
+
+**Hashtags :**
+#atsem #concours #fonctionpublique #maternelle #metier #sansdiplome #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+Bosser en maternelle sans diplôme ? ATSEM : 3 portes d'entrée, payé par la mairie 🏫 #atsem #concours #mrseck
+
+**Commentaire épinglé :**
+Tu as déjà travaillé avec des enfants ? Dis-moi combien d'années, je te dis par quelle porte passer 👇

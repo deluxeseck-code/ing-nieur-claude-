@@ -371,11 +371,11 @@ def _room(x, decay=0.25, wet=0.25, seed=3):   # petite réverbération (bruit à
     w = np.fft.irfft(np.fft.rfft(x, len(x) + n) * np.fft.rfft(ir, len(x) + n))[: len(x)]
     return x * (1 - wet) + w * wet
 
-def babble(dur, voices=9, seed=21):
+def babble(dur, voices=9, seed=21, f0r=(95, 230)):
     """Brouhaha de salle : plusieurs voix lointaines (buzz glottal filtré en formants, syllabes à 4-6 Hz)."""
     r = np.random.default_rng(seed); n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
     for v in range(voices):
-        f0 = r.uniform(95, 230) * (1 + 0.06 * np.sin(2 * np.pi * r.uniform(0.2, 0.6) * t + r.uniform(0, 6)))
+        f0 = r.uniform(*f0r) * (1 + 0.06 * np.sin(2 * np.pi * r.uniform(0.2, 0.6) * t + r.uniform(0, 6)))
         ph = 2 * np.pi * np.cumsum(f0) / SR; buzz = (ph / (2 * np.pi)) % 1.0 * 2 - 1
         src = buzz * 0.7 + r.standard_normal(n) * 0.15
         form = _bp(src, 250, 900) * 1.0 + _bp(src, 1000, 2600) * 0.45
@@ -460,7 +460,7 @@ def scene_bed(total, segments, xf=0.35):
         else: merged.append((t0, t1, kind))
     for t0, t1, kind in merged:
         if kind == "none": continue
-        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed}[kind](total)
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed, "ecole": ecole_bed}[kind](total)
         a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
         env = np.ones(b - a); f = int(xf * SR)
         if t0 > 0: env[:f] = np.linspace(0, 1, f)
@@ -550,3 +550,31 @@ def accueil_bed(total, seed=71):
     while k < total - 1:
         s = _room(stamp() * 0.08, 0.4, 0.5); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(6, 12)
     return y
+
+def ecole_bed(total, seed=81):
+    """Classe de maternelle : petites voix d'enfants au loin, salle qui résonne, crayons et cubes posés, chaise qui frotte."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = babble(total, 7, seed, (260, 420)) * 0.32 + _lp(r.standard_normal(n), 110) * 0.05
+    k = r.uniform(0.6, 1.6)
+    while k < total - 0.5:   # crayons / cubes en bois posés sur la table
+        s = clink(r.choice(["fork", "plate"]), int(k * 91)) * r.uniform(0.03, 0.07); s = _lp(s, 3); s = _room(s, 0.4, 0.4, int(k))
+        i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(1.2, 3.5)
+    k = r.uniform(3, 6)
+    while k < total - 1:   # chaise qui frotte au sol
+        m = int(r.uniform(0.25, 0.5) * SR); i = int(k * SR)
+        if i + m < n: y[i:i + m] += _bp(r.standard_normal(m), 300, 1400) * np.sin(np.linspace(0, np.pi, m)) * 0.05
+        k += r.uniform(6, 12)
+    return y
+
+def water_run(d=0.9, seed=5):   # robinet : bruit filtré avec gargouillis
+    r = np.random.default_rng(seed); n = int(d * SR); t = np.arange(n) / SR
+    y = _bp(r.standard_normal(n), 600, 5000) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 7 * t + r.uniform(0, 3))))
+    return _room(y * _env(n, 0.06, 0.25), 0.3, 0.3)
+def creak(d=0.6):   # barrière qui pivote
+    t = _t(d); f = 180 + 80 * np.sin(2 * np.pi * 1.3 * t)
+    y = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5
+    return _bp(y, 300, 2500) * _env(len(t), 0.03, 0.2)
+def paper(d=0.35, seed=9):   # feuille posée / froissée
+    r = np.random.default_rng(seed); n = int(d * SR)
+    return _bp(r.standard_normal(n), 2000, 9000) * np.abs(np.sin(np.linspace(0, np.pi * 3, n))) * _env(n, 0.01, 0.1)
+SFX.update({"water": (water_run, 0.35), "creak": (creak, 0.25), "paper": (paper, 0.35)})

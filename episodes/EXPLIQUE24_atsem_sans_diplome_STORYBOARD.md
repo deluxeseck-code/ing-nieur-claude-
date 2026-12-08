@@ -28,3 +28,10 @@ Statut : BRIEF — en attente de validation des crédits.
 ## Plans prévus (light, D-016 à D-020)
 École maternelle lumineuse, classe avec petites tables, gommettes et pots de peinture, barrière « diplôme » qui se lève, trois portes (externe, interne, 3e), camembert 60/30/10, bâtiment CDG, liste d'aptitude, mairie, fiche de paie.
 Ambiance : bed « accueil » (cour d'école → babble d'enfants doux), score bright.
+
+## Production / Bilan
+- Voix : `production/audio_X28`, 12 clips, 69,1 s, **1 235 crédits** (validés le 08/12/2026).
+- Rendu : `production/render_R24.py` → `videos/X24_atsem_sans_diplome_REC.mp4`. 24 plans (un par phrase, `V.recut = False`).
+- Hook « freeze » (le précédent était « whip » pour 17 v2 et « iris » pour 23).
+- Son (D-020) : nouveau lit `ecole` dans fx.py (petites voix d'enfants au loin, crayons, chaise qui frotte) ; extérieur = `street`. Nouveaux bruitages : water, creak, paper.
+- La référence affichait 1 867 € (SMIC de juin) : corrigé en 1 897 € (SMIC au 01/12/2026).
