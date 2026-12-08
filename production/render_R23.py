@@ -1,6 +1,6 @@
 """EXPLIQUÉ n° 23 au format REC : « Pas le bac ? Le métier où on te paie pendant que tu apprends » (assistant dentaire, 08/12/2026).
 Voix Kev (audio_X27, 11 clips, 1 189 crédits validés). Personnage inventé (Lina, apprentie).
-Sources (légende seulement) : RNCP 38144 ; arrêté du 8 juin 2018 ; Code du travail L6211-1 ; SMIC au 01/06/2026 ; CCN cabinets dentaires (IDCC 1619), accord du 12/02/2026.
+Sources (légende seulement) : RNCP 38144 ; arrêté du 8 juin 2018 ; Code du travail L6211-1 ; SMIC au 01/12/2026 (bulletin à 815 €, maj du 08/12) ; CCN cabinets dentaires (IDCC 1619), accord du 12/02/2026.
 Style : D-016, D-017, D-019 (lumineux, hook « iris »), D-020 (ambiance de cabinet). Tout est dessiné par code (D-001).
 Usage : python3 render_R23.py SORTIE.mp4
 """
@@ -196,7 +196,7 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
         tag(im, "TU ES PAYÉ", 360, 120, tt - T(4, "payé"), GOLD, INK, 40, -3)
     elif name == "slip":   # « À dix-huit ans, en première année, c'est au moins 802 euros brut par mois. »
         d = cabinet(im, tt, 0.1)
-        slip(d, 360, 500, back((lt - 0.05) / 0.3), "802 € BRUT", "18 ANS · 1RE ANNÉE"); s("swoosh", s0 + 0.05)
+        slip(d, 360, 500, back((lt - 0.05) / 0.3), "815 € BRUT", "18-20 ANS · 1RE ANNÉE"); s("swoosh", s0 + 0.05)
         tag(im, "AU MOINS", 360, 150, tt - T(4, "moins"), WHITE, INK, 36, -3); s("ui_tick", T(4, "moins"))
         if tt > T(4, "802"): s("coin", T(4, "802"))
     elif name == "age":   # « Et ça monte avec l'âge : à partir de vingt-six ans, c'est au moins le SMIC. »
