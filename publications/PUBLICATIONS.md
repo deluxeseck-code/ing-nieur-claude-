@@ -727,7 +727,7 @@ Tu as quel âge ? Je te dis le salaire minimum d'apprenti qui correspond 👇
 
 ---
 
-## EXPLIQUÉ n° 24 — Travailler en maternelle sans diplôme : ATSEM
+## Vidéo n° 24 — Travailler en maternelle sans diplôme : ATSEM (format REC)
 
 - **Fichier :** `videos/X24_atsem_sans_diplome_REC.mp4` (66,4 s, 24 plans, −13,1 LUFS, 9:16, D-015 à D-020, hook « freeze »).
 - **Avant de publier :** revérifier sur Légifrance la condition exacte du 3e concours (décret 92-850 : 4 ans d'activité professionnelle auprès de jeunes enfants).
