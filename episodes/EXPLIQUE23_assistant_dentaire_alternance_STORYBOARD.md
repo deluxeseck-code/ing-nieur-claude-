@@ -35,3 +35,13 @@ Référence envoyée le 08/12/2026 (vidéo 3D d'un autre créateur, 65 s) : on r
 
 ## Coût ElevenLabs
 1 189 caractères ≈ **1 189 crédits** (voix Kev, eleven_v4, une prise par phrase), sous la limite des 2 000. En attente de validation.
+
+## Production
+- Audio : `production/audio_X27` (11 clips, 68,9 s bruts, 1 189 crédits validés et dépensés, toutes les générations réussies du premier coup).
+- Rendu : `production/render_R23.py`. 24 plans (D-016). Hook style `iris` (la lampe du fauteuil s'allume sur Lina). Décor de cabinet clair (D-019), bande sombre douce sous les sous-titres pour la lisibilité sur fond clair.
+- Son (D-020) : ambiance de cabinet (aspiration par moments, instruments, bip du fauteuil, fraise au loin) + nappe claire en majeur (`bright_music`), bruitages : aspiration, stérilisateur, clavier, sonnerie.
+
+## Bilan
+- Vidéo : `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,4 s, 24 plans, −13,2 LUFS), planche `videos/X23_planche.png`.
+- Corrections après la planche : bulletins de paie recentrés (ils sortaient de l'image), étiquette « TU ASSISTES » recentrée, bande sombre sous les sous-titres.
+- À faire avant publication : vérifier sur Légifrance le montant de la grille 2026 (13,93 €/h).

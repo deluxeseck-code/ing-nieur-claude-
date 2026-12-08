@@ -456,7 +456,7 @@ def scene_bed(total, segments, xf=0.35):
     n = int(total * SR); y = np.zeros(n); beds = {}
     for t0, t1, kind in segments:
         if kind == "none": continue
-        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience}[kind](total)
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience}[kind](total)
         a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
         env = np.ones(b - a); f = int(xf * SR)
         if t0 > 0: env[:f] = np.linspace(0, 1, f)
@@ -464,10 +464,63 @@ def scene_bed(total, segments, xf=0.35):
         y[a:b] += beds[kind][a:b] * env
     return y
 
-def underscore(total, segments, bpm=66):
+def underscore(total, segments, bpm=66, kind="dark"):
     """Musique de série discrète : nappe + piano (dark_music) seulement sur les segments demandés, avec fondus."""
-    m = dark_music(total, bpm); n = int(total * SR); g = np.zeros(n)
+    m = (bright_music(total, 84) if kind == "bright" else dark_music(total, bpm)); n = int(total * SR); g = np.zeros(n)
     for t0, t1, lvl in segments:
         a, b = int(t0 * SR), int(min(total, t1) * SR); g[a:b] = lvl
     k = int(0.8 * SR); c = np.cumsum(np.concatenate([np.zeros(k), g])); g = (c[k:] - c[:-k]) / k
     return m * g
+
+def cabinet_ambience(total, seed=51):
+    """Cabinet dentaire : souffle de la pièce, aspiration par moments, petits instruments, bip du fauteuil, fraise au loin."""
+    r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR
+    y = _lp(r.standard_normal(n), 90) * 0.08 + np.sin(2 * np.pi * 60 * t) * 0.006
+    k = r.uniform(1, 3)
+    while k < total - 2:   # aspiration (souffle aigu qui monte et descend)
+        d = r.uniform(1.0, 2.6); m = int(d * SR); i = int(k * SR)
+        if i + m < n:
+            s = _bp(r.standard_normal(m), 1800, 9000) * np.sin(np.linspace(0, np.pi, m)) ** 0.5 * 0.16
+            y[i:i + m] += s
+        k += r.uniform(4, 9)
+    k = r.uniform(0.5, 1.5)
+    while k < total - 0.5:   # instruments posés sur le plateau
+        s = clink(r.choice(["fork", "plate"]), int(k * 77)) * r.uniform(0.05, 0.12); s = _room(s, 0.25, 0.3, int(k))
+        i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(0.8, 2.4)
+    k = r.uniform(5, 9)
+    while k < total - 1:   # fraise lointaine (cabinet voisin)
+        d = r.uniform(0.4, 0.9); tt = _t(d); f = 5200 + 300 * np.sin(2 * np.pi * 7 * tt)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.linspace(0, np.pi, len(tt))) * 0.012
+        i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(10, 18)
+    k = r.uniform(7, 12)
+    while k < total - 1:   # bip du fauteuil
+        tt = _t(0.09); s = np.sin(2 * np.pi * 1320 * tt) * _env(len(tt), 0.005, 0.03) * 0.05
+        i = int(k * SR); y[i:i + len(s)] += s[: n - i]; k += r.uniform(12, 20)
+    return y
+
+def bright_music(total, bpm=84):
+    """Nappe claire et optimiste : accords majeurs doux + petites notes pincées."""
+    n = int(total * SR); t = np.arange(n) / SR; beat = 60 / bpm; bar = 4 * beat
+    chords = [(130.8, 164.8, 196.0), (110.0, 130.8, 164.8), (87.3, 110.0, 130.8), (98.0, 123.5, 146.8)]   # C, Am, F, G
+    y = np.zeros(n)
+    for j in range(int(total / bar) + 1):
+        a, b = int(j * bar * SR), min(n, int((j + 1) * bar * SR + 0.4 * SR))
+        if a >= n: break
+        tt = t[a:b] - t[a]; ch = chords[j % 4]
+        env = np.minimum(1, tt / 0.6) * np.minimum(1, (tt[-1] - tt + 1e-3) / 0.5)
+        y[a:b] += sum(np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 2.002 * f * tt) for f in ch) * env * 0.08
+        for k, f in enumerate((ch[0] * 4, ch[2] * 4, ch[1] * 4, ch[2] * 4, ch[0] * 4, ch[1] * 4, ch[2] * 4, ch[1] * 8)):
+            s = int(a + k * beat / 2 * SR)
+            if s >= n: break
+            te = np.arange(min(int(0.5 * SR), n - s)) / SR
+            y[s:s + len(te)] += np.sin(2 * np.pi * f * te) * np.exp(-te * 9) * 0.035
+    return y / (np.abs(y).max() + 1e-9)
+
+def suction():   # aspiration courte (bruitage)
+    m = int(0.9 * SR); return _bp(rng.standard_normal(m), 1800, 9000) * np.sin(np.linspace(0, np.pi, m)) ** 0.4 * 0.7
+def autoclave_beep():
+    y = np.zeros(int(0.6 * SR))
+    for j in range(3):
+        tt = _t(0.1); s = np.sin(2 * np.pi * 2000 * tt) * _env(len(tt), 0.004, 0.03) * 0.5; i = int(j * 0.18 * SR); y[i:i + len(s)] += s
+    return y
+SFX.update({"suction": (suction, 0.35), "autoclave": (autoclave_beep, 0.3)})

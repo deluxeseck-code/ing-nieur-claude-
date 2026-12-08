@@ -165,7 +165,7 @@ class Video:
         if real:
             trk = fx.build_track(self.EV, self.TOTAL, music_gain=0.0, bpm=self.bpm, ambience_gain=0.0, melody_gain=0.0)
             n = trk.shape[0]; extra = fx.scene_bed(self.TOTAL, real) * getattr(self, "bed_gain", 0.5)
-            if getattr(self, "score", None): extra = extra + fx.underscore(self.TOTAL, self.score) * getattr(self, "score_gain", 0.35)
+            if getattr(self, "score", None): extra = extra + fx.underscore(self.TOTAL, self.score, kind=getattr(self, "score_kind", "dark")) * getattr(self, "score_gain", 0.35)
             trk = trk + np.stack([extra[:n], extra[:n]], 1).astype(np.float32); trk /= max(1.0, float(np.abs(trk).max()) / 0.95)
         else:
             trk = fx.build_track(self.EV, self.TOTAL, music_gain=0.12, bpm=self.bpm, ambience_gain=0.04, melody_gain=0.35)

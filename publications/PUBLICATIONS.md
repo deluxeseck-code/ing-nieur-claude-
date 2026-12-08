@@ -691,3 +691,35 @@ Elle le traite de radin devant tout le monde… et sa copine lui dit de se taire
 
 **Commentaire épinglé :**
 Team Sam ou team Nora ? Dis-le en commentaire 👇
+
+## Vidéo n° 23 — Pas le bac ? Le métier où on te paie pendant que tu apprends (assistant dentaire, format REC)
+
+- **Fichier :** `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,4 s, 24 plans, −13,2 LUFS, 9:16, D-015 à D-020).
+- **Avant de publier :** vérifier sur Légifrance la grille 2026 de la convention collective des cabinets dentaires (13,93 €/h, soit 2 112 € brut/mois).
+
+**Titre (YouTube Shorts) :**
+Pas le bac, pas d'argent pour une école ? Ce métier te paie pendant que tu apprends 🦷
+
+**Légende :**
+Assistant dentaire : tu travailles au cabinet, juste à côté du dentiste. 🦷
+📅 18 mois de formation en alternance : la plupart du temps au cabinet, le reste en cours.
+🎓 En apprentissage, la formation est gratuite pour toi.
+💶 Et tu es payé : au moins 802 € brut par mois à 18-20 ans en 1re année, 989 € à 21-25 ans, et au moins le SMIC (1 867 € brut) à partir de 26 ans.
+🧰 Ton travail : préparer et stériliser les instruments, aspirer pendant les soins, accueillir les patients, gérer les rendez-vous. Les soins, c'est le dentiste.
+📜 À la fin : un titre de niveau bac, avec la formation aux gestes d'urgence (AFGSU 2). Ce titre est obligatoire pour exercer.
+💼 Ensuite : au moins 2 112 € brut par mois selon la convention collective.
+🔎 Pour trouver : « assistant dentaire en alternance » sur le site de France Travail, ou appelle les cabinets près de chez toi.
+
+📩 Envoie ça à quelqu'un qui cherche sa voie.
+💬 Et toi, tu ferais ce métier ?
+
+Contenu éducatif. Montants bruts minimaux au 1er juin 2026, l'employeur peut payer plus (et le minimum conventionnel s'applique s'il est plus favorable). Les conditions d'entrée varient selon les centres de formation. Sources : France Compétences, fiche RNCP 38144 (titre Assistant dentaire, niveau 4) ; arrêté du 8 juin 2018 ; Code de la santé publique, art. L4393-8 ; Code du travail, art. L6211-1 (formation gratuite pour l'apprenti) ; service-public.fr (salaire de l'apprenti) ; convention collective des cabinets dentaires (IDCC 1619), accord du 12 février 2026.
+
+**Hashtags :**
+#alternance #apprentissage #assistantdentaire #metier #orientation #sansbac #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+Pas le bac ? Assistant dentaire : 18 mois en alternance, formation gratuite, payé dès le 1er mois 🦷 #alternance #metier #mrseck
+
+**Commentaire épinglé :**
+Tu as quel âge ? Je te dis le salaire minimum d'apprenti qui correspond 👇
