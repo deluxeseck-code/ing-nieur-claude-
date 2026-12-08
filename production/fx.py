@@ -460,7 +460,7 @@ def scene_bed(total, segments, xf=0.35):
         else: merged.append((t0, t1, kind))
     for t0, t1, kind in merged:
         if kind == "none": continue
-        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed, "ecole": ecole_bed}[kind](total)
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed, "ecole": ecole_bed, "bureau": bureau_bed}[kind](total)
         a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
         env = np.ones(b - a); f = int(xf * SR)
         if t0 > 0: env[:f] = np.linspace(0, 1, f)
@@ -578,3 +578,19 @@ def paper(d=0.35, seed=9):   # feuille posée / froissée
     r = np.random.default_rng(seed); n = int(d * SR)
     return _bp(r.standard_normal(n), 2000, 9000) * np.abs(np.sin(np.linspace(0, np.pi * 3, n))) * _env(n, 0.01, 0.1)
 SFX.update({"water": (water_run, 0.35), "creak": (creak, 0.25), "paper": (paper, 0.35)})
+
+def bureau_bed(total, seed=91):
+    """Open space / salle de réunion : clim, voix lointaines, clavier par rafales, chaise, gobelet posé."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = babble(total, 4, seed) * 0.2 + _lp(r.standard_normal(n), 60) * 0.07
+    k = r.uniform(0.5, 2)
+    while k < total - 1:   # rafales de frappe au clavier, assourdies
+        m = int(r.uniform(0.6, 1.6) * SR); i = int(k * SR); kk = 0.0
+        while kk < m / SR and i + int(kk * SR) + 800 < n:
+            j = i + int(kk * SR); y[j:j + 800] += _bp(r.standard_normal(800), 1500, 6000) * np.exp(-np.arange(800) / 120) * r.uniform(0.02, 0.05)
+            kk += r.uniform(0.07, 0.16)
+        k += r.uniform(3, 7)
+    k = r.uniform(4, 8)
+    while k < total - 1:   # gobelet / tasse posée
+        s = _room(clink("plate", int(k * 31)) * 0.05, 0.4, 0.4, int(k)); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(8, 15)
+    return y

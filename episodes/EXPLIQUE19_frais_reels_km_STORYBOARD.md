@@ -74,3 +74,7 @@ Sujets réellement enseignés, conformes au brief :
 5. Réclamation sur impots.gouv pour les trois dernières déclarations ; pour celle de 2024, limite au 31 décembre.
 6. Garder les preuves (carte grise, jours travaillés, calcul).
 Écarts : le bruit de moteur prévu est remplacé par un souffle (pas d'effet moteur dans la banque de sons) ; le « TROP PAYÉ » arrive au plan 2 (2,7 s), pas dans le plan d'accroche.
+
+## v2 (08/12/2026) : nouveau style
+- `production/render_R19v2.py` (décors clairs `light_kit.py`, bande sous les sous-titres, ambiance sonore par scène D-020). Voix inchangée, 0 crédit.
+- Planche : `videos/X19_planche_v2.png`.

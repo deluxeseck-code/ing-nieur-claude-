@@ -65,3 +65,7 @@ Sujets réellement enseignés, conformes au brief :
 4. Au-delà de 1 500 €, un écrit est en principe exigé pour prouver le prêt (reconnaissance de dette signée).
 5. En général, cinq ans pour agir en justice.
 Écarts : pas de bruit de conversation de resto (absent de la banque de sons) ; le message de confirmation à l'écran (« 50 € par mois, dès janvier ? ») et la date du calendrier (5 janvier) sont des détails de l'histoire inventée.
+
+## v2 (08/12/2026) : nouveau style
+- `production/render_R20v2.py` (décors clairs `light_kit.py`, bande sous les sous-titres, ambiance sonore par scène D-020). Voix inchangée, 0 crédit.
+- Planche : `videos/X20_planche_v2.png`.

@@ -67,3 +67,7 @@ Sujets réellement enseignés, conformes au brief :
 4. Si ça continue : noter date, phrase, témoins ; en parler aux RH ou à un représentant du personnel.
 5. Des propos répétés qui dégradent les conditions de travail peuvent être du harcèlement moral, même dits en rigolant.
 Écarts : le doigt pointé prévu dans l'accroche a été retiré (rendu peu lisible) ; les rires sont des bulles « HA HA » avec des pops, pas de vrais rires (pas d'effet de rire dans la banque de sons).
+
+## v2 (08/12/2026) : nouveau style
+- `production/render_R21v2.py` (décors clairs `light_kit.py`, bande sous les sous-titres, ambiance sonore par scène D-020). Voix inchangée, 0 crédit.
+- Planche : `videos/X21_planche_v2.png`.
