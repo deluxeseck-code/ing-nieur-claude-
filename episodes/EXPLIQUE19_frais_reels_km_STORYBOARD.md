@@ -78,3 +78,4 @@ Sujets réellement enseignés, conformes au brief :
 ## v2 (08/12/2026) : nouveau style
 - `production/render_R19v2.py` (décors clairs `light_kit.py`, bande sous les sous-titres, ambiance sonore par scène D-020). Voix inchangée, 0 crédit.
 - Planche : `videos/X19_planche_v2.png`.
+- Rendu v2 : videos/X19_frais_reels_km_REC.mp4, −13 LUFS.

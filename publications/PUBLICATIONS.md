@@ -570,7 +570,7 @@ La dernière fois que tu as demandé une augmentation, c'était quand ? 👇
 
 ## Vidéo n° 19 — 15 km pour aller bosser ? Tu paies peut-être trop d'impôts (format REC)
 
-- **Fichier :** `videos/X19_frais_reels_km_REC.mp4` (86,3 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X19_frais_reels_km_REC.mp4` (v2 du 08/12 : 86,3 s, −13,1 LUFS, 9:16, D-015 à D-020, hook « iris »).
 - **À publier avant le 31/12/2026** (date limite de réclamation pour la déclaration 2024).
 
 **Titre (YouTube Shorts) :**
@@ -601,7 +601,7 @@ Ton trajet aller, c'est combien de km ? Je te dis si ça vaut le coup de calcule
 
 ## Vidéo n° 20 — Ton pote te doit 300 € depuis 8 mois (format REC)
 
-- **Fichier :** `videos/X20_reclamer_argent_prete_REC.mp4` (69,8 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X20_reclamer_argent_prete_REC.mp4` (v2 du 08/12 : 69,8 s, −13 LUFS, 9:16, D-015 à D-020, hook « whip »).
 - **Sujet intemporel.**
 
 **Titre (YouTube Shorts) :**
@@ -633,7 +633,7 @@ Tu as déjà réclamé de l'argent à un ami ? Ça s'est passé comment ? 👇
 
 ## Vidéo n° 21 — Tu ris à une blague qui t'a blessé ? Pose ta limite (format REC)
 
-- **Fichier :** `videos/X21_poser_ses_limites_REC.mp4` (72,7 s, 9:16, format REC, D-015 / D-016 / D-017 / D-018).
+- **Fichier :** `videos/X21_poser_ses_limites_REC.mp4` (v2 du 08/12 : 72,7 s, −13 LUFS, 9:16, D-015 à D-020, hook « flash »).
 - **Sujet intemporel.** Proche de la vidéo n° 20 (oser parler) : ne pas les publier le même jour.
 
 **Titre (YouTube Shorts) :**
