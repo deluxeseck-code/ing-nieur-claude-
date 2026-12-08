@@ -89,3 +89,15 @@ Remarque de l'utilisateur : « Pourquoi tu ne varies pas les hook visuels ? Il f
 - **Lumière** : `V.light = True` remplace le vignettage lourd par un vignettage léger et un halo sur les zones claires ; étalonnage `grade_light` (luminosité +16 %, couleurs presque franches). Décors plus clairs (murs éclaircis, lampes qui brillent, scène voix off bleu nuit au lieu de noir). Une bande légèrement plus sombre reste sous les sous-titres pour qu'ils restent lisibles.
 - La palette reste adulte et sobre (D-017), mais lumineuse. On reprend l'idée de lumière de la vidéo de référence, pas son dessin (règle : seul le sujet est repris).
 - Appliquée d'abord à la vidéo 22 (hook `flash`).
+
+## D-020 — Ambiance sonore réaliste par scène (08/12/2026)
+Demande de l'utilisateur : « Rendre la scène dans une ambiance réelle, les bruitages, le sonore et l'atmosphère. »
+- Constat : toutes les vidéos avaient le même fond sonore (beat de batterie + nappe « casino ») quelle que soit la scène.
+- **Lit sonore par scène** (`V.bed`, fondus enchaînés entre scènes) :
+  - restaurant : brouhaha de salle (voix lointaines), couverts, verres, assiettes, rire d'une autre table ;
+  - appartement le soir : silence de pièce, frigo, horloge feutrée, voiture qui passe dehors.
+- **Bruitages réels** au lieu des sons de dessin animé dans les scènes jouées : porte-addition posé, carte posée sur la table, verre, clés + porte + pas en rentrant, interrupteur de la lampe. Les « pop », « boing », « buzzer » sont retirés des dialogues.
+- **Acoustique des voix** (`V.clip_fx`) : léger écho de salle au restaurant, petite pièce à la maison ; la voix de MR SECK reste sèche (narrateur).
+- **Musique** (`V.score`) : pas de beat. Une nappe et un piano discrets entrent seulement sur le moment d'émotion (la question de Sam) et sous la voix off, puis s'effacent au retour au resto.
+- Tout est synthétisé par code dans `fx.py` (aucun son IA), comme le reste.
+- Appliquée d'abord à la vidéo 22.

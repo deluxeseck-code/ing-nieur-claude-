@@ -359,3 +359,115 @@ def dark_music(total, bpm=72):
     air = _lp(rng.standard_normal(n), 60) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.05 * t)) * 0.6
     y += air * 0.06
     return y / (np.abs(y).max() + 1e-9)
+
+# ==================== D-020 : ambiances réalistes par scène (synthèse, aucun son IA) ====================
+def _bp(x, lo, hi):   # passe-bande par FFT
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    X[(f < lo) | (f > hi)] = 0; return np.fft.irfft(X, len(x))
+
+def _room(x, decay=0.25, wet=0.25, seed=3):   # petite réverbération (bruit à décroissance exponentielle)
+    r = np.random.default_rng(seed); n = int(decay * SR * 2)
+    ir = r.standard_normal(n) * np.exp(-np.arange(n) / SR / decay * 3); ir /= np.abs(ir).sum() / 4
+    w = np.fft.irfft(np.fft.rfft(x, len(x) + n) * np.fft.rfft(ir, len(x) + n))[: len(x)]
+    return x * (1 - wet) + w * wet
+
+def babble(dur, voices=9, seed=21):
+    """Brouhaha de salle : plusieurs voix lointaines (buzz glottal filtré en formants, syllabes à 4-6 Hz)."""
+    r = np.random.default_rng(seed); n = int(dur * SR); t = np.arange(n) / SR; y = np.zeros(n)
+    for v in range(voices):
+        f0 = r.uniform(95, 230) * (1 + 0.06 * np.sin(2 * np.pi * r.uniform(0.2, 0.6) * t + r.uniform(0, 6)))
+        ph = 2 * np.pi * np.cumsum(f0) / SR; buzz = (ph / (2 * np.pi)) % 1.0 * 2 - 1
+        src = buzz * 0.7 + r.standard_normal(n) * 0.15
+        form = _bp(src, 250, 900) * 1.0 + _bp(src, 1000, 2600) * 0.45
+        env = np.zeros(n); k = r.uniform(0, 2)   # syllabes en phrases, avec silences
+        while k < dur:
+            ph_len = r.uniform(0.8, 3.0); end = min(dur, k + ph_len)
+            while k < end:
+                sl = r.uniform(0.12, 0.26); a, b = int(k * SR), min(n, int((k + sl) * SR))
+                env[a:b] = np.sin(np.linspace(0, np.pi, b - a)) * r.uniform(0.5, 1.0); k += sl
+            k += r.uniform(0.4, 2.5)
+        y += form * _lp(env, 300) * r.uniform(0.5, 1.0)
+    y = _lp(y, 6)   # distance : on étouffe les aigus
+    y = _room(y, 0.5, 0.45, seed)
+    return y / (np.abs(y).max() + 1e-9)
+
+def clink(kind="fork", seed=0):
+    r = np.random.default_rng(seed)
+    parts = {"fork": (2150, 3420, 5230, 7810), "glass": (1820, 2470, 4630), "plate": (980, 1630, 2890, 4100)}[kind]
+    dk = {"fork": 38, "glass": 9, "plate": 22}[kind]; d = 0.6 if kind == "glass" else 0.3; tt = _t(d)
+    y = sum(np.sin(2 * np.pi * f * r.uniform(0.97, 1.03) * tt) * np.exp(-tt * dk * (1 + j * 0.4)) / (j + 1) for j, f in enumerate(parts))
+    y[: int(0.003 * SR)] += r.standard_normal(int(0.003 * SR)) * 0.6
+    return y * 0.5
+
+def resto_ambience(total, seed=31):
+    """Restaurant : brouhaha, couverts, verres, assiettes, rires lointains."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = babble(total, 10, seed) * 0.55
+    y += _lp(r.standard_normal(n), 80) * 0.05   # souffle de la salle (ventilation)
+    k = r.uniform(0.2, 0.8)
+    while k < total - 0.7:
+        kind = r.choice(["fork", "fork", "fork", "glass", "plate"]); s = clink(kind, int(k * 100)) * r.uniform(0.08, 0.22)
+        s = _room(s, 0.4, 0.5, int(k * 10)); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]
+        k += r.uniform(0.35, 1.6)
+    k = r.uniform(4, 8)
+    while k < total - 1.5:   # rire lointain d'une autre table
+        s = _lp(laugh(), 5) * 0.08; s = _room(s, 0.5, 0.6); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]
+        k += r.uniform(7, 14)
+    return y
+
+def home_ambience(total, seed=41):
+    """Appartement le soir : silence de pièce, frigo qui ronronne, horloge, voiture qui passe dehors."""
+    r = np.random.default_rng(seed); n = int(total * SR); t = np.arange(n) / SR
+    y = _lp(r.standard_normal(n), 120) * 0.10
+    y += (np.sin(2 * np.pi * 100 * t) + 0.4 * np.sin(2 * np.pi * 200 * t)) * 0.012 * (0.8 + 0.2 * np.sin(2 * np.pi * 0.1 * t))
+    k = 0.3
+    while k < total - 0.2:   # horloge feutrée
+        s = _lp(tick(), 3) * (0.09 if int(k) % 2 else 0.065); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += 1.0
+    k = r.uniform(2, 5)
+    while k < total - 2:
+        s = _lp(carpass(), 8) * 0.25; i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(9, 16)
+    return y
+
+def card_tap():   # carte bancaire posée sur une table en bois
+    tt = _t(0.12); y = rng.standard_normal(len(tt)) * np.exp(-tt * 90)
+    y = _bp(y, 900, 6000) * 0.8 + np.sin(2 * np.pi * 320 * tt) * np.exp(-tt * 60) * 0.5
+    return _room(y, 0.3, 0.3)
+def bill_drop():  # porte-addition en cuir posé : choc mat
+    tt = _t(0.25); y = _lp(rng.standard_normal(len(tt)), 12) * np.exp(-tt * 30) * 2.5 + np.sin(2 * np.pi * 140 * tt) * np.exp(-tt * 25) * 0.6
+    return _room(y, 0.3, 0.3)
+def door():       # porte d'entrée qui se ferme + loquet
+    tt = _t(0.6); y = _lp(rng.standard_normal(len(tt)), 25) * np.exp(-tt * 9) * 1.6 + np.sin(2 * np.pi * 75 * tt) * np.exp(-tt * 12) * 0.9
+    i = int(0.08 * SR); lt = _t(0.05); y[i:i + len(lt)] += _bp(rng.standard_normal(len(lt)), 2000, 8000) * np.exp(-lt * 80) * 0.6
+    return _room(y, 0.4, 0.35)
+def keys():       # trousseau de clés
+    y = np.zeros(int(0.5 * SR))
+    for j in range(6):
+        s = clink("fork", 50 + j) * 0.5; i = int(rng.uniform(0, 0.35) * SR); y[i:i + len(s)] += s[: len(y) - i]
+    return _bp(y, 2500, 12000)
+def switch():     # interrupteur
+    tt = _t(0.05); return _bp(rng.standard_normal(len(tt)), 1500, 9000) * np.exp(-tt * 140) * 0.8
+def glass_set():  # verre posé
+    return clink("glass", 9) * 0.6
+SFX.update({"card_tap": (card_tap, 0.55), "bill_drop": (bill_drop, 0.6), "door": (door, 0.55), "keys": (keys, 0.25),
+            "switch": (switch, 0.4), "clink": (glass_set, 0.3), "steps": (lambda: np.concatenate([step(), np.zeros(int(0.12 * SR)), step(), np.zeros(int(0.12 * SR)), step()]), 0.3)})
+
+def scene_bed(total, segments, xf=0.35):
+    """segments : [(t0, t1, 'resto'|'home'|'none')] → lit sonore avec fondus enchaînés."""
+    n = int(total * SR); y = np.zeros(n); beds = {}
+    for t0, t1, kind in segments:
+        if kind == "none": continue
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience}[kind](total)
+        a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
+        env = np.ones(b - a); f = int(xf * SR)
+        if t0 > 0: env[:f] = np.linspace(0, 1, f)
+        if t1 < total: env[-f:] *= np.linspace(1, 0, f)
+        y[a:b] += beds[kind][a:b] * env
+    return y
+
+def underscore(total, segments, bpm=66):
+    """Musique de série discrète : nappe + piano (dark_music) seulement sur les segments demandés, avec fondus."""
+    m = dark_music(total, bpm); n = int(total * SR); g = np.zeros(n)
+    for t0, t1, lvl in segments:
+        a, b = int(t0 * SR), int(min(total, t1) * SR); g[a:b] = lvl
+    k = int(0.8 * SR); c = np.cumsum(np.concatenate([np.zeros(k), g])); g = (c[k:] - c[:-k]) / k
+    return m * g

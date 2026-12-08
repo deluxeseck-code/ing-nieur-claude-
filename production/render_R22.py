@@ -150,25 +150,25 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
     if name == "hook":   # Léa : « Franchement Sam, t'es toujours le dernier à sortir ta carte. »
         d = resto(im, tt, 0.05); V.hook_sounds()
         d = cast(im, V, tt, 0, WIDE("happy", "big", "happy", "smile", "dot", "flat", 0.6, 0.6, -0.6), tbl())
-        bill(d, 360, 856, 0.65 * back((lt - 0.05) / 0.25)); s("slam", s0 + 0.05, key="bill")
+        bill(d, 360, 856, 0.65 * back((lt - 0.05) / 0.25)); s("bill_drop", s0 + 0.12, key="bill")
         if tt > T(0, "carte"):
-            card(d, 170, 852, 0.6, (150, 60, 70)); card(d, 290, 866, 0.6, (60, 120, 90)); s("plop", T(0, "carte")); s("laugh", T(0, "carte") + 0.1)
+            card(d, 170, 852, 0.6, (150, 60, 70)); card(d, 290, 866, 0.6, (60, 120, 90)); s("card_tap", T(0, "carte"), key="c1"); s("card_tap", T(0, "carte") + 0.18, key="c2"); s("laugh", T(0, "carte") + 0.3)
             tag(im, "ET SAM ?", 560, 300, tt - T(0, "carte"), CORAL, WHITE, 36, 3)
         tag(im, "L'ADDITION", 360, 150, lt - 0.1, GOLD, INK, 40, -3)
     elif name == "water":   # « Tu calcules même le prix de l'eau ! »
         d = resto(im, tt, 0.05)
         d = cast(im, V, tt, 0, WIDE("happy", "big", "happy", "big", "line", "flat", 0.6, 0.6, -0.2), tbl())
         card(d, 170, 852, 0.6, (150, 60, 70)); card(d, 290, 866, 0.6, (60, 120, 90)); bill(d, 455, 856, 0.6)
-        tag(im, "MÊME L'EAU", 360, 560, tt - T(0, "l'eau"), WHITE, INK, 36, -4); s("pop", T(0, "l'eau"))
+        tag(im, "MÊME L'EAU", 360, 560, tt - T(0, "l'eau"), WHITE, INK, 36, -4); s("clink", T(0, "l'eau"))
         has(im, 230, 300, tt - T(0, "l'eau") - 0.1); has(im, 480, 250, tt - T(0, "l'eau") - 0.25); s("laugh", T(0, "l'eau") + 0.1)
     elif name == "pardon":   # Sam : « Pardon ? Ça veut dire quoi, ça ? »
         d = resto(im, tt, 0.3)
         sam(d, 380, FLOOR + 300, 620, "wide", talk(V, tt, 1, "flat"), -0.5); table_(d, 960, False)
-        s("scratch", s0); s("hit", s0 + 0.02)
+        s("clink", s0 - 0.05); s("sting", s0 + 0.02)
     elif name == "joke":   # Léa : « Oh, ça va, je rigole ! »
         d = resto(im, tt, 0.3)
         lea(d, 340, FLOOR + 300, 610, "happy", talk(V, tt, 2, "smile"), 0.5); table_(d, 960, False)
-        s("whoosh", s0)
+        s("laugh", s0 + 0.1)
     elif name == "notfunny":   # Sam : « Moi, je ne trouve pas ça drôle. »
         d = resto(im, tt, 0.35)
         sam(d, 380, FLOOR + 300, 620, "dot", talk(V, tt, 3, "flat"), -0.3); table_(d, 960, False)
@@ -178,24 +178,23 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
         for j, x in enumerate((60, 660)):   # tables voisines qui se retournent
             r = 50; d.ellipse([x - r, 470 - r, x + r, 470 + r], fill=(40, 30, 28)); d.rounded_rectangle([x - 70, 520, x + 70, 720], 30, fill=(40, 30, 28))
         d = cast(im, V, tt, 3, WIDE("dot", "o", "wide", "flat", "dot", "flat", 0.6, 0.6, -0.6), tbl())
-        tag(im, "RADIN ?", 580, 320, tt - T(3, "radin"), CORAL, WHITE, 44, 3); s("buzzer", T(3, "radin"))
-        tag(im, "DEVANT TOUT LE MONDE", 360, 160, tt - T(3, "devant"), WHITE, INK, 32, -2); s("pop", T(3, "devant"))
+        tag(im, "RADIN ?", 580, 320, tt - T(3, "radin"), CORAL, WHITE, 44, 3); s("ui_tick", T(3, "radin"))
+        tag(im, "DEVANT TOUT LE MONDE", 360, 160, tt - T(3, "devant"), WHITE, INK, 32, -2); s("clink", T(3, "devant") + 0.2)
     elif name == "susceptible":   # Léa : « Ouh là, t'es susceptible ! »
         d = resto(im, tt, 0.3)
         lea(d, 340, FLOOR + 300, 610, "line", talk(V, tt, 4, "smirk"), 0.5); table_(d, 960, False)
-        tag(im, "SUSCEPTIBLE", 360, 200, tt - T(4, "susceptible"), WHITE, INK, 38, 3); s("boing", T(4, "susceptible"))
+        tag(im, "SUSCEPTIBLE", 360, 200, tt - T(4, "susceptible"), WHITE, INK, 38, 3); s("laugh", T(4, "susceptible") + 0.6)
     elif name == "letgo":   # Nora : « Sam, laisse tomber. Elle plaisantait. »
         d = resto(im, tt, 0.05)
         d = cast(im, V, tt, 5, WIDE("happy", "smirk", "dot", "smile", "line", "flat", 0.6, 0.8, -0.2), tbl())
         card(d, 170, 852, 0.6, (150, 60, 70)); card(d, 290, 866, 0.6, (60, 120, 90)); bill(d, 455, 856, 0.6)
         a = tt - T(5, "plaisantait")
-        if a > 0: card(d, 590, 858 + 30 * (1 - ease(a / 0.3)), 0.6, (40, 90, 160)); s("plop", T(5, "plaisantait") + 0.1)
-        s("whoosh", s0)
+        if a > 0: card(d, 590, 858 + 30 * (1 - ease(a / 0.3)), 0.6, (40, 90, 160)); s("card_tap", T(5, "plaisantait") + 0.3)
     # ---------- scène 2 : le soir, à la maison ----------
     elif name == "home":   # Sam : « Nora, ça m'a fait mal que tu prennes son parti. »
         d = home(im, tt, 0.1)
         d = cast(im, V, tt, 6, [("nora", 480, FLOOR + 170, 420, "dot", "flat", -0.5), ("sam", 220, FLOOR + 170, 430, "dot", "flat", 0.5)], None)
-        tag(im, "LE SOIR", 360, 120, lt - 0.05, WHITE, INK, 34, -3); s("whoosh", s0); s("tick", s0 + 0.3)
+        tag(im, "LE SOIR", 360, 120, lt - 0.05, WHITE, INK, 34, -3); s("keys", s0 - 0.5); s("door", s0 - 0.25); s("steps", s0 + 0.1)
     elif name == "hurt":   # « Elle m'a manqué de respect, et c'est moi qui passe pour le problème. »
         d = home(im, tt, 0.35)
         sam(d, 360, FLOOR + 300, 620, "dot", talk(V, tt, 6, "flat"), 0.3)
@@ -203,11 +202,10 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
     elif name == "nora1":   # Nora : « Pas besoin de recadrer tout le monde, Sam. »
         d = home(im, tt, 0.35)
         nora(d, 360, FLOOR + 300, 610, "dot", talk(V, tt, 7, "flat"), -0.3)
-        s("swoosh", s0)
     elif name == "shut":   # « Parfois, il faut juste se taire. »
         d = home(im, tt, 0.1)
         d = cast(im, V, tt, 7, [("sam", 220, FLOOR + 170, 430, "line", "flat", 0.5), ("nora", 480, FLOOR + 170, 420, "dot", "flat", -0.5)], None)
-        tag(im, "SE TAIRE", 480, 230, tt - T(7, "taire"), WHITE, INK, 36, 3); s("pop", T(7, "taire"))
+        tag(im, "SE TAIRE", 480, 230, tt - T(7, "taire"), WHITE, INK, 36, 3); s("ui_tick", T(7, "taire"))
     elif name == "question":   # Sam : « Et toi, combien de fois tu t'es tue alors que ça te blessait ? »
         d = home(im, tt, 0.15)
         b = tt - T(8, "blessait")
@@ -266,9 +264,9 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
     elif name == "nora2":   # Nora : « Donc, il y a une différence entre rester calme et avoir peur de parler. »
         d = home(im, tt, 0.05, lamp=min(1.0, lt / 0.6))
         d = cast(im, V, tt, 12, [("sam", 220, FLOOR + 170, 430, "dot", "smile", 0.5), ("nora", 480, FLOOR + 170, 420, "dot", "smile", -0.5)], None)
-        s("click", s0 + 0.3, key="lamp"); s("shimmer", s0 + 0.35)
-        tag(im, "CALME", 220, 200, tt - T(12, "calme"), MINT, WHITE, 36, -3); s("pop", T(12, "calme"))
-        tag(im, "PEUR DE PARLER", 500, 300, tt - T(12, "peur"), CORAL, WHITE, 32, 3); s("pop", T(12, "peur"))
+        s("switch", s0 + 0.3, key="lamp")
+        tag(im, "CALME", 220, 200, tt - T(12, "calme"), MINT, WHITE, 36, -3); s("ui_tick", T(12, "calme"))
+        tag(im, "PEUR DE PARLER", 500, 300, tt - T(12, "peur"), CORAL, WHITE, 32, 3); s("ui_tick", T(12, "peur"))
     # ---------- voix off finale ----------
     elif name == "exact":   # « Exactement. »
         d = home(im, tt, 0.05, lamp=1.0)
@@ -311,7 +309,7 @@ def scene_raw(V, name, im, lt, dur, tt, s0):
         d = cast(im, V, tt, 13, WIDE("dot", "smile", "happy", "smile", "happy", "smile", 0.6, 0.6, -0.6), tbl())
         card(d, 170, 852, 0.6, (150, 60, 70)); card(d, 290, 866, 0.6, (60, 120, 90)); bill(d, 455, 856, 0.6)
         a = lt - 0.1
-        if a > 0: card(d, 590, 858 + 40 * (1 - ease(a / 0.3)), 0.6, (40, 90, 160)); s("plop", s0 + 0.15)
+        if a > 0: card(d, 590, 858 + 40 * (1 - ease(a / 0.3)), 0.6, (40, 90, 160)); s("card_tap", s0 + 0.35)
         b = lt - 0.05
         if b > 0:
             kb = back(b / 0.2); pressed = b > 0.35; cx, cy = 360, 200
@@ -343,5 +341,14 @@ def scene(V, name, im, lt, dur, tt, s0):
 V = SerieVideo("audio_X26", PLAN_DEF, KEYW, scene, hold=HOLD, end=1.3, bpm=88)
 V.recut = False
 V.light = True; V.hook_style = "flash"
+# D-020 : ambiance réaliste. Lit sonore par scène, acoustique par réplique, musique seulement sous l'émotion.
+_P = {p[1]: (p[0], p[3]) for p in V.PLANS}
+V.bed = [(0.0, _P["letgo"][1], "resto"), (_P["home"][0], _P["question"][1], "home"),
+         (_P["vo_phrase"][0], _P["vo_phrase"][1], "resto"), (_P["nora2"][0], _P["exact"][1], "home"), (_P["loop"][0], V.TOTAL, "resto")]
+V.bed_gain = 0.55
+V.score = [(_P["question"][0], _P["vo_where"][1], 0.9), (_P["nora2"][0], _P["comment"][1], 0.6)]
+V.score_gain = 0.3
+V.clip_fx = {k: "aecho=0.8:0.6:35|60:0.14|0.09" for k in range(6)}
+V.clip_fx.update({k: "aecho=0.8:0.5:18|32:0.09|0.05" for k in (6, 7, 8, 12)})
 if __name__ == "__main__":
     V.render(sys.argv[1])

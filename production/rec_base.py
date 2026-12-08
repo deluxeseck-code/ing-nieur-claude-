@@ -161,13 +161,22 @@ class Video:
         for f in range(int(self.TOTAL * FPS)): p.stdin.write(self.frame(f / FPS).tobytes())
         p.stdin.close(); p.wait()
         fx.AMB = 'casino'
-        trk = fx.build_track(self.EV, self.TOTAL, music_gain=0.12, bpm=self.bpm, ambience_gain=0.04, melody_gain=0.35); sfxwav = out + ".sfx.wav"
+        real = getattr(self, "bed", None)   # D-020 : ambiance réaliste par scène (pas de beat, pas de casino)
+        if real:
+            trk = fx.build_track(self.EV, self.TOTAL, music_gain=0.0, bpm=self.bpm, ambience_gain=0.0, melody_gain=0.0)
+            n = trk.shape[0]; extra = fx.scene_bed(self.TOTAL, real) * getattr(self, "bed_gain", 0.5)
+            if getattr(self, "score", None): extra = extra + fx.underscore(self.TOTAL, self.score) * getattr(self, "score_gain", 0.35)
+            trk = trk + np.stack([extra[:n], extra[:n]], 1).astype(np.float32); trk /= max(1.0, float(np.abs(trk).max()) / 0.95)
+        else:
+            trk = fx.build_track(self.EV, self.TOTAL, music_gain=0.12, bpm=self.bpm, ambience_gain=0.04, melody_gain=0.35)
+        sfxwav = out + ".sfx.wav"
         with wave.open(sfxwav, "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(fx.SR); w.writeframes((np.clip(trk, -1, 1) * 32767).astype("<i2").tobytes())
         files = [os.path.join(self.ADIR, c["file"]) for c in self.CLIPS]
         cmd = ["ffmpeg", "-y", "-v", "error", "-i", tmp] + sum((["-i", f] for f in files), []) + ["-i", sfxwav]
         n = len(files); S = self.STARTS
-        parts = [f"[{k + 1}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,adelay={int(S[k] * 1000)}|{int(S[k] * 1000)}[a{k}]" for k in range(n)]
+        cfx = getattr(self, "clip_fx", {})   # D-020 : acoustique de la pièce par réplique (resto, salon…)
+        parts = [f"[{k + 1}:a]aresample=44100,{cfx[k] + ',' if k in cfx else ''}pan=stereo|c0=c0|c1=c0,adelay={int(S[k] * 1000)}|{int(S[k] * 1000)}[a{k}]" for k in range(n)]
         fc = ";".join(parts) + ";" + "".join(f"[a{k}]" for k in range(n)) + f"amix=inputs={n}:normalize=0,highpass=f=80,acompressor=threshold=-24dB:ratio=3.5:attack=4:release=80:makeup=5,equalizer=f=3000:t=q:w=1.2:g=4,equalizer=f=200:t=q:w=1:g=2,equalizer=f=7500:t=q:w=1.5:g=-2,apad[vo];"
         fc += f"[{n + 1}:a]volume=0.4[fx];[vo][fx]amix=inputs=2:normalize=0,loudnorm=I=-13:TP=-1.2:LRA=9,aresample=44100[a]"
         subprocess.run(cmd + ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",

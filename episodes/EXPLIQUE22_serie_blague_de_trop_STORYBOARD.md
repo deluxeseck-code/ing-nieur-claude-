@@ -52,3 +52,4 @@ Scène 1 : resto, l'addition (répliques 0 à 5). Scène 2 : le soir, chez Sam e
 - Corrections après la planche : personnages agrandis dans les plans larges, cartes et addition remontées sur la table (elles passaient sous l'étiquette du locuteur), texte « ADDITION » lisible.
 - Premier épisode au format série : à comparer en rétention avec les épisodes 20 et 21 (même thème « oser parler ») avant d'en refaire d'autres.
 - v2 (08/12) : D-019 appliquée (hook `flash` au lieu du glitch, image plus lumineuse) ; l'étiquette de la voix off devient « MR SECK ».
+- v3 (08/12) : D-020 appliquée (ambiance resto / appartement, bruitages réels, écho de pièce sur les voix, musique seulement sous l'émotion).
