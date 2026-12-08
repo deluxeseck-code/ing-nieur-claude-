@@ -6,7 +6,7 @@ bouche animée sur ses mots, nom de l'interlocuteur au-dessus des sous-titres. T
 Usage : python3 render_R22.py SORTIE.mp4
 """
 import math, sys, random
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageEnhance
 from render_R14 import *          # helpers R09/R10/R11/R14
 import render_R09 as R9
 from render_R18 import spot, stage
@@ -16,7 +16,7 @@ R9.SUITS["lea"] = (128, 70, 74); R9.SKINS["lea"] = (232, 196, 166)
 R9.SUITS["nora"] = (84, 100, 84); R9.SKINS["nora"] = (150, 102, 74)
 
 SPK = ["lea", "sam", "lea", "sam", "lea", "nora", "sam", "nora", "sam", "vo", "vo", "vo", "nora", "vo"]
-NAME = {"sam": "SAM", "lea": "LÉA", "nora": "NORA", "vo": "VOIX OFF"}
+NAME = {"sam": "SAM", "lea": "LÉA", "nora": "NORA", "vo": "MR SECK"}
 NCOL = {"sam": (110, 150, 200), "lea": (214, 120, 120), "nora": (130, 180, 130), "vo": (214, 190, 130)}
 
 KEYW = {"carte", "l'eau", "pardon", "rigole", "drôle", "radin", "susceptible", "plaisantait", "mal", "respect", "problème",
@@ -72,14 +72,27 @@ def cast(im, V, tt, k, chars, front):
     return d
 
 # ---------- décors ----------
+def stage(im, tt, cx=360, dimv=0.0):   # D-019 : scène voix off plus claire (bleu nuit + projecteur chaud et halo)
+    d = ImageDraw.Draw(im)
+    for y in range(0, H, 8): d.rectangle([0, y, W, y + 8], fill=(int(44 + 18 * y / H), int(50 + 14 * y / H), int(78 + 6 * y / H)))
+    d.line([(0, FLOOR + 140), (W, FLOOR + 140)], fill=(110, 116, 140), width=3)
+    d = spot(im, cx, 80, 300, 95)
+    band = Image.new("L", (W, H), 0); qb = ImageDraw.Draw(band)
+    for y in range(940, 1100): qb.line([(0, y), (W, y)], fill=int(150 * min(1, (y - 940) / 50, (1100 - y) / 50)))
+    im.paste(Image.composite(Image.new("RGB", (W, H), (20, 22, 34)), im, band))   # bande plus sombre sous les sous-titres
+    d = ImageDraw.Draw(im)
+    if dimv: d = dim(im, dimv * 0.6)
+    return d
+
 def resto(im, tt, dimv=0.0):
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, H], fill=(70, 50, 44))
-    for j in range(9): d.rectangle([j * 84, 0, j * 84 + 6, FLOOR], fill=(80, 58, 50))
-    d.rectangle([0, FLOOR - 20, W, H], fill=(52, 38, 34))
+    d.rectangle([0, 0, W, H], fill=(112, 80, 62))
+    for j in range(9): d.rectangle([j * 84, 0, j * 84 + 6, FLOOR], fill=(126, 92, 70))
+    d.rectangle([0, FLOOR - 20, W, H], fill=(78, 56, 46))
     for x in (180, 540):
-        d.line([(x, 0), (x, 150)], fill=(30, 24, 22), width=4); d.chord([x - 70, 120, x + 70, 210], 180, 360, fill=(214, 170, 96))
-    d = spot(im, 360, 160, 360, 40)
+        d.line([(x, 0), (x, 150)], fill=(30, 24, 22), width=4); d.chord([x - 70, 120, x + 70, 210], 180, 360, fill=(255, 214, 140))
+    g = E.glow_layer(lambda q: [q.ellipse([x - 90, 150, x + 90, 260], fill=(255, 200, 120, 150)) for x in (180, 540)], 40); im.paste(g, (0, 0), g)
+    d = spot(im, 360, 160, 360, 60)
     if dimv: d = dim(im, dimv)
     return d
 
@@ -104,13 +117,13 @@ def card(d, x, y, s=1.0, col=(40, 90, 160), rot=0):
 
 def home(im, tt, dimv=0.0, lamp=0.0):
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 0, W, H], fill=(40, 44, 60))
+    d.rectangle([0, 0, W, H], fill=(66, 72, 98))
     d.rectangle([420, 130, 660, 420], fill=(16, 22, 44)); d.rectangle([420, 130, 660, 420], outline=(70, 70, 86), width=12); d.line([(540, 130), (540, 420)], fill=(70, 70, 86), width=8)
     d.ellipse([590, 170, 630, 210], fill=(230, 226, 200))
     for j in range(14):
         r_ = random.Random(j); sx, sy = 432 + r_.randint(0, 216), 142 + r_.randint(0, 266)
         if abs(sx - 540) > 8: d.ellipse([sx - 2, sy - 2, sx + 2, sy + 2], fill=(200, 200, 220))
-    d.rectangle([0, FLOOR - 20, W, H], fill=(46, 40, 40))
+    d.rectangle([0, FLOOR - 20, W, H], fill=(70, 60, 58))
     d.rounded_rectangle([20, FLOOR - 170, 380, FLOOR + 20], 30, fill=(90, 70, 70)); d.rounded_rectangle([20, FLOOR - 250, 380, FLOOR - 140], 30, fill=(104, 80, 80))
     d.line([(110, 150), (110, 300)], fill=(30, 28, 30), width=4); d.polygon([(70, 300), (150, 300), (130, 250), (90, 250)], fill=(230, 200, 140) if lamp > 0.5 else (120, 110, 90))
     if lamp > 0: d = spot(im, 110, 60, 300, int(50 * lamp))
@@ -319,10 +332,16 @@ class SerieVideo(RB.Video):
                 break
         super().subtitle(d, tt, y)
 
+def grade_light(im):   # D-019 : plus lumineux, couleurs un peu plus franches, pas de vignettage lourd
+    im = ImageEnhance.Brightness(im).enhance(1.16)
+    im = ImageEnhance.Color(im).enhance(0.95)
+    return ImageEnhance.Contrast(im).enhance(1.05)
+
 def scene(V, name, im, lt, dur, tt, s0):
-    return grade(scene_raw(V, name, im, lt, dur, tt, s0))
+    return grade_light(scene_raw(V, name, im, lt, dur, tt, s0))
 
 V = SerieVideo("audio_X26", PLAN_DEF, KEYW, scene, hold=HOLD, end=1.3, bpm=88)
 V.recut = False
+V.light = True; V.hook_style = "flash"
 if __name__ == "__main__":
     V.render(sys.argv[1])

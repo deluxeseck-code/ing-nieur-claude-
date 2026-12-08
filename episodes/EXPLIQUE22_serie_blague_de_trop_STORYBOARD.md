@@ -43,7 +43,7 @@ Scène 1 : resto, l'addition (répliques 0 à 5). Scène 2 : le soir, chez Sam e
 
 ## Production
 - Audio : `production/audio_X26` (14 clips, 69,6 s bruts, 1 236 crédits validés et dépensés, toutes les générations réussies du premier coup).
-- Rendu : `production/render_R22.py` (classe `SerieVideo` : étiquette du personnage au-dessus des sous-titres, couleur par personnage ; bouche animée sur les mots ; non-locuteurs assombris).
+- Rendu : `production/render_R22.py` (classe `SerieVideo` : étiquette du personnage au-dessus des sous-titres (« MR SECK » pour la voix off), couleur par personnage ; bouche animée sur les mots ; non-locuteurs assombris).
 - 27 plans, un par phrase (D-016, `recut = False`). Plans larges (trio à table, duo à la maison) en alternance avec des gros plans façon champ/contrechamp.
 - Hook : l'addition claque sur la table, Léa et Nora posent leur carte, « ET SAM ? ». Boucle : retour au resto, Sam pose sa carte et sourit, bouton S'ABONNER.
 
@@ -51,3 +51,4 @@ Scène 1 : resto, l'addition (répliques 0 à 5). Scène 2 : le soir, chez Sam e
 - Vidéo : `videos/X22_serie_blague_de_trop_REC.mp4`, planche `videos/X22_planche.png`.
 - Corrections après la planche : personnages agrandis dans les plans larges, cartes et addition remontées sur la table (elles passaient sous l'étiquette du locuteur), texte « ADDITION » lisible.
 - Premier épisode au format série : à comparer en rétention avec les épisodes 20 et 21 (même thème « oser parler ») avant d'en refaire d'autres.
+- v2 (08/12) : D-019 appliquée (hook `flash` au lieu du glitch, image plus lumineuse) ; l'étiquette de la voix off devient « MR SECK ».

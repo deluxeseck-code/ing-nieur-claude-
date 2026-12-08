@@ -81,3 +81,11 @@ Principe donné par l'utilisateur : « derrière chaque écran, il y a un être 
 - **Rétention** : chaque phrase doit répondre à la question que le spectateur se pose juste après la précédente. On coupe tout ce qui ne lui sert pas.
 - **Interaction** : la question finale porte sur sa vie (« tu l'as reçu ? », « combien d'heures en trop ? ») et le partage vise une personne précise de son entourage.
 - On juge une vidéo à la place du spectateur, pas selon nos goûts. Ajout au brief : section « Test du spectateur » (qui, ce qu'il gagne, ses objections possibles).
+
+## D-019 — Hooks variés et vidéos plus lumineuses (08/12/2026)
+Remarque de l'utilisateur : « Pourquoi tu ne varies pas les hook visuels ? Il faut les varier aussi mettre un peu de lumière sur la vidéo. »
+- Constat : depuis la vidéo 9, chaque hook utilisait le même effet (glitch + flash rouge + basse), imposé par le moteur `rec_base.py`. Et l'étalonnage D-017 (désaturation, double vignettage, décors sombres) rendait les vidéos trop sombres.
+- **Hooks** : `V.hook_style` choisit l'effet visuel et le son assorti. Styles disponibles : `flash` (éclair de lumière chaude), `iris` (le projecteur s'ouvre), `whip` (panoramique filé), `freeze` (arrêt sur image puis la couleur revient), `glitch` (l'ancien). **Règle : jamais le même style deux vidéos de suite** ; on note le style choisi dans le storyboard. Le contenu du hook (l'objet, l'action, la phrase) change aussi à chaque vidéo.
+- **Lumière** : `V.light = True` remplace le vignettage lourd par un vignettage léger et un halo sur les zones claires ; étalonnage `grade_light` (luminosité +16 %, couleurs presque franches). Décors plus clairs (murs éclaircis, lampes qui brillent, scène voix off bleu nuit au lieu de noir). Une bande légèrement plus sombre reste sous les sous-titres pour qu'ils restent lisibles.
+- La palette reste adulte et sobre (D-017), mais lumineuse. On reprend l'idée de lumière de la vidéo de référence, pas son dessin (règle : seul le sujet est repris).
+- Appliquée d'abord à la vidéo 22 (hook `flash`).

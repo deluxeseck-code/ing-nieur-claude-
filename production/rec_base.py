@@ -8,12 +8,20 @@ pas d'écran de fin, fin sur l'appel à l'action. Tout est dessiné par code (au
 import json, math, os, random, subprocess, sys, wave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageOps
 import render_X09 as E
 import tighten, fx
 
 W, H, FPS = E.W, E.H, E.FPS
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+_yy, _xx = np.mgrid[0:H, 0:W]
+LVIG = (1 - 0.22 * np.clip(((_xx - W / 2) / (W * 0.8)) ** 2 + ((_yy - H / 2) / (H * 0.75)) ** 2, 0, 1) ** 1.5)[..., None].astype(np.float32)
+def light_finish(im, tt):   # D-019 : vignettage léger + halo lumineux sur les zones claires
+    hi = im.point(lambda v: max(0, v - 150) * 2).filter(ImageFilter.GaussianBlur(22))
+    im = ImageChops.screen(im, hi.point(lambda v: int(v * 0.55)))
+    a = np.asarray(im, np.float32) * LVIG + E.GRAIN[int(tt * 24) % 6] * 0.6
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 class Video:
     def __init__(self, adir, plan_def, keyw, scene, hold=None, lead=0.45, gap=0.15, end=0.8, maxp=0.08, tempo=1.09,
@@ -99,17 +107,51 @@ class Video:
         cw, ch = W / z, H / z
         cx = min(max(W / 2 + shx, cw / 2), W - cw / 2); cy = min(max(H / 2 + shy, ch / 2), H - ch / 2)
         im = im.resize((W, H), Image.BILINEAR, box=(cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2))
-        if hook:
-            if lt < 0.2: im = E.glitch(im, 7 * (1 - lt / 0.2) + 2, int(tt * 30))
-            elif 0.32 < lt < 0.46: im = E.glitch(im, 10, int(tt * 30) + 7)
-            im = E.red_flash(im, 0.15 * max(0.0, 1 - lt / 0.12) + 0.3 * max(0.0, 1 - abs(lt - 0.36) / 0.08))
-        im = E.finish(im, tt); d = ImageDraw.Draw(im)
+        if hook: im = self.hook_fx(im, lt, tt)
+        im = E.finish(im, tt) if not getattr(self, "light", False) else light_finish(im, tt); d = ImageDraw.Draw(im)
         self.subtitle(d, tt)
         return im
 
-    def hook_sounds(self):   # impact sonore commun du hook (avant la voix)
-        s = self.sfx
-        s("bassdrop", 0.0); s("glitch", 0.0); s("recbeep", 0.02); s("slam", 0.32); s("glitch", 0.32, key="g2"); s("whoosh", 0.25)
+    # --- hook : plusieurs styles (D-019), « glitch » = l'ancien, gardé pour les vidéos déjà faites ---
+    hook_style = "glitch"
+    def hook_fx(self, im, lt, tt):
+        st = self.hook_style
+        if st == "glitch":
+            if lt < 0.2: im = E.glitch(im, 7 * (1 - lt / 0.2) + 2, int(tt * 30))
+            elif 0.32 < lt < 0.46: im = E.glitch(im, 10, int(tt * 30) + 7)
+            return E.red_flash(im, 0.15 * max(0.0, 1 - lt / 0.12) + 0.3 * max(0.0, 1 - abs(lt - 0.36) / 0.08))
+        if st == "flash":   # éclair de lumière blanche chaude qui retombe, puis halo
+            k = max(0.0, 1 - lt / 0.35)
+            if k > 0: im = Image.blend(im, Image.new("RGB", (W, H), (255, 246, 228)), 0.85 * k * k)
+            return im
+        if st == "iris":   # la lumière s'ouvre depuis le centre (projecteur qui s'allume)
+            if lt < 0.5:
+                r = 60 + 900 * E.ease(lt / 0.5); m = Image.new("L", (W, H), 0)
+                ImageDraw.Draw(m).ellipse([W / 2 - r, H * 0.42 - r, W / 2 + r, H * 0.42 + r], fill=255)
+                im = Image.composite(im, Image.new("RGB", (W, H), (6, 6, 10)), m.filter(ImageFilter.GaussianBlur(40)))
+            return im
+        if st == "whip":   # filé horizontal (panoramique rapide) qui se pose
+            if lt < 0.3:
+                k = 1 - lt / 0.3; off = int(260 * k * k)
+                im = ImageChops.offset(im, off, 0).filter(ImageFilter.BoxBlur(int(14 * k) + 1)) if off else im
+            return im
+        if st == "freeze":   # arrêt sur image désaturé avec flash, puis la couleur revient
+            if lt < 0.45:
+                k = 1 - lt / 0.45; g = ImageOps.grayscale(im).convert("RGB")
+                im = Image.blend(im, g, k)
+                if lt < 0.08: im = Image.blend(im, Image.new("RGB", (W, H), (255, 255, 255)), 0.7)
+            return im
+        return im
+    HOOK_SOUNDS = {
+        "glitch": [("bassdrop", 0.0), ("glitch", 0.0), ("recbeep", 0.02), ("slam", 0.32), ("glitch", 0.32), ("whoosh", 0.25)],
+        "flash": [("cine_hit", 0.0), ("shimmer", 0.05), ("whoosh", 0.2)],
+        "iris": [("riser", 0.0), ("boom", 0.4), ("shimmer", 0.45)],
+        "whip": [("whoosh", 0.0), ("slam", 0.28), ("swoosh", 0.05)],
+        "freeze": [("scratch", 0.0), ("cine_hit", 0.02), ("tick", 0.3)],
+    }
+    def hook_sounds(self):   # impact sonore du hook (avant la voix), assorti au style visuel
+        for j, (n, t) in enumerate(self.HOOK_SOUNDS.get(self.hook_style, self.HOOK_SOUNDS["glitch"])):
+            self.sfx(n, t, key=("hook", j))
 
     def render(self, out):
         tmp = out + ".video.mp4"
