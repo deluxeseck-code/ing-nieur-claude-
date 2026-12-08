@@ -454,9 +454,13 @@ SFX.update({"card_tap": (card_tap, 0.55), "bill_drop": (bill_drop, 0.6), "door":
 def scene_bed(total, segments, xf=0.35):
     """segments : [(t0, t1, 'resto'|'home'|'none')] → lit sonore avec fondus enchaînés."""
     n = int(total * SR); y = np.zeros(n); beds = {}
-    for t0, t1, kind in segments:
+    merged = []
+    for t0, t1, kind in sorted(segments):   # fusionne les segments contigus de même ambiance
+        if merged and merged[-1][2] == kind and t0 - merged[-1][1] < 0.05: merged[-1] = (merged[-1][0], max(t1, merged[-1][1]), kind)
+        else: merged.append((t0, t1, kind))
+    for t0, t1, kind in merged:
         if kind == "none": continue
-        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience}[kind](total)
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed}[kind](total)
         a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
         env = np.ones(b - a); f = int(xf * SR)
         if t0 > 0: env[:f] = np.linspace(0, 1, f)
@@ -524,3 +528,25 @@ def autoclave_beep():
         tt = _t(0.1); s = np.sin(2 * np.pi * 2000 * tt) * _env(len(tt), 0.004, 0.03) * 0.5; i = int(j * 0.18 * SR); y[i:i + len(s)] += s
     return y
 SFX.update({"suction": (suction, 0.35), "autoclave": (autoclave_beep, 0.3)})
+
+def street_bed(total, seed=61):
+    """Rue en hiver : rumeur de ville, voitures qui passent, pas sur le trottoir."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = street_ambience(total, seed) * 0.5
+    k = r.uniform(1, 4)
+    while k < total - 2:
+        s = _lp(carpass(), 4) * 0.35; i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(5, 11)
+    return y
+
+def accueil_bed(total, seed=71):
+    """Accueil de mairie : brouhaha léger, ticket d'attente, papiers, tampon au loin."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = babble(total, 5, seed) * 0.35 + _lp(r.standard_normal(n), 100) * 0.05
+    k = r.uniform(2, 5)
+    while k < total - 1:
+        tt = _t(0.25); s = (np.sin(2 * np.pi * 880 * tt) * (tt < 0.12) + np.sin(2 * np.pi * 660 * tt) * (tt >= 0.12)) * _env(len(tt), 0.005, 0.05) * 0.06
+        s = _room(s, 0.5, 0.5); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(7, 13)
+    k = r.uniform(3, 6)
+    while k < total - 1:
+        s = _room(stamp() * 0.08, 0.4, 0.5); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(6, 12)
+    return y

@@ -65,3 +65,8 @@ Sujets réellement enseignés, conformes au brief :
 4. Le piège : ce n'est souvent pas automatique ; dossier à déposer avant une date limite qui change selon la ville.
 5. Action : appeler sa mairie avec une seule question, préparer ses papiers, déposer le dossier ; penser aux parents âgés (colis ou repas sur inscription).
 Écarts : aucun. Les dates limites sont montrées par « ? » (aucune date inventée) ; aucun montant municipal cité.
+
+## v2 (08/12/2026) — nouveau style, sans nouveau crédit
+- Rendu : `production/render_R17v2.py` (mêmes voix `audio_X21`). D-019 : décors clairs (rue de décembre en journée, séjour de jour, hall d'accueil clair, fonds chaleureux à lumières de fête), bande sombre sous les sous-titres, hook « whip ». D-020 : ambiances rue / maison / accueil de mairie (brouhaha léger, ticket d'attente, tampon), nappe claire.
+- Ajout demandé par l'utilisateur après la référence du 08/12 : le piège du mauvais mot. Juste avant « Une seule question », la bulle « La prime de Noël ? » est barrée, « PAS CE MOT-LÀ », puis la bonne question.
+- Vidéo : `videos/X17_aide_fin_annee_mairie_REC.mp4` (85,3 s, 26 plans, −13 LUFS), planche `videos/X17_planche_v2.png`.
