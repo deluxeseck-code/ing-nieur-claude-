@@ -694,7 +694,7 @@ Team Sam ou team Nora ? Dis-le en commentaire 👇
 
 ## Vidéo n° 23 — Pas le bac ? Le métier où on te paie pendant que tu apprends (assistant dentaire, format REC)
 
-- **Fichier :** `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,4 s, 24 plans, −13,2 LUFS, 9:16, D-015 à D-020).
+- **Fichier :** `videos/X23_assistant_dentaire_alternance_REC.mp4` (63,7 s, 24 plans, −13,2 LUFS, 9:16, D-015 à D-020).
 - **Avant de publier :** vérifier sur Légifrance la grille 2026 de la convention collective des cabinets dentaires (13,93 €/h, soit 2 112 € brut/mois).
 - **Mise à jour 08/12 :** légende alignée sur le SMIC du 1er décembre 2026. Phrase « 815 euros » regénérée (74 crédits) et insérée dans le clip 5 ; bulletin, voix et sous-titre disent 815 €. Ancien clip gardé : audio_X27/05_v1_802.mp3.
 
