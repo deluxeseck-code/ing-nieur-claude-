@@ -35,3 +35,4 @@ Ambiance : bed « accueil » (cour d'école → babble d'enfants doux), score br
 - Hook « freeze » (le précédent était « whip » pour 17 v2 et « iris » pour 23).
 - Son (D-020) : nouveau lit `ecole` dans fx.py (petites voix d'enfants au loin, crayons, chaise qui frotte) ; extérieur = `street`. Nouveaux bruitages : water, creak, paper.
 - La référence affichait 1 867 € (SMIC de juin) : corrigé en 1 897 € (SMIC au 01/12/2026).
+- Résultat : 66,4 s, 24 plans, −13,1 LUFS. Planche : `videos/X24_planche.png`.
