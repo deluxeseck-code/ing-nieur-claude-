@@ -824,3 +824,34 @@ Contenu éducatif, histoire inventée. Chaque situation est différente (loyer, 
 
 **Commentaire épinglé :**
 Il manque quoi d'autre dans le calcul selon toi ? Le 5e oubli le plus juste, je le reprends dans une prochaine vidéo 👇
+
+---
+
+## Vidéo n° 27 — Brillant à l'oral, ou bon dans le travail ? (format SÉRIE)
+
+- **Fichier :** `videos/X27_serie_brillant_a_l_oral_REC.mp4` (série : Hugo / Nadia / la manager / MR SECK, D-015 à D-022, hook « whip »).
+- **STATUT : PAS PUBLIABLE.** Seules 4 répliques sur 15 ont une vraie voix. Les 11 autres attendent des crédits ElevenLabs (environ 1 222).
+- Thème travail et personnalité : on peut la publier le même jour qu'une vidéo sur les aides, mais pas avec une autre vidéo sur le salaire ou la carrière.
+
+**Titre (YouTube Shorts) :**
+Le plus brillant à l'oral n'est pas celui qui réussit le mieux 🎤
+
+**Légende :**
+Tu penses qu'il faut être charismatique pour réussir ? 🎤 Beaucoup de recruteurs le pensent aussi.
+📊 Une étude de 2012 a suivi 316 candidats au poste de PDG. Les investisseurs aimaient les profils à l'aise à l'oral et en équipe, mais la réussite était surtout liée aux compétences d'exécution : finir, tenir les délais, recommencer.
+🧬 Une autre grande étude sur des dirigeants (CEO Genome Project) : les conseils d'administration préfèrent souvent les extravertis, mais les introvertis dépassaient un peu plus souvent les attentes.
+⚠️ Nuance : le charisme aide quand même. Le lien entre extraversion et salaire existe, mais il est faible, et certaines études ne le retrouvent pas.
+👉 Fais le travail. Puis apprends à le montrer : la parole, ça s'apprend.
+
+📩 Envoie ça à la personne la plus discrète de ton équipe.
+
+Contenu éducatif, histoire inventée. Les études portent surtout sur des dirigeants (entreprises financées par du capital-investissement) : on ne peut pas tout généraliser à tous les métiers. Sources : Kaplan, Klebanov et Sorensen, « Which CEO Characteristics and Abilities Matter? », Journal of Finance, 2012 ; Botelho, Powell, Kincaid et Wang, « What Sets Successful CEOs Apart », Harvard Business Review, mai-juin 2017 ; méta-analyses sur la personnalité et les revenus (lien faible entre extraversion et salaire).
+
+**Hashtags :**
+#travail #carriere #introverti #charisme #reussite #entreprise #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+Le plus charismatique n'est pas celui qui réussit le mieux. Une étude sur 316 candidats PDG le montre 🎤 #travail #introverti #mrseck
+
+**Commentaire épinglé :**
+Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
