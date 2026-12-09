@@ -121,3 +121,11 @@ Document fourni par l'utilisateur : « PROMPT MAÎTRE — MR SECK, système de n
 - **Livraison du script** : titre, voix off complète, les 7 étapes identifiées, nombre exact de mots, courte validation de conformité.
 - **Avec les règles existantes** : D-015 à D-020 restent valables (un plan par phrase, allure sobre, spectateur d'abord, hooks visuels variés, son réaliste). Les règles permanentes aussi : pas d'IA pour les images, ElevenLabs pour les voix uniquement, crédits annoncés avant chaque génération (validation au-delà de 2 000), sources en légende.
 - **Repères de durée** : la vidéo 25 faisait environ 200 mots pour 57,6 s et 1 094 crédits. À ce rythme, 280 mots représentent environ 80 s et 1 500 à 1 600 crédits.
+- **Les cinq objectifs fondamentaux** (ajout de l'utilisateur, 09/12/2026). Chaque vidéo vise cinq performances complémentaires :
+  1. **Viralité** : sujets qui touchent un large public, angles originaux, idées surprenantes, situations universelles, controverses intellectuellement intéressantes, émotions qu'on a envie de partager, concepts faciles à comprendre et à raconter.
+  2. **Divertissement** : personnages, dialogues, conflits, humour, émotions.
+  3. **Rétention** : triple hook, storytelling, open loops, relances, révélations, récompenses.
+  4. **Valeur** : connaissances exactes, compréhensibles, utiles et applicables.
+  5. **Conversion** : communauté fidèle, interactions authentiques.
+- **Règle de priorité** : la viralité ne justifie jamais la désinformation, les promesses trompeuses, les titres mensongers, les polémiques artificielles, la manipulation émotionnelle ni le sacrifice de la valeur éducative. Le but est de faire des contenus qui méritent d'être regardés, partagés et recommandés. Cela confirme D-018 : le spectateur d'abord.
+- **Ajout au brief** : une ligne « 5 objectifs », où l'on note en un mot comment la vidéo remplit chacun d'eux.
