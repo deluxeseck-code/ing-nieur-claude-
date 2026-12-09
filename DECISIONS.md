@@ -101,3 +101,23 @@ Demande de l'utilisateur : « Rendre la scène dans une ambiance réelle, les br
 - **Musique** (`V.score`) : pas de beat. Une nappe et un piano discrets entrent seulement sur le moment d'émotion (la question de Sam) et sous la voix off, puis s'effacent au retour au resto.
 - Tout est synthétisé par code dans `fx.py` (aucun son IA), comme le reste.
 - Appliquée d'abord à la vidéo 22.
+
+## D-021 — Prompt maître : architecture narrative en 7 étapes (09/12/2026)
+Document fourni par l'utilisateur : « PROMPT MAÎTRE — MR SECK, système de narration, storytelling et rétention ». Il s'applique à toutes les voix off à partir de la vidéo 26.
+- **Rôle** : scénariste (storytelling audiovisuel, narration documentaire, psychologie de l'attention). Thèmes : développement personnel, argent et intelligence financière, création de valeur, revenus et business, investissement, patrimoine.
+- **Architecture obligatoire, dans cet ordre** :
+  1. **Hook**, en triple hook : (1) affirmation, question, paradoxe ou situation surprenante ; (2) contraste ou information inattendue ; (3) attente narrative qui donne envie de voir la suite.
+  2. **Situation** : personnages, contexte, dialogues naturels, enjeux.
+  3. **Tension** : confrontation, open loops, suspense, renversement. Chaque information fait avancer l'histoire, sans multiplier artificiellement les questions.
+  4. **Explication** : pourquoi et comment, vulgarisation, analogie, décomposition.
+  5. **Démonstration** : calculs, simulations, cas concrets. On distingue faits, statistiques, hypothèses, estimations, simulations et opinions. Jamais de chiffre inventé.
+  6. **Enseignement** : révélation, résolution, leçon applicable.
+  7. **CTA** : un CTA principal cohérent avec le sujet, jamais forcé.
+- **Techniques transversales** (triple hook, open loop, cliffhanger, curiosity gap, pattern interrupt, accumulation, contraste émotionnel, renversement, dialogue, projection mentale, répétition stratégique, payoff, relance, identification). Elles enrichissent les 7 étapes sans les remplacer. Toute attente créée reçoit une résolution.
+- **Voix off** : naturelle, conversationnelle, on raconte, on ne lit pas un article. À éviter : répétitions, transitions mécaniques, accroches mensongères, suspense sans résolution.
+- **Trois exigences à la fois** : divertissement, rétention, connaissance.
+- **Production** : environ **280 mots** de voix off prononcée (de 252 à 308). Français naturel, public adulte et international, ton sérieux et pédagogique. Monnaie USD pour les contenus financiers, sauf nécessité contextuelle. Original, sans promesse financière trompeuse, conforme aux règles TikTok et de monétisation.
+- **Méthode** : comprendre le sujet, l'idée centrale, le conflit, les personnages, la révélation, puis construire les 7 étapes. Après rédaction, audit interne et corrections.
+- **Livraison du script** : titre, voix off complète, les 7 étapes identifiées, nombre exact de mots, courte validation de conformité.
+- **Avec les règles existantes** : D-015 à D-020 restent valables (un plan par phrase, allure sobre, spectateur d'abord, hooks visuels variés, son réaliste). Les règles permanentes aussi : pas d'IA pour les images, ElevenLabs pour les voix uniquement, crédits annoncés avant chaque génération (validation au-delà de 2 000), sources en légende.
+- **Repères de durée** : la vidéo 25 faisait environ 200 mots pour 57,6 s et 1 094 crédits. À ce rythme, 280 mots représentent environ 80 s et 1 500 à 1 600 crédits.
