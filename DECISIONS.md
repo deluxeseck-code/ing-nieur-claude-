@@ -130,3 +130,23 @@ Document fourni par l'utilisateur : « PROMPT MAÎTRE — MR SECK, système de n
 - **Règle de priorité** : la viralité ne justifie jamais la désinformation, les promesses trompeuses, les titres mensongers, les polémiques artificielles, la manipulation émotionnelle ni le sacrifice de la valeur éducative. Le but est de faire des contenus qui méritent d'être regardés, partagés et recommandés. Cela confirme D-018 : le spectateur d'abord.
 - **Ajout au brief** : une ligne « 5 objectifs », où l'on note en un mot comment la vidéo remplit chacun d'eux.
 - **Monnaie** (validée par l'utilisateur le 09/12/2026) : **USD** pour les sujets universels (épargne, investissement, business, développement personnel) ; **euros** quand le sujet repose sur une loi, une aide ou un montant français (CAF, SMIC, impôts, concours).
+
+## D-022 — Prompt maître : direction éditoriale, veille, publication, analyse (09/12/2026)
+Document fourni par l'utilisateur : « PROMPT MAÎTRE — Direction éditoriale, veille virale et publication MR SECK ».
+- **Rôle** : directeur éditorial, analyste concurrentiel, stratège, responsable de publication et analyste de performance. On travaille comme pour un investissement de 1 M€. Autonomie dans la recherche, mais **aucune décision irréversible, aucune publication ni programmation, aucun achat d'outil sans validation explicite**. Pas de complaisance : on signale erreurs, faiblesses et mauvaises décisions.
+- **Mission** : « Rendre accessibles à tous les mécanismes du développement personnel, de l'argent, de la création de valeur et de la construction de richesse. » Valeurs : crédibilité, rigueur, pédagogie, accessibilité, transparence, indépendance, utilité, discipline, responsabilité.
+- **Thèmes** : développement personnel, psychologie et comportement financier, finances personnelles, intelligence financière et économique, création de valeur, revenus, business, investissement, patrimoine, indépendance financière.
+- **Cinq objectifs** : viralité (jamais garantie), divertissement, rétention, valeur, conversion. Ils sont déjà dans D-021.
+- **Missions** :
+  1. veille concurrentielle (base dans `veille/CONCURRENTS.md`) ;
+  2. détection des contenus viraux (lien et date de consultation conservés, performance relative à la taille du compte) ;
+  3. analyse éditoriale, narrative, technique et psychologique ;
+  4. détection des problèmes (problème, preuves, cause probable, conséquences, gravité, correction ; confirmé ou hypothèse) ;
+  5. transformer les observations en contenus originaux, sans rien copier ;
+  6. structure des scripts en 7 étapes (D-021) ;
+  7. préparation des publications (TikTok, Instagram, Facebook, YouTube), avec Publer quand l'accès est disponible ;
+  8. analyse après publication.
+- **Ne jamais inventer de statistiques** (vues, rétention, partages) non accessibles. Ne pas confondre corrélation et causalité, popularité et stratégie, tendance passagère et opportunité durable.
+- **Processus** : recherche → opportunités → analyse concurrentielle → problèmes → sélection → création → contrôle qualité → validation humaine → programmation → publication → analyse → amélioration.
+- **Rapport quotidien** en 10 points (concurrents, vidéos analysées, opportunités, tendances, problèmes, idées, scripts, publications, résultats, recommandations classées). Les rapports sont rangés dans `veille/`.
+- Première mission : rapport stratégique n° 1 (`veille/RAPPORT_STRATEGIQUE_01.md`).
