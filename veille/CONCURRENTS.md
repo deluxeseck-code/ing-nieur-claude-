@@ -10,8 +10,8 @@
 | Matthieu Louvet (S'investir) | YouTube | https://www.youtube.com/@MatthieuLouvet | 452 000 | ? | conforme |
 | Draw my economy | YouTube | https://www.youtube.com/@DrawMyEconomy | 425 000 | ? | vidIQ disait 393 000 (juillet 2025) |
 | Economics Explained | YouTube (EN) | https://www.youtube.com/@EconomicsExplained | 2,9 M | 464 vidéos | un guide disait 2,3 M |
-| Marcuus Lawrence | TikTok | https://www.tiktok.com/@marcuuslawrencee | 540 100 | 994 vidéos, 11,7 M j'aime | ; bio : e-commerce, vend une formation (« masterclass ») |
-| Nicolas Finance | TikTok | https://www.tiktok.com/@nicolas_finance | 504 300 | 1 571 vidéos, 5,4 M j'aime | ; bio : « Partenaire @IG France » (courtier) |
+| Marcuus Lawrence | TikTok | https://www.tiktok.com/@marcuuslawrencee | 540 100 | 994 vidéos, 11,7 M j'aime | bio : e-commerce, vend une formation (« masterclass ») |
+| Nicolas Finance | TikTok | https://www.tiktok.com/@nicolas_finance | 504 300 | 1 571 vidéos, 5,4 M j'aime | bio : « Partenaire @IG France » (courtier) |
 | The Wolf Explains | YouTube (EN) | https://www.youtube.com/@TheWolfExplains | **9** | 33 vidéos | cité comme référence par un blog : **pas un vrai concurrent** |
 | Money Story Films | YouTube (EN) | https://www.youtube.com/@moneystoryfilms | **5** | 11 vidéos | idem, **à écarter** |
 
