@@ -4,7 +4,7 @@ Mission D-022, première étape. Rien n'a été publié ni programmé. Rien n'a 
 
 ## 0. Limites de ce rapport (à lire d'abord)
 - **Aucune donnée de performance MR SECK.** Je ne sais pas quelles vidéos sont en ligne, sur quels comptes, avec quels résultats. Toute la partie « résultats » est donc vide. C'est le plus gros trou du projet (voir problème P1).
-- **Pas d'accès direct à YouTube ni à TikTok** depuis l'environnement de travail : leurs domaines sont bloqués par le réseau. La base concurrents (`veille/CONCURRENTS.md`) vient de classements tiers non vérifiés, qui se contredisent (Yann Darwin : 725 000 ou 1,3 M d'abonnés selon la source). Je n'ai analysé aucune vidéo concurrente image par image.
+- **Accès YouTube et TikTok ouvert le 09/12/2026 :** chiffres vérifiés dans `veille/CONCURRENTS.md`. Avant cette date, seuls des classements tiers étaient disponibles. La base concurrents (`veille/CONCURRENTS.md`) vient de classements tiers non vérifiés, qui se contredisent (Yann Darwin : 725 000 ou 1,3 M d'abonnés selon la source). Je n'ai analysé aucune vidéo concurrente image par image.
 - Les points marqués **[H]** sont des hypothèses, pas des faits.
 
 ## 1. Chiffres du jour
@@ -21,7 +21,8 @@ Mission D-022, première étape. Rien n'a été publié ni programmé. Rien n'a 
 - **Le francophone se divise en deux familles :**
   - **Experts face caméra** (Finary, Matthieu Louvet, Yann Darwin, Nicolas Finance) : crédibilité par la personne, sujets d'investissement.
   - **Vulgarisateurs en animation ou motion design** (Heu?reka, Draw My Economy, Stupid Economics, DataGueule) : économie générale, formats plutôt longs.
-- **La case de MR SECK paraît peu occupée en français [H] :** des histoires animées courtes, avec des personnages récurrents, sur l'argent du quotidien et la psychologie financière. En anglais, elle existe et semble fonctionner (The Wolf Explains, POV Finance Stories). La mécanique « décision → conséquence » de POV Finance Stories est proche de notre format série.
+- **La case de MR SECK paraît peu occupée en français [H] :** des histoires animées courtes, avec des personnages récurrents, sur l'argent du quotidien et la psychologie financière. **Correction après relevé direct :** les « références anglophones » citées par des blogs (The Wolf Explains : 9 abonnés ; Money Story Films : 5) sont insignifiantes. Il n'existe donc pas encore de preuve que ce format performe ; c'est à mesurer avec nos propres publications.
+- **Relevé direct :** les deux grands TikTokeurs finance vérifiés (Nicolas Finance, 504 300 abonnés ; Marcuus Lawrence, 540 100) affichent un partenariat ou une formation à vendre. Être indépendant est un angle de confiance [H].
 - **Différenciation possible :** Money Story Films revendique une animation assistée par IA. MR SECK dessine tout en code, sans IA. C'est un argument d'authenticité à garder [H : son effet sur l'audience reste à mesurer].
 - **Concurrence directe sur nos sujets CAF :** la Caf de l'Hérault a son propre TikTok depuis avril 2025, avec de vrais agents. Sur les droits sociaux, une source officielle reste plus crédible qu'un média. Notre valeur est ailleurs : l'histoire et le « ce que personne ne te dit ».
 

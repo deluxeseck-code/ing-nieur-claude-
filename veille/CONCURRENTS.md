@@ -1,5 +1,30 @@
 # Base de surveillance des concurrents MR SECK
 
+## Relevés VÉRIFIÉS sur les pages publiques (09/12/2026, accès YouTube et TikTok ouvert)
+| Compte | Plateforme | Lien | Abonnés (affichés) | Volume | Écart avec les classements tiers |
+|---|---|---|---|---|---|
+| Yann Darwin | YouTube | https://www.youtube.com/@YannDarwin | 1,33 M | 1,2 k vidéos | un classement tiers disait 725 000 : faux |
+| Finary | YouTube | https://www.youtube.com/@Finary | 943 000 | ~1 k vidéos | conforme |
+| Data Gueule | YouTube | https://www.youtube.com/@datagueule | 592 000 | ? | — |
+| Heu?reka | YouTube | https://www.youtube.com/@heu7reka | 462 000 | 141 vidéos | conforme (fourchette haute) |
+| Matthieu Louvet (S'investir) | YouTube | https://www.youtube.com/@MatthieuLouvet | 452 000 | ? | conforme |
+| Draw my economy | YouTube | https://www.youtube.com/@DrawMyEconomy | 425 000 | ? | vidIQ disait 393 000 (juillet 2025) |
+| Economics Explained | YouTube (EN) | https://www.youtube.com/@EconomicsExplained | 2,9 M | 464 vidéos | un guide disait 2,3 M |
+| Marcuus Lawrence | TikTok | https://www.tiktok.com/@marcuuslawrencee | 540 100 | 994 vidéos, 11,7 M j'aime | ; bio : e-commerce, vend une formation (« masterclass ») |
+| Nicolas Finance | TikTok | https://www.tiktok.com/@nicolas_finance | 504 300 | 1 571 vidéos, 5,4 M j'aime | ; bio : « Partenaire @IG France » (courtier) |
+| The Wolf Explains | YouTube (EN) | https://www.youtube.com/@TheWolfExplains | **9** | 33 vidéos | cité comme référence par un blog : **pas un vrai concurrent** |
+| Money Story Films | YouTube (EN) | https://www.youtube.com/@moneystoryfilms | **5** | 11 vidéos | idem, **à écarter** |
+
+Leçons :
+1. Les classements tiers se trompent souvent (jusqu'à presque 2 fois). Seuls les relevés directs comptent.
+2. Les deux grands TikTokeurs finance vérifiés **vendent quelque chose** (partenariat courtier, formation). L'indépendance de MR SECK (aucun produit vendu) est un argument de confiance [H].
+3. Les « chaînes animées de référence » trouvées via des blogs marketing sont minuscules. La case « histoires animées argent » reste à documenter avec de vrais exemples performants.
+4. Pseudos TikTok non confirmés (aucun profil trouvé ou mauvais compte) : immobilier_company, lesfreresdecrypte, wizbiimoney, omniscience, hasheur, faisdelargent, simonincroyable, Caf de l'Hérault. Il faut les vrais liens.
+
+---
+
+## Base initiale (classements tiers, 09/12/2026) : NON VÉRIFIÉE, remplacée par le tableau ci-dessus quand un relevé existe
+
 Consultation : 09/12/2026. **Statut des chiffres : NON VÉRIFIÉS.** Ils viennent de classements tiers (agences d'influence, blogs). Ces sources se contredisent et certaines ont un intérêt commercial. Les pages YouTube et TikTok ne sont pas accessibles depuis l'environnement de travail (réseau bloqué). Aucun chiffre n'est donc relevé directement sur les comptes. Les cases « ? » restent à compléter à la main ou après ouverture de l'accès réseau.
 
 | Créateur | Plateforme | Lien (à confirmer) | Domaine | Format | Abonnés (source, date) | Forces | Faiblesses (hypothèses) |
