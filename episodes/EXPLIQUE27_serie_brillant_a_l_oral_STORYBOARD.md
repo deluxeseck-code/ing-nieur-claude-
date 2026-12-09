@@ -1,0 +1,47 @@
+# EXPLIQUÉ n° 27 — « Le plus brillant à l'oral ne gagne pas toujours » (format SÉRIE)
+
+Référence : vidéo envoyée le 09/12/2026 (71 s, 16:9, @cryothum, images IA en noir et blanc, « introverts build wealth in quiet rooms », « 10 000 heures », patrimoines en dollars inventés). On reprend seulement le SUJET.
+Différences volontaires : aucun patrimoine inventé ; le chiffre « 10 000 heures » n'est pas repris (c'est une vulgarisation contestée) ; on dit honnêtement que le charisme aide un peu ; tout est dessiné en code, sans IA.
+Statut : BRIEF, en attente de validation des crédits.
+
+## Test du spectateur et 5 objectifs
+- **Qui regarde :** un salarié discret qui voit les plus bavards se faire remarquer et promouvoir.
+- **Ce qu'il y gagne :** la preuve que l'exécution compte plus qu'on ne le croit, et une action concrète (faire le travail, puis apprendre à le montrer).
+- **Objection :** « c'est du discours pour rassurer les introvertis ». Réponse : on cite les limites (le charisme aide, l'effet est faible, une étude ne porte que sur des entreprises financées par du capital-investissement).
+- **5 objectifs :** viralité (identification « Hugo ou Nadia ? ») · divertissement (bureau, retournement avec le client) · rétention (open loop « ce n'est pas le plus brillant qui gagnait », résolu par les études) · valeur (deux études, un résultat nuancé) · conversion (question d'identification en commentaire).
+
+## Faits vérifiés (sources en légende uniquement)
+- Kaplan, Klebanov et Sorensen, « Which CEO Characteristics and Abilities Matter? », Journal of Finance, 2012 : 316 candidats PDG (entreprises financées par du capital-investissement ou du capital-risque). La réussite est plus liée aux compétences d'exécution qu'aux compétences d'équipe et relationnelles, alors que les investisseurs recrutent volontiers ces dernières.
+- Botelho et al., « What Sets Successful CEOs Apart », Harvard Business Review, mai-juin 2017 (CEO Genome Project) : les conseils d'administration préfèrent souvent les extravertis charismatiques, mais les introvertis sont « légèrement plus susceptibles » de dépasser les attentes.
+- Méta-analyses personnalité et revenus : corrélation positive mais faible entre extraversion et revenus (environ r = 0,11 dans une revue de 2012) ; une méta-analyse longitudinale (Psychological Bulletin) ne confirme pas cet effet. On dit donc : « le lien existe, mais il est faible ».
+- Pas de montant : ce sujet n'a pas besoin de chiffres en dollars (D-021).
+
+## Personnages et voix (eleven_v4, une prise par réplique ; nouvelles voix pour varier)
+- **Hugo**, le collègue brillant à l'oral : Hugo (`NOMS5RwpMOZkXaFUj8FA`).
+- **Nadia**, la collègue discrète : Lisa (`SS96pcQPRECLpa3gaFwY`).
+- **La manager** : Corinne (`b9MUGtGAP6nQ8OvTjnzf`).
+- **MR SECK** : Kev (`jGpnMdbhtKgQbVrYezOx`).
+Ordre des répliques : vo, vo, hugo, nadia, vo, manager, vo, vo, vo, vo, vo, vo, nadia, vo, vo.
+
+## Script : 263 mots, 7 étapes (D-021)
+```
+Tu penses qu'il faut être charismatique pour réussir ? Beaucoup de recruteurs aussi. Pourtant, quand des chercheurs ont regardé les résultats, ce n'est pas le plus brillant à l'oral qui gagnait.
+Voici Hugo et Nadia. Même équipe, même poste.
+Vous avez vu ma présentation ? Le client a adoré !
+Super. Moi, j'ai fini le tableau qu'il attendait depuis lundi.
+En réunion, tout le monde regarde Hugo. Nadia, personne ne la remarque.
+Hugo, tu prends le nouveau projet.
+Trois mois plus tard, le projet a pris du retard. Et c'est le client qui demande : qui a fait ce tableau ?
+Ce n'est pas un hasard. Le charisme attire l'attention au début. Mais ce qui crée de la valeur, c'est l'exécution : finir, tenir les délais, recommencer quand ça rate.
+Une étude publiée en 2012 a analysé trois cent seize candidats au poste de PDG. Les entreprises aimaient les profils à l'aise à l'oral et en équipe. Mais la réussite était surtout liée aux compétences d'exécution.
+Une autre grande étude sur des dirigeants le confirme : les introvertis dépassaient un peu plus souvent les attentes.
+Attention, le charisme aide quand même. Dans les études, le lien entre extraversion et salaire existe. Mais il est faible.
+Donc tu n'as pas besoin de devenir quelqu'un d'autre. La parole, ça s'apprend. Les heures de travail sérieux, personne ne peut les faire à ta place.
+Cette fois, c'est moi qui présente.
+Fais le travail. Puis apprends à le montrer.
+Envoie ça à la personne la plus discrète de ton équipe. Et toi, tu es plutôt Hugo ou plutôt Nadia ? Dis-le en commentaire, et abonne-toi.
+```
+
+## Image et son
+Open space clair, salle de réunion avec écran de présentation (Hugo dans la lumière, Nadia au fond), le tableau de Nadia, un calendrier « + 3 mois », la scène MR SECK pour les études (fiches « 316 candidats », jauges « exécution » contre « relationnel »).
+Hook « whip » (les vidéos 25 et 26 étaient en « flash » et « iris »). Ambiance `bureau`.
