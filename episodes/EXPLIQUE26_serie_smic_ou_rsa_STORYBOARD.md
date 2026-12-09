@@ -1,7 +1,7 @@
 # EXPLIQUÉ n° 26 — « SMIC ou RSA : le calcul qui oublie la moitié » (format SÉRIE)
 
 Référence : vidéo envoyée le 09/12/2026 (81 s, animation 3D, @bmfbusiness, « Thomas SMIC vs Lucas RSA », « moins de 4 €/h »). On reprend seulement le SUJET : ni les personnages, ni les noms, ni le montage.
-Statut : BRIEF, en attente de validation des crédits.
+Statut : RENDU (09/12/2026), voir bilan en fin de fichier.
 
 ## Test du spectateur (D-018) et 5 objectifs (D-021)
 - **Qui regarde :** un salarié au SMIC qui se demande si travailler vaut le coup, ou quelqu'un qui hésite à reprendre un emploi.
@@ -47,3 +47,11 @@ Envoie ça à quelqu'un qui pense que travailler ne paie pas. Et toi, qu'est-ce 
 ## Image et son
 Caisse de supermarché claire (Inès), palier et appartement (voisins), scène MR SECK. Barres de revenus qui montent et descendent, liste « 4 oublis » cochée une par une, flèches de trajectoire.
 Hook « iris » (la vidéo 25 était en « flash »). Ambiances : supermarché (bips de caisse) et maison.
+
+## Bilan
+- Fichier : `videos/X26_serie_smic_ou_rsa_REC.mp4`, 93,5 s, 31 plans, 69 effets sonores, −13,1 LUFS. Planche : `videos/X26_planche.png`. Script : `production/render_R26.py`.
+- Voix : 16 répliques, **1 769 crédits** (une prise chacune). Reste environ 7 410.
+- Plus long que prévu (93,5 s au lieu de ~85 s) : Kev parle à environ 2,8 mots par seconde. À 280 mots, il faut compter environ 90 s.
+- Barres : les montants du « calcul qui circule » ne sont pas affichés pendant la descente. Seul « ~600 € d'écart » apparaît, attribué à ce calcul.
+- Nouvelle ambiance `magasin` dans `fx.py` (bips de caisse, chariot, carillon lointain).
+- Hook « iris », boucle finale à la caisse du début.
