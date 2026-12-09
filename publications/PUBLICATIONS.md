@@ -790,3 +790,37 @@ La CAF te réclame un trop-perçu de 2023 ? En général, elle n'a que 2 ans. Re
 
 **Commentaire épinglé :**
 Ton courrier parle de quelle période ? Écris le mois et l'année, je te dis si ça vaut le coup de vérifier 👇
+
+---
+
+## Vidéo n° 26 — SMIC ou RSA : le calcul qui oublie la moitié de l'addition (format SÉRIE)
+
+- **Fichier :** `videos/X26_serie_smic_ou_rsa_REC.mp4` (série : Inès / Malik / MR SECK, D-015 à D-021, hook « iris »).
+- Sujet sensible (débat public) : ton neutre, personne n'est jugé. Ne pas publier le même jour qu'une autre vidéo sur les aides (9, 12, 17, 25).
+- Avant de publier : confirmer la prime d'activité au SMIC sur le simulateur de la CAF (l'estimation de « ~150 € » date d'avant la hausse du SMIC de décembre).
+
+**Titre (YouTube Shorts) :**
+SMIC ou RSA : « moins de 4 € de l'heure » ? Le calcul oublie la moitié 🧮
+
+**Légende :**
+Un calcul tourne partout : au SMIC, on gagnerait à peine 4 € de l'heure de plus qu'au RSA. 🧮
+💶 Les chiffres de départ (personne seule) : SMIC environ 1 502 € net au 1er décembre 2026 ; prime d'activité autour de 150 € avec une aide au logement (estimation des simulateurs) ; RSA 573 € avec une aide au logement (651,69 € moins le forfait logement de 78,20 €).
+⚠️ Mais ce calcul ne regarde qu'un mois. Il oublie :
+1️⃣ Depuis 2025, le RSA demande en général 15 h d'activité par semaine (formation, recherche d'emploi), sinon il peut être suspendu.
+2️⃣ La mutuelle d'entreprise est payée au moins pour moitié par l'employeur.
+3️⃣ Un an au SMIC à temps plein valide 4 trimestres de retraite et ouvre des droits au chômage. Le RSA, en général, non.
+4️⃣ Un salaire peut évoluer. Le RSA reste au même niveau.
+👉 La vraie question n'est pas « travailler vaut-il le coup ? » mais « comment faire monter mon salaire ? ».
+
+📩 Envoie ça à quelqu'un qui pense que travailler ne paie pas.
+
+Contenu éducatif, histoire inventée. Chaque situation est différente (loyer, aide au logement, trajets, famille) : fais ta simulation sur caf.fr. Le chiffre « environ 600 € d'écart » est celui du calcul qui circule sur les réseaux, pas un résultat général. Sources : décret n° 2026-220 du 30 mars 2026 (RSA) ; décret n° 2026-1082 du 25 novembre 2026 (SMIC) ; loi n° 2023-1196 du 18 décembre 2023 pour le plein emploi ; Code de la sécurité sociale, art. L911-7 (mutuelle d'entreprise) et R351-9 (validation des trimestres).
+
+**Hashtags :**
+#smic #rsa #travail #primedactivite #retraite #argent #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+« Au SMIC tu gagnes 4 €/h de plus qu'au RSA » ? Ce calcul oublie 4 choses 🧮 #smic #rsa #mrseck
+
+**Commentaire épinglé :**
+Il manque quoi d'autre dans le calcul selon toi ? Le 5e oubli le plus juste, je le reprends dans une prochaine vidéo 👇

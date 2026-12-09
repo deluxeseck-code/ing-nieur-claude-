@@ -451,6 +451,34 @@ def glass_set():  # verre posé
 SFX.update({"card_tap": (card_tap, 0.55), "bill_drop": (bill_drop, 0.6), "door": (door, 0.55), "keys": (keys, 0.25),
             "switch": (switch, 0.4), "clink": (glass_set, 0.3), "steps": (lambda: np.concatenate([step(), np.zeros(int(0.12 * SR)), step(), np.zeros(int(0.12 * SR)), step()]), 0.3)})
 
+def magasin_bed(total, seed=101):
+    """Supermarché : brouhaha clair, bips de caisse, tapis roulant, chariot qui roule, carillon d'annonce lointain."""
+    r = np.random.default_rng(seed); n = int(total * SR)
+    y = babble(total, 6, seed, (120, 260)) * 0.16 + _lp(r.standard_normal(n), 40) * 0.06
+    k = r.uniform(0.3, 1.2)
+    while k < total - 0.5:   # bips de lecteur code-barres (souvent par séries)
+        for _ in range(int(r.integers(1, 4))):
+            i = int(k * SR); m = int(0.09 * SR)
+            if i + m < n:
+                t = np.arange(m) / SR; y[i:i + m] += np.sin(2 * np.pi * 2900 * t) * _env(m, 0.002, 0.03) * 0.05
+            k += r.uniform(0.35, 0.8)
+        k += r.uniform(1.0, 3.0)
+    k = r.uniform(2, 5)
+    while k < total - 2:   # chariot qui roule (grondement + cliquetis)
+        m = int(r.uniform(1.2, 2.2) * SR); i = int(k * SR)
+        if i + m < n:
+            g = _bp(r.standard_normal(m), 80, 900) * np.sin(np.linspace(0, np.pi, m)) * 0.05
+            g += _bp(r.standard_normal(m), 2500, 6000) * (np.sin(np.arange(m) / SR * 2 * np.pi * 9) > 0.9) * 0.02
+            y[i:i + m] += g
+        k += r.uniform(6, 11)
+    k = r.uniform(10, 20)
+    while k < total - 2:   # carillon d'annonce lointain (deux notes)
+        for j, f in enumerate((660, 523)):
+            i = int((k + j * 0.35) * SR); m = int(0.6 * SR)
+            if i + m < n:
+                t = np.arange(m) / SR; y[i:i + m] += _room(np.sin(2 * np.pi * f * t) * np.exp(-t * 5) * 0.025, 0.5, 0.5, j)[:m]
+        k += r.uniform(25, 40)
+    return y
 def scene_bed(total, segments, xf=0.35):
     """segments : [(t0, t1, 'resto'|'home'|'none')] → lit sonore avec fondus enchaînés."""
     n = int(total * SR); y = np.zeros(n); beds = {}
@@ -460,7 +488,7 @@ def scene_bed(total, segments, xf=0.35):
         else: merged.append((t0, t1, kind))
     for t0, t1, kind in merged:
         if kind == "none": continue
-        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed, "ecole": ecole_bed, "bureau": bureau_bed}[kind](total)
+        if kind not in beds: beds[kind] = {"resto": resto_ambience, "home": home_ambience, "cabinet": cabinet_ambience, "street": street_bed, "accueil": accueil_bed, "ecole": ecole_bed, "bureau": bureau_bed, "magasin": magasin_bed}[kind](total)
         a, b = int(max(0, t0 - xf) * SR), int(min(total, t1 + xf) * SR)
         env = np.ones(b - a); f = int(xf * SR)
         if t0 > 0: env[:f] = np.linspace(0, 1, f)
