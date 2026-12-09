@@ -3,7 +3,7 @@
 Référence : vidéo envoyée le 08/12 (64 s, dessin 2D, appel CAF → allocataire, « Article L553-1 », « passé deux ans »). On reprend seulement le SUJET.
 Différences voulues : c'est l'allocataire qui appelle, ton sobre et poli (D-017), pas de moquerie, nos personnages, nos dessins, nos répliques.
 Lien avec la vidéo 09 (contester / remise de dette) : ici, l'angle est le **délai de 2 ans**. À ne pas publier le même jour.
-Statut : BRIEF, en attente de validation des crédits.
+Statut : RENDU (09/12/2026), voir bilan en fin de fichier.
 
 ## Faits vérifiés (sources → légende uniquement)
 - CSS art. L553-1 : l'action de l'organisme en recouvrement des prestations indûment payées se prescrit par **2 ans**, sauf manœuvre frauduleuse ou fausse déclaration.
@@ -36,3 +36,10 @@ Statut : BRIEF, en attente de validation des crédits.
 Appartement de Karim (jour, lumineux) ↔ plateau téléphonique CAF clair (écran, casque). Courrier « TROP-PERÇU » avec une date entourée, calendrier 2023 → 2026, sablier « 2 ANS », exception « FRAUDE : 5 ANS », lettre recommandée.
 Hook : « flash » sur le courrier (différent de la vidéo 24, « freeze », publiée avant).
 Ambiances : home (Karim) / bureau (plateau CAF), téléphone filtré sur la voix de la conseillère (aecho + passe-bande).
+
+## Bilan
+- Fichier : `videos/X25_serie_trop_percu_deux_ans_REC.mp4`, 57,6 s, 22 plans, 55 effets sonores, −12,7 LUFS. Planche : `videos/X25_planche.png`. Script : `production/render_R25.py`.
+- Voix : 13 répliques, 1 094 crédits (une prise chacune).
+- Hook « flash » sur le courrier ; boucle finale sur le même courrier, date entourée.
+- Son : ambiance maison (Karim) / bureau (plateau CAF) ; voix de la conseillère filtrée téléphone ; petite réverbération de pièce sur Karim.
+- Sources et nuance « interruption par notification » : légende uniquement (PUBLICATIONS.md).
