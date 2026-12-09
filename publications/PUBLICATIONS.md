@@ -759,3 +759,34 @@ Bosser en maternelle sans diplôme ? ATSEM : 3 portes d'entrée, payé par la ma
 
 **Commentaire épinglé :**
 Tu as déjà travaillé avec des enfants ? Dis-moi combien d'années, je te dis par quelle porte passer 👇
+
+---
+
+## Vidéo n° 25 — Trop-perçu de la CAF : regarde la date (format SÉRIE)
+
+- **Fichier :** `videos/X25_serie_trop_percu_deux_ans_REC.mp4` (série : Karim / conseillère CAF / MR SECK, D-015 à D-020, hook « flash »).
+- Ne pas publier le même jour que la vidéo 09 (contester / remise de dette, même thème CAF).
+
+**Titre (YouTube Shorts) :**
+La CAF te réclame un trop-perçu d'il y a 3 ans ? Regarde d'abord la date 📅
+
+**Légende :**
+Un courrier de la CAF qui te réclame de l'argent ? Avant de payer, regarde la période concernée. 📅
+⏳ Pour la plupart des aides (aide au logement, RSA, prime d'activité, allocations familiales), la CAF a en général 2 ans pour réclamer un trop-perçu, à compter du versement.
+🚨 Exception : en cas de fraude ou de fausse déclaration, le délai passe à 5 ans à partir de la découverte.
+⚠️ Nuance : si la CAF t'a déjà envoyé une notification de trop-perçu pendant ces 2 ans, le délai peut avoir été interrompu. D'où le « en général ».
+✍️ Délai dépassé ? Conteste par écrit (recommandé avec accusé de réception) devant la commission de recours amiable, dans les 2 mois après le courrier.
+🤝 Dette récente et situation difficile ? Tu peux demander une remise de dette.
+
+📩 Envoie ça à quelqu'un qui vient de recevoir un courrier de la CAF.
+
+Contenu éducatif, histoire inventée. Chaque situation est différente : en cas de doute, rapproche-toi d'une association de défense des allocataires ou d'un point justice. Sources : Code de la sécurité sociale, art. L553-1 et L845-3 ; Code de la construction et de l'habitation, art. L823-9 ; Code de l'action sociale et des familles, art. L262-45 ; Conseil d'État, 29 novembre 2022, n° 450275 ; TA Montreuil, 2025 (point de départ au paiement).
+
+**Hashtags :**
+#caf #tropperçu #apl #rsa #primedactivite #droits #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+La CAF te réclame un trop-perçu de 2023 ? En général, elle n'a que 2 ans. Regarde la date avant de payer 📅 #caf #apl #mrseck
+
+**Commentaire épinglé :**
+Ton courrier parle de quelle période ? Écris le mois et l'année, je te dis si ça vaut le coup de vérifier 👇
