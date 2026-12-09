@@ -45,3 +45,8 @@ Envoie ça à la personne la plus discrète de ton équipe. Et toi, tu es plutô
 ## Image et son
 Open space clair, salle de réunion avec écran de présentation (Hugo dans la lumière, Nadia au fond), le tableau de Nadia, un calendrier « + 3 mois », la scène MR SECK pour les études (fiches « 316 candidats », jauges « exécution » contre « relationnel »).
 Hook « whip » (les vidéos 25 et 26 étaient en « flash » et « iris »). Ambiance `bureau`.
+
+## Génération des voix : INTERROMPUE (09/12/2026)
+- Le quota mensuel ElevenLabs est épuisé : 130 653 caractères utilisés sur 131 000 (formule Creator). Il reste 347 crédits ; le quota se recharge le 03/01/2027.
+- **4 répliques sur 15 sont générées** et enregistrées dans `production/audio_X31/` : 01 (hook), 02 (« Voici Hugo et Nadia »), 03 (Hugo), 06 (la manager). Coût : 323 crédits. Les 11 autres ont échoué sans être facturées.
+- Erreur de suivi de ma part : j'estimais le solde à environ 7 400 crédits à partir de mes propres comptes, au lieu de lire le compteur du compte. Désormais, je vérifie le solde réel avant chaque génération.
