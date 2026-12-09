@@ -129,3 +129,4 @@ Document fourni par l'utilisateur : « PROMPT MAÎTRE — MR SECK, système de n
   5. **Conversion** : communauté fidèle, interactions authentiques.
 - **Règle de priorité** : la viralité ne justifie jamais la désinformation, les promesses trompeuses, les titres mensongers, les polémiques artificielles, la manipulation émotionnelle ni le sacrifice de la valeur éducative. Le but est de faire des contenus qui méritent d'être regardés, partagés et recommandés. Cela confirme D-018 : le spectateur d'abord.
 - **Ajout au brief** : une ligne « 5 objectifs », où l'on note en un mot comment la vidéo remplit chacun d'eux.
+- **Monnaie** (validée par l'utilisateur le 09/12/2026) : **USD** pour les sujets universels (épargne, investissement, business, développement personnel) ; **euros** quand le sujet repose sur une loi, une aide ou un montant français (CAF, SMIC, impôts, concours).
