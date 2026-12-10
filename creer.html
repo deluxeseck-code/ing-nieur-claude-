@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Créer une vidéo · Tournio</title>
+  <meta name="description" content="Crée une vidéo courte pour TikTok, Reels et Shorts à partir d'une idée en une phrase." />
+  <meta name="theme-color" content="#5b3df5" />
+  <script>
+    // Applique le thème enregistré avant l'affichage (évite le flash blanc en sombre).
+    try {
+      var t = localStorage.getItem("tournio:theme");
+      if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme = "dark";
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/creer.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="creer.html" aria-label="Tournio, page Créer">
+      <span class="brand-mark" aria-hidden="true">▶</span><span class="brand-name">Tournio</span>
+    </a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="creer.html" class="active" aria-current="page">Créer</a>
+      <a href="#" aria-disabled="true">Mes vidéos</a>
+      <a href="#" aria-disabled="true">Mon compte</a>
+    </nav>
+    <div class="top-right">
+      <button class="credits-pill" id="creditsPill" type="button" title="Acheter des crédits">
+        <span aria-hidden="true">🪙</span> <span id="creditsBalance">55</span> crédits
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème">◐</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h1>Quelle vidéo on <span class="verb" id="heroVerb">tourne</span> aujourd'hui ?</h1>
+      <p class="lead">Ton idée, un style, une durée. Tournio écrit le script, crée les images, pose la voix et monte la vidéo.</p>
+    </section>
+
+    <form id="createForm" class="card create" novalidate>
+      <!-- Saisie de l'idée -->
+      <div class="idea-wrap">
+        <label for="idea" class="sr-only">Ton idée en une phrase</label>
+        <textarea id="idea" name="idea" rows="3" maxlength="500"
+          placeholder="Ex. : 5 faits surprenants sur les pieuvres, pour les curieux de 15 à 25 ans"></textarea>
+        <div class="idea-foot">
+          <p class="hint" id="ideaHint" aria-live="polite"></p>
+          <span class="count"><span id="ideaCount">0</span>/500</span>
+        </div>
+        <div class="examples" aria-label="Exemples d'idées">
+          <button type="button" class="chip ghost" data-example="Pourquoi les chats retombent toujours sur leurs pattes">🐱 Les chats</button>
+          <button type="button" class="chip ghost" data-example="3 astuces pour mieux dormir quand on est étudiant">😴 Mieux dormir</button>
+          <button type="button" class="chip ghost" data-example="L'histoire incroyable du premier homme à traverser l'Atlantique en ballon">🎈 Une histoire vraie</button>
+        </div>
+      </div>
+
+      <!-- Import d'une vidéo d'inspiration -->
+      <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHelp">
+        <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm" hidden />
+        <div class="drop-empty" id="dropEmpty">
+          <strong>Ou importe une vidéo qui t'inspire</strong>
+          <span id="dropHelp">Glisse-la ici ou clique · MP4, MOV, WebM · 200 Mo max</span>
+        </div>
+        <div class="drop-file" id="dropFile" hidden>
+          <video id="dropPreview" muted playsinline></video>
+          <div>
+            <strong id="dropName"></strong>
+            <span id="dropMeta"></span>
+          </div>
+          <button type="button" class="link" id="dropRemove">Retirer</button>
+        </div>
+      </div>
+      <p class="fine">La vidéo importée sert de modèle de rythme et de structure : le résultat est toujours original, aucun extrait n'est réutilisé.</p>
+
+      <!-- Réglages rapides -->
+      <fieldset class="block">
+        <legend>Style de la vidéo</legend>
+        <div class="styles" id="styles" role="radiogroup"></div>
+      </fieldset>
+
+      <div class="row2">
+        <fieldset class="block">
+          <legend>Durée</legend>
+          <div class="seg" id="duration" role="radiogroup">
+            <button type="button" role="radio" data-v="15">15 s</button>
+            <button type="button" role="radio" data-v="30" aria-checked="true">30 s</button>
+            <button type="button" role="radio" data-v="45">45 s</button>
+            <button type="button" role="radio" data-v="60">60 s</button>
+            <button type="button" role="radio" data-v="90" data-plan="createur">90 s 🔒</button>
+          </div>
+        </fieldset>
+        <fieldset class="block">
+          <legend>Ton</legend>
+          <div class="chips" id="tone" role="radiogroup">
+            <button type="button" class="chip" role="radio" data-v="percutant" aria-checked="true">Percutant</button>
+            <button type="button" class="chip" role="radio" data-v="drole">Drôle</button>
+            <button type="button" class="chip" role="radio" data-v="pedagogique">Pédagogique</button>
+            <button type="button" class="chip" role="radio" data-v="emouvant">Émouvant</button>
+            <button type="button" class="chip" role="radio" data-v="mysterieux">Mystérieux</button>
+            <button type="button" class="chip" role="radio" data-v="motivation">Motivation</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Réglages avancés : 4 étapes repliables -->
+      <div class="advanced">
+        <p class="adv-intro">Tous les réglages, rangés en 4 étapes. N'ouvre que ce que tu veux changer : le reste est déjà réglé.</p>
+
+        <details class="step">
+          <summary><span class="num">1</span><span><strong>Visuel</strong><small>Rendu, qualité et format.</small></span><span class="sum" id="sumVisual"></span></summary>
+          <div class="step-body">
+            <div class="field">
+              <span class="label">Rendu</span>
+              <div class="opts" id="render" role="radiogroup">
+                <button type="button" class="opt" role="radio" data-v="motion" aria-checked="true"><strong>Motion design</strong><small>Texte, chiffres et icônes animés, sans image IA</small></button>
+                <button type="button" class="opt" role="radio" data-v="images"><strong>Images IA</strong><small>Une image par scène, animée par la caméra</small></button>
+                <button type="button" class="opt" role="radio" data-v="video" data-plan="starter"><strong>Vidéo IA animée 🔒</strong><small>Personnages et caméra qui bougent vraiment</small></button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Qualité</span>
+              <div class="seg" id="quality" role="radiogroup">
+                <button type="button" role="radio" data-v="rapide">Rapide</button>
+                <button type="button" role="radio" data-v="standard" aria-checked="true">Standard</button>
+                <button type="button" role="radio" data-v="premium" data-plan="starter">Premium 🔒</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Format</span>
+              <div class="seg" id="format" role="radiogroup">
+                <button type="button" role="radio" data-v="9:16" aria-checked="true">9:16 vertical</button>
+                <button type="button" role="radio" data-v="1:1" data-plan="createur">1:1 🔒</button>
+                <button type="button" role="radio" data-v="16:9" data-plan="createur">16:9 🔒</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="num">2</span><span><strong>Script</strong><small>Accroche, public, découpage et consignes.</small></span><span class="sum" id="sumScript"></span></summary>
+          <div class="step-body">
+            <div class="field">
+              <label class="label" for="hook">Accroche</label>
+              <input id="hook" type="text" maxlength="120" placeholder="Laisser Tournio choisir" />
+            </div>
+            <div class="grid2">
+              <div class="field">
+                <label class="label" for="platform">Plateforme</label>
+                <select id="platform">
+                  <option value="tiktok">TikTok</option>
+                  <option value="reels">Instagram Reels</option>
+                  <option value="shorts">YouTube Shorts</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="lang">Langue</label>
+                <select id="lang">
+                  <option value="fr">Français</option>
+                  <option value="en">Anglais</option>
+                  <option value="es">Espagnol</option>
+                  <option value="de">Allemand</option>
+                  <option value="it">Italien</option>
+                  <option value="pt">Portugais</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="audience">Public cible</label>
+                <input id="audience" type="text" maxlength="60" placeholder="Ex. : étudiants 18-25 ans" />
+              </div>
+              <div class="field">
+                <label class="label" for="scenes">Nombre de scènes : <output id="scenesOut">auto</output></label>
+                <input id="scenes" type="range" min="0" max="12" value="0" />
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Rythme du montage</span>
+              <div class="seg" id="pace" role="radiogroup">
+                <button type="button" role="radio" data-v="pose">Posé</button>
+                <button type="button" role="radio" data-v="normal" aria-checked="true">Normal</button>
+                <button type="button" role="radio" data-v="nerveux">Nerveux</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="notes">Consignes à l'IA</label>
+              <textarea id="notes" rows="2" maxlength="300" placeholder="Ex. : termine par une question, cite une source chiffrée, pas d'anglicismes"></textarea>
+            </div>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="num">3</span><span><strong>Voix et son</strong><small>Qui parle, quelle voix, les sous-titres.</small></span><span class="sum" id="sumVoice"></span></summary>
+          <div class="step-body">
+            <div class="field">
+              <span class="label">Qui parle ?</span>
+              <div class="opts" id="speaker" role="radiogroup">
+                <button type="button" class="opt" role="radio" data-v="narrateur" aria-checked="true"><strong>Narrateur</strong><small>Une voix off raconte, sous-titres mot à mot</small></button>
+                <button type="button" class="opt" role="radio" data-v="dialogues"><strong>Dialogues</strong><small>Les personnages disent leurs répliques</small></button>
+                <button type="button" class="opt" role="radio" data-v="aucune"><strong>Sans voix</strong><small>Musique et sous-titres seuls</small></button>
+              </div>
+            </div>
+            <div class="field" id="voiceField">
+              <span class="label">Voix</span>
+              <div class="voices" id="voices" role="radiogroup"></div>
+            </div>
+            <label class="check"><input type="checkbox" id="subs" checked /> Ajouter les sous-titres</label>
+            <label class="check"><input type="checkbox" id="music" checked /> Musique de fond mixée automatiquement</label>
+          </div>
+        </details>
+
+        <details class="step">
+          <summary><span class="num">4</span><span><strong>Intelligences artificielles</strong><small>Les modèles conseillés sont déjà choisis.</small></span><span class="sum" id="sumAI"></span></summary>
+          <div class="step-body">
+            <div class="grid2">
+              <div class="field">
+                <label class="label" for="aiScript">IA d'écriture</label>
+                <select id="aiScript">
+                  <option value="rapide">Rapide ★ Recommandé</option>
+                  <option value="avancee">Avancée (script plus fin)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="aiVisual">IA des visuels</label>
+                <select id="aiVisual">
+                  <option value="auto">Automatique ★ Recommandé</option>
+                  <option value="realiste">Plutôt réaliste</option>
+                  <option value="illustre">Plutôt illustré</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="link" id="resetAI">Appliquer les recommandations</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Barre de lancement -->
+      <div class="launch">
+        <div class="recap" id="recap" aria-live="polite"></div>
+        <div class="launch-right">
+          <div class="cost">
+            <strong id="costValue">11</strong> crédits
+            <small id="costNote">(tu en as 55)</small>
+          </div>
+          <button type="submit" class="btn primary big" id="clapBtn">🎬 Clap !</button>
+        </div>
+      </div>
+      <p class="fine center">Raccourci : Ctrl + Entrée</p>
+    </form>
+  </main>
+
+  <!-- Fenêtre : crédits insuffisants -->
+  <dialog id="creditsDialog" class="modal" aria-labelledby="creditsTitle">
+    <form method="dialog">
+      <h2 id="creditsTitle">Il te manque des crédits</h2>
+      <p id="creditsMissing"></p>
+      <div class="packs">
+        <button class="pack" value="100" type="submit"><strong>100 crédits</strong><span>5 €</span></button>
+        <button class="pack" value="300" type="submit"><strong>300 crédits</strong><span>12 €</span></button>
+        <button class="pack" value="1000" type="submit"><strong>1 000 crédits</strong><span>35 €</span></button>
+      </div>
+      <p class="fine">Démo : aucun paiement réel, les crédits sont ajoutés tout de suite.</p>
+      <div class="modal-actions"><button class="btn" value="cancel" type="submit">Fermer</button></div>
+    </form>
+  </dialog>
+
+  <!-- Fenêtre : option réservée -->
+  <dialog id="planDialog" class="modal" aria-labelledby="planTitle">
+    <form method="dialog">
+      <h2 id="planTitle">Option réservée aux abonnés</h2>
+      <p id="planText"></p>
+      <div class="modal-actions">
+        <button class="btn" value="cancel" type="submit">Plus tard</button>
+        <button class="btn primary" value="unlock" type="submit">Débloquer (démo)</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Fenêtre : génération en cours -->
+  <dialog id="genDialog" class="modal" aria-labelledby="genTitle">
+    <h2 id="genTitle">Ta vidéo est en tournage…</h2>
+    <ol class="gen-steps" id="genSteps"></ol>
+    <div class="bar"><span id="genBar"></span></div>
+    <div class="gen-done" id="genDone" hidden>
+      <p>✓ C'est prêt ! Dans la vraie application, tu serais redirigé vers le studio pour retoucher et exporter en MP4.</p>
+      <pre id="genPayload"></pre>
+      <div class="modal-actions"><button class="btn primary" id="genClose" type="button">Créer une autre vidéo</button></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/creer.js"></script>
+</body>
+</html>
