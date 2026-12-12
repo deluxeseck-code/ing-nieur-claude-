@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La frappe de l'intérieur du pied</title>
+<meta name="claude:search" content="Tutoriel de football animé, vu du dessus, qui décompose la frappe de l'intérieur du pied (passe ou tir de précision) en cinq étapes : approche, pied d'appui, armé, contact et accompagnement. On voit les pieds du joueur, le pied de frappe tourné à 90° et le ballon qui roule vers le but, avec lecture, ralenti et arrêt sur chaque phase. Comprend les erreurs fréquentes et des exercices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#0d1710);--ink:light-dark(#0f1a12,#e7eee8);--mut:light-dark(#4b5a4f,#a9b8ad);--line:light-dark(#d5ddd3,#24352a);--card:light-dark(#fff,#132119);--acc:#ffd400;--grass:#1d7a3a;--grass2:#22863f;--red:#e5392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:32px;margin-bottom:14px}
+h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--grass);color:#fff;padding:22px 0 0}
+header p{margin:6px 0 0;max-width:62ch;color:#e3f3e7}
+.stage{background:var(--grass);padding:14px 0 22px}
+.stagebox{position:relative;border-radius:14px;overflow:hidden;background:#1a6e34}
+svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.cap b{background:var(--acc);color:#111;font-family:"Barlow Condensed";font-size:20px;padding:2px 10px;border-radius:6px}
+.cap span{background:rgba(0,0,0,.55);color:#fff;padding:3px 10px;border-radius:6px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;cursor:pointer}
+button:hover{border-color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{background:#fff;color:#0f1a12;border-color:#fff;min-width:110px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:30px 0}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
+.cue{list-style:none;padding:0;margin:12px 0 0}
+.cue li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.cue li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--grass2)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow span{background:var(--grass);color:#fff;padding:6px 10px;border-radius:8px;font-weight:600;font-size:15px}
+.flow span.on{background:var(--acc);color:#111}
+section.band{padding:30px 0;border-top:1px solid var(--line)}
+.err{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.err div{padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.err .h{font-weight:600;background:var(--grass);color:#fff;border:0}
+.err .x{color:var(--red);font-weight:600}
+@media(max-width:600px){.err{grid-template-columns:minmax(0,1fr)}.err .h{display:none}.err .x{border-top:3px solid var(--line)}.err div:not(.x){padding-top:2px;border:0}}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ex b{display:block;font-family:"Barlow Condensed";font-size:22px}
+.ex small{color:var(--mut);font-size:14px}
+.tip{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--acc);color:#111;font-weight:600}
+footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>La frappe de l'intérieur du pied</h1>
+<p>La frappe de précision : pour les passes et pour placer le ballon au but. Vue du dessus, pour bien voir où vont les pieds. Lance l'animation, passe-la au ralenti ou arrête-toi sur chacune des 5 étapes.</p>
+</div></header>
+
+<div class="stage"><div class="wrap">
+<div class="stagebox">
+<div class="cap"><b id="capT">Approche</b><span id="capS"></span></div>
+<svg id="svg" viewBox="290 118 525 170" role="img" aria-label="Animation vue du dessus d'un joueur qui frappe le ballon de l'intérieur du pied">
+<defs>
+<pattern id="str" width="100" height="400" patternUnits="userSpaceOnUse"><rect width="50" height="400" fill="#1f7c39"/><rect x="50" width="50" height="400" fill="#23883f"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd400"/></marker>
+</defs>
+<rect width="900" height="400" fill="url(#str)"/>
+<g stroke="#fff" fill="none" stroke-opacity=".55" stroke-width="2"><path d="M760 95V305"/><path d="M640 95V305"/></g>
+<!-- goal from above -->
+<g stroke="#fff" fill="none">
+<g stroke-width="1" stroke-opacity=".4" id="net"></g>
+<path d="M760 152H795V248H760" stroke-width="2" stroke-opacity=".7"/>
+<circle cx="760" cy="152" r="5" fill="#fff" stroke="none"/><circle cx="760" cy="248" r="5" fill="#fff" stroke="none"/>
+</g>
+<!-- annotations -->
+<g fill="none" stroke="#ffd400" stroke-width="3">
+<g data-a="0"><path d="M180 186H420" marker-end="url(#ah)" stroke-dasharray="10 8"/></g>
+<g data-a="1"><circle cx="478" cy="170" r="24" stroke-dasharray="6 5"/><path d="M500 170H600" marker-end="url(#ah)"/><path d="M466 177V189M460 177h12M460 189h12" stroke-width="2"/></g>
+<g data-a="2"><path d="M412 202H452" marker-end="url(#ah)" stroke-width="2"/><path d="M412 202V240" stroke-width="2" stroke-dasharray="4 4"/><path d="M412 216h14v-14" stroke-width="2"/><path d="M405 226Q440 250 468 214" stroke-dasharray="6 5" marker-end="url(#ah)"/></g>
+<g data-a="3"><circle cx="478" cy="200" r="24" stroke-dasharray="6 5"/></g>
+<g data-a="4"><path d="M540 200H752" marker-end="url(#ah)" stroke-dasharray="10 8"/></g>
+</g>
+<!-- player -->
+<g stroke-linecap="round">
+<g id="body" opacity=".85"><ellipse rx="9" ry="24" fill="#e5392b"/><circle r="9" cx="2" fill="#10213a"/></g>
+<line id="legL" stroke="#3d4d63" stroke-width="9"/>
+<line id="legR" stroke="#10213a" stroke-width="9"/>
+<g id="fL"><path d="M-15,-5Q-17,0 -15,5L8,7Q17,6 17,0Q17,-6 8,-7Z" fill="#3d4d63"/></g>
+<g id="fR"><path id="fRp" d="M-15,-5Q-17,0 -15,5L8,7Q17,6 17,0Q17,-6 8,-7Z" fill="#10213a"/></g>
+<circle id="ball" r="11" fill="#fff" stroke="#111" stroke-width="2"/>
+<polygon id="pent" fill="#111"/>
+</g>
+</svg>
+</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="ctl">
+<button id="play">▶ Lecture</button>
+<button id="slow" aria-pressed="false">Ralenti</button>
+</div>
+<div class="steps" id="steps"></div>
+</div></div>
+
+<main class="wrap">
+<div class="detail">
+<div><h2 id="dT">Approche</h2><ul class="cue" id="dL"></ul></div>
+<div class="sum"><h3>Le geste en une ligne</h3>
+<div class="flow" id="flow"></div>
+<p style="margin:14px 0 0;color:var(--mut)">Pied d'appui vers la cible, pied de frappe tourné à 90°, cheville verrouillée : c'est le trio de la précision.</p></div>
+</div>
+
+<section class="band"><h2>Cou-de-pied ou intérieur ?</h2>
+<div class="err" id="cmp"></div></section>
+
+<section class="band"><h2>Erreurs fréquentes</h2>
+<div class="err" id="err"></div></section>
+
+<section class="band"><h2>Exercices de progression</h2>
+<div class="ex" id="ex"></div>
+<div class="tip">Pense « pousser le ballon » plutôt que « taper dedans ». La précision vient du pied d'appui et de la cheville verrouillée, pas de la force.</div>
+</section>
+</main>
+<footer><div class="wrap">Animation schématique, vue du dessus : le joueur frappe du pied droit.</div></footer>
+
+<script>
+{
+const PH=[
+ {n:"Approche",s:"Face au ballon, petits pas",at:.2,a:0,b:.3,c:["Arrive face au ballon, dans l'axe de la cible (pas en biais comme pour la frappe en puissance).","Course courte : 2 ou 3 pas suffisent.","Regarde la cible une dernière fois, puis le ballon."]},
+ {n:"Pied d'appui",s:"À côté du ballon, pointe vers la cible",at:.38,a:.3,b:.42,c:["Pose-le à côté du ballon, à environ 15 cm.","La pointe du pied d'appui vise la cible : c'est elle qui donne la direction.","Genou légèrement fléchi, buste au-dessus du ballon."]},
+ {n:"Armé",s:"Pied tourné vers l'extérieur, à 90°",at:.5,a:.42,b:.56,c:["Tourne le pied de frappe vers l'extérieur, perpendiculaire à la cible (en « L » avec le pied d'appui).","Pointe du pied légèrement relevée, cheville verrouillée.","Armé court : la jambe part de la hanche, comme un balancier."]},
+ {n:"Contact",s:"Intérieur du pied au centre du ballon",at:.585,a:.56,b:.66,c:["Frappe avec la partie plate à l'intérieur du pied, sous la cheville.","Vise le centre du ballon (ou un peu au-dessus pour qu'il reste au sol).","Cheville rigide jusqu'au bout : sinon le ballon part de travers."]},
+ {n:"Accompagnement",s:"Le pied pousse vers la cible",at:.72,a:.66,b:1,c:["Le pied reste tourné et continue vers la cible : on pousse le ballon.","Le geste est souple et court, pas d'élan exagéré.","Le corps avance avec le ballon."]}
+];
+// t, body[x,y,ang], L[x,y,ang], R[x,y,ang]
+const K=[
+ [0,[180,186,0],[200,174,0],[150,198,0]],
+ [.07,[240,186,0],[200,174,0],[262,198,0]],
+ [.14,[300,186,0],[318,174,0],[262,198,0]],
+ [.21,[360,186,0],[318,174,0],[378,198,0]],
+ [.3,[452,184,0],[478,170,0],[378,198,0]],
+ [.38,[456,184,-4],[478,170,0],[400,201,60]],
+ [.5,[458,184,-10],[478,170,0],[412,202,90]],
+ [.585,[463,184,0],[478,170,0],[461,200,90]],
+ [.72,[476,184,4],[478,170,0],[522,200,90]],
+ [.86,[505,186,0],[478,170,0],[528,198,0]],
+ [1,[506,186,0],[478,170,0],[528,198,0]]
+];
+const $=id=>document.getElementById(id);
+const ease=x=>x*x*(3-2*x);
+const mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
+const pts=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+function pose(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],u=ease(Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0]))));return [1,2,3].map(j=>mix(A[j],B[j],u))}
+function ballAt(t){if(t<.585)return{x:480,y:200,r:0};const u=Math.min(1,(t-.585)/.2),e=1-(1-u)**2;return{x:480+(778-480)*e,y:200,r:e*1100}}
+let nt="";for(let y=160;y<248;y+=9)nt+=`<line x1="760" y1="${y}" x2="795" y2="${y}"/>`;for(let x=769;x<795;x+=9)nt+=`<line x1="${x}" y1="152" x2="${x}" y2="248"/>`;$("net").innerHTML=nt;
+const sp=$("steps"),fl=$("flow");
+sp.innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.n}</button>`).join("");
+fl.innerHTML=PH.map((p,i)=>`<span data-i="${i}">${p.n}</span>`).join("");
+const CM=[["Cou-de-pied (lacets)","Intérieur du pied"],["Puissance","Précision"],["Élan en biais, 3 à 5 pas","Approche face au ballon, 2 ou 3 pas"],["Pointe tendue vers le sol","Pied tourné à 90°, pointe relevée"],["Tirs de loin, dégagements","Passes, tirs placés près du but"]];
+$("cmp").style.gridTemplateColumns="minmax(0,1fr) minmax(0,1fr)";
+$("cmp").innerHTML=`<div class="h">${CM[0][0]}</div><div class="h">${CM[0][1]}</div>`+CM.slice(1).map(r=>`<div>${r[0]}</div><div><b>${r[1]}</b></div>`).join("");
+const ER=[["Pied d'appui qui ne vise pas la cible","Le ballon part à côté","Orienter la pointe du pied d'appui vers la cible"],["Pied de frappe pas assez tourné","Frappe avec la pointe, imprécise","Former un « L » avec les deux pieds"],["Cheville molle","Ballon qui dévie, passe sans force","Verrouiller la cheville, pointe relevée"],["Frapper sous le ballon","Le ballon décolle","Viser le centre, buste au-dessus du ballon"],["Geste arrêté à l'impact","Passe trop courte","Pousser le ballon vers la cible"]];
+$("err").innerHTML='<div class="h">Erreur</div><div class="h">Conséquence</div><div class="h">Correction</div>'+ER.map(r=>`<div class="x">${r[0]}</div><div>${r[1]}</div><div>✓ ${r[2]}</div>`).join("");
+const EX=[["Passes contre un mur","À 5–8 m, le ballon revient : contrôle et repasse, en alternant les pieds.","3 × 20"],["Passes à deux","Face à un partenaire à 10 m, en visant son pied d'appui.","3 × 15 par pied"],["La porte","Deux plots écartés de 1 m à 8–10 m : fais passer le ballon entre eux. Réduis l'écart quand c'est réussi.","3 × 10"],["Tir placé","Au point de penalty, vise les petits filets avec deux plots dans les coins.","2 × 10"],["Une touche","Passes à deux en une seule touche de balle, comme en match.","3 × 1 min"]];
+$("ex").innerHTML=EX.map(e=>`<div><b>${e[0]}</b>${e[1]}<br><small>${e[2]}</small></div>`).join("");
+const ann=[...document.querySelectorAll("[data-a]")];
+let t=0,playing=false,slow=false,last=0,cur=-1,hold=0;
+function setPhase(i){if(i===cur)return;cur=i;const p=PH[i];
+ $("capT").textContent=p.n;$("capS").textContent=p.s;$("dT").textContent=p.n;
+ $("dL").innerHTML=p.c.map(c=>`<li>${c}</li>`).join("");
+ ann.forEach(g=>g.style.opacity=+g.dataset.a===i?1:0);
+ sp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+ fl.querySelectorAll("span").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));}
+const ln=(id,a,b)=>{const e=$(id);e.setAttribute("x1",a[0]);e.setAttribute("y1",a[1]);e.setAttribute("x2",b[0]);e.setAttribute("y2",b[1])};
+const heel=f=>{const r=f[2]*Math.PI/180;return[f[0]-Math.cos(r)*10,f[1]-Math.sin(r)*10]};
+function draw(){
+ const [B,L,R]=pose(t);
+ $("body").setAttribute("transform",`translate(${B[0]},${B[1]}) rotate(${B[2]})`);
+ $("fL").setAttribute("transform",`translate(${L[0]},${L[1]}) rotate(${L[2]})`);
+ $("fR").setAttribute("transform",`translate(${R[0]},${R[1]}) rotate(${R[2]})`);
+ ln("legL",[B[0],B[1]-11],heel(L));ln("legR",[B[0],B[1]+11],heel(R));
+ $("fRp").setAttribute("fill",t>.53&&t<.66?"#ffd400":"#10213a");
+ const b=ballAt(t);$("ball").setAttribute("cx",b.x);$("ball").setAttribute("cy",b.y);
+ const pg=[];for(let k=0;k<5;k++){const a=(b.r+k*72)*Math.PI/180;pg.push([b.x+Math.cos(a)*4.5,b.y+Math.sin(a)*4.5])}
+ $("pent").setAttribute("points",pts(pg));
+ $("prog").style.width=(t*100)+"%";
+ setPhase(Math.max(0,PH.findIndex(p=>t>=p.a&&t<=p.b)));
+}
+function loop(ts){if(!playing)return;const dt=last?(ts-last)/1000:0;last=ts;
+ if(t>=1){hold+=dt;if(hold>1){t=0;hold=0}}else t=Math.min(1,t+dt/(slow?7:2.8));
+ draw();requestAnimationFrame(loop)}
+function setPlay(p){playing=p;$("play").textContent=p?"❚❚ Pause":"▶ Lecture";if(p){last=0;if(t>=1)t=0;requestAnimationFrame(loop)}}
+$("play").onclick=()=>setPlay(!playing);
+$("slow").onclick=()=>{slow=!slow;$("slow").setAttribute("aria-pressed",slow)};
+sp.onclick=e=>{const b=e.target.closest("button");if(!b)return;setPlay(false);t=PH[+b.dataset.i].at;cur=-1;draw()};
+document.addEventListener("keydown",e=>{if(e.key===" "&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+draw();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setPlay(true);
+}
+</script>
+</body>
+</html>
