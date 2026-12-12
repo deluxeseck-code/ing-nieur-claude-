@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La frappe du cou-de-pied</title>
+<meta name="claude:search" content="Tutoriel de football animé qui décompose la frappe du cou-de-pied (frappe en puissance) en cinq étapes : élan, pied d'appui, armé, contact et accompagnement. Un joueur dessiné sur un terrain vert frappe le ballon vers le but, avec lecture, ralenti et arrêt sur chaque phase. Comprend les erreurs fréquentes et des exercices de progression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#0d1710);--ink:light-dark(#0f1a12,#e7eee8);--mut:light-dark(#4b5a4f,#a9b8ad);--line:light-dark(#d5ddd3,#24352a);--card:light-dark(#fff,#132119);--acc:#ffd400;--grass:#1d7a3a;--grass2:#22863f;--red:#e5392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+h2{font-size:32px;margin-bottom:14px}
+h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--grass);color:#fff;padding:22px 0 0}
+header p{margin:6px 0 0;max-width:62ch;color:#e3f3e7}
+.stage{background:var(--grass);padding:14px 0 22px}
+.stagebox{position:relative;border-radius:14px;overflow:hidden;background:#1a6e34}
+svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:12px;top:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+.cap b{background:var(--acc);color:#111;font-family:"Barlow Condensed";font-size:20px;padding:2px 10px;border-radius:6px}
+.cap span{background:rgba(0,0,0,.55);color:#fff;padding:3px 10px;border-radius:6px;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;cursor:pointer}
+button:hover{border-color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);color:#111;border-color:var(--acc)}
+#play{background:#fff;color:#0f1a12;border-color:#fff;min-width:110px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bar{height:6px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:30px 0}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}}
+.cue{list-style:none;padding:0;margin:12px 0 0}
+.cue li{padding:10px 0 10px 28px;border-top:1px solid var(--line);position:relative}
+.cue li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--grass2)}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow span{background:var(--grass);color:#fff;padding:6px 10px;border-radius:8px;font-weight:600;font-size:15px}
+.flow span.on{background:var(--acc);color:#111}
+section.band{padding:30px 0;border-top:1px solid var(--line)}
+.err{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.err div{padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.err .h{font-weight:600;background:var(--grass);color:#fff;border:0}
+.err .x{color:var(--red);font-weight:600}
+@media(max-width:600px){.err{grid-template-columns:minmax(0,1fr)}.err .h{display:none}.err .x{border-top:3px solid var(--line)}.err div:not(.x){padding-top:2px;border:0}}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ex div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.ex b{display:block;font-family:"Barlow Condensed";font-size:22px}
+.ex small{color:var(--mut);font-size:14px}
+.tip{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--acc);color:#111;font-weight:600}
+footer{padding:24px 0 40px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>La frappe du cou-de-pied</h1>
+<p>La frappe en puissance, avec les lacets. Regarde le geste en entier, passe-le au ralenti ou arrête-toi sur chacune des 5 étapes.</p>
+</div></header>
+
+<div class="stage"><div class="wrap">
+<div class="stagebox">
+<div class="cap"><b id="capT">Élan</b><span id="capS">3 à 5 pas, en léger biais</span></div>
+<svg id="svg" viewBox="60 118 750 258" role="img" aria-label="Animation d'un joueur qui frappe le ballon du cou-de-pied">
+<defs>
+<pattern id="str" width="100" height="380" patternUnits="userSpaceOnUse"><rect width="50" height="380" fill="#1f7c39"/><rect x="50" width="50" height="380" fill="#23883f"/></pattern>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd400"/></marker>
+</defs>
+<rect width="900" height="400" fill="url(#str)"/>
+<rect y="0" width="900" height="200" fill="#0f4a22" opacity=".3"/>
+<line x1="0" y1="342" x2="900" y2="342" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<!-- goal -->
+<g stroke="#fff" fill="none">
+<path d="M735 342V215H795" stroke-width="7"/>
+<path d="M735 215L790 235V342" stroke-width="2" stroke-opacity=".6"/>
+<g stroke-width="1" stroke-opacity=".35" id="net"></g>
+</g>
+<ellipse cx="480" cy="342" rx="5" ry="2" fill="#fff"/>
+<!-- annotations -->
+<g fill="none" stroke="#ffd400" stroke-width="3">
+<g data-a="0"><path d="M150 362H420" marker-end="url(#ah)" stroke-dasharray="10 8"/><path d="M330 362h90" stroke-width="6"/></g>
+<g data-a="1"><circle cx="465" cy="334" r="22" stroke-dasharray="6 5"/><path d="M465 334L520 334" marker-end="url(#ah)"/></g>
+<g data-a="2"><circle cx="402" cy="288" r="24" stroke-dasharray="6 5"/><path d="M438 302Q420 330 410 300" stroke-width="2" marker-end="url(#ah)"/></g>
+<g data-a="3"><circle cx="472" cy="328" r="24" stroke-dasharray="6 5"/><path d="M468 296V352" stroke-dasharray="4 4" stroke-width="2"/></g>
+<g data-a="4"><path d="M500 300Q620 250 730 290" marker-end="url(#ah)" stroke-dasharray="10 8"/></g>
+</g>
+<!-- player -->
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<polyline id="aL" stroke="#3d4d63" stroke-width="9"/>
+<polyline id="lL" stroke="#3d4d63" stroke-width="12"/>
+<line id="tor" stroke="#e5392b" stroke-width="24"/>
+<circle id="hd" r="15" fill="#10213a" stroke="none"/>
+<circle id="ball" r="11" fill="#fff" stroke="#111" stroke-width="2"/>
+<polygon id="pent" fill="#111" stroke="none"/>
+<polyline id="lR" stroke="#10213a" stroke-width="12"/>
+<polyline id="fR" stroke="#10213a" stroke-width="10"/>
+<polyline id="aR" stroke="#10213a" stroke-width="9"/>
+</g>
+</svg>
+</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="ctl">
+<button id="play">▶ Lecture</button>
+<button id="slow" aria-pressed="false">Ralenti</button>
+</div>
+<div class="steps" id="steps"></div>
+</div></div>
+
+<main class="wrap">
+<div class="detail">
+<div><h2 id="dT">Élan</h2><ul class="cue" id="dL"></ul></div>
+<div class="sum"><h3>Le geste en une ligne</h3>
+<div class="flow" id="flow"></div>
+<p style="margin:14px 0 0;color:var(--mut)">Le pied d'appui est l'étape qui fait réussir ou rater la frappe. Travaille-le en premier.</p></div>
+</div>
+
+<section class="band"><h2>Erreurs fréquentes</h2>
+<div class="err" id="err"></div></section>
+
+<section class="band"><h2>Exercices de progression</h2>
+<div class="ex" id="ex"></div>
+<div class="tip">Travaille d'abord la précision : la puissance vient ensuite. Une frappe à 70 % bien cadrée vaut mieux qu'une frappe à 100 % au-dessus du but. Et entraîne aussi ton pied faible.</div>
+</section>
+</main>
+<footer><div class="wrap">Animation schématique, vue de profil : le joueur frappe du pied droit.</div></footer>
+
+<script>
+{
+const PH=[
+ {n:"Élan",s:"3 à 5 pas, en léger biais",at:.2,a:0,b:.32,c:["Recule de 3 à 5 pas, en biais (30 à 45°) par rapport à la cible.","Pars en souplesse, accélère sur les deux derniers appuis.","Fais un dernier pas plus long, comme un bond : il donne l'énergie à la jambe."]},
+ {n:"Pied d'appui",s:"À côté du ballon, pointe vers la cible",at:.42,a:.32,b:.47,c:["Pose-le à côté du ballon, à 15–20 cm.","À hauteur du ballon : trop en arrière, le ballon s'envole.","La pointe du pied vise la cible, le genou est légèrement fléchi."]},
+ {n:"Armé",s:"Talon vers les fesses, genou plié",at:.555,a:.47,b:.62,c:["Ramène la jambe de frappe loin en arrière.","Genou plié, le mouvement part de la hanche.","Les bras s'écartent pour l'équilibre ; le bras opposé part vers l'avant."]},
+ {n:"Contact",s:"Lacets au centre, genou au-dessus du ballon",at:.68,a:.62,b:.73,c:["Pied en extension : pointe vers le sol, cheville verrouillée.","Frappe le centre du ballon avec les lacets.","Genou et buste au-dessus du ballon : la frappe reste basse et tendue.","Regarde le ballon, pas le but."]},
+ {n:"Accompagnement",s:"La jambe continue vers la cible",at:.8,a:.73,b:1,c:["Ne freine pas ta jambe : elle continue vers la cible.","Retombe sur ta jambe de frappe, emporté par l'élan.","C'est le signe d'une frappe engagée."]}
+];
+// pose: hip,neck,kL,aL,tL,kR,aR,tR,eL,hL,eR,hR
+const K=[
+ [0,[150,258],[160,190],[140,295],[112,318],[120,326],[180,290],[178,330],[192,333],[178,215],[195,230],[140,215],[130,243]],
+ [.1,[230,255],[242,188],[262,288],[258,330],[272,333],[220,293],[192,315],[198,324],[215,215],[205,243],[258,213],[275,228]],
+ [.2,[310,258],[322,190],[300,295],[272,316],[280,325],[342,290],[338,330],[352,333],[338,213],[355,228],[298,215],[288,243]],
+ [.32,[400,250],[410,184],[430,282],[452,322],[462,330],[385,290],[355,305],[358,316],[428,205],[450,212],[388,212],[372,235]],
+ [.42,[440,262],[448,194],[455,300],[458,334],[472,338],[425,298],[395,300],[390,312],[470,205],[495,205],[420,210],[398,228]],
+ [.555,[445,262],[456,195],[460,300],[458,334],[472,338],[438,302],[405,280],[398,292],[478,200],[505,198],[425,206],[402,220]],
+ [.68,[450,260],[470,195],[462,298],[458,334],[472,338],[468,298],[458,318],[468,336],[495,205],[518,215],[440,210],[420,228]],
+ [.8,[462,256],[480,190],[468,296],[462,332],[476,337],[505,270],[535,262],[548,262],[470,215],[455,238],[470,205],[492,195]],
+ [.92,[510,258],[525,190],[490,295],[465,312],[470,322],[530,295],[530,334],[544,338],[540,212],[556,225],[510,215],[500,240]],
+ [1,[512,259],[526,191],[490,296],[466,314],[471,323],[530,296],[530,334],[544,338],[540,213],[556,226],[510,216],[500,241]]
+];
+const $=id=>document.getElementById(id);
+const ease=x=>x*x*(3-2*x);
+const lerp=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+const pts=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
+function pose(t){
+ let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+ const A=K[i],B=K[i+1],u=ease(Math.min(1,Math.max(0,(t-A[0])/(B[0]-A[0]))));
+ return A.slice(1).map((p,j)=>lerp(p,B[j+1],u));
+}
+function ballAt(t){
+ if(t<.68)return{x:480,y:331,r:0};
+ const u=Math.min(1,(t-.68)/.14);
+ if(u<1)return{x:480+(770-480)*u,y:331-60*Math.sin(u*Math.PI*.55),r:u*900};
+ return{x:770+Math.min(8,(t-.82)*80),y:331-60*Math.sin(Math.PI*.55),r:900};
+}
+// net
+let nt="";for(let x=745;x<790;x+=9)nt+=`<line x1="${x}" y1="${215+(x-735)*.36}" x2="${x}" y2="342"/>`;for(let y=230;y<342;y+=12)nt+=`<line x1="735" y1="${y}" x2="790" y2="${y}"/>`;$("net").innerHTML=nt;
+const sp=$("steps"),fl=$("flow");
+sp.innerHTML=PH.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p.n}</button>`).join("");
+fl.innerHTML=PH.map((p,i)=>`<span data-i="${i}">${p.n}</span>`).join("");
+const ER=[["Buste en arrière","Le ballon passe au-dessus du but","Pencher le buste, genou au-dessus du ballon"],["Pied d'appui trop loin","Frappe molle ou décentrée","Le poser à 15–20 cm, à hauteur du ballon"],["Cheville relâchée","Peu de puissance, douleur au pied","Verrouiller la cheville, pointe tendue"],["Frapper de la pointe","Frappe imprécise","Frapper avec les lacets"],["Jambe arrêtée à l'impact","Perte de puissance","Accompagner vers la cible"]];
+$("err").innerHTML='<div class="h">Erreur</div><div class="h">Conséquence</div><div class="h">Correction</div>'+ER.map(r=>`<div class="x">${r[0]}</div><div>${r[1]}</div><div>✓ ${r[2]}</div>`).join("");
+const EX=[["Ballon lâché","Lâche le ballon des mains et frappe-le en demi-volée contre un mur : tu sens le contact avec les lacets.","3 × 10"],["Frappe à l'arrêt","Ballon posé, un seul pas d'élan. On travaille le pied d'appui.","3 × 10"],["Frappe contre un mur","Avec élan, à 10–15 m, en visant un carré tracé bas.","3 × 8 par pied"],["Frappe au but","À 16–20 m : d'abord la précision, puis la puissance qui monte.","2 × 10"],["Conduite puis frappe","2 ou 3 touches de balle puis frappe, comme en match.","2 × 8"]];
+$("ex").innerHTML=EX.map(e=>`<div><b>${e[0]}</b>${e[1]}<br><small>${e[2]}</small></div>`).join("");
+const ann=[...document.querySelectorAll("[data-a]")];
+let t=0,playing=false,slow=false,last=0,cur=-1,hold=0;
+function phaseOf(t){return PH.findIndex(p=>t>=p.a&&t<=p.b)}
+function setPhase(i){
+ if(i===cur)return;cur=i;const p=PH[i];
+ $("capT").textContent=p.n;$("capS").textContent=p.s;$("dT").textContent=p.n;
+ $("dL").innerHTML=p.c.map(c=>`<li>${c}</li>`).join("");
+ ann.forEach(g=>g.style.opacity=+g.dataset.a===i?1:0);
+ sp.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
+ fl.querySelectorAll("span").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));
+}
+function draw(){
+ const P=pose(t),[hip,nk,kL,aL,tL,kR,aR,tR,eL,hL,eR,hR]=P;
+ const sh=lerp(nk,hip,.1),d=[nk[0]-hip[0],nk[1]-hip[1]],m=Math.hypot(...d);
+ $("tor").setAttribute("x1",hip[0]);$("tor").setAttribute("y1",hip[1]);$("tor").setAttribute("x2",nk[0]);$("tor").setAttribute("y2",nk[1]);
+ $("hd").setAttribute("cx",nk[0]+d[0]/m*20);$("hd").setAttribute("cy",nk[1]+d[1]/m*20);
+ $("lL").setAttribute("points",pts([hip,kL,aL,tL]));
+ $("lR").setAttribute("points",pts([hip,kR,aR]));
+ $("fR").setAttribute("points",pts([aR,tR]));
+ const hit=t>.6&&t<.74;$("fR").setAttribute("stroke",hit?"#ffd400":"#10213a");
+ $("aL").setAttribute("points",pts([sh,eL,hL]));
+ $("aR").setAttribute("points",pts([sh,eR,hR]));
+ const b=ballAt(t);$("ball").setAttribute("cx",b.x);$("ball").setAttribute("cy",b.y);
+ const pg=[];for(let k=0;k<5;k++){const a=(b.r+k*72)*Math.PI/180;pg.push([b.x+Math.cos(a)*4.5,b.y+Math.sin(a)*4.5])}
+ $("pent").setAttribute("points",pts(pg));
+ $("prog").style.width=(t*100)+"%";
+ setPhase(Math.max(0,phaseOf(t)));
+}
+function loop(ts){
+ if(!playing)return;
+ const dt=last?(ts-last)/1000:0;last=ts;
+ if(t>=1){hold+=dt;if(hold>1){t=0;hold=0}}else t=Math.min(1,t+dt/(slow?7:2.6));
+ draw();requestAnimationFrame(loop);
+}
+function setPlay(p){playing=p;$("play").textContent=p?"❚❚ Pause":"▶ Lecture";if(p){last=0;if(t>=1)t=0;requestAnimationFrame(loop)}}
+$("play").onclick=()=>setPlay(!playing);
+$("slow").onclick=()=>{slow=!slow;$("slow").setAttribute("aria-pressed",slow)};
+sp.onclick=e=>{const b=e.target.closest("button");if(!b)return;setPlay(false);t=PH[+b.dataset.i].at;cur=-1;draw()};
+document.addEventListener("keydown",e=>{if(e.key===" "&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+draw();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setPlay(true);
+}
+</script>
+</body>
+</html>
