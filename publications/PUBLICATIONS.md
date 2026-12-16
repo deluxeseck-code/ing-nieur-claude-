@@ -884,3 +884,35 @@ Il a mis plus d'argent que son ami, et il en a moins à 55 ans. Le temps bat le 
 
 **Commentaire épinglé :**
 Tu as commencé à investir à quel âge ? Réponds juste avec un chiffre 👇 (Pas encore commencé ? Écris « 0 ».)
+
+## Vidéo n° 29 — Hôtesse de l'air ou steward : ce que ça coûte avant le premier vol (format SÉRIE)
+
+- **Fichier :** `videos/X29_serie_hotesse_steward_REC.mp4` (série : Léa / le conseiller / MR SECK, D-015 à D-022, hook « flash »).
+- **Statut : prête (16/12/2026).** 81,3 s, 31 plans, −13,0 LUFS, 13 vraies voix.
+- Thème métiers et formations : ne pas la publier le même jour que la vidéo 28 (douanier).
+- Couverture : la toute première image est voilée de blanc (hook « flash »). Choisir sur la plateforme une image plus loin dans la vidéo (l'avion du début ou l'étiquette « 2 300 € »).
+
+**Titre (YouTube Shorts) :**
+Hôtesse de l'air : ce que tu payes avant ton premier vol ✈️
+
+**Légende :**
+Léa a 20 ans et veut voler. Une école lui annonce 2 300 €, avant même d'avoir un travail. ✈️
+🪪 Pour travailler en cabine dans une compagnie européenne (hôtesse de l'air ou steward), il faut le CCA. Il faut avoir 18 ans, suivre une formation dans un organisme agréé par l'aviation civile (DGAC), puis réussir deux examens.
+📝 L'examen théorique : un QCM d'au moins 70 questions, avec au moins 75 % des points. L'épreuve pratique : matériel de sécurité, gestes de secours et épreuve dans l'eau. Il faut aussi être déclaré apte par un médecin agréé.
+💶 Les examens : 70 € + 280 € = 350 € (examen théorique : exonération possible pour les demandeurs d'emploi). L'école : souvent autour de 2 000 €, selon les cas.
+👉 Deux façons de ne pas tout payer toi-même : le CPF peut en financer une partie, et certaines formations se font en alternance, payé pendant la formation.
+⚠️ Le CCA est reconnu dans toute l'Union européenne, mais il n'est plus valable si tu ne voles pas pendant 5 ans. Et le certificat ne garantit pas l'embauche : l'anglais compte de plus en plus.
+✅ Avant de payer une école : est-elle agréée par l'aviation civile ? Combien d'élèves sont embauchés ? Existe-t-il une version financée ?
+
+📩 Envoie ça à quelqu'un qui rêve de voler.
+
+Contenu éducatif, histoire et école inventées (les 2 300 € sont un exemple). Les prix des écoles varient : la fourchette de 2 000 à 2 600 € est indicative, ce n'est pas un tarif officiel. Sources : ministère de la Transition écologique, pages « Personnels Navigants Commerciaux / CCA » (mise à jour du 02/05/2025) et « Examens théoriques : devenir personnel navigant » ; DGAC, guide de l'examen théorique CCA (V3 du 01/12/2025) et guide des épreuves pratiques (V5 du 01/12/2025) ; règlement (UE) n° 1178/2011, annexe V (âge minimum de 18 ans) ; L'Étudiant (CQP PNC en alternance) ; Air Journal, 29/11/2026 (place de l'anglais dans le recrutement).
+
+**Hashtags :**
+#hotessedelair #steward #pnc #aviation #formation #cpf #orientation #mrseck
+
+**Version courte TikTok :**
+Hôtesse de l'air ou steward : 2 300 € avant ton premier vol ? Le vrai parcours, et 2 façons de ne pas tout payer ✈️ #hotessedelair #steward #mrseck
+
+**Commentaire épinglé :**
+Quel métier tu veux que je décortique ensuite ? Écris-le en un mot 👇

@@ -2,7 +2,7 @@
 
 Référence : vidéo envoyée le 09/12/2026 (67 s, 9:16, personnages 3D, CCA, DGAC, « ≈ 2 600 € », anglais B2, natation 50 m, feu réel, évacuation, QCM 70 questions 75 %, CQP PNC). On reprend seulement le SUJET.
 Différences volontaires : pas de « 50 m » ni de « 70 questions » tant que ce n'est pas vérifié dans les guides DGAC ; coût donné en fourchette, comme une estimation ; tout est dessiné en code, sans IA.
-Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production). Solde ElevenLabs vérifié le 16/12/2026 : 128 572 crédits restants avant les voix de la 27.
+Statut : PRÊTE le 16/12/2026 (vidéo rendue, voir le bilan en fin de fichier). Brief validé le 16/12/2026, faits vérifiés, script v2. Solde ElevenLabs vérifié le 16/12/2026 : 128 572 crédits restants avant les voix de la 27.
 
 ## Test du spectateur et 5 objectifs
 - **Qui regarde :** quelqu'un qui rêve de voler et voit des formations à plusieurs milliers d'euros.
@@ -32,8 +32,8 @@ Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production
 - **Écarté :** les « 50 m de natation » de la référence (le guide officiel parle d'une épreuve aquatique et d'un remorquage de 25 m).
 
 ## Personnages et voix
-- **Léa**, 20 ans, veut devenir hôtesse : voix féminine jeune (à choisir).
-- **Le conseiller** de l'école : une réplique (« La formation coûte deux mille quatre cents euros. »).
+- **Léa**, 20 ans, veut devenir hôtesse : « Léa - Bubbly and Fresh » (`wfDtV888aGZ8ogLCfmeT`).
+- **Le conseiller** de l'école : une réplique (« La formation, c'est deux mille trois cents euros. »), voix « Nicolas french commercial voice » (`dvTiv6u7YzABiDLFVciC`).
 - **MR SECK** : Kev.
 
 ## Script v2 du 16/12/2026 (13 répliques, 257 mots, 1569 caractères, soit environ 784 crédits à environ 0,5 crédit par caractère)
@@ -53,3 +53,26 @@ Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production
 
 ## Plans prévus (dessinés en code)
 Avion et passerelle (hook) · Léa face au conseiller, étiquette de prix · carte « CCA » · coche « 18 ans » · QCM · cabine enfumée avec extincteur · toboggan d'évacuation · piscine · tirelire / CPF · contrat d'alternance · drapeau « English » · liste des trois questions · téléphone « envoyé ».
+
+## Bilan (16/12/2026)
+- **Voix :**
+  - 13 répliques générées le 16/12 (flow ElevenLabs atFDYA90xVigyk21MdWz), une prise par réplique, aucune régénération : **781 crédits** (estimation : 784).
+  - Léa = « Léa - Bubbly and Fresh » ; le conseiller = « Nicolas french commercial voice » ; MR SECK = Kev.
+  - Volumes bruts normaux (moyenne entre −19 et −24 dB, crête entre −1,5 et −7,3 dB).
+  - Sigles : « CCA », « QCM » et « CPF » durent entre 0,5 et 0,7 s d'après les horodatages fournis avec la voix. C'est compatible avec une lecture lettre par lettre, à confirmer à l'écoute.
+- **Rendu :** `videos/X29_serie_hotesse_steward_REC.mp4`, 81,3 s, 720 × 1280, 31 plans, 121 effets sonores, −13,0 LUFS (LRA 2,7), crête −1,2 dB. Hook « flash ».
+- **Chiffres à l'écran :** 2 300 € (école inventée, dans la fourchette indicative de 2 000 à 2 600 €), 18 ans minimum, au moins 70 questions, 75 %, 70 € + 280 € = 350 €, environ 2 000 € selon les cas, 5 ans sans voler.
+- **Contrôles :**
+  - Planches à 60 % et à 97 % de chaque plan, images choisies, contrôle de toutes les images du film (aucune erreur), puis planche de la vidéo finale (une image toutes les 3 s).
+  - Corrigé pendant le contrôle :
+    - flammes cachées derrière les sièges (dessinées devant, Léa décalée) ;
+    - cases à cocher blanches invisibles sur fond blanc (contour ajouté) ;
+    - tampon « PAS GARANTIE » coupé au bord droit ;
+    - avion en papier caché sous les étiquettes ;
+    - carte des étapes trop large ;
+    - arrêt du rendu sur une ligne de document de largeur négative pendant l'apparition.
+- **Sources :** dans la légende uniquement (pages du ministère sur le CCA et les examens ; guides DGAC ; règlement (UE) n° 1178/2011 ; L'Étudiant ; Air Journal).
+- **À retenir :**
+  - La toute première image est voilée de blanc (hook « flash ») : choisir l'image de couverture plus loin dans la vidéo.
+  - Ne pas publier le même jour que la vidéo 28 (douanier), même famille « métiers accessibles ».
+  - La première version du brief faisait dire 2 400 € au conseiller ; le script v2 et la vidéo disent 2 300 €. Ligne du brief corrigée.
