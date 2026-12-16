@@ -1,0 +1,119 @@
+"""Couvertures 9:16 des vidéos série (16/12/2026), dessinées en code comme les vidéos (aucune IA, D-001).
+
+Usage : python3 covers.py 27|28|29|30   → ../videos/X<n>_couverture.png (720 × 1280)
+Règles :
+- titre court (2 lignes), visage(s) des personnages, un seul visuel clé ;
+- tout ce qui compte tient dans la zone 3:4 du centre (y 160 → 1120), car la grille du profil TikTok
+  recadre la couverture en 3:4 ;
+- rien en bas à gauche de cette zone (TikTok y affiche le nombre de vues) ;
+- aucun chiffre qui ne soit pas déjà dans la vidéo, aucune source sur l'image.
+"""
+import importlib, os, sys
+from PIL import Image, ImageDraw, ImageEnhance
+
+NUM = sys.argv[1]
+MOD = {"27": "render_R27", "28": "render_R28", "29": "render_R29", "30": "render_R30"}[NUM]
+NAME = {"27": "X27_couverture.png", "28": "X28_couverture.png", "29": "X29_couverture.png", "30": "X30_couverture.png"}[NUM]
+M = importlib.import_module(MOD)
+from render_R14 import *          # font, tag, bubble, E, W, H, FLOOR, couleurs…
+import light_kit as LK
+import rec_base as RB
+
+T0 = 1.0                          # instant figé (respiration, nuages)
+E.NOW, E.LT, E.POP = T0, 9.0, False
+STATIC = 9.0                      # « âge » des éléments animés : tous posés
+
+
+def grade_cover(im):   # même étalonnage que LK.grade_light, sans la bande sombre des sous-titres
+    im = ImageEnhance.Brightness(im).enhance(1.06); im = ImageEnhance.Color(im).enhance(0.96)
+    return ImageEnhance.Contrast(im).enhance(1.05)
+
+
+def brand(im, y=196):
+    tag(im, "MR SECK", 360, y, STATIC, GOLD, INK, 24, 0)
+
+
+def title(im, lines, y0=262, gap=14, maxw=650, rot=-2):
+    """Titre en deux lignes : texte géant contouré (même style que les mots « slam » des vidéos)."""
+    y = y0
+    for txt, col, size in lines:
+        while font(size).getlength(txt) > maxw: size -= 2
+        E.slam_text(im, txt, 360, y + size * 0.55, STATIC, size, col, rot)
+        y += size + gap
+    return y
+
+
+def feet_for(head_top, h):   # adult() : semelles à feet + 0,32 h, haut de la tête vers feet − 1,18 h
+    return head_top + 1.18 * h
+
+
+def check_badge(d, x, y, r=34):
+    d.ellipse([x - r, y - r, x + r, y + r], fill=MINT, outline=WHITE, width=5)
+    d.line([(x - r * 0.45, y + r * 0.02), (x - r * 0.1, y + r * 0.38), (x + r * 0.5, y - r * 0.35)], fill=WHITE, width=9)
+
+
+def cover_27(im):
+    d = M.openspace(im, T0)
+    h = 430
+    M.hugo(d, 200, feet_for(660, h), h, "happy", "big", 0.3)
+    M.nadia(d, 520, feet_for(670, h), h, "dot", "smile", -0.3)
+    # Nadia : dossiers terminés (le travail) ; Hugo : bulle (la parole)
+    for j in range(3):
+        d.rounded_rectangle([600 - j * 8, 610 - j * 14, 700 - j * 8, 740 - j * 14], 8, fill=(250, 250, 246), outline=(176, 182, 194), width=3)
+    check_badge(d, 650, 600, 30)
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    bubble(im, "BLA BLA !", 150, 560, STATIC, 30, "right")
+    tag(im, "HUGO", 200, 905, STATIC, CORAL, WHITE, 34, -3)
+    tag(im, "NADIA", 520, 915, STATIC, MINT, WHITE, 34, 3)
+    brand(im)
+    title(im, [("CHARISME", WHITE, 104), ("OU TRAVAIL ?", GOLD, 92)])
+    return im
+
+
+def cover_28(im):
+    d = M.sky(im, T0, 760)
+    M.douane_bld(d, 220, 760, 380, 240)
+    h = 430
+    M.yanis(d, 500, feet_for(630, h), h, "happy", "smile", -0.3, dou=True)
+    M.diploma(d, 260, 860, 0.9)
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    brand(im)
+    title(im, [("JUSTE LE BREVET", WHITE, 96), ("PAYÉ POUR APPRENDRE", GOLD, 80)])
+    return im
+
+
+def cover_29(im):
+    d = M.sky(im, T0)
+    M.plane(d, 230, 560, 0.95)
+    h = 430
+    M.lea(d, 500, feet_for(640, h), h, "happy", "smile", -0.3, pnc=True)
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    M.price_tag(im, 200, 820, "? €", STATIC, 0.0, 1.5, GOLD, -8)
+    brand(im)
+    title(im, [("HÔTESSE DE L'AIR", WHITE, 96), ("COMBIEN ÇA COÛTE ?", GOLD, 84)])
+    return im
+
+
+def cover_30(im):
+    d = M.home(im, T0, pic=False)
+    h = 390
+    M.maxime(d, 190, feet_for(790, h), h, "wide", "o", 0.2)
+    M.samir(d, 530, feet_for(790, h), h, "happy", "smile", -0.2)
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    M.res_card(im, 190, 660, "MAXIME", M.MXC, STATIC, "VERSÉ : 96 000 $", "208 371 $")
+    M.res_card(im, 530, 660, "SAMIR", M.SMC, STATIC, "VERSÉ : 72 000 $", "243 994 $")
+    tag(im, "À 55 ANS", 360, 528, STATIC, WHITE, INK, 30, -2)
+    brand(im)
+    title(im, [("IL A MIS PLUS", WHITE, 100), ("ET IL A MOINS", GOLD, 100)], y0=250)
+    return im
+
+
+if __name__ == "__main__":
+    im = Image.new("RGB", (W, H), (0, 0, 0))
+    im = {"27": cover_27, "28": cover_28, "29": cover_29, "30": cover_30}[NUM](im)
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos", NAME)
+    im.save(out); print(out)

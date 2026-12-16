@@ -91,3 +91,4 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
 - **À retenir :**
   - Le PDF officiel SPIVA n'a pas pu être lu (accès automatisé refusé par le site). Les chiffres viennent de reprises concordantes du tableau ; le script dit « environ neuf sur dix » pour garder une marge.
   - Ne pas publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
+- **Couverture (16/12) :** `videos/X30_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est aussi ajoutée sur les 0,3 dernières secondes de la vidéo (`production/add_cover.py`), pour la choisir dans TikTok sans toucher au hook. Durée finale : 91,1 s, volume inchangé.

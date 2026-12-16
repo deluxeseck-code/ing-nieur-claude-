@@ -830,8 +830,9 @@ Il manque quoi d'autre dans le calcul selon toi ? Le 5e oubli le plus juste, je 
 ## Vidéo n° 27 — Brillant à l'oral, ou bon dans le travail ? (format SÉRIE)
 
 - **Fichier :** `videos/X27_serie_brillant_a_l_oral_REC.mp4` (série : Hugo / Nadia / la manager / MR SECK, D-015 à D-022, hook « whip »).
-- **Statut : prête (16/12/2026).** 82,2 s, 32 plans, −13,0 LUFS, 15 vraies voix. Ne pas la publier la même semaine que la vidéo 30 (même famille « talent contre travail »).
+- **Statut : prête (16/12/2026).** 82,5 s avec la couverture en fin, 32 plans, −13,0 LUFS, 15 vraies voix. Ne pas la publier la même semaine que la vidéo 30 (même famille « talent contre travail »).
 - Thème travail et personnalité : on peut la publier le même jour qu'une vidéo sur les aides, mais pas avec une autre vidéo sur le salaire ou la carrière.
+- Couverture : `videos/X27_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
 
 **Titre (YouTube Shorts) :**
 Le plus brillant à l'oral n'est pas celui qui réussit le mieux 🎤
@@ -851,9 +852,9 @@ Contenu éducatif, histoire inventée. Les études portent surtout sur des dirig
 #travail #carriere #introverti #charisme #reussite #entreprise #educationfinanciere #mrseck
 
 **Version courte TikTok :**
-Le plus charismatique n'est pas celui qui réussit le mieux. Une étude sur 316 candidats PDG le montre 🎤 #travail #introverti #mrseck
+Charisme ou travail : qui réussit le mieux ? 🎤 #travail #introverti #mrseck
 
-**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
 Le plus brillant à l'oral n'est pas toujours celui qui réussit le mieux 🎤 Une étude sur 316 candidats au poste de PDG : la réussite était surtout liée à l'exécution (finir, tenir les délais). Le charisme aide quand même. Histoire inventée, contenu éducatif.
 #travail #carriere #introverti #reussite #mrseck
 
@@ -863,8 +864,9 @@ Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 ## Vidéo n° 30 — Le plus doué a mis plus d'argent. Il en a moins. (format SÉRIE)
 
 - **Fichier :** `videos/X30_serie_doue_contre_regulier_REC.mp4` (série : Maxime / Samir / MR SECK, D-015 à D-022, hook « glitch » clair).
-- **Statut : prête (16/12/2026).** 90,8 s, 34 plans, −13,0 LUFS, 13 vraies voix. Ne pas la publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
+- **Statut : prête (16/12/2026).** 91,1 s avec la couverture en fin, 34 plans, −13,0 LUFS, 13 vraies voix. Ne pas la publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
 - Thème argent et investissement : ne pas la publier le même jour qu'une autre vidéo sur l'épargne ou la bourse.
+- Couverture : `videos/X30_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
 
 **Titre (YouTube Shorts) :**
 Il a mis plus d'argent que son ami. À 55 ans, il en a moins 💸
@@ -884,9 +886,9 @@ Contenu éducatif, histoire inventée, pas un conseil en investissement. Simulat
 #investir #argent #interetscomposes #bourse #epargne #educationfinanciere #financepersonnelle #mrseck
 
 **Version courte TikTok :**
-Il a mis plus d'argent que son ami, et il en a moins à 55 ans. Le temps bat le talent 💸 #investir #argent #mrseck
+Il a mis plus… et il a moins. Le temps bat le talent 💸 (simulation, pas un conseil) #investir #argent #mrseck
 
-**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
 Il a mis plus d'argent que son ami… et il en a moins à 55 ans 💸 200 $ par mois dès 25 ans : environ 244 000 $. 400 $ par mois dès 35 ans : environ 208 000 $. Le temps bat le talent. Simulation à 7 % par an, pas une promesse : la bourse peut baisser. Histoire inventée, pas un conseil en investissement.
 #investir #argent #interetscomposes #bourse #mrseck
 
@@ -896,9 +898,9 @@ Tu as commencé à investir à quel âge ? Réponds juste avec un chiffre 👇 (
 ## Vidéo n° 29 — Hôtesse de l'air ou steward : ce que ça coûte avant le premier vol (format SÉRIE)
 
 - **Fichier :** `videos/X29_serie_hotesse_steward_REC.mp4` (série : Léa / le conseiller / MR SECK, D-015 à D-022, hook « flash »).
-- **Statut : prête (16/12/2026).** 81,3 s, 31 plans, −13,0 LUFS, 13 vraies voix.
+- **Statut : prête (16/12/2026).** 81,6 s avec la couverture en fin, 31 plans, −13,0 LUFS, 13 vraies voix.
 - Thème métiers et formations : ne pas la publier le même jour que la vidéo 28 (douanier).
-- Couverture : la toute première image est voilée de blanc (hook « flash »). Choisir sur la plateforme une image plus loin dans la vidéo (l'avion du début ou l'étiquette « 2 300 € »).
+- Couverture : `videos/X29_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
 
 **Titre (YouTube Shorts) :**
 Hôtesse de l'air : ce que tu payes avant ton premier vol ✈️
@@ -920,9 +922,9 @@ Contenu éducatif, histoire et école inventées (les 2 300 € sont un exemple)
 #hotessedelair #steward #pnc #aviation #formation #cpf #orientation #mrseck
 
 **Version courte TikTok :**
-Hôtesse de l'air ou steward : 2 300 € avant ton premier vol ? Le vrai parcours, et 2 façons de ne pas tout payer ✈️ #hotessedelair #steward #mrseck
+Hôtesse de l'air : combien ça coûte vraiment ? ✈️ #hotessedelair #steward #mrseck
 
-**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
 Hôtesse de l'air ou steward : tu payes souvent avant ton premier vol ✈️ Il faut le CCA : 18 ans, une école agréée par l'aviation civile et 2 examens (350 € au total). L'école coûte souvent autour de 2 000 €, selon les cas. Le CPF ou l'alternance peuvent t'éviter de tout payer. Contenu éducatif, école inventée.
 #hotessedelair #steward #pnc #formation #mrseck
 
@@ -932,9 +934,9 @@ Quel métier tu veux que je décortique ensuite ? Écris-le en un mot 👇
 ## Vidéo n° 28 — Payé pour apprendre, avec le brevet : le concours de douanier (format SÉRIE)
 
 - **Fichier :** `videos/X28_serie_douanier_avec_le_brevet_REC.mp4` (série : Yanis / MR SECK, D-015 à D-022, hook « freeze »).
-- **Statut : prête (16/12/2026).** 79,6 s, 33 plans, −12,9 LUFS, 12 vraies voix.
+- **Statut : prête (16/12/2026).** 79,9 s avec la couverture en fin, 33 plans, −12,9 LUFS, 12 vraies voix.
 - Thème métiers et concours : ne pas la publier le même jour que la vidéo 29 (hôtesse de l'air / steward).
-- Couverture : la toute première image est en noir et blanc avec un flash (hook « freeze »). Choisir sur la plateforme une image plus loin dans la vidéo (Yanis devant le bâtiment « DOUANE »).
+- Couverture : `videos/X28_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
 - Dates : la légende cite les inscriptions 2026, déjà passées. Si le calendrier 2027 donne les dates avant la mise en ligne, les ajouter après vérification.
 
 **Titre (YouTube Shorts) :**
@@ -959,9 +961,9 @@ Contenu éducatif, histoire inventée. Chiffres de la douane, base 2026, pour le
 #douane #douanier #concours #fonctionpublique #brevet #metier #orientation #mrseck
 
 **Version courte TikTok :**
-Avec juste le brevet : concours de la douane, un an de formation déjà payé, environ 33 000 € brut par an annoncés 🛃 #douane #concours #mrseck
+Juste le brevet, et payé pour apprendre 🛃 #douane #concours #mrseck
 
-**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
 Avec juste le brevet, tu peux être payé pour apprendre un métier 🛃 Concours d'agent de constatation des douanes : catégorie C, pas de limite d'âge, un an de formation payé comme fonctionnaire stagiaire. En début de carrière, la douane annonce environ 33 000 € brut par an, primes comprises. Inscriptions une fois par an (en 2026 : du 27 avril au 9 juin).
 #douane #concours #brevet #metier #mrseck
 
