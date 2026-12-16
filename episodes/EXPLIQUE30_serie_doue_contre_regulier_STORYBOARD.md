@@ -5,7 +5,7 @@ Différences volontaires :
 - Aucun patrimoine inventé. Les montants viennent d'un calcul affiché, avec son hypothèse de rendement.
 - Pas d'image IA : tout est dessiné en code.
 - Le sujet est porté sur l'argent (investir tôt et régulièrement), pour ne pas répéter les vidéos 18 (premier de la classe) et 27 (brillant à l'oral), qui disaient déjà « le talent ne suffit pas ».
-Statut : BRIEF, en attente de validation. Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
+Statut : BRIEF VALIDÉ le 16/12/2026, script v2 (en production). Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
 
 ## Voix off de la référence (texte collé par l'utilisateur le 16/12/2026)
 Ce que dit la référence, en résumé :
@@ -38,7 +38,7 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
 - **SPIVA U.S. Year-End 2025** (S&P Dow Jones Indices), fonds actions américaines grandes capitalisations en gestion active, comparés au S&P 500, après frais :
   - 79 % ont fait moins bien que l'indice en 2025 (rapport officiel, d'après les résultats de recherche) ;
   - environ 89 % sur 5 ans et environ 90 % sur 15 ans (88,96 % et 89,93 %, lus sur des copies du tableau).
-  - **À CONFIRMER sur le PDF officiel avant la voix.** Le site spglobal.com est bloqué par le réseau de cette session.
+  - Le 20 ans est à 92,89 %. Plusieurs reprises concordantes du tableau donnent ces chiffres (16/12/2026). Le PDF officiel n'a pas pu être lu : le site de S&P refuse les accès automatisés. Le script dit « environ neuf sur dix », ce qui reste juste même avec un écart d'un point.
 - **Baisse de 2008 :** le S&P 500 a perdu environ 37 % (rendement total, −36,6 % selon RBC ; un peu plus en prix seul). Le script dit seulement « plus d'un tiers », ce qui reste vrai selon toutes les mesures.
 - **Écarté :** le chiffre Morningstar « Mind the Gap » (les investisseurs perdraient environ 12 % des rendements de leurs fonds en achetant et vendant au mauvais moment). Une étude de 2026 (Financial Analysts Journal, université de l'Arkansas) conteste fortement cette mesure. On ne l'utilise pas.
 
