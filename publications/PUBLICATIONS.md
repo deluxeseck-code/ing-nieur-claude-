@@ -830,9 +830,9 @@ Il manque quoi d'autre dans le calcul selon toi ? Le 5e oubli le plus juste, je 
 ## Vidéo n° 27 — Brillant à l'oral, ou bon dans le travail ? (format SÉRIE)
 
 - **Fichier :** `videos/X27_serie_brillant_a_l_oral_REC.mp4` (série : Hugo / Nadia / la manager / MR SECK, D-015 à D-022, hook « whip »).
-- **Statut : prête (16/12/2026).** 82,5 s avec la couverture en fin, 32 plans, −13,0 LUFS, 15 vraies voix. Ne pas la publier la même semaine que la vidéo 30 (même famille « talent contre travail »).
+- **Statut : prête (16/12/2026).** 82,2 s, 32 plans, −13,0 LUFS, 15 vraies voix. Ne pas la publier la même semaine que la vidéo 30 (même famille « talent contre travail »).
 - Thème travail et personnalité : on peut la publier le même jour qu'une vidéo sur les aides, mais pas avec une autre vidéo sur le salaire ou la carrière.
-- Couverture : `videos/X27_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
+- Couverture : `videos/X27_couverture.png` (dessinée en code), placée en toute première image de la vidéo (pendant les 0,45 s de silence avant la voix) : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
 
 **Titre (YouTube Shorts) :**
 Le plus brillant à l'oral n'est pas celui qui réussit le mieux 🎤
@@ -864,9 +864,9 @@ Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 ## Vidéo n° 30 — Le plus doué a mis plus d'argent. Il en a moins. (format SÉRIE)
 
 - **Fichier :** `videos/X30_serie_doue_contre_regulier_REC.mp4` (série : Maxime / Samir / MR SECK, D-015 à D-022, hook « glitch » clair).
-- **Statut : prête (16/12/2026).** 91,1 s avec la couverture en fin, 34 plans, −13,0 LUFS, 13 vraies voix. Ne pas la publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
+- **Statut : prête (16/12/2026).** 90,8 s, 34 plans, −13,0 LUFS, 13 vraies voix. Ne pas la publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
 - Thème argent et investissement : ne pas la publier le même jour qu'une autre vidéo sur l'épargne ou la bourse.
-- Couverture : `videos/X30_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
+- Couverture : `videos/X30_couverture.png` (dessinée en code), placée en toute première image de la vidéo (pendant les 0,45 s de silence avant la voix) : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
 
 **Titre (YouTube Shorts) :**
 Il a mis plus d'argent que son ami. À 55 ans, il en a moins 💸
@@ -898,9 +898,9 @@ Tu as commencé à investir à quel âge ? Réponds juste avec un chiffre 👇 (
 ## Vidéo n° 29 — Hôtesse de l'air ou steward : ce que ça coûte avant le premier vol (format SÉRIE)
 
 - **Fichier :** `videos/X29_serie_hotesse_steward_REC.mp4` (série : Léa / le conseiller / MR SECK, D-015 à D-022, hook « flash »).
-- **Statut : prête (16/12/2026).** 81,6 s avec la couverture en fin, 31 plans, −13,0 LUFS, 13 vraies voix.
+- **Statut : prête (16/12/2026).** 81,3 s, 31 plans, −13,0 LUFS, 13 vraies voix.
 - Thème métiers et formations : ne pas la publier le même jour que la vidéo 28 (douanier).
-- Couverture : `videos/X29_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
+- Couverture : `videos/X29_couverture.png` (dessinée en code), placée en toute première image de la vidéo (pendant les 0,45 s de silence avant la voix) : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
 
 **Titre (YouTube Shorts) :**
 Hôtesse de l'air : ce que tu payes avant ton premier vol ✈️
@@ -934,9 +934,9 @@ Quel métier tu veux que je décortique ensuite ? Écris-le en un mot 👇
 ## Vidéo n° 28 — Payé pour apprendre, avec le brevet : le concours de douanier (format SÉRIE)
 
 - **Fichier :** `videos/X28_serie_douanier_avec_le_brevet_REC.mp4` (série : Yanis / MR SECK, D-015 à D-022, hook « freeze »).
-- **Statut : prête (16/12/2026).** 79,9 s avec la couverture en fin, 33 plans, −12,9 LUFS, 12 vraies voix.
+- **Statut : prête (16/12/2026).** 79,6 s, 33 plans, −12,9 LUFS, 12 vraies voix.
 - Thème métiers et concours : ne pas la publier le même jour que la vidéo 29 (hôtesse de l'air / steward).
-- Couverture : `videos/X28_couverture.png` (dessinée en code), aussi placée sur les 0,3 dernières secondes de la vidéo. Sur TikTok : « Modifier la couverture », puis glisser le curseur tout au bout de la vidéo (ou importer le PNG si l'appli le propose).
+- Couverture : `videos/X28_couverture.png` (dessinée en code), placée en toute première image de la vidéo (pendant les 0,45 s de silence avant la voix) : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
 - Dates : la légende cite les inscriptions 2026, déjà passées. Si le calendrier 2027 donne les dates avant la mise en ligne, les ajouter après vérification.
 
 **Titre (YouTube Shorts) :**

@@ -70,4 +70,4 @@ Bâtiment « DOUANE » (hook, coup « whip » ou « freeze ») · Yanis seul, di
   - La toute première image est en noir et blanc avec un flash (hook « freeze ») : choisir l'image de couverture plus loin dans la vidéo.
   - Ne pas publier le même jour que la vidéo 29 (hôtesse de l'air / steward).
   - Les dates citées sont celles de 2026. Si le calendrier 2027 donne les dates avant la mise en ligne, les ajouter à la légende après vérification.
-- **Couverture (16/12) :** `videos/X28_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est aussi ajoutée sur les 0,3 dernières secondes de la vidéo (`production/add_cover.py`), pour la choisir dans TikTok sans toucher au hook. Durée finale : 79,9 s, volume inchangé.
+- **Couverture (16/12) :** `videos/X28_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est placée en toute première image de la vidéo, pendant les 0,45 s de silence avant la voix (`production/add_cover.py`) : TikTok la prend par défaut. La durée (79,6 s) et le son ne changent pas.

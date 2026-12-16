@@ -65,4 +65,4 @@ Hook « whip » (les vidéos 25 et 26 étaient en « flash » et « iris »). Am
 - **À retenir :**
   - Le suivi des crédits doit se faire avec `account_get_usage` avant chaque lot (erreur du 09/12).
   - Le coût réel par caractère a baissé : refaire les estimations avec environ 0,5 crédit par caractère.
-- **Couverture (16/12) :** `videos/X27_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est aussi ajoutée sur les 0,3 dernières secondes de la vidéo (`production/add_cover.py`), pour la choisir dans TikTok sans toucher au hook. Durée finale : 82,5 s, volume inchangé.
+- **Couverture (16/12) :** `videos/X27_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est placée en toute première image de la vidéo, pendant les 0,45 s de silence avant la voix (`production/add_cover.py`) : TikTok la prend par défaut. La durée (82,2 s) et le son ne changent pas.

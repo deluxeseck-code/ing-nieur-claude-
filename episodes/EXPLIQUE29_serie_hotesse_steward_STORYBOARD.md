@@ -76,4 +76,4 @@ Avion et passerelle (hook) · Léa face au conseiller, étiquette de prix · car
   - La toute première image est voilée de blanc (hook « flash ») : choisir l'image de couverture plus loin dans la vidéo.
   - Ne pas publier le même jour que la vidéo 28 (douanier), même famille « métiers accessibles ».
   - La première version du brief faisait dire 2 400 € au conseiller ; le script v2 et la vidéo disent 2 300 €. Ligne du brief corrigée.
-- **Couverture (16/12) :** `videos/X29_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est aussi ajoutée sur les 0,3 dernières secondes de la vidéo (`production/add_cover.py`), pour la choisir dans TikTok sans toucher au hook. Durée finale : 81,6 s, volume inchangé.
+- **Couverture (16/12) :** `videos/X29_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est placée en toute première image de la vidéo, pendant les 0,45 s de silence avant la voix (`production/add_cover.py`) : TikTok la prend par défaut. La durée (81,3 s) et le son ne changent pas.
