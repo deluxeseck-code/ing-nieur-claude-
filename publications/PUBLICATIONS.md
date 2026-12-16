@@ -853,6 +853,10 @@ Contenu éducatif, histoire inventée. Les études portent surtout sur des dirig
 **Version courte TikTok :**
 Le plus charismatique n'est pas celui qui réussit le mieux. Une étude sur 316 candidats PDG le montre 🎤 #travail #introverti #mrseck
 
+**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+Le plus brillant à l'oral n'est pas toujours celui qui réussit le mieux 🎤 Une étude sur 316 candidats au poste de PDG : la réussite était surtout liée à l'exécution (finir, tenir les délais). Le charisme aide quand même. Histoire inventée, contenu éducatif.
+#travail #carriere #introverti #reussite #mrseck
+
 **Commentaire épinglé :**
 Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 
@@ -881,6 +885,10 @@ Contenu éducatif, histoire inventée, pas un conseil en investissement. Simulat
 
 **Version courte TikTok :**
 Il a mis plus d'argent que son ami, et il en a moins à 55 ans. Le temps bat le talent 💸 #investir #argent #mrseck
+
+**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+Il a mis plus d'argent que son ami… et il en a moins à 55 ans 💸 200 $ par mois dès 25 ans : environ 244 000 $. 400 $ par mois dès 35 ans : environ 208 000 $. Le temps bat le talent. Simulation à 7 % par an, pas une promesse : la bourse peut baisser. Histoire inventée, pas un conseil en investissement.
+#investir #argent #interetscomposes #bourse #mrseck
 
 **Commentaire épinglé :**
 Tu as commencé à investir à quel âge ? Réponds juste avec un chiffre 👇 (Pas encore commencé ? Écris « 0 ».)
@@ -913,6 +921,10 @@ Contenu éducatif, histoire et école inventées (les 2 300 € sont un exemple)
 
 **Version courte TikTok :**
 Hôtesse de l'air ou steward : 2 300 € avant ton premier vol ? Le vrai parcours, et 2 façons de ne pas tout payer ✈️ #hotessedelair #steward #mrseck
+
+**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+Hôtesse de l'air ou steward : tu payes souvent avant ton premier vol ✈️ Il faut le CCA : 18 ans, une école agréée par l'aviation civile et 2 examens (350 € au total). L'école coûte souvent autour de 2 000 €, selon les cas. Le CPF ou l'alternance peuvent t'éviter de tout payer. Contenu éducatif, école inventée.
+#hotessedelair #steward #pnc #formation #mrseck
 
 **Commentaire épinglé :**
 Quel métier tu veux que je décortique ensuite ? Écris-le en un mot 👇
@@ -948,6 +960,10 @@ Contenu éducatif, histoire inventée. Chiffres de la douane, base 2026, pour le
 
 **Version courte TikTok :**
 Avec juste le brevet : concours de la douane, un an de formation déjà payé, environ 33 000 € brut par an annoncés 🛃 #douane #concours #mrseck
+
+**Description courte (TikTok, Instagram, Facebook, YouTube Shorts) :**
+Avec juste le brevet, tu peux être payé pour apprendre un métier 🛃 Concours d'agent de constatation des douanes : catégorie C, pas de limite d'âge, un an de formation payé comme fonctionnaire stagiaire. En début de carrière, la douane annonce environ 33 000 € brut par an, primes comprises. Inscriptions une fois par an (en 2026 : du 27 avril au 9 juin).
+#douane #concours #brevet #metier #mrseck
 
 **Commentaire épinglé :**
 Quel métier de l'État tu veux que je t'explique ensuite ? Écris-le en commentaire 👇
