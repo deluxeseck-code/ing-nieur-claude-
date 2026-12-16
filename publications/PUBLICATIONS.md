@@ -855,3 +855,32 @@ Le plus charismatique n'est pas celui qui réussit le mieux. Une étude sur 316 
 
 **Commentaire épinglé :**
 Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
+
+## Vidéo n° 30 — Le plus doué a mis plus d'argent. Il en a moins. (format SÉRIE)
+
+- **Fichier :** `videos/X30_serie_doue_contre_regulier_REC.mp4` (série : Maxime / Samir / MR SECK, D-015 à D-022, hook « glitch » clair).
+- **Statut : prête (16/12/2026).** 90,8 s, 34 plans, −13,0 LUFS, 13 vraies voix. Ne pas la publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
+- Thème argent et investissement : ne pas la publier le même jour qu'une autre vidéo sur l'épargne ou la bourse.
+
+**Titre (YouTube Shorts) :**
+Il a mis plus d'argent que son ami. À 55 ans, il en a moins 💸
+
+**Légende :**
+Maxime est le plus doué. Samir, lui, commence tôt et n'arrête jamais. 💸
+📈 Simulation : Samir place 200 $ par mois de 25 à 55 ans. Il verse 72 000 $ et arrive à environ 244 000 $. Maxime attend 35 ans et met le double : 400 $ par mois. Il verse 96 000 $ et arrive à environ 208 000 $. Il a mis plus. Il a moins.
+📊 Choisir ses actions soi-même pour aller plus vite ? Sur 15 ans, environ 9 fonds actions américains gérés par des pros sur 10 font moins bien que l'indice (S&P 500).
+⚠️ 7 % par an, ce n'est pas une promesse. En 2008, la bourse américaine a perdu plus d'un tiers. La régularité, c'est continuer pendant ces années-là.
+👉 Le talent te fait partir avant. La régularité te fait arriver.
+
+📩 Envoie ça à l'ami le plus doué que tu connais.
+
+Contenu éducatif, histoire inventée, pas un conseil en investissement. Simulation : versements mensuels, rendement supposé de 7 % par an, avant impôts et frais ; un placement en bourse peut perdre de la valeur. Sources : S&P Dow Jones Indices, rapport SPIVA U.S. Year-End 2025 (fonds actions américaines grandes capitalisations comparés au S&P 500, sur 15 ans) ; baisse du S&P 500 en 2008 (environ −37 % dividendes compris).
+
+**Hashtags :**
+#investir #argent #interetscomposes #bourse #epargne #educationfinanciere #financepersonnelle #mrseck
+
+**Version courte TikTok :**
+Il a mis plus d'argent que son ami, et il en a moins à 55 ans. Le temps bat le talent 💸 #investir #argent #mrseck
+
+**Commentaire épinglé :**
+Tu as commencé à investir à quel âge ? Réponds juste avec un chiffre 👇 (Pas encore commencé ? Écris « 0 ».)

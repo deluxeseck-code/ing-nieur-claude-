@@ -5,7 +5,7 @@ Différences volontaires :
 - Aucun patrimoine inventé. Les montants viennent d'un calcul affiché, avec son hypothèse de rendement.
 - Pas d'image IA : tout est dessiné en code.
 - Le sujet est porté sur l'argent (investir tôt et régulièrement), pour ne pas répéter les vidéos 18 (premier de la classe) et 27 (brillant à l'oral), qui disaient déjà « le talent ne suffit pas ».
-Statut : BRIEF VALIDÉ le 16/12/2026, script v2 (en production). Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
+Statut : PRÊTE le 16/12/2026 (vidéo rendue, voir le bilan en fin de fichier). Brief validé le 16/12/2026, script v2. Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
 
 ## Voix off de la référence (texte collé par l'utilisateur le 16/12/2026)
 Ce que dit la référence, en résumé :
@@ -75,3 +75,19 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
 - Barre rouge d'une mauvaise année, puis la courbe qui repart.
 - Drapeaux « DÉPART » et « ARRIVÉE ».
 - Téléphone « envoyé », bulle de commentaire « J'ai commencé à … ans ».
+
+## Bilan (16/12/2026)
+- **Voix :**
+  - 13 répliques générées le 16/12 (flow ElevenLabs 6SfdMO7ZsTUVFRcbTmAV), une prise par réplique, aucune régénération : **861 crédits** (estimation : 866).
+  - Maxime = Victor (« Punchy French Ad & Social », `qbcUCuBjo1M1zPB7flaB`) ; Samir = Eliott (« calme et posé », `NzGxk2agdd6IuJsT5wZk`) ; MR SECK = Kev.
+  - Volumes bruts normaux (moyenne entre −20 et −24 dB, crête entre −1,1 et −4,8 dB).
+- **Rendu :** `videos/X30_serie_doue_contre_regulier_REC.mp4`, 90,8 s, 720 × 1280, 34 plans, 106 effets sonores, −13,0 LUFS (LRA 3,0), crête −1,1 dB. Hook « glitch » clair, sans voile rouge.
+- **Calcul vérifié dans le code** (assert) : 200 $ par mois de 25 à 55 ans à 7 % par an = 243 994 $ ; 400 $ par mois de 35 à 55 ans = 208 371 $. Versé : 72 000 $ contre 96 000 $. Les deux courbes sont calculées, pas dessinées à la main.
+- **Courbe « bourse » :** illustration sans date ni chiffre. Le code vérifie que la chute dessinée dépasse bien un tiers.
+- **Contrôles :**
+  - Planches à 60 % et à 97 % de chaque plan, puis planche de la vidéo finale (une image toutes les 3 s).
+  - Corrigé pendant le contrôle : jauges trop petites, « AUTRE CHOSE » et « RÉGULARITÉ » coupés au bord, deux croix des projets qui ne finissaient pas, étiquette « PLUS D'UN TIERS » sur le sommet de la courbe, compteurs absents de la toute première image du hook.
+- **Sources :** dans la légende uniquement (SPIVA U.S. Year-End 2025 ; baisse du S&P 500 en 2008 ; hypothèse de 7 % par an).
+- **À retenir :**
+  - Le PDF officiel SPIVA n'a pas pu être lu (accès automatisé refusé par le site). Les chiffres viennent de reprises concordantes du tableau ; le script dit « environ neuf sur dix » pour garder une marge.
+  - Ne pas publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
