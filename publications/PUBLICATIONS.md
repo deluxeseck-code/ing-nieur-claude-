@@ -830,7 +830,7 @@ Il manque quoi d'autre dans le calcul selon toi ? Le 5e oubli le plus juste, je 
 ## Vidéo n° 27 — Brillant à l'oral, ou bon dans le travail ? (format SÉRIE)
 
 - **Fichier :** `videos/X27_serie_brillant_a_l_oral_REC.mp4` (série : Hugo / Nadia / la manager / MR SECK, D-015 à D-022, hook « whip »).
-- **STATUT : PAS PUBLIABLE.** Seules 4 répliques sur 15 ont une vraie voix. Les 11 autres attendent des crédits ElevenLabs (environ 1 222).
+- **Statut : prête (16/12/2026).** 82,2 s, 32 plans, −13,0 LUFS, 15 vraies voix. Ne pas la publier la même semaine que la vidéo 30 (même famille « talent contre travail »).
 - Thème travail et personnalité : on peut la publier le même jour qu'une vidéo sur les aides, mais pas avec une autre vidéo sur le salaire ou la carrière.
 
 **Titre (YouTube Shorts) :**

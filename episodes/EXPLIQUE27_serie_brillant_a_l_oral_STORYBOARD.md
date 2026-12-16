@@ -50,3 +50,18 @@ Hook « whip » (les vidéos 25 et 26 étaient en « flash » et « iris »). Am
 - Le quota mensuel ElevenLabs est épuisé : 130 653 caractères utilisés sur 131 000 (formule Creator). Il reste 347 crédits ; le quota se recharge le 03/01/2027.
 - **4 répliques sur 15 sont générées** et enregistrées dans `production/audio_X31/` : 01 (hook), 02 (« Voici Hugo et Nadia »), 03 (Hugo), 06 (la manager). Coût : 323 crédits. Les 11 autres ont échoué sans être facturées.
 - Erreur de suivi de ma part : j'estimais le solde à environ 7 400 crédits à partir de mes propres comptes, au lieu de lire le compteur du compte. Désormais, je vérifie le solde réel avant chaque génération.
+
+
+## Bilan (16/12/2026)
+- **Voix :**
+  - 4 répliques générées le 09/12 (01, 02, 03, 06), avant que le quota soit épuisé.
+  - Les 11 autres générées le 16/12 après le renouvellement du forfait (flow ElevenLabs b4G7Zm2pp2PcP6dYeQh0), pour **608 crédits**. L'estimation était de 1 222 : le modèle eleven_v4 coûte désormais environ 0,5 crédit par caractère.
+  - Une prise par réplique, aucune régénération.
+- **Rendu :** `videos/X27_serie_brillant_a_l_oral_REC.mp4`, 82,2 s, 720 × 1280, 32 plans, 70 effets sonores, −13,0 LUFS (LRA 3,5).
+- **Contrôles :**
+  - Planche à 60 % de chaque plan : aucun texte qui déborde, aucun glyphe manquant.
+  - Synchronisation vérifiée image par image sur les plans « exécution » (finir, tenir les délais, recommencer) et « attention » (le charisme aide, force du lien).
+- **Sources :** dans la légende uniquement (Kaplan, Klebanov et Sorensen 2012 ; Botelho et al. 2017 ; méta-analyses).
+- **À retenir :**
+  - Le suivi des crédits doit se faire avec `account_get_usage` avant chaque lot (erreur du 09/12).
+  - Le coût réel par caractère a baissé : refaire les estimations avec environ 0,5 crédit par caractère.
