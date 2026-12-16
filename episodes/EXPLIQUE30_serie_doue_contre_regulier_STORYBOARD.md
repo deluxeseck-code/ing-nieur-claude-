@@ -7,6 +7,20 @@ Différences volontaires :
 - Le sujet est porté sur l'argent (investir tôt et régulièrement), pour ne pas répéter les vidéos 18 (premier de la classe) et 27 (brillant à l'oral), qui disaient déjà « le talent ne suffit pas ».
 Statut : BRIEF, en attente de validation. Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
 
+## Voix off de la référence (texte collé par l'utilisateur le 16/12/2026)
+Ce que dit la référence, en résumé :
+- Le talent rend l'effort « optionnel ».
+- Au début, le doué réussit sans forcer. Il n'apprend donc pas à continuer quand rien ne marche.
+- Chaque chemin vers l'argent passe par un « passage difficile » que le talent seul ne suffit pas à franchir. Le doué y voit la preuve que « ce n'est pas pour lui » et passe à quelque chose de plus facile.
+- Exemple de deux enfants de la même classe. Vingt ans plus tard, le bosseur traite la difficulté comme normale, et le doué a collectionné les débuts inachevés.
+- « Le talent décide qui gagne la première année ; l'effort décide toutes les suivantes. »
+
+Ce qu'on reprend : le mécanisme (abandonner au premier passage difficile, les débuts inachevés), placé dans la réplique 6 (« dès que ça devient dur, il passe à autre chose ») et dans la réplique 11 (la mauvaise année en bourse, où Maxime a envie de tout arrêter).
+Ce qu'on ne reprend pas :
+- « La plupart des gens talentueux restent fauchés » : généralisation sans aucune donnée.
+- Les patrimoines affichés à l'écran.
+- La phrase de conclusion de la référence : notre enseignement a sa propre formule.
+
 ## Alerte de ligne éditoriale (D-022)
 C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30). Recommandation : ne pas la publier la même semaine que la 27, puis mettre cette famille en pause.
 
@@ -33,18 +47,18 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
 - **Samir**, « le régulier » : voix masculine calme, à choisir.
 - **MR SECK** (narrateur) : Kev `jGpnMdbhtKgQbVrYezOx`.
 
-## Script (13 répliques, environ 290 mots, 1 664 caractères, soit environ 1 600 à 1 670 crédits)
+## Script v2 du 16/12/2026 (13 répliques, 307 mots, 1732 caractères, soit environ 866 crédits au tarif constaté le 16/12 : environ 0,5 crédit par caractère)
 1. HOOK — MR SECK : Le plus doué de la bande a mis plus d'argent de côté que son ami. Et à cinquante-cinq ans, c'est lui qui en a le moins.
 2. SITUATION — MR SECK : Voici Maxime et Samir. Même âge. Maxime, c'est le doué : il apprend tout plus vite.
 3. MAXIME : J'ai le temps. Je commencerai à investir quand je saurai exactement quoi faire.
 4. MR SECK : Samir, lui, n'est pas le plus doué. À vingt-cinq ans, il met deux cents dollars par mois dans un fonds indiciel. Et il n'y touche plus.
 5. SAMIR : Deux cents par mois. Tous les mois. C'est tout.
-6. TENSION — MR SECK : Maxime, pendant dix ans, essaie tout. Sept projets commencés, aucun terminé. À trente-cinq ans, il se lance enfin. Et pour rattraper Samir, il met le double : quatre cents dollars par mois.
+6. TENSION — MR SECK : Maxime, pendant dix ans, essaie tout. Sept projets commencés, aucun terminé : dès que ça devient dur, il passe à autre chose. À trente-cinq ans, il se lance enfin et met le double : quatre cents dollars par mois.
 7. EXPLICATION — MR SECK : Mais le talent ne rattrape pas une chose : le temps. Quand ton argent rapporte, ce qu'il rapporte se met à rapporter aussi. Plus tu commences tôt, plus cet effet grossit.
 8. DÉMONSTRATION — MR SECK : Faisons le calcul, avec un rendement supposé de sept pour cent par an. Samir a versé soixante-douze mille dollars. À cinquante-cinq ans, il a environ deux cent quarante-quatre mille dollars. Maxime a versé quatre-vingt-seize mille dollars. Il a environ deux cent huit mille. Il a mis plus. Il a moins.
 9. MAXIME : Alors je vais choisir mes actions moi-même. Pour aller plus vite.
 10. MR SECK : Même les professionnels y arrivent rarement. Sur quinze ans, environ neuf fonds de pros sur dix font moins bien que l'indice.
-11. MR SECK : Attention : sept pour cent, ce n'est pas une promesse. Certaines années, la bourse perd plus d'un tiers. La régularité, c'est continuer pendant ces années-là.
+11. MR SECK : Attention : sept pour cent, ce n'est pas une promesse. Certaines années, la bourse perd plus d'un tiers. C'est là que Maxime a envie de tout arrêter. La régularité, c'est continuer pendant ces années-là.
 12. ENSEIGNEMENT — MR SECK : En argent, le talent te fait partir avant. La régularité te fait arriver.
 13. CTA — MR SECK : Envoie ça à l'ami le plus doué que tu connais. Et toi, tu as commencé à quel âge ? Dis-le en commentaire, et abonne-toi.
 

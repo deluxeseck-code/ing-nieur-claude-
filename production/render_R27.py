@@ -1,9 +1,8 @@
 """EXPLIQUÉ n° 27, format SÉRIE : « Le plus brillant à l'oral ne gagne pas toujours » (09/12/2026).
 Histoire inventée (Hugo, brillant à l'oral ; Nadia, discrète ; la manager). 15 répliques (audio_X31) :
 Hugo = Hugo, Nadia = Lisa, manager = Corinne, MR SECK = Kev.
-ATTENTION : au 09/12/2026, seules 01, 02, 03 et 06 sont de vraies voix. Les 11 autres sont des silences PROVISOIRES
-(« provisoire »: true dans clips.json, minutage estimé). Quand les vraies voix arrivent : remplacer les mp3 et clips.json,
-puis supprimer audio_X31/_tight/ (cache).
+Voix complètes depuis le 16/12/2026 : 01, 02, 03 et 06 générées le 09/12 ; 04, 05 et 07 à 15 le 16/12
+(flow ElevenLabs b4G7Zm2pp2PcP6dYeQh0, 608 crédits). Si une voix change : supprimer audio_X31/_tight/ (cache).
 Sources (légende seulement) : Kaplan, Klebanov & Sorensen, Journal of Finance 2012 ; Botelho et al., HBR 2017 (CEO Genome) ;
 méta-analyses personnalité et revenus.
 Style : D-016 à D-021 (lumineux, hook « whip », ambiance bureau).
