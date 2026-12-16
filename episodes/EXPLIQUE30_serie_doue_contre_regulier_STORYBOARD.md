@@ -1,0 +1,63 @@
+# EXPLIQUÉ n° 30 — « Le doué a mis plus d'argent. Le régulier en a plus. » (format SÉRIE)
+
+Référence : vidéo envoyée le 16/12/2026 (75,5 s, 16:9, @cryothum, « AI-generated », noir et blanc). On y voit : « His net worth $813 » contre « $862,748 », des barres de niveau (LVL 8 contre LVL 1), deux stands ($4,728 contre $0), un escalator « EASE » contre un escalier, « TRIES 1 / 5 », « THE STRETCH », des portes « STARTED 3 / 4 », « EASY », « +20 YEARS LATER », « STARTED 7 FINISHED 0 », une balance TALENT / EFFORT (année 1, année 10), puis « EFFORT PAYS. $1,013,800+ ». On reprend seulement le SUJET (le talent contre l'effort régulier).
+Différences volontaires :
+- Aucun patrimoine inventé. Les montants viennent d'un calcul affiché, avec son hypothèse de rendement.
+- Pas d'image IA : tout est dessiné en code.
+- Le sujet est porté sur l'argent (investir tôt et régulièrement), pour ne pas répéter les vidéos 18 (premier de la classe) et 27 (brillant à l'oral), qui disaient déjà « le talent ne suffit pas ».
+Statut : BRIEF, en attente de validation. Solde ElevenLabs vérifié le 16/12/2026 : 131 000 crédits disponibles (nouveau cycle, prochaine remise à zéro le 16/01/2027).
+
+## Alerte de ligne éditoriale (D-022)
+C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30). Recommandation : ne pas la publier la même semaine que la 27, puis mettre cette famille en pause.
+
+## Test du spectateur et 5 objectifs
+- **Qui regarde :** un jeune actif de 20 à 35 ans qui se dit « j'investirai plus tard, quand je gagnerai plus » ou « quand je saurai quoi faire ».
+- **Ce qu'il y gagne :** la preuve chiffrée que commencer tôt avec peu peut battre commencer tard avec plus, et une action concrète (un versement régulier, même petit).
+- **Objection :** « je rattraperai en mettant plus, ou en choisissant mieux mes actions ». Réponse : le calcul (Maxime met plus et a moins) et SPIVA (même les pros battent rarement l'indice).
+- **5 objectifs :** viralité (retournement « il a mis plus, il a moins ») · divertissement (sept projets abandonnés, la course des deux courbes) · rétention (open loop du hook, résolu par le calcul) · valeur (intérêts composés, rôle du temps, limites honnêtes) · conversion (« tu as commencé à quel âge ? » en commentaire).
+
+## Faits (sources en légende uniquement)
+- **Calcul (simulation, pas une promesse) :** versements mensuels, rendement supposé de 7 % par an (capitalisation mensuelle), avant impôts et frais.
+  - Samir : 200 $ par mois de 25 à 55 ans (30 ans), soit 72 000 $ versés. Résultat : 243 994 $.
+  - Maxime : 400 $ par mois de 35 à 55 ans (20 ans), soit 96 000 $ versés. Résultat : 208 371 $.
+  - Points de la courbe tous les 5 ans. Samir : 0 ; 14 319 ; 34 617 ; 63 392 ; 104 185 ; 162 014 ; 243 994. Maxime (à partir de 35 ans) : 0 ; 28 637 ; 69 234 ; 126 785 ; 208 371.
+- **SPIVA U.S. Year-End 2025** (S&P Dow Jones Indices), fonds actions américaines grandes capitalisations en gestion active, comparés au S&P 500, après frais :
+  - 79 % ont fait moins bien que l'indice en 2025 (rapport officiel, d'après les résultats de recherche) ;
+  - environ 89 % sur 5 ans et environ 90 % sur 15 ans (88,96 % et 89,93 %, lus sur des copies du tableau).
+  - **À CONFIRMER sur le PDF officiel avant la voix.** Le site spglobal.com est bloqué par le réseau de cette session.
+- **Baisse de 2008 :** le S&P 500 a perdu environ 37 % (rendement total, −36,6 % selon RBC ; un peu plus en prix seul). Le script dit seulement « plus d'un tiers », ce qui reste vrai selon toutes les mesures.
+- **Écarté :** le chiffre Morningstar « Mind the Gap » (les investisseurs perdraient environ 12 % des rendements de leurs fonds en achetant et vendant au mauvais moment). Une étude de 2026 (Financial Analysts Journal, université de l'Arkansas) conteste fortement cette mesure. On ne l'utilise pas.
+
+## Personnages et voix (eleven_v4, une prise par réplique)
+- **Maxime**, « le doué » : voix masculine jeune et assurée, à choisir dans la bibliothèque au moment de la production.
+- **Samir**, « le régulier » : voix masculine calme, à choisir.
+- **MR SECK** (narrateur) : Kev `jGpnMdbhtKgQbVrYezOx`.
+
+## Script (13 répliques, environ 290 mots, 1 664 caractères, soit environ 1 600 à 1 670 crédits)
+1. HOOK — MR SECK : Le plus doué de la bande a mis plus d'argent de côté que son ami. Et à cinquante-cinq ans, c'est lui qui en a le moins.
+2. SITUATION — MR SECK : Voici Maxime et Samir. Même âge. Maxime, c'est le doué : il apprend tout plus vite.
+3. MAXIME : J'ai le temps. Je commencerai à investir quand je saurai exactement quoi faire.
+4. MR SECK : Samir, lui, n'est pas le plus doué. À vingt-cinq ans, il met deux cents dollars par mois dans un fonds indiciel. Et il n'y touche plus.
+5. SAMIR : Deux cents par mois. Tous les mois. C'est tout.
+6. TENSION — MR SECK : Maxime, pendant dix ans, essaie tout. Sept projets commencés, aucun terminé. À trente-cinq ans, il se lance enfin. Et pour rattraper Samir, il met le double : quatre cents dollars par mois.
+7. EXPLICATION — MR SECK : Mais le talent ne rattrape pas une chose : le temps. Quand ton argent rapporte, ce qu'il rapporte se met à rapporter aussi. Plus tu commences tôt, plus cet effet grossit.
+8. DÉMONSTRATION — MR SECK : Faisons le calcul, avec un rendement supposé de sept pour cent par an. Samir a versé soixante-douze mille dollars. À cinquante-cinq ans, il a environ deux cent quarante-quatre mille dollars. Maxime a versé quatre-vingt-seize mille dollars. Il a environ deux cent huit mille. Il a mis plus. Il a moins.
+9. MAXIME : Alors je vais choisir mes actions moi-même. Pour aller plus vite.
+10. MR SECK : Même les professionnels y arrivent rarement. Sur quinze ans, environ neuf fonds de pros sur dix font moins bien que l'indice.
+11. MR SECK : Attention : sept pour cent, ce n'est pas une promesse. Certaines années, la bourse perd plus d'un tiers. La régularité, c'est continuer pendant ces années-là.
+12. ENSEIGNEMENT — MR SECK : En argent, le talent te fait partir avant. La régularité te fait arriver.
+13. CTA — MR SECK : Envoie ça à l'ami le plus doué que tu connais. Et toi, tu as commencé à quel âge ? Dis-le en commentaire, et abonne-toi.
+
+## Plans prévus (dessinés en code, couleurs MR SECK, pas de noir et blanc)
+- Hook « glitch » : deux compteurs « VERSÉ » (96 000 $ contre 72 000 $), qui basculent sur « À 55 ANS ».
+- Maxime avec une étoile, barres d'apprentissage rapides.
+- Bulle « J'ai le temps ».
+- Samir et un calendrier : une coche « 200 $ » chaque mois.
+- Sept icônes de projets (fusée, boutique, téléphone, appareil photo, graphique…) barrées une à une, compteur « COMMENCÉS 7 · TERMINÉS 0 ».
+- Âge « 35 ANS », étiquette « 400 $ / MOIS ».
+- Boule de neige qui grossit (intérêts composés).
+- Les deux courbes calculées (Samir dès 25 ans, Maxime dès 35 ans), valeurs finales affichées.
+- Dix silhouettes de gérants, neuf barrées sous la ligne « INDICE ».
+- Barre rouge d'une mauvaise année, puis la courbe qui repart.
+- Drapeaux « DÉPART » et « ARRIVÉE ».
+- Téléphone « envoyé », bulle de commentaire « J'ai commencé à … ans ».
