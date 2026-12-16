@@ -2,7 +2,7 @@
 
 Référence : vidéo envoyée le 09/12/2026 (63 s, 9:16, personnages 3D, « Douane », « Brevet », « Payé », La Rochelle, « 1 295 € » sur une fiche de paie). On reprend seulement le SUJET.
 Différences volontaires : pas de chiffre de paie non sourcé (le « 1 295 € » de la référence n'est pas repris : on donne le traitement de base officiel, en brut, hors primes) ; pas de détail des épreuves sportives tant qu'il n'est pas vérifié ; tout est dessiné en code, sans IA.
-Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production). Solde ElevenLabs vérifié le 16/12/2026 : 128 572 crédits restants avant les voix de la 27.
+Statut : PRÊTE le 16/12/2026 (vidéo rendue, voir le bilan en fin de fichier). Brief validé le 16/12/2026, faits vérifiés, script v2. Solde ElevenLabs vérifié le 16/12/2026 : 128 572 crédits restants avant les voix de la 27.
 
 ## Test du spectateur et 5 objectifs
 - **Qui regarde :** un jeune de 17 à 25 ans sans bac, ou en reconversion, qui pense qu'il n'a « pas de diplôme ».
@@ -26,7 +26,7 @@ Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production
 - **Calendrier 2027 de la douane** (PDF du 09/07/2026) : dates du concours d'agent de constatation « à préciser ». Le script ne donne donc pas de date 2027.
 
 ## Personnages et voix (eleven_v4, une prise par réplique)
-- **Yanis**, 19 ans, le brevet, pas de bac : voix à choisir dans la bibliothèque (masculine, jeune).
+- **Yanis**, 19 ans, le brevet, pas de bac : « Zak - Young & Natural French Male » (`xU6On3LjUXqeTQyn96xT`).
 - **MR SECK** (narrateur) : Kev `jGpnMdbhtKgQbVrYezOx`.
 
 ## Script v2 du 16/12/2026 (12 répliques, 257 mots, 1497 caractères, soit environ 748 crédits à environ 0,5 crédit par caractère)
@@ -45,3 +45,28 @@ Statut : BRIEF VALIDÉ le 16/12/2026, faits vérifiés, script v2 (en production
 
 ## Plans prévus (dessinés en code)
 Bâtiment « DOUANE » (hook, coup « whip » ou « freeze ») · Yanis seul, diplôme du brevet · bulle « Sans diplôme… » · étiquette « Catégorie C » / « Pas de limite d'âge » · carte de France, épingle La Rochelle · calendrier « 14 semaines » · port (porte-conteneurs, grue), aéroport, route (cônes) · fiche de paie « 1 801 € brut, hors primes » · coche santé · porte qui s'ouvre (enseignement) · téléphone « envoyé » (CTA).
+
+## Bilan (16/12/2026)
+- **Voix :**
+  - 12 répliques générées le 16/12 (flow ElevenLabs 7WXkqokEsO7v0BDD9cuN), une prise par réplique, aucune régénération : **748 crédits** (estimation : 748).
+  - Yanis = « Zak - Young & Natural French Male » ; MR SECK = Kev.
+  - Volumes bruts normaux (moyenne entre −17,6 et −22,1 dB, crête entre −1,4 et −6,7 dB).
+  - « C.A.P. » : vérifié par analyse du signal, sans transcription. On voit environ 70 ms de souffle aigu avant la voix (le « s » de « cé »), aucune occlusion de « k », puis deux syllabes voisées séparées par l'occlusion du « p ». C'est une lecture lettre par lettre (« cé-a-pé »), avec la même signature que « QCM ».
+  - « 2026 » laissé en chiffres dans le texte : le mot dure 0,85 s, ce qui correspond à « deux mille vingt-six ». À confirmer à l'écoute.
+- **Rendu :** `videos/X28_serie_douanier_avec_le_brevet_REC.mp4`, 79,6 s, 720 × 1280, 33 plans, 100 effets sonores, −12,9 LUFS (LRA 2,0), crête −1,3 dB. Hook « freeze ».
+- **Chiffres à l'écran :** 19 ans, catégorie C, 60 m et 2 000 m, 1 an de formation, 14 semaines, environ 33 000 € brut par an primes comprises, inscriptions 2026 du 27 avril au 9 juin.
+- **Contrôles :**
+  - Planches à 60 % et à 97 % de chaque plan, images choisies, contrôle de toutes les images du film (aucune erreur), puis planche de la vidéo finale (une image toutes les 3 s).
+  - Corrigé pendant le contrôle :
+    - escalier de carrière : Yanis restait au sol devant les marches et cachait les noms ; il monte maintenant de marche en marche ;
+    - « PAS DE BAC » barré se lisait à l'envers (« il a le bac ») : remplacé par « BAC » barré ;
+    - étiquettes « SANS DIPLÔME » et « 60 M ET 2 000 M » et diplôme du brevet déplacés (chevauchements) ;
+    - « CAS PRATIQUE » qui touchait le bord de la fiche « PRÉPARATION » ;
+    - Yanis en uniforme dans la scène « ça paie combien ? » (il n'est pas encore douanier) : remis en sweat ;
+    - lignes de document de largeur négative pendant l'apparition (même protection que pour la vidéo 29).
+- **Différence avec le brief v1 :** le script v2 donne le chiffre annoncé par la douane, primes comprises (environ 33 000 € brut par an). Le traitement de base hors primes (1 801,74 € brut par mois) est dans la légende. La fiche de paie dessinée n'affiche aucun montant.
+- **Sources :** dans la légende uniquement (douane.gouv.fr : fiche du concours et page sur le salaire ; service-public.gouv.fr F18933 ; calendrier 2027 de la douane).
+- **À retenir :**
+  - La toute première image est en noir et blanc avec un flash (hook « freeze ») : choisir l'image de couverture plus loin dans la vidéo.
+  - Ne pas publier le même jour que la vidéo 29 (hôtesse de l'air / steward).
+  - Les dates citées sont celles de 2026. Si le calendrier 2027 donne les dates avant la mise en ligne, les ajouter à la légende après vérification.

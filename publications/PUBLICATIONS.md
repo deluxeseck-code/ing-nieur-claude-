@@ -916,3 +916,38 @@ Hôtesse de l'air ou steward : 2 300 € avant ton premier vol ? Le vrai parcour
 
 **Commentaire épinglé :**
 Quel métier tu veux que je décortique ensuite ? Écris-le en un mot 👇
+
+## Vidéo n° 28 — Payé pour apprendre, avec le brevet : le concours de douanier (format SÉRIE)
+
+- **Fichier :** `videos/X28_serie_douanier_avec_le_brevet_REC.mp4` (série : Yanis / MR SECK, D-015 à D-022, hook « freeze »).
+- **Statut : prête (16/12/2026).** 79,6 s, 33 plans, −12,9 LUFS, 12 vraies voix.
+- Thème métiers et concours : ne pas la publier le même jour que la vidéo 29 (hôtesse de l'air / steward).
+- Couverture : la toute première image est en noir et blanc avec un flash (hook « freeze »). Choisir sur la plateforme une image plus loin dans la vidéo (Yanis devant le bâtiment « DOUANE »).
+- Dates : la légende cite les inscriptions 2026, déjà passées. Si le calendrier 2027 donne les dates avant la mise en ligne, les ajouter après vérification.
+
+**Titre (YouTube Shorts) :**
+Avec juste le brevet, tu peux être payé pour apprendre ce métier 🛃
+
+**Légende :**
+Yanis a 19 ans, le brevet, pas de bac. Il pense que personne ne va le prendre. 🛃
+📋 Chaque année, la douane recrute des agents de constatation par concours (catégorie C). Il faut le brevet, ou un diplôme de niveau 3 comme un CAP, ou une expérience équivalente. Pas de limite d'âge.
+📝 Pas de programme spécifique : un QCM du niveau fin de 3e et un cas pratique. Pour la branche surveillance : une évaluation psychologique, un entretien avec un jury et des épreuves physiques (pompes, gainage, 60 m et 2 000 m).
+🎓 Si tu réussis, tu es nommé stagiaire : un an de formation, dont environ 14 semaines à l'École nationale des douanes de La Rochelle. Pendant ce stage, tu es déjà payé, comme fonctionnaire stagiaire.
+👮 Ensuite, c'est le terrain, en uniforme et avec une arme de service : ports, aéroports, gares, frontières, contrôles sur la route.
+💶 La douane annonce environ 33 000 € brut par an en début de carrière dans la surveillance, primes comprises (33 028 € hors Île-de-France, 33 820 € en Île-de-France). Le salaire de base seul, hors primes : 1 801,74 € brut par mois. Tu peux évoluer ensuite : contrôleur, puis inspecteur.
+⚠️ Il faut être déclaré apte par un médecin agréé et remplir des conditions de nationalité (France, UE ou EEE, Andorre, Monaco ou Suisse ; certains postes de la surveillance sont réservés aux Français).
+🗓️ Les inscriptions ouvrent une fois par an. En 2026, c'était du 27 avril au 9 juin, sur le site de la DGFiP (concours commun avec la douane).
+👉 Le diplôme n'est pas la seule porte.
+
+📩 Envoie ça à quelqu'un qui pense qu'il n'a pas de diplôme.
+
+Contenu éducatif, histoire inventée. Chiffres de la douane, base 2026, pour les agents recrutés à titre externe ; les conditions et les dates peuvent changer d'une année à l'autre. Sources : douane.gouv.fr, « Agent de constatation des douanes - Catégorie C » (mise à jour du 28/04/2026) et « Quel est le salaire d'un douanier ? » ; service-public.gouv.fr, fiche F18933 (rémunération du fonctionnaire stagiaire) ; calendrier des concours 2027 de la douane (dates de ce concours « à préciser » au 09/07/2026).
+
+**Hashtags :**
+#douane #douanier #concours #fonctionpublique #brevet #metier #orientation #mrseck
+
+**Version courte TikTok :**
+Avec juste le brevet : concours de la douane, un an de formation déjà payé, environ 33 000 € brut par an annoncés 🛃 #douane #concours #mrseck
+
+**Commentaire épinglé :**
+Quel métier de l'État tu veux que je t'explique ensuite ? Écris-le en commentaire 👇
