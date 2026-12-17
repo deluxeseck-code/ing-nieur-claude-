@@ -861,6 +861,40 @@ Le plus brillant à l'oral n'est pas toujours celui qui réussit le mieux 🎤 U
 **Commentaire épinglé :**
 Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 
+## Vidéo n° 31 — L'aîné gagne plus. Puis le petit dernier rattrape. (format SÉRIE, version « maison »)
+
+- **Fichier :** `videos/X31_serie_aine_contre_petit_dernier.mp4` (série : Adam / Noé / MR SECK, D-015 à D-022 ; un seul lieu, la maison, où la caméra se promène sans couper ; hook « iris »).
+- **Statut : rendue le 17/12/2026, à valider par l'utilisateur.** 12 vraies voix (839 crédits).
+- Ne pas la publier le même jour que la vidéo 30 (même format « deux personnages comparés »).
+- Couverture : `videos/X31_couverture.png` (dessinée en code), en toute première image de la vidéo : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
+
+**Titre (YouTube Shorts) :**
+L'aîné gagne plus… puis le petit dernier rattrape 👀
+
+**Légende :**
+Adam, l'aîné, fait une école d'ingénieur. Noé, le petit dernier, veut « lancer un projet ». À table, on écoute Adam. 👀
+📊 En moyenne, c'est l'aîné qui gagne le plus : en Norvège, le salaire baisse à chaque rang de naissance ; aux États-Unis, l'avance d'études de l'aîné se retrouve dans sa paie.
+⏱️ À âge égal, un aîné passe chaque jour 20 à 30 minutes de plus avec un parent qu'un deuxième enfant.
+🔄 Mais dans une étude européenne (hommes nés entre 1935 et 1956), les aînés gagnaient en moyenne 13,7 % de plus au premier emploi… et l'écart avait disparu dix ans plus tard. Les cadets ont changé de poste plus tôt et plus souvent, pour des postes mieux payés.
+👉 Ton rang de naissance, c'est un point de départ, pas une arrivée.
+
+📩 Envoie ça à ton frère ou à ta sœur.
+
+Histoire inventée, contenu éducatif. Ce sont des moyennes : chaque famille est différente. Sources : Black, Devereux et Salvanes, Quarterly Journal of Economics, 2005 (Norvège) ; Kantarevic et Mechoulan, Journal of Human Resources, 2006 (États-Unis) ; Price, Journal of Human Resources, 2008 (temps passé avec les parents) ; Bertoni et Brunello, Demography, 2016 (étude européenne).
+
+**Hashtags :**
+#fratrie #aine #petitdernier #famille #salaire #carriere #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+L'aîné gagne plus… puis le petit dernier rattrape 👀 Et toi, t'es lequel ? #fratrie #famille #mrseck
+
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
+En moyenne, l'aîné gagne plus que le petit dernier… mais dans une étude européenne, l'écart a disparu en dix ans 👀 Les cadets ont changé de poste plus tôt et plus souvent, pour des postes mieux payés. Ce sont des moyennes. Histoire inventée. Sources : Black et al. 2005 ; Kantarevic et Mechoulan 2006 ; Price 2008 ; Bertoni et Brunello 2016.
+#fratrie #famille #salaire #mrseck
+
+**Commentaire épinglé :**
+Aîné, milieu ou petit dernier ? Réponds juste avec un mot 👇
+
 ## Vidéo n° 30 — Le plus doué a mis plus d'argent. Il en a moins. (format SÉRIE)
 
 - **Fichier :** `videos/X30_serie_doue_contre_regulier_REC.mp4` (série : Maxime / Samir / MR SECK, D-015 à D-022, hook « glitch » clair).
