@@ -562,9 +562,10 @@ def register_sounds():   # sons des plans, calés sur les mots
     s("hit", T(9, "risque.") + 0.25); s("shimmer", T(9, "placé")); s("paper", T(9, "études.")); s("ui_tick", T(9, "bouge"))
     s("ui_tick", T(10, "moyennes")); s("pop", T(10, "famille")); s("ui_tick", T(10, "point")); s("whoosh", T(10, "arrivée."))
     s("pop", T(10, "chance.")); s("scratch", T(10, "chance.") + 0.25); s("slam", T(10, "d'oser")); s("sparkle", T(10, "mieux."))
-    s("slam", SPAN["askyou"][0]); s("ui_tick", T(11, "l'aîné,")); s("ui_tick", T(11, "milieu")); s("ui_tick", T(11, "dernier"))
-    s("plop", SPAN["comment"][0] + 0.05); s("slam", SPAN["share"][0]); s("click", SPAN["share"][0] + 0.45)
-    lp = SPAN["loop"][0]; s("click", lp + 0.4, key="sub"); s("sparkle", lp + 0.42)
+    if R.CTA:   # réplique 12, retirée le 17/12/2026
+        s("slam", SPAN["askyou"][0]); s("ui_tick", T(11, "l'aîné,")); s("ui_tick", T(11, "milieu")); s("ui_tick", T(11, "dernier"))
+        s("plop", SPAN["comment"][0] + 0.05); s("slam", SPAN["share"][0]); s("click", SPAN["share"][0] + 0.45)
+        lp = SPAN["loop"][0]; s("click", lp + 0.4, key="sub"); s("sparkle", lp + 0.42)
 
 
 FADE = {}   # durée d'effacement des étiquettes du plan précédent (0,3 s par défaut)
@@ -661,8 +662,9 @@ PORTALS = [WC.Portal("album", *P_ALB, alb_feed), WC.Portal("tele", *P_TV, tv_fee
 V.hook_style = "iris"   # couverture → la lumière s'ouvre sur la famille (D-019 : style différent de la vidéo 30)
 _OUT = set(R.CAREER)
 V.bed = [(a, b, "street" if nm in _OUT else ("none" if nm == "alone" else "home")) for a, nm, k, b in V.PLANS]; V.bed_gain = 0.45   # D-020
-_c0, _c1 = SPAN["closed"][0], SPAN["dare"][1]
-V.score = [(0.0, _c0, 0.45), (_c0, _c1, 0.9), (_c1, V.TOTAL, 0.6)]; V.score_kind = "bright"; V.score_gain = 0.2   # la musique monte au rattrapage
+_c0 = SPAN["closed"][0]
+_c1 = SPAN["dare"][1] if R.CTA else V.STARTS[10] + V.CLIPS[10]["words"][-1][2]   # sans CTA : la musique redescend après le dernier mot
+V.score = [(0.0, _c0, 0.45), (_c0, _c1, 0.9), (_c1, V.TOTAL, 0.6 if R.CTA else 0.25)]; V.score_kind = "bright"; V.score_gain = 0.2   # la musique monte au rattrapage
 V.clip_fx = {k: "aecho=0.8:0.5:22|40:0.10|0.06" for k in (2, 3, 8)}   # acoustique du séjour pour Adam et Noé
 register_sounds()
 RIG = None

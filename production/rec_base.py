@@ -25,10 +25,11 @@ def light_finish(im, tt):   # D-019 : vignettage léger + halo lumineux sur les 
 
 class Video:
     def __init__(self, adir, plan_def, keyw, scene, hold=None, lead=0.45, gap=0.15, end=0.8, maxp=0.08, tempo=1.09,
-                 hook_names=("hook",), bpm=88):
+                 hook_names=("hook",), bpm=88, n_clips=None):
         self.ADIR = os.path.join(HERE, adir)
         tighten.MAXP, tighten.TEMPO = maxp, tempo
-        self.CLIPS = tighten.tighten(json.load(open(os.path.join(self.ADIR, "clips.json"))), self.ADIR)
+        clips = json.load(open(os.path.join(self.ADIR, "clips.json")))[:n_clips]   # n_clips : seulement les n premières répliques
+        self.CLIPS = tighten.tighten(clips, self.ADIR)
         for c in self.CLIPS: c["words"] = [w for w in c["words"] if w[0].strip(".,:;?!…«» ")]
         hold = hold or {}
         self.STARTS, t = [], lead

@@ -1,5 +1,6 @@
 """EXPLIQUÉ n° 31, format SÉRIE : « L'aîné gagne plus. Puis le petit dernier rattrape. » (17/12/2026).
-Histoire inventée (Adam, l'aîné ; Noé, le petit dernier). 12 répliques (audio_X35) :
+Histoire inventée (Adam, l'aîné ; Noé, le petit dernier). 12 répliques enregistrées (audio_X35), 11 dans la vidéo :
+la 12e (le CTA) est retirée depuis le 17/12/2026 à la demande de l'utilisateur (« Enlève le cta ») ; CTA = True la remet.
 Adam = Hugo, Noé = Zak, MR SECK = Kev. Voix générées le 17/12/2026 (flow ElevenLabs lHyfnwLIQ58JOIoeoIN3, 839 crédits).
 Si une voix change : supprimer audio_X35/_tight/ (cache).
 
@@ -39,7 +40,8 @@ KEYW = {"petit", "dernier", "riche", "faux", "l'aîné", "dix", "adam", "noé", 
         "vingt", "trente", "minutes", "lecture", "jeux", "années", "perdu", "européenne", "quatorze", "disparu", "rattrapé",
         "tôt", "souvent", "payés", "risque", "placé", "études", "moins", "moyennes", "départ", "arrivée", "chance", "d'oser",
         "changer", "milieu", "commentaire", "frère", "sœur", "abonne-toi"}
-HOLD = {k: 0.12 for k in range(12)}; HOLD.update({0: 0.3, 4: 0.2, 5: 0.25, 7: 0.3, 9: 0.2, 10: 0.35})
+CTA = False   # réplique 12 (« Et toi, tu es l'aîné… abonne-toi. ») : retirée le 17/12/2026 (« Enlève le cta »)
+HOLD = {k: 0.12 for k in range(12)}; HOLD.update({0: 0.3, 4: 0.2, 5: 0.25, 7: 0.3, 9: 0.2, 10: 0.35 if CTA else 0.0})
 
 PLAN_DEF = [(0, None, 1, "hook"), (0, "Faux", 1, "faux"), (0, "Mais", 1, "tease"),
             (1, None, 1, "intro"), (1, "Mêmes", 1, "same"),
@@ -51,8 +53,8 @@ PLAN_DEF = [(0, None, 1, "hook"), (0, "Faux", 1, "faux"), (0, "Mais", 1, "tease"
             (7, None, 1, "lost"), (7, "Une", 1, "study"), (7, "À", 1, "gap14"), (7, "Dix", 1, "closed"),
             (8, None, 1, "how"),
             (9, None, 1, "switch"), (9, "Ils", 1, "risk"), (9, "L'aîné", 1, "head_start"), (9, "Et", 3, "stays"),
-            (10, None, 1, "avg"), (10, "Ton", 1, "start"), (10, "Ce", 3, "luck"), (10, "C'est", 1, "dare"),
-            (11, None, 1, "askyou"), (11, "Dis-le", 1, "comment"), (11, "Envoie", 1, "share"), (11, "abonne", 1, "loop")]
+            (10, None, 1, "avg"), (10, "Ton", 1, "start"), (10, "Ce", 3, "luck"), (10, "C'est", 1, "dare")]
+if CTA: PLAN_DEF += [(11, None, 1, "askyou"), (11, "Dis-le", 1, "comment"), (11, "Envoie", 1, "share"), (11, "abonne", 1, "loop")]
 # mot attendu au début de chaque plan (vérifié au chargement : la recherche par fragment peut tomber sur un autre mot)
 FIRST = {"faux": "Faux", "tease": "Mais", "same": "Mêmes", "adam_job": "Un", "noe_which": "Je", "smile": "Les", "norway": "En",
          "usa": "Aux", "none": "Le", "alone": "Le", "minutes": "Aux", "read": "Lecture,", "years": "Sur", "study": "Une", "gap14": "À",
@@ -488,7 +490,7 @@ def scene(V, name, im, lt, dur, tt, s0):
     return LK.grade_light(scene_raw(V, name, im, lt, dur, tt, s0))
 
 
-V = SerieVideo("audio_X35", PLAN_DEF, KEYW, scene, hold=HOLD, end=1.3, bpm=86)
+V = SerieVideo("audio_X35", PLAN_DEF, KEYW, scene, hold=HOLD, end=1.3 if CTA else 1.2, bpm=86, n_clips=None if CTA else 11)
 V.recut = False
 V.light = True
 for _j, (_s0, _n, _k, _e) in enumerate(V.PLANS):   # chaque plan commence bien sur le mot prévu
