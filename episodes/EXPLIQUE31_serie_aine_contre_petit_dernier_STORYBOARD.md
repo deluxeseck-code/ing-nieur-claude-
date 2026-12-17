@@ -4,7 +4,8 @@ Référence : texte d'une vidéo d'un autre compte, collé par l'utilisateur le 
 Différences volontaires :
 - La référence affirme que le petit dernier finit le plus riche. Les grandes études disent l'inverse en moyenne : notre vidéo le dit, puis montre le moment où les cadets rattrapent (une étude européenne).
 - Aucun chiffre sans source. Pas d'image IA : tout est dessiné en code.
-Statut : BRIEF À VALIDER (17/12/2026). Aucune voix générée. Solde ElevenLabs vérifié le 17/12/2026 : 120 534 crédits disponibles (131 000 − 10 466), prochaine remise à zéro le 16/01/2027.
+Statut : brief validé par l'utilisateur (« Oui, valide », 17/12/2026), puis hook remplacé à sa demande (« Je veux un triple hook direct »). Voix générées le 17/12/2026.
+Crédits ElevenLabs : solde vérifié avant la génération, 120 534 crédits disponibles (131 000 − 10 466). Coût annoncé par ElevenLabs : 839 crédits. Compteur après : 11 305 utilisés, soit 839 crédits dépensés et 119 695 restants. Prochaine remise à zéro le 16/01/2027.
 
 ## Voix off de la référence (texte collé par l'utilisateur le 17/12/2026)
 Ce que dit la référence, en résumé :
@@ -47,13 +48,14 @@ Lus dans les résumés des articles et les présentations des auteurs (recherche
   - Explication par les maladies de la petite enfance (étude présentée par NHH le 28/04/2026, environ la moitié de l'écart entre 1er et 2e enfant) : intéressante, mais hors du fil de la vidéo.
 
 ## Personnages et voix (eleven_v4, une prise par réplique)
-- **Adam**, l'aîné, « le sérieux » : voix masculine posée. Piste : Hugo (`NOMS5RwpMOZkXaFUj8FA`, vidéo 27) ou Solan (`Pusu0gPf7gLZlyRLR2qN`, vidéos 25 et 26), à confirmer dans la bibliothèque au moment de la production.
-- **Noé**, le petit dernier : voix jeune et naturelle. Piste : Zak (« Young & Natural French Male », `xU6On3LjUXqeTQyn96xT`, vidéo 28).
+- **Adam**, l'aîné, « le sérieux » : Hugo (« Simple voice of a young man », `NOMS5RwpMOZkXaFUj8FA`), confirmé dans la bibliothèque le 17/12.
+- **Noé**, le petit dernier : Zak (« Young & Natural French Male », `xU6On3LjUXqeTQyn96xT`), confirmé le 17/12.
 - **MR SECK** (narrateur) : Kev `jGpnMdbhtKgQbVrYezOx`.
 - Deux frères (et non un frère et une sœur) : l'étude européenne ne porte que sur des hommes.
 
-## Script v1 du 17/12/2026 (12 répliques, 303 mots, 1 716 caractères, soit environ 860 crédits au tarif constaté le 16/12 : environ 0,5 crédit par caractère)
-1. HOOK — MR SECK : Sur les réseaux, on entend que le petit dernier finit le plus riche de la famille. Les grandes études disent l'inverse. Mais l'une d'elles a trouvé le moment où il rattrape tout.
+## Script final du 17/12/2026 (12 répliques, 298 mots, 1 684 caractères ; voix générées, 839 crédits)
+Seule la réplique 1 a changé depuis la v1 validée. Hook v1 remplacé : « Sur les réseaux, on entend que le petit dernier finit le plus riche de la famille. Les grandes études disent l'inverse. Mais l'une d'elles a trouvé le moment où il rattrape tout. »
+1. HOOK — MR SECK : Le petit dernier finit le plus riche ? Faux : en moyenne, c'est l'aîné qui gagne le plus. Mais une étude a vu cette avance disparaître en dix ans.
 2. SITUATION — MR SECK : Voici Adam, l'aîné, et Noé, le petit dernier. Mêmes parents, même maison.
 3. ADAM : Moi, je fais une école d'ingénieur. Un métier sérieux, un salaire stable.
 4. NOÉ : Moi, je vais lancer un projet. Je sais pas encore lequel.
@@ -67,7 +69,7 @@ Lus dans les résumés des articles et les présentations des auteurs (recherche
 12. CTA — MR SECK : Et toi, tu es l'aîné, celui du milieu ou le petit dernier ? Dis-le en commentaire. Envoie ça à ton frère ou à ta sœur, et abonne-toi.
 
 **Audit (D-021) :**
-- Triple hook : mythe, contre-pied, attente (« le moment où il rattrape tout »). L'attente est résolue à la réplique 8, et le mécanisme à la réplique 10.
+- Triple hook direct, une idée par phrase : 1) la croyance posée en question (« Le petit dernier finit le plus riche ? ») ; 2) le contre-pied immédiat (« Faux : en moyenne, c'est l'aîné qui gagne le plus ») ; 3) le retournement promis (« une étude a vu cette avance disparaître en dix ans »). La promesse est tenue à la réplique 8, et le mécanisme est donné à la réplique 10.
 - Chaque chiffre a sa source, et le script dit « en moyenne » et « ce sont des moyennes ».
 - Aucune promesse d'argent. La leçon reprend le mécanisme décrit par l'étude (changer de poste pour mieux payé), sans dire que changer fait gagner à coup sûr.
 
@@ -88,3 +90,9 @@ Idée par idée (D-016) :
 - Ligne « DÉPART » et ligne « ARRIVÉE » ; étiquette « CE SONT DES MOYENNES ».
 - Trois boutons « AÎNÉ · MILIEU · PETIT DERNIER ? », téléphone « envoyé à mon frère ».
 - Son (D-020) : ambiance de maison le soir (couverts au dîner, horloge), musique discrète seulement au moment du rattrapage.
+
+## Voix générées (17/12/2026)
+- Flow ElevenLabs « MR SECK — Vidéo 31 aîné contre petit dernier » (`lHyfnwLIQ58JOIoeoIN3`), eleven_v4, une prise par réplique, aucune relance.
+- Fichiers : `production/audio_X35/01.mp3` à `12.mp3`, avec `clips.json` (horodatage mot par mot fourni par ElevenLabs) et `script.json`.
+- Durées (s) : 1 : 8,59 · 2 : 5,64 · 3 (Adam) : 4,44 · 4 (Noé) : 3,24 · 5 : 4,52 · 6 : 12,04 · 7 : 13,56 · 8 : 14,29 · 9 (Noé) : 1,96 · 10 : 10,68 · 11 : 11,96 · 12 : 7,55. Total des voix : 98,5 s.
+- Contrôle : nombre de mots horodatés égal au texte pour chaque réplique ; aucun silence de plus de 0,55 s ; niveaux moyens entre −22,3 et −19,3 dB avant normalisation.

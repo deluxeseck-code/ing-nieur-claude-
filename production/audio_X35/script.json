@@ -1,0 +1,74 @@
+[
+ {
+  "text": "Le petit dernier finit le plus riche ? Faux : en moyenne, c'est l'aîné qui gagne le plus. Mais une étude a vu cette avance disparaître en dix ans.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "HOOK"
+ },
+ {
+  "text": "Voici Adam, l'aîné, et Noé, le petit dernier. Mêmes parents, même maison.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "SITUATION"
+ },
+ {
+  "text": "Moi, je fais une école d'ingénieur. Un métier sérieux, un salaire stable.",
+  "who": "ADAM",
+  "voice": "Hugo",
+  "step": ""
+ },
+ {
+  "text": "Moi, je vais lancer un projet. Je sais pas encore lequel.",
+  "who": "NOÉ",
+  "voice": "Zak",
+  "step": ""
+ },
+ {
+  "text": "À table, on écoute Adam. Les idées de Noé, elles, font sourire.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": ""
+ },
+ {
+  "text": "Et les chiffres donnent raison à la famille. En Norvège, le salaire baisse à chaque rang de naissance. Aux États-Unis, l'avance d'études de l'aîné se retrouve dans sa paie. Le petit dernier, lui, n'a aucun avantage.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "TENSION"
+ },
+ {
+  "text": "Pourquoi ? Le premier enfant a eu ses parents pour lui tout seul. Aux États-Unis, à âge égal, un aîné passe chaque jour vingt à trente minutes de plus avec ses parents qu'un deuxième enfant. Lecture, jeux… Sur des années, ça compte.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "EXPLICATION"
+ },
+ {
+  "text": "Alors, Noé a perdu d'avance ? Une étude européenne a comparé des hommes nés entre les années trente et cinquante. À leur premier emploi, les aînés gagnaient en moyenne près de quatorze pour cent de plus que leurs cadets. Dix ans plus tard, l'écart avait disparu.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "DÉMONSTRATION"
+ },
+ {
+  "text": "Attends… Comment j'ai rattrapé ?",
+  "who": "NOÉ",
+  "voice": "Zak",
+  "step": ""
+ },
+ {
+  "text": "Les cadets changent de travail plus tôt et plus souvent, pour des postes mieux payés. Ils ont moins peur du risque. L'aîné, lui, part mieux placé grâce à ses études. Et il bouge moins.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": ""
+ },
+ {
+  "text": "Ce sont des moyennes : chaque famille est différente. Ton rang de naissance te donne un point de départ, pas une arrivée. Ce qui a fait rattraper les cadets, ce n'est pas la chance. C'est d'oser changer pour mieux.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "ENSEIGNEMENT"
+ },
+ {
+  "text": "Et toi, tu es l'aîné, celui du milieu ou le petit dernier ? Dis-le en commentaire. Envoie ça à ton frère ou à ta sœur, et abonne-toi.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "CTA"
+ }
+]
