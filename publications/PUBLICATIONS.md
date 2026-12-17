@@ -864,7 +864,7 @@ Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 ## Vidéo n° 31 — L'aîné gagne plus. Puis le petit dernier rattrape. (format SÉRIE, version « maison »)
 
 - **Fichier :** `videos/X31_serie_aine_contre_petit_dernier.mp4` (série : Adam / Noé / MR SECK, D-015 à D-022 ; un seul lieu, la maison, où la caméra se promène sans couper ; hook « iris »).
-- **Statut : rendue le 17/12/2026, à valider par l'utilisateur.** 12 vraies voix (839 crédits).
+- **Statut : rendue le 17/12/2026, à valider par l'utilisateur.** 11 voix dans la vidéo (12 générées, 839 crédits) : la réplique de fin (CTA) est retirée à la demande de l'utilisateur (17/12). La vidéo finit sur « C'est d'oser changer pour mieux. »
 - Ne pas la publier le même jour que la vidéo 30 (même format « deux personnages comparés »).
 - Couverture : `videos/X31_couverture.png` (dessinée en code), en toute première image de la vidéo : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
 
