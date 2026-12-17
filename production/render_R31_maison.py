@@ -243,8 +243,12 @@ def tv_feed(tt):
 
 def alb_feed(tt):
     s0, e = SPAN["alone"]
-    if s0 - 0.6 <= tt < e + 0.6: return R.album_photo(V, blank(), tt, tags=True)
-    return cached("album", lambda: R.album_photo(V, blank(), 1.0, tags=False))
+    base = lambda: cached("album", lambda: R.album_photo(V, blank(), 1.0, tags=False))
+    if s0 - 0.6 <= tt < e + 0.3:
+        im = R.album_photo(V, blank(), tt, tags=True)
+        f = (tt - e) / 0.3   # les étiquettes s'effacent pendant que la caméra sort de l'album
+        return Image.blend(im, base(), f) if f > 0 else im
+    return base()
 
 
 WIN_PLANS = [n for n in R.CAREER]
@@ -430,8 +434,8 @@ def overlays(im, name, tt, s0, e, ha, hn):
         tag(im, "L'AVANCE DE L'AÎNÉ", 2100, 745, a, ADC, WHITE, 30, -2)
         tag(im, "DISPARAÎT EN 10 ANS", 2100, 905, tt - T(0, "dix"), GOLD, INK, 32, 2)
     elif name == "intro":
-        tag(im, "ADAM", ADAM_X, 905, tt - T(1, "Adam,"), ADC, WHITE, 46, -3)
-        tag(im, "L'AÎNÉ", ADAM_X, 820, tt - T(1, "l'aîné,"), WHITE, INK, 30, 2)
+        tag(im, "ADAM", ADAM_X - 40, 905, tt - T(1, "Adam,"), ADC, WHITE, 46, -3)
+        tag(im, "L'AÎNÉ", ADAM_X - 20, 820, tt - T(1, "l'aîné,"), WHITE, INK, 30, 2)
         tag(im, "NOÉ", NOE_X, 905, tt - T(1, "Noé,"), NOC, WHITE, 46, 3)
         tag(im, "LE PETIT DERNIER", NOE_X, 820, tt - T(1, "petit"), WHITE, INK, 30, -2)
     elif name == "same":
@@ -450,7 +454,7 @@ def overlays(im, name, tt, s0, e, ha, hn):
         tag(im, "UN PROJET", NOE_X, 905, tt - T(3, "lancer"), NOC, WHITE, 34, 3)
         if name == "noe_which":
             tag(im, "LEQUEL ?", NOE_X, 820, tt - T(3, "lequel."), WHITE, INK, 36, -3)
-            for j, (qx, qy) in enumerate(((NOE_X - 165, 850), (NOE_X + 245, 880), (NOE_X + 190, 790))):
+            for j, (qx, qy) in enumerate(((NOE_X - 165, 850), (NOE_X + 245, 880), (NOE_X + 190, 802))):
                 a = tt - T(3, "sais") - j * 0.15
                 if a > 0: E.slam_text(im, "?", qx, qy, a, 46, GOLD, (-10, 8, -4)[j])
     elif name == "table":
@@ -462,8 +466,8 @@ def overlays(im, name, tt, s0, e, ha, hn):
         E.bubble(im, "HA HA !", PERE_X + 20, 950, a, 28, "left")
         E.bubble(im, "HI HI !", MERE_X - 10, 948, a - 0.2, 26, "right")
     elif name == "none":
-        tag(im, "LE PETIT DERNIER", NOE_X, 905, lt - 0.05, NOC, WHITE, 32, 3)
-        R.stamp(im, "AUCUN AVANTAGE", NOE_X, 815, tt - T(5, "aucun"), RECRED, 44, -8)
+        tag(im, "LE PETIT DERNIER", NOE_X, 915, lt - 0.05, NOC, WHITE, 32, 3)
+        R.stamp(im, "AUCUN AVANTAGE", NOE_X + 10, 830, tt - T(5, "aucun"), RECRED, 38, -8)
     elif name == "why":
         E.slam_text(im, "POURQUOI ?", NOE_X + 25, 840, lt - 0.02, 60, GOLD, -3)
     elif name == "minutes":
@@ -608,12 +612,12 @@ def F(t, x, z, r=0.0, k=0.42):   # cadrage sur les visages : ils sont à k × la
 
 CAM = {
     "hook": [F(0.0, 2100, 0.95), F("petit", 2330, 1.32, 1), F("riche", 2350, 1.45, -2), F(1.0, 2350, 1.46, -2)],
-    "faux": [F(0.0, 2350, 1.46, -2), F("Faux", 2340, 1.32, 2), F("l'aîné", 1870, 1.18, -1), F("plus.", 1860, 1.2, 0), F(1.0, 1860, 1.21, 0)],
+    "faux": [F(0.0, 2350, 1.46, -2), F("Faux", 2340, 1.32, 2), F("l'aîné", 1840, 1.08, -1), F("plus.", 1835, 1.1, 0), F(1.0, 1835, 1.11, 0)],
     "tease": [F(0.0, 2100, 1.0), F("avance", 2100, 1.08, -1), F("dix", 2100, 1.12, 1), F(1.0, 2100, 1.13, 1)],
     "intro": [F(0.0, 2100, 0.95), F("Adam,", 1960, 1.08, -1), F("Noé,", 2240, 1.08, 1), F(1.0, 2240, 1.07, 1)],
     "same": [F(0.0, 2100, 1.15), F("parents,", 2100, 1.3, -1), F("même#2", 2100, 0.66, 0), F(1.0, 2100, 0.64, 0)],
     "adam": [F(0.0, 1880, 1.25), F("d'ingénieur.", 1860, 1.32, -1), F(1.0, 1860, 1.33, -1)],
-    "adam_job": [F(0.0, 1860, 1.33, -1), F("sérieux,", 1880, 1.22, 1), F("stable.", 1880, 1.2, 0), F(1.0, 1880, 1.21, 0)],
+    "adam_job": [F(0.0, 1860, 1.33, -1), F("sérieux,", 1880, 1.22, 1), F("stable.", 1880, 1.1, 0), F(1.0, 1880, 1.11, 0)],
     "noe": [F(0.0, 2390, 1.25), F("projet.", 2410, 1.32, 1), F(1.0, 2410, 1.33, 1)],
     "noe_which": [F(0.0, 2410, 1.33, 1), F("lequel.", 2420, 1.4, -2), F(1.0, 2420, 1.41, -2)],
     "table": [F(0.0, 2100, 1.0), F("Adam.", 1970, 1.15, -2), F(1.0, 1970, 1.16, -2)],
@@ -621,8 +625,8 @@ CAM = {
     "numbers": [K(0.0, 360, 640, 1.0, 0), K("chiffres", 360, 600, 1.06, 1), K("famille.", 360, 640, 1.02, 0), K(1.0, 360, 640, 1.03, 0)],
     "norway": [K(0.0, 360, 640, 1.0, 0), K("Norvège,", 360, 300, 1.3, -1), K("salaire", 360, 600, 1.08, 0), K("naissance.", 360, 620, 1.08, 1), K(1.0, 360, 620, 1.09, 1)],
     "usa": [K(0.0, 360, 320, 1.3, 1), K("l'avance", 230, 560, 1.25, -1), K("paie.", 360, 580, 1.1, 1), K(1.0, 360, 580, 1.11, 1)],
-    "none": [F(0.0, 2390, 1.25), F("aucun", 2390, 1.38, -2), F(1.0, 2390, 1.39, -2)],
-    "why": [F(0.0, 2390, 1.39, -2), F(1.0, 2390, 1.39, -2)],
+    "none": [F(0.0, 2390, 1.25), F("aucun", 2390, 1.32, -2), F(1.0, 2390, 1.33, -2)],
+    "why": [F(0.0, 2390, 1.33, -2), F(1.0, 2390, 1.34, -2)],
     "alone": [K(0.0, 360, 640, 1.0, 0), K("premier", 330, 620, 1.08, -1), K("seul.", 360, 600, 1.12, 1), K(1.0, 360, 600, 1.13, 1)],
     "minutes": [K(0.0, 760, 600, 1.08, 0), K("égal,", 760, 620, 1.12, -1), K("vingt", 760, 560, 1.3, 1), K("deuxième", 760, 620, 1.12, 0), K(1.0, 760, 620, 1.13, 0)],
     "read": [K(0.0, 360, 820, 1.12, -1), K("jeux…", 370, 860, 1.18, 1), K(1.0, 370, 860, 1.19, 1)],
@@ -642,7 +646,7 @@ CAM = {
     "dare": [F(0.0, 2420, 1.33, -2), F("d'oser", 2390, 1.22, 1), F("mieux.", 2400, 1.26, 2), F(1.0, 2400, 1.27, 2)],
     "askyou": [F(0.0, 2100, 0.92), F("milieu", 2100, 0.96, -1), F("dernier", 2100, 0.98, 1), F(1.0, 2100, 0.98, 1)],
     "comment": [F(0.0, 2250, 1.0, 1, 0.47), F(1.0, 2260, 1.04, 1, 0.47)],
-    "share": [F(0.0, 2100, 1.08, -1), F(1.0, 2100, 1.12, -1)],
+    "share": [F(0.0, 2100, 1.08, -1), F(1.0, 2100, 1.09, -1)],
     "loop": [F(0.0, 2100, 1.0), F(0.45, 2100, 1.05, -1), F(1.0, 2100, 0.95, 0)],
 }
 SPACES = dict({n: "tele" for n in TV_SEQ}, alone="album", **{n: "fenetre" for n in R.CAREER})

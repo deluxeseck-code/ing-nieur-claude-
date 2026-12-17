@@ -452,15 +452,15 @@ def career_tags(V, im, plan, tt, s0):
         a = tt - T(9, "études.")
         if a > 0: grad_cap(ImageDraw.Draw(im), 264, 238, 0.85 * pop_k(a))
         tag(im, "MIEUX PLACÉ", 440, 210, tt - T(9, "placé"), ADC, WHITE, 32, -2)
-        tag(im, "GRÂCE AUX ÉTUDES", 440, 285, a, WHITE, INK, 28, 2)
+        tag(im, "GRÂCE AUX ÉTUDES", 426, 285, a, WHITE, INK, 28, 2)
     elif plan == "stays":
-        tag(im, "IL BOUGE MOINS", 290, 170, tt - T(9, "bouge"), WHITE, INK, 32, -2)
+        tag(im, "IL BOUGE MOINS", 290, 188, tt - T(9, "bouge"), WHITE, INK, 32, -2)
     elif plan == "start":
-        fading_tag(im, "POINT DE DÉPART", 360, 830, tt - T(10, "point"), 1.0 - (tt - T(10, "pas") - 0.1) / 0.3, WHITE, INK, 32, -2)   # s'efface quand la caméra monte
+        fading_tag(im, "POINT DE DÉPART", 360, 830, tt - T(10, "point"), 1.0 - (tt - T(10, "pas") + 0.32) / 0.3, WHITE, INK, 32, -2)   # s'efface quand la caméra commence à monter
         a = tt - T(10, "pas")   # « pas une arrivée » : la flèche monte dès « pas »
         if a > 0:
             p = ease(a / 0.4); arrow(ImageDraw.Draw(im), 560, 470, 560, 470 - 230 * p, GOLD, 12)
-        tag(im, "PAS UNE ARRIVÉE", 470, 170, a, GOLD, INK, 34, 3)
+        tag(im, "PAS UNE ARRIVÉE", 470, 184, a, GOLD, INK, 34, 3)
 
 
 # ---------- assemblage des scènes plein écran (pour les cadres de la maison) ----------
