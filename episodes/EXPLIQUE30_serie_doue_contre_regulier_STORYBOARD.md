@@ -104,10 +104,51 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
   - plus de murs ni de grille ; léger flottement de caméra à l'épaule en continu ;
   - ouverture : la couverture reste la 1re image, puis la caméra plonge dedans (zoom avant) vers la scène.
 - **Inchangé :** voix (0 crédit ElevenLabs), texte, sous-titres, chiffres, mixage ; durée 90,8 s.
-- **Contrôles :** rendu en cours ; contrôles ajoutés une fois la vidéo terminée.
+- **Contrôles :** rendu fait (9 min 35 s, 90,8 s, 34 plans). L'utilisateur a interrompu cet essai pour demander « un seul lieu » (3e essai ci-dessous) ; la dernière version (rotations adoucies) reste dans le dépôt pour mémoire.
 - **Limites connues :**
   - le dessin reste en 2D, ce n'est pas de la 3D comme dans les vidéos de référence ;
   - zoomé jusqu'à 1,4×, le dessin est un peu moins net ;
   - pendant le fondu très court (0,14 s) entre deux plans d'un même décor, un personnage peut apparaître en double, flouté par le mouvement.
 - **Piste pour les prochaines vidéos :** les vidéos de référence changent de décor 3 à 6 fois en tout ; la vidéo 30 a beaucoup de tableaux différents (graphiques, calendrier, colline, course). Pour que la caméra se promène davantage, il faudrait écrire le storyboard autour de moins de décors, plus riches. À décider avec l'utilisateur.
 - **Outils :** `production/camera_director.py` (le « réalisateur » : cadrages calés sur les mots, transitions, flou de bouger) ; `production/render_R30_camera.py` ne décrit que les séquences et les cadrages de la vidéo 30.
+
+## 3e essai « maison » (17/12/2026), à valider par l'utilisateur
+- **Demande de l'utilisateur, pendant le 2e essai :** « Dans un endroit où tout se passe quasiment, les caméras, tournent des rotations des zoom arrière avant monte descends transit suite ». Réponse à ma question sur le lieu unique : « La maison ».
+- **Vidéo :** `videos/X30_serie_doue_contre_regulier_MAISON.mp4`. La version REC reste la version prête : rien n'est remplacé tant que l'essai n'est pas validé.
+- **Le lieu :** un seul grand salon, dessiné en code (monde de 4 060 × 2 160 px). De gauche à droite :
+  - un tableau (la colline enneigée) ;
+  - une plante ;
+  - la télé, où passent tous les graphiques ;
+  - le tableau de liège des 7 projets de Maxime ;
+  - le bureau de Maxime : ordinateur « BOURSE », bocal qui arrive à 35 ans, bouton rouge « TOUT ARRÊTER » ;
+  - le canapé et l'horloge, au centre ;
+  - le calendrier des versements de Samir et son bocal fermé par un cadenas ;
+  - la fenêtre, par laquelle on voit la course.
+- **La caméra ne coupe jamais :**
+  - 33 trajets entre les plans (0,62 s en moyenne) : zoom avant ou arrière, panoramique, montée, descente, légère rotation, avec un vrai flou de bouger ;
+  - pour aller « ailleurs », elle plonge dans le tableau, la télé ou la fenêtre, puis en ressort en reculant dans le salon ;
+  - dans un plan, elle rejoint chaque cadrage sur le mot de la voix (en 0,5 s), puis elle tient ;
+  - l'ouverture : la couverture reste la 1re image, puis la caméra plonge dans le salon.
+- **Le salon vit avec l'histoire :**
+  - l'horloge avance (les années passent) ;
+  - le calendrier se remplit de 200 $ par mois, puis montre les mois difficiles ;
+  - les bocaux se remplissent, et les projets de Maxime se barrent ;
+  - quand la caméra n'est pas sur la télé, l'écran garde la dernière image ;
+  - les deux personnages marchent jusqu'à leur place.
+- **Corrections faites après les planches d'images :**
+  - un montant n'est jamais coupé à moitié par le bord de l'image : quand la caméra pousse sur Maxime, la carte de Samir sort entièrement du cadre ;
+  - « Le talent ne rattrape pas le temps » reste lisible avant l'entrée dans la télé ;
+  - les axes des graphiques restent entiers, ou sortent franchement du cadre ;
+  - la caméra suit l'ordre des mots : plus d'aller-retour sur « 200 $ par mois » ;
+  - l'étiquette « 25 ANS » s'efface quand la caméra la quitte.
+- **Mouvement, d'après la trajectoire calculée :** caméra fixe 43 % du temps, zoom avant 28 %, zoom arrière 24 %, rotation 34 %, panoramique 53 %. Les vidéos de référence mesurées le 17/12 bougent moins (fixe 55 à 67 %, rotation 7 à 14 %). J'ai gardé plus de mouvement parce que l'utilisateur l'a demandé ; à régler selon son avis.
+- **Inchangé :** voix (0 crédit ElevenLabs), texte, sous-titres, chiffres, mixage ; durée 90,8 s.
+- **Contrôles :** ajoutés une fois la vidéo terminée.
+- **Limites connues :**
+  - le dessin reste en 2D ;
+  - les personnages glissent en marchant (simple balancement) ;
+  - sur le tableau de liège, le haut de la tête de Maxime dépasse en bas de l'image, sous les sous-titres ;
+  - l'étiquette « ENVIE DE TOUT ARRÊTER » reste à l'écran environ 0,7 s après la phrase.
+- **Outils :**
+  - `production/world_camera.py` : le moteur (un monde, des portails, les trajets de caméra) ;
+  - `production/render_R30_maison.py` : le salon et les cadrages de la vidéo 30.
