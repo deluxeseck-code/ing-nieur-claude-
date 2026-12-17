@@ -92,3 +92,17 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
   - Le PDF officiel SPIVA n'a pas pu être lu (accès automatisé refusé par le site). Les chiffres viennent de reprises concordantes du tableau ; le script dit « environ neuf sur dix » pour garder une marge.
   - Ne pas publier la même semaine que la vidéo 27 (même famille « talent contre travail »).
 - **Couverture (16/12) :** `videos/X30_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est placée en toute première image de la vidéo, pendant les 0,45 s de silence avant la voix (`production/add_cover.py`) : TikTok la prend par défaut. La durée (90,8 s) et le son ne changent pas.
+
+## Essai « caméra » (17/12/2026), à valider par l'utilisateur
+- **Idée de l'utilisateur (16/12) :** au lieu de couper d'un tableau à l'autre en « poussant » l'image, c'est la caméra qui bouge, dans un monde continu.
+- **Fichier :** `videos/X30_serie_doue_contre_regulier_CAMERA.mp4`. La version REC reste la version prête : rien n'est remplacé tant que l'essai n'est pas validé.
+- **Ce qui change :**
+  - chaque plan est une pièce d'un même monde (26 pièces sur 3 étages, séparées par des murs). La caméra va de l'une à l'autre : 25 trajets (14 vers la droite, 11 vers le haut ou le bas) et 8 recadrages quand le décor ne change pas ;
+  - pendant un trajet : léger recul, flou de bouger, pilier au premier plan qui passe plus vite que le décor (profondeur), légère inclinaison ; la caméra arrive en douceur, dépasse un peu, puis se pose ;
+  - pendant les plans : lente avancée et léger flottement (caméra à l'épaule). Plus d'à-coup de zoom ni de « clic » à chaque coupe : un souffle doux accompagne chaque trajet ;
+  - les personnages sont déjà dans la pièce quand la caméra arrive (plus d'apparition en « pop ») ;
+  - ouverture : la couverture reste la 1re image (0,12 s), puis la caméra file vers la scène, arrive large et s'approche.
+- **Inchangé :** voix (0 crédit ElevenLabs), texte, sous-titres, chiffres, mixage ; durée 90,8 s.
+- **Contrôles :** 0 coupe franche détectée (seuil 0,3) contre 15 dans la version REC ; −13,0 LUFS (LRA 3,0), crête −1,0 dB ; 1re image identique à la couverture ; chaque scène rendue sans erreur avant, pendant et après son plan ; planches des trajets et de la vidéo finale vérifiées.
+- **Limites connues :** le monde reste en 2D : la profondeur est simulée (pilier au premier plan, recul), ce n'est pas de la 3D comme les vidéos de référence. Pendant certains trajets, le même personnage est visible une fraction de seconde dans deux pièces voisines, flouté par le mouvement (par exemple sur la course).
+- **Outil réutilisable :** `production/camera_rig.py` (monde, trajets, recadrages). `production/render_R30_camera.py` ne décrit que la carte des pièces et les cadrages.
