@@ -141,9 +141,18 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
   - les axes des graphiques restent entiers, ou sortent franchement du cadre ;
   - la caméra suit l'ordre des mots : plus d'aller-retour sur « 200 $ par mois » ;
   - l'étiquette « 25 ANS » s'efface quand la caméra la quitte.
-- **Mouvement, d'après la trajectoire calculée :** caméra fixe 43 % du temps, zoom avant 28 %, zoom arrière 24 %, rotation 34 %, panoramique 53 %. Les vidéos de référence mesurées le 17/12 bougent moins (fixe 55 à 67 %, rotation 7 à 14 %). J'ai gardé plus de mouvement parce que l'utilisateur l'a demandé ; à régler selon son avis.
+- **Mouvement :**
+  - mesuré sur la vidéo, avec la même méthode que pour les vidéos de référence : caméra fixe 61 % du temps, zoom avant 19 %, zoom arrière 15 %, rotation 20 %, panoramique 32 % ;
+  - vidéos de référence : fixe 55 à 67 %, rotation 7 à 14 %. La version « maison » est donc dans leur fourchette, avec un peu plus de rotation ;
+  - la trajectoire calculée donnait plus de mouvement (fixe 43 %) : la mesure sur l'image ne compte pas les trajets les plus rapides, où le flou empêche le suivi, ni pour nous ni pour les références ;
+  - à régler selon l'avis de l'utilisateur.
 - **Inchangé :** voix (0 crédit ElevenLabs), texte, sous-titres, chiffres, mixage ; durée 90,8 s.
-- **Contrôles :** ajoutés une fois la vidéo terminée.
+- **Contrôles (rendu du 17/12, 11 min 27 s) :**
+  - 90,8 s, 720 × 1280, 30 images/s ; volume −13 LUFS (LRA 3 LU) ;
+  - 1re image identique à la couverture (PSNR 39,6 dB) ;
+  - coupes franches (seuil 0,3) : 0, contre 15 dans la version REC. Au 1er rendu, il en restait une, dans la télé, à 69,2 s (barres « 9 sur 10 sous l'indice » → « ATTENTION ») : la caméra recule maintenant hors de la télé pendant le changement ;
+  - au seuil 0,2, seul le panoramique rapide du liège vers le tableau (29,6 s) ressort : c'est un mouvement continu, vérifié image par image ;
+  - 89 effets sonores, contre 106 dans la version REC : les 33 « clics » de coupe sont remplacés par 18 souffles de caméra sur les grands trajets ; aucun son de contenu ne manque.
 - **Limites connues :**
   - le dessin reste en 2D ;
   - les personnages glissent en marchant (simple balancement) ;
