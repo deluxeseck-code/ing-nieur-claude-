@@ -4,7 +4,7 @@ Référence : texte d'une vidéo d'un autre compte, collé par l'utilisateur le 
 Différences volontaires :
 - La référence affirme que le petit dernier finit le plus riche. Les grandes études disent l'inverse en moyenne : notre vidéo le dit, puis montre le moment où les cadets rattrapent (une étude européenne).
 - Aucun chiffre sans source. Pas d'image IA : tout est dessiné en code.
-Statut : brief validé par l'utilisateur (« Oui, valide », 17/12/2026), puis hook remplacé à sa demande (« Je veux un triple hook direct »). Voix générées le 17/12/2026.
+Statut : brief validé par l'utilisateur (« Oui, valide », 17/12/2026), puis hook remplacé à sa demande (« Je veux un triple hook direct »). Voix générées le 17/12/2026. Vidéo rendue le 17/12/2026, à valider par l'utilisateur (voir le bilan).
 Crédits ElevenLabs : solde vérifié avant la génération, 120 534 crédits disponibles (131 000 − 10 466). Coût annoncé par ElevenLabs : 839 crédits. Compteur après : 11 305 utilisés, soit 839 crédits dépensés et 119 695 restants. Prochaine remise à zéro le 16/01/2027.
 
 ## Voix off de la référence (texte collé par l'utilisateur le 17/12/2026)
@@ -96,3 +96,53 @@ Idée par idée (D-016) :
 - Fichiers : `production/audio_X35/01.mp3` à `12.mp3`, avec `clips.json` (horodatage mot par mot fourni par ElevenLabs) et `script.json`.
 - Durées (s) : 1 : 8,59 · 2 : 5,64 · 3 (Adam) : 4,44 · 4 (Noé) : 3,24 · 5 : 4,52 · 6 : 12,04 · 7 : 13,56 · 8 : 14,29 · 9 (Noé) : 1,96 · 10 : 10,68 · 11 : 11,96 · 12 : 7,55. Total des voix : 98,5 s.
 - Contrôle : nombre de mots horodatés égal au texte pour chaque réplique ; aucun silence de plus de 0,55 s ; niveaux moyens entre −22,3 et −19,3 dB avant normalisation.
+
+## Bilan (17/12/2026), vidéo à valider par l'utilisateur
+- **Voix :** 12 répliques générées le 17/12 (flow `lHyfnwLIQ58JOIoeoIN3`), une prise par réplique, aucune relance : **839 crédits**. Il en reste 119 695.
+- **Style : « maison ».** L'utilisateur n'avait pas encore donné son avis sur la version « maison » de la vidéo 30. J'ai choisi ce style parce que c'est sa dernière demande (« un endroit où tout se passe »), et qu'une histoire de famille se passe naturellement dans la maison. La version REC reste possible sur demande, avec les mêmes voix (0 crédit).
+- **Vidéo :** `videos/X31_serie_aine_contre_petit_dernier.mp4`.
+- **Le lieu :** le séjour de la famille, dessiné en code (monde de 4 400 × 2 160 px). De gauche à droite :
+  - la bibliothèque et l'étagère des jeux (le livre et le dé de « lecture, jeux… ») ;
+  - l'horloge, au-dessus du fauteuil : un secteur doré montre les 20 à 30 minutes de plus par jour, puis les aiguilles s'emballent sur « sur des années » ;
+  - le cadre « SOUVENIRS » : la caméra entre dans la photo du premier enfant, seul avec ses parents ;
+  - la table du dîner, au centre : Adam, le père, la mère et Noé ;
+  - la télé, où passent tous les chiffres : elle s'allume au premier chiffre, puis chaque écran glisse sur le précédent ;
+  - la porte, puis la fenêtre sur la ville : les immeubles des emplois, où Noé saute d'un poste à l'autre.
+- **Le séjour vit avec l'histoire :** Noé va jusqu'à la télé pendant l'étude européenne, puis revient à table pendant qu'on regarde par la fenêtre ; les parents se tournent vers Adam, puis rient de l'idée de Noé ; quand la caméra n'est pas sur la télé, l'écran garde la dernière image.
+- **Hook (D-019 : « iris », triple hook direct) :** la couverture reste la 1re image ; la lumière s'ouvre ensuite en cercle sur la table. Une image par coup, calée sur les mots :
+  1. « LE PETIT DERNIER / LE PLUS RICHE ? » avec un sac d'argent ;
+  2. le tampon « FAUX », puis « EN MOYENNE / L'AÎNÉ / GAGNE LE PLUS » ;
+  3. la jauge « L'AVANCE DE L'AÎNÉ / DISPARAÎT EN 10 ANS ».
+- **Caméra :**
+  - 37 plans et 36 trajets, sans aucune coupe ;
+  - à table, les visages restent à 42 % de la hauteur de l'écran, au-dessus des sous-titres ; les étiquettes sont posées en rangées au-dessus des têtes, mais plus bas que les onglets du haut de TikTok ;
+  - pour la télé, l'album et la fenêtre, la caméra plonge dans le cadre, puis en ressort en reculant dans le séjour ;
+  - sur 5 plans, la caméra part un peu plus tard (0,15 à 0,35 s) pour laisser lire la dernière étiquette.
+- **Corrections faites après les planches d'images :**
+  - les parents disparaissaient derrière la table : ils sont assis plus haut ;
+  - au 1er cadrage, les visages tombaient sous les sous-titres : tout est recadré sur les visages ;
+  - étiquettes cachées par les sous-titres ou coupées au bord (« LE RISQUE », les écrans « + 14 % » et « écart refermé », « POURQUOI ? », « OSER CHANGER », « LE PETIT DERNIER ») : déplacées ou réduites ;
+  - étiquettes trop hautes, sous les onglets du haut de TikTok (album, « MIEUX PLACÉ ») : descendues ;
+  - « PAS UNE ARRIVÉE », « ÇA COMPTE » et « PERDU D'AVANCE ? » restaient trop peu de temps : la caméra attend maintenant la fin de la phrase ;
+  - « POINT DE DÉPART » et « PLUS TÔT » s'effacent en fondu, au lieu de rester à moitié sous les sous-titres ou au bord ;
+  - Noé, debout près de la télé, était coupé au bord du plan large « ce sont des moyennes » : il se tient un peu plus à gauche et le plan est recentré.
+- **Corrections faites après le 1er rendu :** un nouveau contrôle automatique (`production/check_tags.py`) place chaque étiquette à l'écran pendant les repos de la caméra. Il a trouvé 6 défauts que les planches d'images n'avaient pas montrés :
+  - « ADAM » restait coupé au bord gauche pendant 1,1 s quand la caméra passait sur Noé : l'étiquette sort maintenant entièrement du cadre ;
+  - « EN MOYENNE », « SALAIRE STABLE », « IL BOUGE MOINS » et le tampon « AUCUN AVANTAGE » montaient sous les onglets du haut de TikTok : zoom réduit ou étiquette descendue ; le tampon est aussi plus petit (il touchait le bord gauche) ;
+  - « GRÂCE AUX ÉTUDES » était coupée de quelques pixels à droite : décalée ;
+  - et trois retouches plus fines : les étiquettes de l'album s'effacent pendant que la caméra en sort, au lieu de rester au bord puis de disparaître d'un coup ; « POINT DE DÉPART » s'efface dès que la caméra commence à monter ; « PAS UNE ARRIVÉE », « ENVOIE ÇA » et un point d'interrogation descendent un peu.
+- **Son (D-020) :** ambiance de maison le soir (couverts, horloge), ambiance de rue quand on regarde par la fenêtre, silence dans l'album ; léger écho de pièce sur les voix d'Adam et de Noé ; musique discrète, qui monte du rattrapage jusqu'à « oser changer » ; 99 effets sonores calés sur les mots.
+- **Contrôles (rendu du 17/12, 2e rendu après corrections, 10 min) :**
+  - 89,7 s, 720 × 1280, 30 images/s ; volume −13,1 LUFS (LRA 3,2 LU), crête −1,0 dB ;
+  - 1re image identique à la couverture, à la compression près (PSNR 34,5 dB) ;
+  - coupes franches (seuils 0,3 et 0,2) : une seule, à 0,3 s, le passage voulu de la couverture au séjour (iris) ;
+  - planches à mi-repos et en fin de repos de chaque plan, planche des trajets, puis planche de la vidéo finale (une image toutes les 3 s) ;
+  - contrôle des étiquettes (toutes les 0,1 s des repos) : aucun défaut de plus de 0,3 s. Il reste seulement des étiquettes qui sortent du cadre pendant un mouvement, ou qui s'effacent en fin de plan (0,1 à 0,3 s) ;
+  - mouvement mesuré sur la vidéo, avec la même méthode que pour la vidéo 30 : caméra fixe 67 % du temps, zoom avant 19 %, zoom arrière 11 %, rotation 17 %, panoramique 23 %. Vidéo 30 « maison » : fixe 61 %. Vidéos de référence : fixe 55 à 67 %, rotation 7 à 14 %. La 31 bouge donc un peu moins que la 30 : elle est au bord le plus calme de la fourchette des références, avec un peu plus de rotation.
+- **Limites connues :**
+  - le dessin reste en 2D ;
+  - « LE PETIT DERNIER », la dernière des trois réponses, arrive juste avant le petit mouvement vers « DIS-LE EN COMMENTAIRE » : l'étiquette reste visible pendant qu'elle s'efface ;
+  - à l'ouverture, on passe d'un coup de la couverture claire au séjour sombre, avant que la lumière s'ouvre : c'est l'effet voulu de l'iris.
+- **Sources :** dans la légende uniquement (Black, Devereux et Salvanes 2005 ; Kantarevic et Mechoulan 2006 ; Price 2008 ; Bertoni et Brunello 2016).
+- **À retenir :** ne pas publier le même jour que la vidéo 30 (même format « deux personnages comparés »).
+- **Outils :** `production/check_tags.py` (contrôle des étiquettes, réutilisable pour les prochaines vidéos « maison ») ; `production/render_R31.py` (personnages, accessoires, écrans de la télé, album, scène de la fenêtre) ; `production/render_R31_maison.py` (le séjour, les sons et les cadrages) ; couverture dans `production/covers.py` (`python3 covers.py 31`).
