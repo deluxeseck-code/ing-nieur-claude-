@@ -586,7 +586,8 @@ CAM = {
 SPACES = dict({n: "tele" for n in TV_ORDER}, stretch="tableau", snowball="tableau", race_start="fenetre", race_end="fenetre")
 MOVES = {"snowball": dict(hop=0.9), "calc": dict(hop=0.9),   # télé ↔ tableau : on recule franchement en chemin (on voit le salon)
          "stretch": dict(D=0.66, shift=0.16),                  # on quitte le liège juste après « aucun terminé »
-         "compound": dict(D=0.9, shift=0.35)}                  # « … le temps » : la phrase clé reste lisible avant d'entrer dans la télé
+         "compound": dict(D=0.9, shift=0.35),                  # « … le temps » : la phrase clé reste lisible avant d'entrer dans la télé
+         "caveat": dict(D=0.85, hop=0.6)}                      # la télé change d'image (barres → « ATTENTION ») pendant qu'on recule : pas de coupe
 
 PORTALS = [WC.Portal("tableau", *P_PAINT, make_feed(("stretch", "snowball"), paint_standby)),
            WC.Portal("tele", *P_TV, make_feed(TV_ORDER, tv_standby)),
