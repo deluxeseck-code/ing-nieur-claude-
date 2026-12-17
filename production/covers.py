@@ -1,6 +1,7 @@
 """Couvertures 9:16 des vidéos série (16/12/2026), dessinées en code comme les vidéos (aucune IA, D-001).
 
-Usage : python3 covers.py 27|28|29|30   → ../videos/X<n>_couverture.png (720 × 1280)
+Usage : python3 covers.py 27|28|29|30|31   → ../videos/X<n>_couverture.png (720 × 1280)
+(31 : faite dans le séjour de render_R31_maison ; à refaire avant le rendu si le décor change)
 Règles :
 - titre court (2 lignes), visage(s) des personnages, un seul visuel clé ;
 - tout ce qui compte tient dans la zone 3:4 du centre (y 160 → 1120), car la grille du profil TikTok
@@ -12,8 +13,9 @@ import importlib, os, sys
 from PIL import Image, ImageDraw, ImageEnhance
 
 NUM = sys.argv[1]
-MOD = {"27": "render_R27", "28": "render_R28", "29": "render_R29", "30": "render_R30"}[NUM]
-NAME = {"27": "X27_couverture.png", "28": "X28_couverture.png", "29": "X29_couverture.png", "30": "X30_couverture.png"}[NUM]
+MOD = {"27": "render_R27", "28": "render_R28", "29": "render_R29", "30": "render_R30", "31": "render_R31_maison"}[NUM]
+NAME = {"27": "X27_couverture.png", "28": "X28_couverture.png", "29": "X29_couverture.png", "30": "X30_couverture.png",
+        "31": "X31_couverture.png"}[NUM]
 M = importlib.import_module(MOD)
 from render_R14 import *          # font, tag, bubble, E, W, H, FLOOR, couleurs…
 import light_kit as LK
@@ -112,8 +114,26 @@ def cover_30(im):
     return im
 
 
+def cover_31(im):   # la famille à table, dans le séjour de la vidéo ; l'argent sur la table, entre les deux frères
+    t = 0.3                                   # avant la 1re étiquette du hook
+    z, cx, cy = 0.86, 2100, 1000; w, h = W / z, H / z; x0, y0 = cx - w / 2, cy - h / 2
+    world = M.draw_world(t, (0, 0, M.WW, M.WH))
+    E.NOW, E.LT, E.POP = T0, 9.0, False
+    im = world.crop((round(x0), round(y0), round(x0 + w), round(y0 + h))).resize((W, H), Image.LANCZOS)
+    sx, sy = (lambda x: (x - x0) * z), (lambda y: (y - y0) * z)
+    d = ImageDraw.Draw(im)
+    M.R.moneybag(d, sx(2100), sy(1150), 0.9)
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    tag(im, "L'AÎNÉ", sx(M.ADAM_X), sy(915), STATIC, M.ADC, WHITE, 34, -3)
+    tag(im, "LE PETIT DERNIER", min(sx(M.NOE_X), 540), sy(922), STATIC, M.NOC, WHITE, 30, 3)
+    brand(im)
+    title(im, [("QUI FINIT", WHITE, 104), ("LE PLUS RICHE ?", GOLD, 96)])
+    return im
+
+
 if __name__ == "__main__":
     im = Image.new("RGB", (W, H), (0, 0, 0))
-    im = {"27": cover_27, "28": cover_28, "29": cover_29, "30": cover_30}[NUM](im)
+    im = {"27": cover_27, "28": cover_28, "29": cover_29, "30": cover_30, "31": cover_31}[NUM](im)
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos", NAME)
     im.save(out); print(out)
