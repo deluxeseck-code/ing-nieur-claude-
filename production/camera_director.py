@@ -39,8 +39,9 @@ def zcover(r):   # zoom minimal pour qu'une image inclinée de r degrés reste d
 
 
 class Director:
-    def __init__(self, V, scene_raw, seqs, cams, cover=None, cover_hold=0.1, shutter=0.5, zmax=1.42):
+    def __init__(self, V, scene_raw, seqs, cams, cover=None, cover_hold=0.1, shutter=0.5, zmax=1.42, roll_scale=1.0):
         self.V, self.scene_raw, self.cams, self.shutter, self.zmax = V, scene_raw, cams, shutter, zmax
+        self.roll_scale = roll_scale   # atténue l'inclinaison des cadrages (pas les rotations des changements de scène)
         flat = [n for _, ns in seqs for n in ns]
         assert flat == [p[1] for p in V.PLANS], "les séquences ne suivent pas les plans de la vidéo"
         for ty, _ in seqs: assert ty in CUTS, ty
@@ -90,7 +91,7 @@ class Director:
             u = smoother((t - a[0]) / max(1e-3, b[0] - a[0]))
             x, y, r = (a[n] + (b[n] - a[n]) * u for n in (1, 2, 4)); z = math.exp(math.log(a[3]) + (math.log(b[3]) - math.log(a[3])) * u)
         x += 3 * math.sin(t * 1.1) + 2 * math.sin(t * 2.7 + 1); y += 3 * math.sin(t * 1.6 + 2) + 1.5 * math.sin(t * 3.3)
-        r += 0.3 * math.sin(t * 0.9 + 0.5)
+        r = r * self.roll_scale + 0.3 * math.sin(t * 0.9 + 0.5)
         z = min(self.zmax, max(z, zcover(r) * 1.003))
         c, s = abs(math.cos(math.radians(r))), abs(math.sin(math.radians(r)))
         hw, hh = (W * c + H * s) / (2 * z), (W * s + H * c) / (2 * z)

@@ -88,7 +88,7 @@ CAM = {
     "spiva": [K(0.0, 220, 500, 1.3, -2), K("ans,", 500, 470, 1.3, 2), K("neuf", 300, 600, 1.2, -1), K("dix", 450, 600, 1.2, 1), K("l'indice.", 360, 520, 1.05, 0), K(1.0, 360, 520, 1.08, 0)],
     "caveat": [K(0.0, 360, 330, 1.35, -2), K("promesse.", 360, 420, 1.2, 0), K(1.0, 330, 560, 1.12, 1)],
     "crash": [K(0.0, 300, 560, 1.25, 1), K("perd", 400, 560, 1.3, -1), K("tiers.", 450, 600, 1.25, -5), K(1.0, 450, 620, 1.3, -6)],
-    "quit": [K(0.0, 300, 560, 1.15, 0), K("envie", 330, 480, 1.25, 3), K("arrêter.", 500, 640, 1.36, 4), K(1.0, 505, 640, 1.4, 5)],
+    "quit": [K(0.0, 300, 560, 1.15, 0), K("envie", 330, 480, 1.25, 3), K("arrêter.", 440, 700, 1.3, 4), K(1.0, 445, 700, 1.34, 5)],
     "keep": [K(0.0, 360, 560, 1.0, 0), K("continuer", 430, 470, 1.15, -2), K(1.0, 450, 440, 1.2, -2)],
     "race_start": cam_race_start, "race_end": cam_race_end,
     "share": [K(0.0, 260, 560, 1.32, -3), K("doué", 380, 420, 1.1, 0), K(1.0, 400, 440, 1.12, 1)],
@@ -99,7 +99,9 @@ CAM = {
 
 R.V.hook_style = "camera"   # couverture → la caméra plonge dans la scène : impact, bip REC, coup à la coupe
 R.V.HOOK_SOUNDS = dict(RB.Video.HOOK_SOUNDS, camera=[("bassdrop", 0.0), ("recbeep", 0.02), ("slam", 0.28)])
-RIG = CD.Director(R.V, R.scene_raw, SEQS, CAM, cover=os.path.join(HERE, "..", "videos", "X30_couverture.png"))
+# roll_scale 0,3 : mesuré sur le 1er rendu du 2e essai, la caméra tournait 45 % du temps contre 7 à 14 % dans les vidéos
+# de référence ; on garde les rotations franches des changements de scène et on adoucit les inclinaisons dans les plans.
+RIG = CD.Director(R.V, R.scene_raw, SEQS, CAM, cover=os.path.join(HERE, "..", "videos", "X30_couverture.png"), roll_scale=0.3)
 V = RIG.install()
 
 if __name__ == "__main__":
