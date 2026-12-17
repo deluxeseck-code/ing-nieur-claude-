@@ -94,15 +94,20 @@ C'est la troisième vidéo de la famille « talent contre travail » (18, 27, 30
 - **Couverture (16/12) :** `videos/X30_couverture.png`, dessinée en code (`production/covers.py`), lisible dans la case 3:4 de la grille du profil. Elle est placée en toute première image de la vidéo, pendant les 0,45 s de silence avant la voix (`production/add_cover.py`) : TikTok la prend par défaut. La durée (90,8 s) et le son ne changent pas.
 
 ## Essai « caméra » (17/12/2026), à valider par l'utilisateur
-- **Idée de l'utilisateur (16/12) :** au lieu de couper d'un tableau à l'autre en « poussant » l'image, c'est la caméra qui bouge, dans un monde continu.
-- **Fichier :** `videos/X30_serie_doue_contre_regulier_CAMERA.mp4`. La version REC reste la version prête : rien n'est remplacé tant que l'essai n'est pas validé.
+- **Idée de l'utilisateur (16/12) :** au lieu de couper d'un tableau à l'autre en « poussant » l'image, c'est la caméra qui bouge.
+- **1er essai, refusé :** chaque plan était une pièce d'un même monde, séparée par des murs, et la caméra allait de pièce en pièce (25 trajets). Avis de l'utilisateur : « Non c'est pas ça exactement, c'est la caméra qui bouge dans un monde zoom arrière avant tournée rotation ainsi de suite mais parfois si c'est long, on change ». Ce code reste dans `production/camera_rig.py` et dans l'historique git (commit 0b1989c).
+- **2e essai :** `videos/X30_serie_doue_contre_regulier_CAMERA.mp4` (remplace le 1er essai). La version REC reste la version prête : rien n'est remplacé tant que l'essai n'est pas validé.
 - **Ce qui change :**
-  - chaque plan est une pièce d'un même monde (26 pièces sur 3 étages, séparées par des murs). La caméra va de l'une à l'autre : 25 trajets (14 vers la droite, 11 vers le haut ou le bas) et 8 recadrages quand le décor ne change pas ;
-  - pendant un trajet : léger recul, flou de bouger, pilier au premier plan qui passe plus vite que le décor (profondeur), légère inclinaison ; la caméra arrive en douceur, dépasse un peu, puis se pose ;
-  - pendant les plans : lente avancée et léger flottement (caméra à l'épaule). Plus d'à-coup de zoom ni de « clic » à chaque coupe : un souffle doux accompagne chaque trajet ;
-  - les personnages sont déjà dans la pièce quand la caméra arrive (plus d'apparition en « pop ») ;
-  - ouverture : la couverture reste la 1re image (0,12 s), puis la caméra file vers la scène, arrive large et s'approche.
+  - la caméra vit dans chaque décor : zoom arrière pour révéler, zoom avant sur ce qui est dit, panoramique d'un personnage à l'autre, légère rotation ; elle suit ce qui bouge (la boule de neige, les deux courbes, les coureurs). Chaque cadrage est calé sur un mot de la voix ;
+  - le décor ne change que 14 fois après l'ouverture (environ toutes les 6 s), toujours par un mouvement de caméra : zoom avant, zoom arrière, rotation, panoramique rapide (gauche, droite, haut, bas), avec un vrai flou de bouger ;
+  - dans un même décor, la caméra passe d'un plan au suivant par un recadrage rapide (19 fois), sans coupe ;
+  - plus de murs ni de grille ; léger flottement de caméra à l'épaule en continu ;
+  - ouverture : la couverture reste la 1re image, puis la caméra plonge dedans (zoom avant) vers la scène.
 - **Inchangé :** voix (0 crédit ElevenLabs), texte, sous-titres, chiffres, mixage ; durée 90,8 s.
-- **Contrôles :** 0 coupe franche détectée (seuil 0,3) contre 15 dans la version REC ; −13,0 LUFS (LRA 3,0), crête −1,0 dB ; 1re image identique à la couverture ; chaque scène rendue sans erreur avant, pendant et après son plan ; planches des trajets et de la vidéo finale vérifiées.
-- **Limites connues :** le monde reste en 2D : la profondeur est simulée (pilier au premier plan, recul), ce n'est pas de la 3D comme les vidéos de référence. Pendant certains trajets, le même personnage est visible une fraction de seconde dans deux pièces voisines, flouté par le mouvement (par exemple sur la course).
-- **Outil réutilisable :** `production/camera_rig.py` (monde, trajets, recadrages). `production/render_R30_camera.py` ne décrit que la carte des pièces et les cadrages.
+- **Contrôles :** rendu en cours ; contrôles ajoutés une fois la vidéo terminée.
+- **Limites connues :**
+  - le dessin reste en 2D, ce n'est pas de la 3D comme dans les vidéos de référence ;
+  - zoomé jusqu'à 1,4×, le dessin est un peu moins net ;
+  - pendant le fondu très court (0,14 s) entre deux plans d'un même décor, un personnage peut apparaître en double, flouté par le mouvement.
+- **Piste pour les prochaines vidéos :** les vidéos de référence changent de décor 3 à 6 fois en tout ; la vidéo 30 a beaucoup de tableaux différents (graphiques, calendrier, colline, course). Pour que la caméra se promène davantage, il faudrait écrire le storyboard autour de moins de décors, plus riches. À décider avec l'utilisateur.
+- **Outils :** `production/camera_director.py` (le « réalisateur » : cadrages calés sur les mots, transitions, flou de bouger) ; `production/render_R30_camera.py` ne décrit que les séquences et les cadrages de la vidéo 30.
