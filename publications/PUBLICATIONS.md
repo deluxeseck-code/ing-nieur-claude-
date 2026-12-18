@@ -886,7 +886,7 @@ Histoire inventée, contenu éducatif. Ce sont des moyennes : chaque famille est
 #fratrie #aine #petitdernier #famille #salaire #carriere #educationfinanciere #mrseck
 
 **Version courte TikTok :**
-L'aîné gagne plus… puis le petit dernier rattrape 👀 Et toi, t'es lequel ? #fratrie #famille #mrseck
+L'aîné gagne plus… puis le petit dernier rattrape 👀 (en moyenne) #fratrie #famille #mrseck
 
 **Description courte (Instagram, Facebook, YouTube Shorts) :**
 En moyenne, l'aîné gagne plus que le petit dernier… mais dans une étude européenne, l'écart a disparu en dix ans 👀 Les cadets ont changé de poste plus tôt et plus souvent, pour des postes mieux payés. Ce sont des moyennes. Histoire inventée. Sources : Black et al. 2005 ; Kantarevic et Mechoulan 2006 ; Price 2008 ; Bertoni et Brunello 2016.
