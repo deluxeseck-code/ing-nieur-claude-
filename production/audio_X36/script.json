@@ -1,0 +1,74 @@
+[
+ {
+  "text": "Ta mère garde ton enfant gratuitement ? Elle pourrait être payée. Une partie par la CAF… et l'État te rend la moitié du reste.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "HOOK"
+ },
+ {
+  "text": "Voici Sarah, aide-soignante. Trois matins par semaine, sa mère Martine garde Léo, deux ans. Gratuitement.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "SITUATION"
+ },
+ {
+  "text": "Maman, j'aimerais te payer… mais je peux pas.",
+  "who": "SARAH",
+  "voice": "Stéphanie",
+  "step": ""
+ },
+ {
+  "text": "Laisse, ma chérie. C'est avec plaisir.",
+  "who": "MARTINE",
+  "voice": "Loulou",
+  "step": ""
+ },
+ {
+  "text": "Pourtant, une aide existe pour ça : le C.M.G., le complément de libre choix du mode de garde. Il faut un enfant de moins de six ans, ou de moins de douze ans si tu l'élèves seul. Et que toi ou ton conjoint travailliez.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "TENSION"
+ },
+ {
+  "text": "Sarah devient l'employeuse de sa mère. Un contrat de garde d'enfant à domicile, puis la demande de C.M.G. à la CAF. Chaque mois, elle déclare les heures sur Pajemploi.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "EXPLICATION"
+ },
+ {
+  "text": "Avec l'option Pajemploi plus, c'est Pajemploi qui verse le salaire à Martine. Sarah ne paie que ce qui reste après l'aide.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": ""
+ },
+ {
+  "text": "Attention au piège : la garde doit se faire chez Sarah. Si Léo va chez sa grand-mère, pas d'aide… sauf si Martine est assistante maternelle agréée.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": ""
+ },
+ {
+  "text": "Combien ? Ça dépend des heures et des revenus de Sarah : plus ses revenus sont modestes, plus la CAF paie. Et sur ce qu'elle paie encore, elle récupère la moitié en crédit d'impôt. Case sept D.B.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "DÉMONSTRATION"
+ },
+ {
+  "text": "Et ma retraite, alors ?",
+  "who": "MARTINE",
+  "voice": "Loulou",
+  "step": ""
+ },
+ {
+  "text": "Martine est partie à la retraite à taux plein avant 2027 : elle garde toute sa pension. Pour un départ à partir de 2027, les règles changent. Vérifie avant.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": ""
+ },
+ {
+  "text": "Ce n'est pas tricher : ce sont de vraies heures, déclarées et payées. Si ta famille garde déjà ton enfant, son temps a une valeur. Et une aide existe pour le payer.",
+  "who": "MR SECK",
+  "voice": "Kev",
+  "step": "ENSEIGNEMENT"
+ }
+]
