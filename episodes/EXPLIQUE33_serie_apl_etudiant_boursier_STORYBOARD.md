@@ -133,7 +133,15 @@ Le lieu : la colocation de Kenza et Rayan, un soir de décembre. Séjour avec co
 - **Démonstration** : deux barres, 6 900 € (boursier) et 8 600 € (non-boursier), l'écart « +1 700 € » en doré, puis « SANS GAGNER UN CENTIME ». Petite mention « montants 2026 ». Le doré dit « revenus comptés », jamais « aide perdue ».
 - **La démarche** : le portail de l'ordinateur. « Mon Compte », puis le bandeau rouge « Alerte », puis « Ton statut : BOURSIER », avec une coche dessinée.
 - **Enseignement** : deux étiquettes « CROUS = BOURSE » et « CAF = AIDE AU LOGEMENT » (du texte, pas les logos), puis « TU N'ES BOURSIER QUE SI TU L'AS CONFIRMÉ » et « CHAQUE ANNÉE ».
-- **Son (D-020)** : appartement le soir (ville au loin, frigo), notification, glissement de doigt, figement, clavier, clic, tampon.
+- **Son (D-020 et D-023, catégorie entre parenthèses)** :
+  - Lit sonore : appartement le soir (ville au loin, frigo). Bruits réels pour les gestes : pouce sur l'écran, clavier de Kenza, coussin du canapé.
+  - Hook : notification quand le bandeau rouge apparaît (Banque). Pendant le figement : battement de cœur, puis le lit sonore se coupe (Psychologie). Son grave sur « ton aide baisse » (Danger).
+  - Forfait : whoosh quand « TES VRAIS REVENUS » se barre (Révélation) ; pièces quand l'aide monte sur la balançoire (Argent).
+  - Demande annuelle : alarme courte quand janvier passe en « NON-BOURSIER » (Danger).
+  - Démonstration : touches de calculatrice et bip du résultat sur l'écart de 1 700 € (Calcul) ; impact sur « sans avoir gagné un centime » (Révélation).
+  - Démarche : clics et clavier sur le portail (Calcul) ; notification positive sur « BOURSIER » coché (Succès).
+  - Enseignement : halo doux sur « CHAQUE ANNÉE » (Succès), sans fanfare : la fin reste sobre.
+  - Sons à fabriquer pour cette vidéo : alarme courte, calculatrice, notification positive.
 - **Couverture** : Rayan sur le canapé, le téléphone avec le bandeau « ALERTE ». Titre court, par exemple « BOURSIER ? » / « RÉPONDS À LA CAF ».
 - **Contrôles** : couverture = première image ; `check_tags.py` sans défaut de plus de 0,3 s ; −13 LUFS.
 

@@ -150,3 +150,28 @@ Document fourni par l'utilisateur : « PROMPT MAÎTRE — Direction éditoriale,
 - **Processus** : recherche → opportunités → analyse concurrentielle → problèmes → sélection → création → contrôle qualité → validation humaine → programmation → publication → analyse → amélioration.
 - **Rapport quotidien** en 10 points (concurrents, vidéos analysées, opportunités, tendances, problèmes, idées, scripts, publications, résultats, recommandations classées). Les rapports sont rangés dans `veille/`.
 - Première mission : rapport stratégique n° 1 (`veille/RAPPORT_STRATEGIQUE_01.md`).
+
+## D-023 — Vocabulaire sonore : chaque son a un sens (19/12/2026)
+Tableau fourni par l'utilisateur : « 1. Les catégories d'effets sonores ». Les colonnes « Déjà dans `fx.py` » et « À fabriquer » ont été ajoutées après comparaison avec le moteur.
+
+| Catégorie | Effets sonores | Utilisation | Déjà dans `fx.py` | À fabriquer |
+|---|---|---|---|---|
+| Argent | cash, pièces, billets, tiroir-caisse | revenus, dépenses, économies | `cash`, `coin` | billets (liasse qu'on feuillette), tiroir-caisse |
+| Richesse | coffre-fort, serrure, ouverture de coffre | patrimoine, accumulation | — | molette de coffre, serrure, porte lourde |
+| Investissement | bourse, cloche, graphique électronique | actions, marchés, placements | `counter` (approchant) | cloche d'ouverture de séance, bips de graphique |
+| Business | caisse, transaction, machine, imprimante | entrepreneuriat, ventes | `cash`, `type` | imprimante de ticket, machine |
+| Banque | paiement, carte bancaire, notification | comptes, virements, crédits | `card_tap`, `ding` | bip de terminal de paiement |
+| Psychologie | battement de cœur, suspense, silence | peur, décisions, erreurs | `heartbeat`, `sting`, `riser` ; le silence = couper le lit sonore | — |
+| Révélation | whoosh, impact, bass drop | découverte, retournement | `whoosh`, `hit`, `cine_hit`, `slam`, `bassdrop`, `boom` | — |
+| Calcul | clic, clavier, calculatrice | démonstrations financières | `click`, `type`, `ui_tick`, `counter` | touches de calculatrice et bip du résultat |
+| Danger | alarme, buzzer, son grave | risques, dettes, pièges | `buzzer`, `hit`, `cine_hit` | alarme courte |
+| Succès | petite fanfare, notification positive | objectifs atteints | `ding`, `shimmer`, `sparkle` | petite fanfare (trois notes qui montent), notification positive (deux notes qui montent) |
+
+Application proposée le 19/12/2026 (à confirmer par l'utilisateur) :
+- Un son garde le même sens d'une vidéo à l'autre, pour que le spectateur le reconnaisse. Exemple : le son d'argent ne sert pas pour une simple étiquette.
+- Le `pop` générique (22 fois dans la vidéo 32, plus 11 `ding`) laisse la place au son de la catégorie du plan. Les étiquettes neutres gardent un `ui_tick` discret.
+- Avec D-020 : les actions jouées par les personnages gardent des bruits réels (porte, clés, carte posée). Les sons de catégorie accompagnent les schémas et les étiquettes. Les sons appuyés (buzzer, fanfare) restent courts et discrets, jamais au milieu d'une réplique d'un personnage.
+- Un son par idée (D-016), pas un par mot.
+- Tous les sons sont fabriqués par code dans `fx.py`, sans IA, comme le reste. Un son manquant est fabriqué quand une vidéo en a besoin.
+- Le storyboard indique la catégorie de chaque son prévu.
+- Première vidéo concernée : la 33.
