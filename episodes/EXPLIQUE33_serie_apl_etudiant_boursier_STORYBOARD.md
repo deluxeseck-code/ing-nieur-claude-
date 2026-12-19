@@ -200,3 +200,35 @@ Code : `production/render_R33.py` (minutage, personnages, page « Mon Compte » 
 - la règle des étudiants hors UE depuis le 1er juillet 2026 (F1563) ;
 - le numéro de la CAF pour l'aide au logement étudiant, 09 69 32 52 52, sans les horaires (F1563 et une fiche CAF de 2024 ne donnent pas les mêmes) ;
 - « montants 2026 ; ceux de 2027 sont fixés au 1er janvier ».
+
+## Contrôles du rendu final (19/12/2026)
+`videos/X33_serie_apl_etudiant_boursier.mp4` :
+- 83,4 s, 720 × 1280, 30 images/s (2 500 images), son présent.
+- −13,0 LUFS, LRA 2,6 LU, crête −1,2 dBFS. Aucun silence de plus de 0,6 s.
+- Une seule « coupe » détectée (seuils 0,3 et 0,2), à 0,3 s : la sortie de la couverture et le flash blanc du figement, voulus. Aucune autre.
+- 1re image = couverture (PSNR 33,8 dB : l'écart vient de la compression).
+- `check_tags.py` : aucun défaut de plus de 0,3 s. Il reste 8 cas d'un seul échantillon, pendant un fondu ou l'arrivée d'un mot « slam » ou d'un tampon.
+- `--check` : OK (caméra et images de chaque plan). Après l'arrêt du 1er rendu à 47 s, chaque image de 47 s à la fin a aussi été calculée : aucune erreur.
+
+## Bilan (19/12/2026)
+- **Crédits** : 816 pour les 11 voix (812 prévus). Le compteur ElevenLabs indique 25 226 crédits utilisés sur 131 000 le 19/12 (105 774 restants). Entre le bilan de la vidéo 32 (21 980) et les voix de la 33 (24 410), 2 430 crédits ont été utilisés ailleurs que pour ces vidéos ; rien depuis les voix de la 33.
+- **Durée** : 83,4 s, un peu au-dessus des 80 s prévues. Le passage le plus dense est celui du tableau et du planning (25 à 45 s) : forfait, bascule, demande annuelle, puis la bascule dans l'autre sens.
+- **Corrigé pendant la fabrication** :
+  - Kenza dessinée en entier (jambes visibles sous le bureau) : découpée au niveau du bureau ;
+  - étiquette « NON-BOURSIER » plus large que sa barre ; coins du planning ;
+  - bulle de téléphone : le bandeau balayé débordait de l'écran ;
+  - sur le tableau : pièces collées à « UN FORFAIT », flèche qui touchait la boîte FORFAIT après la bascule, flèche de l'aide hors du tableau ; bascule adoucie (7° puis −9°) ;
+  - badge « ! » qui cachait « 2026 » sur le planning ; étiquette « +1 700 € » qui cachait le pointillé ;
+  - tampon « NON-BOURSIER » et phrase « QUE SI TU L'AS CONFIRMÉ » visibles à peine 0,1 s avant le départ de la caméra : départs retardés, et la phrase arrive dès « que » ;
+  - bulles coupées au bord du cadre : chaque bulle se retire quand la caméra cadre l'autre personnage ;
+  - rangées du planning coupées en haut des gros plans de Rayan : cadrages redescendus ;
+  - étiquettes du hook trop haut (sous les boutons de TikTok) : cadrage du hook abaissé ;
+  - étiquettes d'explication restées sur l'écran de Kenza après la sortie du portail : elles s'effacent, il reste la vraie page ;
+  - deux erreurs qui arrêtaient le rendu : un mot-clé mal écrit (« sans#2 »), et la barre du graphique au tout début de sa montée (hauteur nulle). Le 1er rendu s'est arrêté à 47 s ; le 2e est complet.
+- **Leçons pour les prochaines vidéos « maison »** :
+  - Deux bulles voisines : un cadrage sur un seul personnage coupe toujours l'autre bulle. Retirer la bulle de celui qu'on ne cadre pas.
+  - Un tampon ou un mot « slam » posé sur le dernier mot d'un plan ne reste que 0,1 à 0,3 s à l'arrêt, car la caméra part 0,55 × D avant la fin du plan. Retarder le départ (`MOVES`, `shift`) ou montrer le texte plus tôt dans la phrase.
+  - En sortant d'un portail, retirer les étiquettes d'explication de l'écran : de loin, on ne voit plus que la vraie page.
+  - `check_tags.py` compte chaque étiquette dessinée, même dans une image calculée puis jetée : ne calculer que ce qui s'affiche.
+  - Une planche tombe rarement sur l'image exacte où une forme part de zéro. Avant le rendu complet, calculer chaque image des passages animés (graphiques, barres).
+- **À surveiller après publication** : la rétention entre 25 et 45 s (tableau et planning), et les commentaires qui demandent « combien je perds ? ». La vidéo et la légende donnent l'écart de forfait (1 700 €), jamais une perte en euros, qui dépend de chaque situation (D-022).
