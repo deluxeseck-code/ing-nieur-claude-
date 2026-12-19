@@ -1,7 +1,7 @@
 # EXPLIQUÉ n° 32 — « Ta mère garde ton enfant gratuitement ? Elle pourrait être payée. » (format SÉRIE)
 
 Référence : vidéo envoyée le 18/12/2026 sans texte (69,7 s dont 4 s de carton TikTok final, animation 3D, @bmfbusiness, le compte de la référence de la vidéo 26). On reprend seulement le SUJET : être aidé par la CAF pour payer un proche qui garde son enfant. Pas les personnages, pas les noms, pas l'exemple chiffré, pas le montage.
-Statut : brief v1 du 18/12/2026, **à valider par l'utilisateur**. Aucune voix générée, aucun crédit dépensé.
+Statut : brief validé par l'utilisateur le 18/12/2026 (« Validé »). 12 voix générées (750 crédits, une prise par réplique). Vidéo rendue le 19/12/2026 : `videos/X32_serie_mamie_payee_par_la_caf.mp4`, **à valider avant toute publication** (D-022).
 
 ## Voix off de la référence (reconstituée)
 Le texte vient des sous-titres affichés, lus image par image (6 images par seconde). L'audio n'a pas été transcrit.
@@ -97,6 +97,11 @@ Sans CTA, comme la vidéo 31 après « Enlève le cta ».
 11. MR SECK : Martine est partie à la retraite à taux plein avant 2027 : elle garde toute sa pension. Pour un départ à partir de 2027, les règles changent. Vérifie avant.
 12. ENSEIGNEMENT — MR SECK : Ce n'est pas tricher : ce sont de vraies heures, déclarées et payées. Si ta famille garde déjà ton enfant, son temps a une valeur. Et une aide existe pour le payer.
 
+**Texte enregistré (19/12/2026) : trois écarts avec la v1, voulus.**
+- « le C.M.G. » au lieu de « le CMG », pour que la voix épelle le sigle. L'écran affiche « CMG ».
+- « Case sept D.B. » au lieu de « Case sept D B. », même raison. L'écran affiche « 7DB ».
+- Réplique 9 : « plus ses revenus sont modestes » au lieu de « plus ils sont modestes ». Dans la v1, « ils » pouvait renvoyer aux heures.
+
 **Audit (D-021) :**
 - Triple hook direct, une idée par phrase :
   1. la situation, en question (« Ta mère garde ton enfant gratuitement ? ») ;
@@ -130,8 +135,64 @@ Le lieu : l'appartement de Sarah, le matin. C'est aussi la règle de la vidéo :
 - **Son (D-020)** : appartement le matin (horloge, rue au loin), jouets en bois, clés et porte, clavier, notification de téléphone, tampon, papier, aimant du frigo.
 - **Contrôles** : couverture = première image ; `check_tags.py` sans défaut de plus de 0,3 s ; −13 LUFS.
 
-## Légende (à écrire après le rendu)
-Sources ci-dessus. On y ajoute :
-- le simulateur officiel du CMG (caf.fr) ;
-- la règle du foyer fiscal pour le crédit d'impôt ;
-- le fait que le salaire de la grand-mère est un vrai salaire, déclaré.
+## Plans réalisés (19/12/2026) : écarts avec les plans prévus
+Code : `production/render_R32.py` (minutage, personnages, accessoires, scènes de la télé et de la fenêtre) et `production/render_R32_maison.py` (l'appartement, les portails, les étiquettes, les sons, la caméra). 34 plans, 83,4 s.
+- **Hook « whip »** : la caméra file bien de la porte d'entrée jusqu'au tapis. Martine est déjà assise dans son fauteuil (elle n'entre pas), pour que le hook reste lisible en 2 s.
+  - Les étiquettes sont « GRATUIT ? », « PAYÉE ? », puis « LA CAF PAIE UNE PARTIE » et « L'ÉTAT REND 50 % DU RESTE ». Le « CAF + IMPÔTS » prévu était moins clair.
+- **Situation et dialogue** : comme prévu. Martine fait non de la main pendant « Laisse, ma chérie ».
+- **Le CMG (télé)** : 2 lignes cochées au lieu de 3. « ENFANT DE MOINS DE 6 ANS » porte en sous-ligne « OU 12 ANS SI TU L'ÉLÈVES SEUL ». « UN TRAVAIL » porte en sous-ligne « TOI OU TON CONJOINT ». La voix dit deux conditions, l'écran suit la voix.
+- **Démarches** : contrat signé, ordinateur « DEMANDE DE CMG » puis « ENVOYÉE », soleils puis coches sur le planning mural, téléphone Pajemploi « DÉCLARÉ ».
+- **Pajemploi+** : un arc doré « SALAIRE » où voyage un billet, du téléphone de Sarah à celui de Martine (« REÇU »). Puis une barre « AIDE » et « SARAH PAIE LE RESTE », marquée « (schéma) » : la part de l'aide n'est pas un vrai chiffre.
+- **Le piège (fenêtre)** :
+  - Martine et Léo, tout petits, traversent la rue jusqu'à la maison de Martine.
+  - « CHEZ MARTINE », croix et tampon « PAS D'AIDE ».
+  - Sur « sauf », la croix s'efface, puis viennent « SAUF » et le badge « ASSISTANTE MATERNELLE AGRÉÉE ».
+- **Combien (frigo)** :
+  - « COMBIEN ? », « HEURES », « REVENUS », « ÇA DÉPEND ».
+  - Deux jauges : les revenus baissent (« MODESTES »), l'aide CAF monte (« PLUS D'AIDE »).
+  - La barre de « CE QU'ELLE PAIE ENCORE » : une moitié part en « −50 % » et « CRÉDIT D'IMPÔT ».
+  - La feuille « IMPÔTS », case « 7DB » entourée.
+- **Retraite (buffet)** :
+  - Lettre « RETRAITE » avec le tampon « TAUX PLEIN », puis « AVANT 2027 » avec une coche dessinée : la police n'a pas le signe ✓.
+  - « ELLE GARDE TOUTE SA PENSION ».
+  - Page de calendrier « À PARTIR DE 2027 » et « LES RÈGLES CHANGENT ».
+  - Une loupe qui grossit vraiment « 2027 » (elle ne le cache pas), puis « VÉRIFIE AVANT ».
+- **Fin** : « CE N'EST PAS TRICHER » et « VRAIES HEURES / DÉCLARÉES / PAYÉES », cochés. Puis « TA FAMILLE », qui s'efface pour « SON TEMPS A UNE VALEUR ». Plan large final avec « UNE AIDE EXISTE ».
+- **Couverture** : `videos/X32_couverture.png`, dessinée dans le même décor (Martine dans son fauteuil, Léo sur le tapis, une pièce entre eux). Titre « TA MÈRE GARDE TON ENFANT ? », étiquette « ELLE POURRAIT ÊTRE PAYÉE » (la phrase de la voix).
+
+## Légende
+Écrite le 19/12/2026 dans `publications/PUBLICATIONS.md` (vidéo n° 32), avec les sources ci-dessus.
+- Correction avant d'écrire : le simulateur officiel n'est pas sur caf.fr. La FAQ de la CAF (« Réforme du CMG : la foire aux questions ») renvoie au « simulateur disponible sur le site de l'Urssaf service Pajemploi ». C'est celui que cite la légende, avec « résultat indicatif ».
+- La légende dit aussi la règle du foyer fiscal pour le crédit d'impôt, et que le salaire est un vrai salaire, déclaré.
+
+## Contrôles du rendu final (19/12/2026)
+`videos/X32_serie_mamie_payee_par_la_caf.mp4` :
+- 83,4 s, 720 × 1280, 30 images/s (2 501 images), son présent.
+- −12,9 LUFS, LRA 2,9 LU, crête −1,2 dBFS. Aucun silence de plus de 0,6 s.
+- Aucune coupe (seuil 0,3). Au seuil 0,2, seule l'entrée dans le décor après la couverture (0,3 s).
+- 1re image = couverture (PSNR 33,3 dB : l'écart vient de la compression).
+- `check_tags.py` : aucun défaut de plus de 0,3 s. Il reste 10 cas d'un seul échantillon, pendant un fondu ou l'arrivée d'un mot « slam ».
+- `--check` : OK (caméra et images de chaque plan).
+
+## Bilan (19/12/2026)
+- **Crédits** : 750 pour les 12 voix, comme prévu. Le compteur ElevenLabs indique 21 980 crédits utilisés sur 131 000 le 19/12 (109 020 restants). 9 925 crédits ont été utilisés hors de cette session :
+  - 7 603 entre la fin de la vidéo 31 et les voix de la 32 ;
+  - 2 322 depuis les voix de la 32.
+- **Durée** : 83,4 s, au-dessus des 75 à 80 s prévus (la référence faisait 66 s sans le carton final). Le passage le plus exposé à la perte d'attention est celui des démarches (29 à 45 s) : trois actions de suite, à la même table.
+- **Corrigé pendant la fabrication** :
+  - étiquettes coupées au bord ou trop près des sous-titres (MARTINE, 3 MATINS, PAJEMPLOI +, REÇU, SARAH PAIE LE RESTE, MODESTES, EMPLOYEUSE, −50 %, LES RÈGLES CHANGENT, POUR LA GARDE) ;
+  - « SAUF » et « SON TEMPS » trop haut (sous les boutons de TikTok) ;
+  - signe ✓ absent de la police, remplacé par une coche dessinée ;
+  - suspension qui chevauchait le planning, retirée ;
+  - barre de l'impôt coupée en deux avant « moitié » ;
+  - caméra qui partait avant la fin de la phrase (3 départs retardés) ;
+  - loupe opaque qui cachait « 2027 » : elle grossit maintenant le chiffre ;
+  - tour de cubes qui se lisait « O-É-L » de haut en bas ;
+  - trois plans (PIÈGE, jauges du frigo, feuille d'impôts) dont les objets se posaient d'un coup sur les étiquettes qui s'effaçaient : ils arrivent en fondu.
+- **Leçons pour les prochaines vidéos « maison »** :
+  - Dans un portail (télé, fenêtre), la caméra ne monte jamais au-dessus du haut de la scène. Au zoom 1,2, une étiquette de la scène doit rester sous y ≈ 170, sinon elle passe sous les boutons de TikTok.
+  - Un objet opaque qui arrive au début d'un plan, là où les étiquettes du plan précédent s'effacent encore, doit arriver en fondu (`FADE_IN`). Pas pour un objet repris du plan précédent : il pâlirait.
+  - Placer dès le décor les objets qu'une flèche reliera plus tard (le téléphone de Martine), pour que les deux bouts tiennent dans le même cadre.
+  - Relire la page officielle avant de citer un outil : la FAQ de la CAF renvoie au simulateur de l'Urssaf service Pajemploi, pas à caf.fr.
+- **À surveiller après publication** : la rétention vers 30 s (démarches), et si les commentaires demandent « combien ? ». La légende renvoie au simulateur sans donner de chiffre (D-022).
+

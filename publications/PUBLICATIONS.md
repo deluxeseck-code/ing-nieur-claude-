@@ -861,6 +861,41 @@ Le plus brillant à l'oral n'est pas toujours celui qui réussit le mieux 🎤 U
 **Commentaire épinglé :**
 Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 
+## Vidéo n° 32 — Ta mère garde ton enfant gratuitement ? Elle pourrait être payée. (format SÉRIE, version « maison »)
+
+- **Fichier :** `videos/X32_serie_mamie_payee_par_la_caf.mp4` (série : Sarah / Martine / Léo / MR SECK, D-015 à D-022 ; un seul lieu, l'appartement de Sarah, où la caméra se promène sans couper ; hook « whip »).
+- **Statut : rendue le 19/12/2026, à valider par l'utilisateur.** 12 voix (750 crédits), sans CTA.
+- Couverture : `videos/X32_couverture.png` (dessinée en code), en toute première image de la vidéo : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
+- Le simulateur cité est celui de l'Urssaf service Pajemploi : c'est celui que la FAQ de la CAF indique (pas un simulateur de caf.fr).
+
+**Titre (YouTube Shorts) :**
+Ta mère garde ton enfant gratuitement ? Elle pourrait être payée 👀
+
+**Légende :**
+Martine garde Léo trois matins par semaine, gratuitement. Sa fille Sarah aimerait la payer… mais elle ne peut pas. 👀
+👶 Le CMG (complément de libre choix du mode de garde) aide à payer la personne qui garde ton enfant chez toi, et ça peut être sa grand-mère. Il faut un enfant de moins de 6 ans (moins de 12 ans si tu l'élèves seul), et que toi ou ton conjoint travailliez.
+📝 Les démarches : un contrat de travail, la demande de CMG à la CAF, puis chaque mois la déclaration des heures sur Pajemploi. Avec Pajemploi+ (et l'accord de la salariée), c'est Pajemploi qui verse le salaire : tu ne paies que ce qui reste après l'aide.
+⚠️ La garde doit se faire chez toi, pas chez elle, sauf si elle est assistante maternelle agréée.
+💶 Le montant dépend des heures et de tes revenus : plus ils sont modestes, plus l'aide est forte ; avec des revenus élevés, elle peut tomber à zéro. Pour l'estimer : le simulateur de l'Urssaf service Pajemploi (résultat indicatif).
+🧾 Sur ce que tu paies encore, 50 % en crédit d'impôt (case 7DB), si la personne ne fait pas partie de ton foyer fiscal.
+👵 Partie à la retraite à taux plein avant 2027 : elle garde toute sa pension. Pour une première pension à partir du 1er janvier 2027, les règles changent : vérifie avant.
+Ce n'est pas tricher : de vraies heures, déclarées et payées.
+
+Histoire inventée, contenu éducatif. Sources : service-public.gouv.fr (fiches F39152 et F13243, actualité A18914) ; caf.fr (« Réforme du CMG : la foire aux questions ») ; impots.gouv.fr (« Emploi à domicile », case 7DB) ; BOFiP BOI-IR-RICI-150-10 et BOI-IR-RICI-150-20.
+
+**Hashtags :**
+#CMG #CAF #gardedenfant #grandsparents #pajemploi #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+Ta mère garde ton enfant gratuitement ? Elle pourrait être payée 👀 #CAF #gardedenfant #mrseck
+
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
+Ta mère garde ton enfant chez toi ? Avec le CMG, tu peux l'employer et la CAF t'aide à la payer ; sur ce qui reste, 50 % en crédit d'impôt (case 7DB). Le montant dépend de tes revenus : simulateur de l'Urssaf service Pajemploi. Histoire inventée. Sources : service-public.gouv.fr (F39152, F13243, A18914), caf.fr, impots.gouv.fr, BOFiP.
+#CAF #gardedenfant #mrseck
+
+**Commentaire épinglé :**
+Qui garde ton enfant quand tu travailles ? Réponds en un mot 👇
+
 ## Vidéo n° 31 — L'aîné gagne plus. Puis le petit dernier rattrape. (format SÉRIE, version « maison »)
 
 - **Fichier :** `videos/X31_serie_aine_contre_petit_dernier.mp4` (série : Adam / Noé / MR SECK, D-015 à D-022 ; un seul lieu, la maison, où la caméra se promène sans couper ; hook « iris »).
