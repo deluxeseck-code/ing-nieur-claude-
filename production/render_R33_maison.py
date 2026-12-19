@@ -398,7 +398,7 @@ def board_b(im, d, tt):
         a = tt - T(6, wd) + 0.05
         if a <= 0: continue
         p = ease(min(1.0, a / 0.5)); top = base - amount * BAR["scale"] * p
-        d.rectangle([x - BAR["w"], top, x + BAR["w"], base - 3], fill=col)
+        if top < base - 4: d.rectangle([x - BAR["w"], top, x + BAR["w"], base - 3], fill=col)   # la barre part de zéro
         if p > 0.6: d.text((x, base - 22), lab, font=font(17 if len(lab) > 9 else 20), fill=WHITE, anchor="mm")
         if a > 0.45: d.text((x, top - 24), wd + " €", font=font(28), fill=BLACK_M, anchor="mm")
     g = tt - T(6, "1 700") + 0.05
