@@ -622,3 +622,44 @@ def bureau_bed(total, seed=91):
     while k < total - 1:   # gobelet / tasse posée
         s = _room(clink("plate", int(k * 31)) * 0.05, 0.4, 0.4, int(k)); i = int(k * SR); m = min(len(s), n - i); y[i:i + m] += s[:m]; k += r.uniform(8, 15)
     return y
+
+# ---- D-023 (19/12/2026) : sons fabriqués pour la vidéo 33. Chaque catégorie garde un sens (Danger, Calcul, Succès),
+# les gestes des personnages gardent des sons réels (feutre, effaceur, pouce sur l'écran). ----
+def alarm_short():   # Danger : alarme courte, trois bips de réveil (pas une sirène)
+    y = np.zeros(int(0.62 * SR)); tt = _t(0.12); n = len(tt)
+    for k in range(3):
+        s = (np.sign(np.sin(2 * np.pi * 988 * tt)) * 0.5 + np.sin(2 * np.pi * 1976 * tt) * 0.3) * _env(n, 0.004, 0.02)
+        i = int(k * 0.2 * SR); y[i:i + n] += _lp(s, 3)
+    return 0.6 * y
+def calc():   # Calcul : quatre touches de calculatrice en plastique, puis le bip du résultat
+    y = np.zeros(int(0.75 * SR)); tk = _t(0.025); n = len(tk)
+    for k, a in enumerate((0.0, 0.09, 0.17, 0.27)):
+        s = _bp(rng.standard_normal(n), 1800, 5000) * np.exp(-tk * 260) * 0.7
+        s += np.sin(2 * np.pi * (2600 + 180 * k) * tk) * np.exp(-tk * 300) * 0.25
+        i = int(a * SR); y[i:i + n] += s
+    tb = _t(0.16); b = np.sin(2 * np.pi * 2730 * tb) * _env(len(tb), 0.003, 0.03) * 0.45
+    i = int(0.42 * SR); y[i:i + len(tb)] += b
+    return y
+def notif_ok():   # Succès : notification positive, deux notes douces qui montent (do, sol)
+    t = _t(0.6); y = np.zeros(len(t))
+    for a, f in ((0.0, 1046.5), (0.11, 1568.0)):
+        i = int(a * SR); u = t[: len(t) - i]
+        y[i:] += (np.sin(2 * np.pi * f * u) + 0.3 * np.sin(2 * np.pi * 2 * f * u)) * np.exp(-u * 9) * _env(len(u), 0.004)
+    return 0.5 * y
+def low_tone():   # Danger : son grave qui descend (l'aide qui baisse), avec une octave pour les petits haut-parleurs
+    t = _t(0.9); e = _env(len(t), 0.02, 0.35)
+    y = np.sin(2 * np.pi * np.cumsum(np.geomspace(98, 55, len(t))) / SR) * e
+    y += 0.45 * np.sin(2 * np.pi * np.cumsum(np.geomspace(196, 110, len(t))) / SR) * e
+    return 0.8 * np.tanh(1.4 * y)
+def marker():   # geste réel : feutre qui crisse (petits traits)
+    t = _t(0.32); n = len(t); x = _bp(rng.standard_normal(n), 2500, 7000)
+    m = _lp((np.sin(2 * np.pi * 11 * t) > -0.2).astype(float), 200)
+    return 0.35 * x * m * _env(n, 0.01, 0.05)
+def erase():   # geste réel : on efface le tableau blanc (frottement)
+    t = _t(0.5); n = len(t); x = _bp(rng.standard_normal(n), 600, 3500)
+    return 0.4 * x * (0.55 + 0.45 * np.sin(2 * np.pi * 7 * t)) * np.sin(np.linspace(0, np.pi, n))
+def swipe():   # geste réel : pouce qui glisse sur l'écran
+    t = _t(0.14); n = len(t); x = _bp(rng.standard_normal(n), 3000, 9000)
+    return 0.3 * x * np.sin(np.linspace(0, np.pi, n)) ** 2
+SFX.update({"alarm_short": (alarm_short, 0.3), "calc": (calc, 0.35), "notif_ok": (notif_ok, 0.4), "low_tone": (low_tone, 0.6),
+            "marker": (marker, 0.25), "erase": (erase, 0.25), "swipe": (swipe, 0.3)})

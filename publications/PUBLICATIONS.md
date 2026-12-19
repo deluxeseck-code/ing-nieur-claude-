@@ -861,6 +861,41 @@ Le plus brillant à l'oral n'est pas toujours celui qui réussit le mieux 🎤 U
 **Commentaire épinglé :**
 Toi, tu es plutôt Hugo ou plutôt Nadia ? Réponds par H ou N 👇
 
+## Vidéo n° 33 — Boursier ? Pour la CAF, ça ne suffit pas. (format SÉRIE, version « maison »)
+
+- **Fichier :** `videos/X33_serie_apl_etudiant_boursier.mp4` (série : Kenza / Rayan / MR SECK, D-015 à D-023 ; un seul lieu, la colocation, où la caméra se promène sans couper ; hook « freeze »).
+- **Statut : rendue le 19/12/2026, à valider par l'utilisateur.** 11 voix (816 crédits), sans CTA.
+- Couverture : `videos/X33_couverture.png` (dessinée en code), en toute première image de la vidéo : TikTok la prend comme couverture par défaut. Si l'appli en propose une autre : « Modifier la couverture », et garder la toute première image.
+- **Quand publier :** avant le 22 janvier 2027 (date limite de la déclaration), et pas le même jour que la vidéo 32.
+- Les montants sont ceux de 2026 (la vidéo le dit). Ceux de 2027 sont fixés au 1er janvier : ne citer aucun chiffre 2027 avant de l'avoir lu dans un texte officiel.
+
+**Titre (YouTube Shorts) :**
+Étudiant boursier ? Pour la CAF, ta bourse ne suffit pas ⚠️
+
+**Légende :**
+Kenza et Rayan sont boursiers, en colocation, tous les deux à l'aide au logement. En décembre, la même alerte arrive dans leur compte CAF. Kenza répond. Rayan la zappe. 👀
+🎓 Pour un étudiant qui loue (moins de 28 ans au 1er septembre), la CAF ne calcule pas l'aide sur ses vrais revenus : elle compte un forfait. Ce forfait est plus bas pour un boursier, donc l'aide est plus haute.
+⚠️ Mais ta bourse ne suffit pas : chaque hiver, la CAF te demande de confirmer ton statut. Cette année, c'est avant le 22 janvier 2027. Sans réponse, tu es enregistré comme non-boursier et ton aide au logement baisse en janvier.
+📊 Le forfait 2026, en location : 6 900 € de revenus comptés pour un boursier, 8 600 € sans bourse. Ceux de 2027 sont fixés au 1er janvier. En logement-foyer, les montants sont différents, la règle est la même.
+📱 Sur l'appli Caf-Mon compte ou sur caf.fr (rubrique Mon compte) : clique sur ton alerte, puis indique ton statut, boursier ou non boursier. C'est une déclaration : réponds juste.
+🌍 Étudiant d'un pays hors UE avec un titre de séjour pour études : depuis le 1er juillet 2026, l'aide au logement est réservée aux boursiers sur critères sociaux, aux étudiants qui ont une activité professionnelle et aux apprentis (ou contrats de professionnalisation).
+☎️ CAF, aide au logement étudiant : 09 69 32 52 52.
+
+Histoire inventée, contenu éducatif. Sources : caf.fr (communiqué du 1er décembre 2026 « Pensez à faire votre déclaration du maintien de statut d'étudiant boursier » ; Caf de la Gironde ; Caf de Paris ; Caf du Lot-et-Garonne, « Webinaire jeunes 2026 ») ; service-public.gouv.fr (fiche F1563) ; ministère du Logement, « Les aides personnelles au logement – Éléments de calcul » (ecologie.gouv.fr) ; Code de la construction et de l'habitation, art. R. 822-20 et D. 822-21.
+
+**Hashtags :**
+#APL #etudiant #boursier #CAF #crous #educationfinanciere #mrseck
+
+**Version courte TikTok :**
+Boursier ? Réponds à l'alerte de la CAF avant le 22 janvier ⚠️ #CAF #etudiant #mrseck
+
+**Description courte (Instagram, Facebook, YouTube Shorts) :**
+Étudiant boursier avec l'aide au logement ? Confirme ton statut à la CAF avant le 22 janvier 2027 : appli Caf-Mon compte ou caf.fr, clique sur l'alerte. Sans réponse, tu es enregistré comme non-boursier et ton aide baisse en janvier. Histoire inventée. Sources : caf.fr (communiqué du 1er décembre 2026), service-public.gouv.fr (F1563).
+#CAF #etudiant #mrseck
+
+**Commentaire épinglé :**
+Tu l'avais vue, cette alerte ? 👇
+
 ## Vidéo n° 32 — Ta mère garde ton enfant gratuitement ? Elle pourrait être payée. (format SÉRIE, version « maison »)
 
 - **Fichier :** `videos/X32_serie_mamie_payee_par_la_caf.mp4` (série : Sarah / Martine / Léo / MR SECK, D-015 à D-022 ; un seul lieu, l'appartement de Sarah, où la caméra se promène sans couper ; hook « whip »).

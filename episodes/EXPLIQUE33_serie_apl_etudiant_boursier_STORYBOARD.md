@@ -145,8 +145,58 @@ Le lieu : la colocation de Kenza et Rayan, un soir de décembre. Séjour avec co
 - **Couverture** : Rayan sur le canapé, le téléphone avec le bandeau « ALERTE ». Titre court, par exemple « BOURSIER ? » / « RÉPONDS À LA CAF ».
 - **Contrôles** : couverture = première image ; `check_tags.py` sans défaut de plus de 0,3 s ; −13 LUFS.
 
-## Légende (à écrire après le rendu)
-Sources ci-dessus. On y ajoute :
-- la règle pour les étudiants hors UE depuis le 1er juillet 2026 (F1563) ;
-- le numéro de la CAF pour l'aide au logement étudiant : 09 69 32 52 52 (F1563). Horaires : F1563 dit du lundi au vendredi de 9 h à 16 h 30, une fiche CAF de juillet 2024 disait 9 h – 19 h 30. On donne le numéro sans les horaires ;
+## Texte enregistré (19/12/2026)
+Le script v2, avec deux changements d'écriture pour la voix (le sens ne change pas) :
+- réplique 6 : « l'A.P.L. ou l'A.L.S. », pour que les sigles soient épelés ;
+- réplique 10 : « caf point fr ».
+Les nombres sont en lettres, comme prévu dans la v2. 11 voix, une prise chacune : 816 crédits.
+
+## Plans réalisés (19/12/2026) : écarts avec les plans prévus
+Code : `production/render_R33.py` (minutage, personnages, page « Mon Compte » de l'écran) et `production/render_R33_maison.py` (la colocation, le portail de l'écran, le tableau blanc, le planning, les étiquettes, les sons, la caméra). Sons ajoutés dans `production/fx.py`. 36 plans, 83,4 s.
+- **Le lieu** : séjour avec coin cuisine, fenêtre sur la ville la nuit, bureau de Kenza avec un écran vertical, canapé de Rayan, planning mural « DÉCEMBRE 2026 | JANVIER 2027 », tableau blanc au-dessus du canapé, guirlande lumineuse, portes des chambres « K » et « R ».
+- **Hook « freeze »** :
+  - Rayan sur le canapé ; son téléphone, agrandi en bulle, affiche le bandeau rouge « ALERTE / TON STATUT ? ».
+  - À 0,28 s, l'image se fige : la pièce passe en gris, la bulle reste en couleur, flash blanc. Le cœur bat dans le silence ; l'image repart sur « l'aide » (1,65 s).
+  - Étiquettes : « ÉTUDIANT BOURSIER », « + AIDE AU LOGEMENT », puis « LE CROUS » / « TA BOURSE », « POUR LA CAF » / « ÇA NE SUFFIT PAS », « AVANT LE 22 JANVIER » (le 22 entouré au feutre sur le planning) et « TON AIDE BAISSE ».
+  - Écart : le pouce qui balaie l'alerte et « ZAPPÉE » viennent plus tard, quand la voix dit « Rayan zappe l'alerte ». Le hook suit la voix.
+- **Situation et dialogue** : les bulles de téléphone remplacent les bulles de dialogue.
+  - Celle de Kenza passe au vert « STATUT CONFIRMÉ » sur « je réponds ».
+  - Celle de Rayan perd son bandeau, balayé par le pouce, puis reçoit le tampon « ZAPPÉE » et « MAUVAISE IDÉE ».
+  - Chaque bulle se retire quand la caméra cadre l'autre personnage : les deux bulles sont voisines, on n'en voit jamais une coupée au bord.
+- **Le forfait** : sur le tableau blanc au-dessus du canapé, au lieu de la porte du frigo (trop loin du reste de l'action).
+  - La liste de courses s'efface.
+  - Puis viennent « ÉTUDIANT QUI LOUE », « VRAIS REVENUS » barré, « un montant fixe », « UN FORFAIT » encadré et une flèche vers le bas.
+  - Enfin la bascule FORFAIT / AIDE : l'aide monte, trois pièces se posent dessus.
+- **La demande annuelle** : sur le planning.
+  - Badge « ! » sur décembre et période du 1er décembre au 22 janvier surlignée. Étiquettes « CHAQUE HIVER » et « CONFIRME TON STATUT ».
+  - Puis le tampon « NON-BOURSIER ». La caméra attend 0,3 s de plus avant de partir, pour qu'on le lise.
+  - Sur le tableau, la bascule repart dans l'autre sens : « AIDE PLUS BASSE », puis « APL » / « ALS ».
+- **Démonstration** : le tableau s'efface une deuxième fois.
+  - Barres 6 900 € et 8 600 €, « MONTANTS 2026 / en location ».
+  - Le niveau de la 1re barre en pointillé, l'écart doré « +1 700 € » et « REVENUS COMPTÉS ».
+  - Puis « SANS GAGNER / UN CENTIME » sur Rayan, et « LOGEMENT-FOYER : AUTRES MONTANTS » / « MÊME RÈGLE ».
+- **La démarche** : la caméra entre dans l'écran de Kenza (un portail).
+  - « MON COMPTE » et le bandeau rouge « ALERTE ». La souris clique dessus.
+  - Le formulaire « TON STATUT D'ÉTUDIANT » glisse ; « BOURSIER » est coché, « SI TU NE L'ES PLUS » s'affiche à côté de « NON BOURSIER ».
+  - Le tampon « UNE DÉCLARATION », puis « ENREGISTRÉ ».
+  - Pendant que la caméra est dans l'écran, Rayan quitte le canapé : en ressortant, on le retrouve debout derrière Kenza.
+  - En ressortant, les étiquettes d'explication s'effacent de l'écran : il ne reste que la vraie page.
+- **Enseignement** :
+  - « LA BOURSE = LE CROUS », « L'AIDE AU LOGEMENT = LA CAF ».
+  - « TU N'ES BOURSIER » / « QUE SI TU L'AS CONFIRMÉ ». La 2e ligne arrive dès « que », pour rester lisible avant le recul de la caméra.
+  - Plan large final : « CHAQUE ANNÉE », « AVANT LA DATE LIMITE », coche verte sur le 22.
+- **Son (D-020, D-023)** :
+  - Silence pendant le figement, puis l'appartement le soir.
+  - Notification (dings) pour les alertes, pièces, impacts et whoosh pour les révélations.
+  - Son grave sur « baisse » et « basse », alarme courte sur « non-boursier », calculatrice sur l'écart de 1 700 €.
+  - Notification positive pour « statut confirmé » et « enregistré ».
+  - Feutre et effaceur pour le tableau, pouce sur l'écran, clavier de Kenza.
+  - Sept sons fabriqués pour cette vidéo dans `fx.py` : alarme courte, calculatrice, notification positive, son grave, feutre, effaceur, pouce qui balaie l'écran.
+- **Couverture** : `videos/X33_couverture.png`, dessinée dans le même décor. Rayan sur le canapé ; la bulle « ALERTE / TON STATUT ? » est reposée sous le titre. Titre « BOURSIER ? / RÉPONDS À LA CAF », étiquette « AVANT LE 22 JANVIER ».
+
+## Légende
+Écrite le 19/12/2026 dans `publications/PUBLICATIONS.md` (vidéo n° 33), avec les sources ci-dessus. On y a ajouté :
+- la condition d'âge du forfait (moins de 28 ans au 1er septembre) ;
+- la règle des étudiants hors UE depuis le 1er juillet 2026 (F1563) ;
+- le numéro de la CAF pour l'aide au logement étudiant, 09 69 32 52 52, sans les horaires (F1563 et une fiche CAF de 2024 ne donnent pas les mêmes) ;
 - « montants 2026 ; ceux de 2027 sont fixés au 1er janvier ».

@@ -1,7 +1,7 @@
 """Couvertures 9:16 des vidéos série (16/12/2026), dessinées en code comme les vidéos (aucune IA, D-001).
 
-Usage : python3 covers.py 27|28|29|30|31|32   → ../videos/X<n>_couverture.png (720 × 1280)
-(31, 32 : faites dans le séjour de render_R31_maison / render_R32_maison ; à refaire avant le rendu si le décor change)
+Usage : python3 covers.py 27|28|29|30|31|32|33   → ../videos/X<n>_couverture.png (720 × 1280)
+(31, 32, 33 : faites dans le décor de render_R31_maison / R32_maison / R33_maison ; à refaire avant le rendu si le décor change)
 Règles :
 - titre court (2 lignes), visage(s) des personnages, un seul visuel clé ;
 - tout ce qui compte tient dans la zone 3:4 du centre (y 160 → 1120), car la grille du profil TikTok
@@ -14,9 +14,9 @@ from PIL import Image, ImageDraw, ImageEnhance
 
 NUM = sys.argv[1]
 MOD = {"27": "render_R27", "28": "render_R28", "29": "render_R29", "30": "render_R30", "31": "render_R31_maison",
-       "32": "render_R32_maison"}[NUM]
+       "32": "render_R32_maison", "33": "render_R33_maison"}[NUM]
 NAME = {"27": "X27_couverture.png", "28": "X28_couverture.png", "29": "X29_couverture.png", "30": "X30_couverture.png",
-        "31": "X31_couverture.png", "32": "X32_couverture.png"}[NUM]
+        "31": "X31_couverture.png", "32": "X32_couverture.png", "33": "X33_couverture.png"}[NUM]
 M = importlib.import_module(MOD)
 from render_R14 import *          # font, tag, bubble, E, W, H, FLOOR, couleurs…
 import light_kit as LK
@@ -150,8 +150,25 @@ def cover_32(im):   # Martine dans son fauteuil, Léo sur le tapis (la scène du
     return im
 
 
+def cover_33(im):   # Rayan sur le canapé, l'alerte de la CAF sur son téléphone (la scène du hook, avant le figement)
+    t = 0.2                                   # avant le figement (0,28 s) : la pièce est en couleur, aucune étiquette
+    z, cx, cy = 1.35, 2330, 1066; w, h = W / z, H / z; x0, y0 = cx - w / 2, cy - h / 2   # le planning reste au-dessus du titre
+    co = M.callouts; M.callouts = lambda im, tt: None   # la bulle est reposée plus bas, sous le titre
+    world = M.draw_world(t, (0, 0, M.WW, M.WH)); M.callouts = co
+    E.NOW, E.LT, E.POP = T0, 9.0, False
+    im = world.crop((round(x0), round(y0), round(x0 + w), round(y0 + h))).resize((W, H), Image.LANCZOS)
+    sx, sy = (lambda x: (x - x0) * z), (lambda y: (y - y0) * z)
+    M.R.big_phone(im, 200, 706, 1.5, 1.0, "alert", "Rayan", 1.0, frm=(sx(M.RPHONE[0]), sy(M.RPHONE[1] - 40)))
+    im = grade_cover(im)
+    im = RB.light_finish(im, T0)
+    tag(im, "AVANT LE 22 JANVIER", 430, 1046, STATIC, M.R.ALR, WHITE, 32, -2)   # pas en bas à gauche (nombre de vues)
+    brand(im)
+    title(im, [("BOURSIER ?", WHITE, 112), ("RÉPONDS À LA CAF", GOLD, 84)])
+    return im
+
+
 if __name__ == "__main__":
     im = Image.new("RGB", (W, H), (0, 0, 0))
-    im = {"27": cover_27, "28": cover_28, "29": cover_29, "30": cover_30, "31": cover_31, "32": cover_32}[NUM](im)
+    im = {"27": cover_27, "28": cover_28, "29": cover_29, "30": cover_30, "31": cover_31, "32": cover_32, "33": cover_33}[NUM](im)
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos", NAME)
     im.save(out); print(out)

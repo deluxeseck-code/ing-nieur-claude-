@@ -1,0 +1,13 @@
+[
+ {"text": "Étudiant boursier, avec l'aide au logement ? Le Crous te verse ta bourse… mais pour la CAF, ça ne suffit pas. Sans ta réponse avant le vingt-deux janvier, ton aide baisse.", "who": "MR SECK", "voice": "Kev", "step": "HOOK"},
+ {"text": "Voici Kenza et Rayan, en colocation. Tous les deux boursiers, tous les deux à l'aide au logement. En décembre, la même alerte est arrivée dans leur compte CAF.", "who": "MR SECK", "voice": "Kev", "step": "SITUATION"},
+ {"text": "La CAF sait que je suis boursier. Le Crous me verse déjà ma bourse !", "who": "RAYAN", "voice": "Zak", "step": ""},
+ {"text": "T'es sûr ? Moi, je réponds tout de suite.", "who": "KENZA", "voice": "Léa", "step": ""},
+ {"text": "Rayan zappe l'alerte. Mauvaise idée. Pour un étudiant qui loue, la CAF ne calcule pas l'aide sur ses vrais revenus : elle compte un montant fixe, un forfait. Et ce forfait est plus bas pour un boursier. Plus il est bas, plus l'aide est haute.", "who": "MR SECK", "voice": "Kev", "step": "TENSION"},
+ {"text": "Chaque hiver, la CAF demande aux boursiers de confirmer leur statut. Sans réponse, elle te compte comme non-boursier : forfait plus haut, aide plus basse. Que ce soit l'A.P.L. ou l'A.L.S.", "who": "MR SECK", "voice": "Kev", "step": "EXPLICATION"},
+ {"text": "Prenons les montants de deux mille vingt-six, en location : six mille neuf cents euros par an pour un boursier, huit mille six cents sans bourse. C'est comme si Rayan gagnait mille sept cents euros de plus… sans avoir gagné un centime. En logement-foyer, les montants changent, mais la règle est la même.", "who": "MR SECK", "voice": "Kev", "step": "DÉMONSTRATION"},
+ {"text": "Mille sept cents euros de plus ? Tout ça parce que j'ai zappé une alerte ?", "who": "RAYAN", "voice": "Zak", "step": ""},
+ {"text": "Ouvre ton compte. On le fait ensemble.", "who": "KENZA", "voice": "Léa", "step": ""},
+ {"text": "Sur l'appli ou sur caf point fr, dans Mon Compte, tu cliques sur l'alerte et tu indiques ton statut. Boursier si tu l'es toujours. Non-boursier sinon : c'est une déclaration, pas une case au hasard.", "who": "MR SECK", "voice": "Kev", "step": ""},
+ {"text": "La bourse, c'est le Crous. L'aide au logement, c'est la CAF. Et pour la CAF, tu n'es boursier que si tu l'as confirmé. Chaque année, avant la date limite.", "who": "MR SECK", "voice": "Kev", "step": "ENSEIGNEMENT"}
+]
